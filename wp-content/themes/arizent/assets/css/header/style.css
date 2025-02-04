@@ -35,9 +35,9 @@
 .primary-menu li a {
     color: #FFFFFF;
     text-decoration: none;
-    font-size: 1rem;
-    font-weight: bold;
-    font-size: 16px;
+    font-weight: 500;
+    font-size: 20px;
+
 }
 
 .primary-menu li a:hover {
@@ -49,12 +49,15 @@
     border-radius: 5px;
     background: #ED1D74;
     color: #FFFFFF;
-    padding: 15px 38px;
+    padding: 14px 38px;
+    text-transform: uppercase;
+    line-height: 18px;
+    font-size: 16px;
 }
 
 .primary-menu li:last-child a:hover {
     cursor: pointer;
-    transform: scale(1.1);
+    text-decoration: none;
 }
 
 /* Restrict logo height */
