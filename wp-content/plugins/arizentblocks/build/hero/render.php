@@ -21,11 +21,11 @@ if ($background_asset_type) {
             $inline_styles = "background-image: url('" . esc_url($background_image) . "');";
             break;
         case 'gif':
-            $inline_styles = "background-image: url('" . esc_url($background_gif) . "');"
+            $inline_styles = "background-image: url('" . esc_url($background_gif) . "');";
             break;
     }
 } else {
-    $inline_styles =  "background-color:" . esc_attr($background_color) . ";"
+    $inline_styles =  "background-color:" . esc_attr($background_color) . ";";
 }
 ?>
 
@@ -33,6 +33,7 @@ if ($background_asset_type) {
     <div class="hero-block-inner">
     <div class="hero-content-wrapper align<?php echo esc_attr($text_alignment); ?>">
         <div class="hero-content">
+            <div class="hero-eyebrow"><img src="<?php esc_url($eyebrow) ?>" /></div>
             <div class="hero-title"><?php echo esc_html($title); ?></div>
             <div class="hero-subtitle"><?php echo esc_html($subtitle); ?></div>
             <div class="hero-subtitle"><?php echo esc_html($event_dates); ?></div>
