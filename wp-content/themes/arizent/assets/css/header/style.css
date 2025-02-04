@@ -33,7 +33,7 @@
 }
 
 .primary-menu li a {
-    color: #121212;
+    color: #FFFFFF;
     text-decoration: none;
     font-size: 1rem;
     font-weight: bold;
@@ -42,6 +42,19 @@
 
 .primary-menu li a:hover {
     text-decoration: underline;
+}
+
+/* REG BTN */
+.primary-menu li:last-child a {
+    border-radius: 5px;
+    background: #ED1D74;
+    color: #FFFFFF;
+    padding: 15px 38px;
+}
+
+.primary-menu li:last-child a:hover {
+    cursor: pointer;
+    transform: scale(1.1);
 }
 
 /* Restrict logo height */
