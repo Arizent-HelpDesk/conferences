@@ -13,7 +13,7 @@
 
 .hero-block-inner {
     max-width: 1240px;
-    padding: 100px 20px;
+    padding: 100px 20px 10px;
     width: 100%;
 }
 
@@ -44,7 +44,7 @@
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 870px;
+    max-width: 800px;
     display: flex;
     flex-direction: column;
 }
@@ -78,8 +78,8 @@
     text-transform: uppercase;
     margin-top: 32px;
     /* SITE WIDE */
-    background-color: #0532C1;
-    border: 1px solid #0532C1;
+    background-color: #ED1D74;
+    border: 1px solid #ED1D74;
     color: #ffffff;
     padding: 15px 65px;
     cursor: pointer;
