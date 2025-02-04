@@ -2,7 +2,7 @@
 .site-header {
     background-color: #121212;
     color: #FFFFFF;
-    padding: 1rem 2rem;
+    padding: 27px 32px 28px;
 }
 
 .site-header .container {
@@ -62,7 +62,7 @@
 
 /* Restrict logo height */
 .custom-logo {
-    max-height: 40px;
+    max-height: 55px;
     height: auto; /* Maintain aspect ratio */
     width: auto;  /* Ensure width scales proportionally */
 }
