@@ -1,0 +1,68 @@
+/*!*********************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/stats-at-a-glance/style.scss ***!
+  \*********************************************************************************************************************************************************************************************************************************************************/
+.stats-module-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 32px 20px;
+}
+
+.stats-module-content-wrapper {
+  padding: 24px;
+  background-color: #F5F5F5;
+  max-width: 1240px;
+  width: 100%;
+  color: #000000;
+}
+
+.stats-module-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+.stats-module-title {
+  max-width: 270px;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: 2.4px;
+  font-weight: 700;
+}
+
+.stats-module-line {
+  border-bottom: 1px solid #121212;
+  flex: 1;
+  height: 1px;
+}
+
+.stats-module-body-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 80px;
+  width: 100%;
+}
+
+.stats-module-data-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex: 1;
+}
+
+.stats-module-data-item-num {
+  color: #00A88A;
+  font-size: 54px;
+  font-weight: 700;
+}
+
+.stats-module-data-item-title {
+  font-size: 18px;
+  line-height: 32px;
+}
+
+/*# sourceMappingURL=style-index.css.map*/

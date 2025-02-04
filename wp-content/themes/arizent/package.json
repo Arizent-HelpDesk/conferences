@@ -1,0 +1,20 @@
+{
+  "name": "my-theme",
+  "version": "1.0.0",
+  "main": null,
+  "scripts": {
+    "start": "wp-scripts start --webpack-src-dir=src --webpack-dest-dir=build --config webpack.config.js",
+    "build": "wp-scripts build --webpack-src-dir=src --webpack-dest-dir=build --config webpack.config.js",
+    "format": "wp-scripts format",
+    "lint:js": "wp-scripts lint-js",
+    "lint:css": "wp-scripts lint-style"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-react": "^7.26.0",
+    "@wordpress/babel-preset-default": "^5.0.0",
+    "@wordpress/scripts": "^30.7.0",
+    "babel-loader": "^9.2.1"
+  }
+}

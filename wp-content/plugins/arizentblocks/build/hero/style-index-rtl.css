@@ -1,0 +1,101 @@
+/*!********************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/hero/style.scss ***!
+  \********************************************************************************************************************************************************************************************************************************************/
+.hero-block {
+  position: relative;
+  min-height: 400px; /* Adjust as needed */
+  background-size: cover; /* Ensures the image covers the container */
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff; /* Default text color */
+  padding: 1.6rem;
+}
+
+.hero-block-inner {
+  max-width: 1240px;
+  padding: 100px 20px;
+  width: 100%;
+}
+
+.hero-content-wrapper {
+  width: 100%;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+}
+
+/* Alignment options from supports */
+.hero-content-wrapper.alignleft {
+  text-align: right;
+  justify-content: flex-start;
+}
+
+.hero-content-wrapper.alignright {
+  text-align: left;
+  justify-content: flex-end;
+}
+
+.hero-content-wrapper.aligncenter {
+  text-align: center;
+  justify-content: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hero-title {
+  font-size: 45px;
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+}
+
+.hero-button-wrapper {
+  display: flex;
+}
+
+.hero-button-wrapper a {
+  border-radius: 5px;
+  text-transform: uppercase;
+  margin-top: 32px;
+  /* SITE WIDE */
+  background-color: #0532C1;
+  border: 1px solid #0532C1;
+  color: #ffffff;
+  padding: 15px 65px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: "Lato";
+  text-decoration: none;
+}
+
+@media only screen and (max-width: 769px) {
+  .hero-block-inner {
+    padding: 50px 20px;
+  }
+  .hero-title {
+    font-size: 32px;
+  }
+  .hero-subtitle {
+    font-size: 20px;
+    line-height: 30px;
+  }
+}
+@media only screen and (max-width: 769px) {
+  .hero-block-inner {
+    padding: 40px 0;
+  }
+}

@@ -1,0 +1,166 @@
+/* General Header Styles */
+.site-header {
+    background-color: #FFFFFF;
+    color: #121212;
+    padding: 1rem 2rem;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Branding */
+.site-branding a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Navigation Menu */
+.primary-navigation {
+    position: relative;
+}
+
+.primary-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 2rem;
+}
+
+.primary-menu li a {
+    color: #121212;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.primary-menu li a:hover {
+    text-decoration: underline;
+}
+
+/* Restrict logo height */
+.custom-logo {
+    max-height: 40px;
+    height: auto; /* Maintain aspect ratio */
+    width: auto;  /* Ensure width scales proportionally */
+}
+
+/* Center-align the logo if necessary */
+.custom-logo-link {
+    display: inline-block;
+    max-height: 64px;
+    vertical-align: middle;
+}
+
+/* Responsive Menu */
+.menu-toggle {
+    display: none; /* Hidden by default for desktop */
+    background: none;
+    border: none;
+    color: #121212;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.menu-icon {
+    display: inline-block;
+    width: 25px;
+    height: 2px;
+    background-color: #121212;
+    position: relative;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+    content: '';
+    display: block;
+    width: 25px;
+    height: 2px;
+    background-color: #121212;
+    position: absolute;
+    left: 0;
+}
+
+.menu-icon::before {
+    top: -8px;
+}
+
+.menu-icon::after {
+    top: 8px;
+}
+
+/* Submenu Styling */
+.primary-menu li ul {
+    display: none;
+    position: absolute;
+    background-color: #0055a5;
+    padding: 0.5rem;
+    list-style: none;
+}
+
+.primary-menu li:hover > ul {
+    display: block;
+}
+
+.primary-menu li ul li a {
+    padding: 0.5rem 1rem;
+    color: white;
+}
+
+/* Register Button */
+.register-btn-wrapper {
+
+}
+
+.register-btn-wrapper button {
+    background-color: #121212;
+    color: #FFFFFF;
+    border: 1px solid #121212;
+    border-radius: 5px;
+    width: 200px;
+    height: 48px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Mobile Menu Styles */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: inline-block;
+    }
+
+    .primary-menu {
+        display: none;
+        flex-direction: column;
+        background-color: #E7E7E7;
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 3px;
+        width: 150px;
+        z-index: 1;
+        gap: 12px;
+        padding: 10px;
+    }
+
+    .primary-menu.show {
+        display: flex;
+    }
+
+    .primary-menu li {
+        text-align: left;
+    }
+
+    .primary-menu li a {
+        color: #121212;
+    }
+
+}
+

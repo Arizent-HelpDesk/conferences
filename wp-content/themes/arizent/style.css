@@ -1,0 +1,30 @@
+/*
+Theme Name: Arizent
+Author: Tyler R. Imbo
+Description: A custom theme for Arizent.
+Version: 1.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: arizent
+Tags: custom-theme
+*/
+
+/* Base Styles */
+body {
+    font-family: "Lato", serif; /* Update with chosen font */
+    color: #333;
+    background-color: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    
+}
+
+/* Utility Classes */
+.text-primary { color: #0055a5; }
+.bg-primary { background-color: #0055a5; }
+
+/* Block Styles */
+.wp-block { margin-bottom: 2rem; }

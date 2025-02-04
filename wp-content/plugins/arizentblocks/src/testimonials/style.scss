@@ -1,0 +1,109 @@
+.testimonial-module-wrapper {
+    padding: 64px 20px;
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    background-color: #E7E7E7;
+}
+
+.testimonial-module-content-wrapper {
+    max-width: 1240px;
+    width: 100%;
+}
+
+.testimonial-module-title {
+    color: #121212;
+    text-align: center;
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 700;
+    padding-bottom: 40px;
+}
+
+.testimonial-items-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+}
+
+.testimonial-item {
+    flex: 1;
+    background-color: #FFF;
+    border: 1px solid #c0c0c0;
+    width: 100%;
+    max-width: 560px;
+    padding: 22px 24px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.testimonial-attendee-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 18px;
+}
+
+.testimonial-attendee-wrapper img {
+    width: 64px;
+    height: auto;
+}
+
+.testimonial-attendee-info-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 4;
+}
+
+.testimonial-attendee-name {
+    font-size: 18px;
+    line-height: 32px;
+    font-weight: 700;
+}
+
+.testimonial-attendee-professional-wrapper {
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.testimonial-quote {
+    font-size: 18px;
+    line-height: 26px;
+}
+
+.testimonial-quote p {
+    margin: 0;
+}
+
+.testimonial-bottom-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.star-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 4;
+}
+
+.testimonial-video-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #121212;
+    border-radius: 5px;
+    padding: 8px 16px;
+    cursor: pointer;
+}

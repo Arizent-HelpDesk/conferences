@@ -1,0 +1,13 @@
+/* Footer */
+.site-footer {
+    background-color: #121212;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 1rem 2rem;
+}
+
+.site-footer .container .logo-social-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

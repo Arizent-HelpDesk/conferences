@@ -1,0 +1,195 @@
+/*!*****************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/announcements/style.scss ***!
+  \*****************************************************************************************************************************************************************************************************************************************************/
+@charset "UTF-8";
+/* General Wrapper */
+.announcements-module-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #121212;
+  padding: 64px 20px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.announcements-content-wrapper {
+  display: flex;
+  width: 100%;
+  max-width: 1240px;
+  transition: transform 0.5s ease;
+  box-sizing: border-box;
+}
+
+/* Announcement Items */
+.announcement-item {
+  flex: 0 0 100%;
+  max-width: 100%;
+  display: flex;
+  gap: 32px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  box-sizing: border-box;
+  transform: translateX(100%);
+}
+
+.announcement-item.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.announcements-img-wrapper {
+  flex: 1;
+}
+
+.announcements-copy-wrapper {
+  flex: 1;
+  color: #FFF;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: left;
+  gap: 24px;
+  flex-direction: column;
+}
+
+.announcements-eyebrow {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.announcements-title {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+}
+
+.announcements-description {
+  font-size: 18px;
+  line-height: 32px;
+}
+
+.announcements-link {
+  color: #FFF;
+  font-size: 18px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+/* Dots */
+.announcements-dots-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.announcement-dot {
+  width: 12px;
+  height: 12px;
+  background-color: #999;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.announcement-dot.active {
+  background-color: #FFF;
+}
+
+/* CONTROLS */
+.announcements-controls-wrapper {
+  max-width: 1240px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 24px;
+}
+
+/* Timer Wrapper */
+.announcements-timer-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33.33%;
+}
+
+.circular-timer {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  transform-origin: center;
+}
+
+.progress-circle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-90deg);
+}
+
+.progress-circle circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.progress {
+  stroke: #ffffff;
+  stroke-dasharray: 113.1; /* Based on circle circumference */
+  stroke-dashoffset: 113.1; /* Starts fully hidden */
+  /* transition: stroke-dashoffset 0.3s linear; */
+}
+
+/* Pause/Play Button */
+.pause-play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.pause-play-button.pause::before {
+  content: "❚❚";
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.pause-play-button.play::before {
+  content: "▶";
+  font-size: 16px;
+  color: #ffffff;
+}
+
+/* Arrows */
+.announcements-arrows-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  width: 33.33%;
+}
+
+.announcements-arrow-svg-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.announcements-arrow-svg-wrapper:hover {
+  transform: scale(1.2);
+}
+
+/*# sourceMappingURL=style-index.css.map*/

@@ -1,0 +1,360 @@
+<?php
+/**
+ * Plugin Name:       Arizent Blocks
+ * Description:       Example block scaffolded with Create Block tool.
+ * Requires at least: 6.6
+ * Requires PHP:      7.2
+ * Version:           0.1.0
+ * Author:            The WordPress Contributors
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       arizentblocks
+ *
+ * @package Arizentblocks
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+/**
+ * Registers the block using the metadata loaded from the `block.json` file.
+ * Behind the scenes, it registers also all assets so they can be enqueued
+ * through the block editor in the corresponding context.
+ *
+ * @see https://developer.wordpress.org/reference/functions/register_block_type/
+ */
+function arizentblocks_register_acf_blocks() {
+    if ( function_exists( 'acf_register_block_type' ) ) {
+        // HERO
+        acf_register_block_type( array(
+            'name'            => 'hero',
+            'title'           => __( 'Hero Block', 'arizentblocks' ),
+            'description'     => __( 'A block to display a hero section dynamically.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/hero/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'hero', 'dynamic', 'title' ),
+            'supports'        => array(
+                'align' => array('wide', 'full'), // Enable wide and full alignment options
+                'align_text' => true,            // Enable text alignment
+                'align_content' => 'matrix',    // Allow content alignment control
+            ),
+        ) );
+
+        // EVENT OVERVIEW
+        acf_register_block_type( array(
+            'name'            => 'eventoverview',
+            'title'           => __( 'Event Overview Block', 'arizentblocks' ),
+            'description'     => __( 'A block to display a blurb and asset (image or video).', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/event-overview/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'event', 'overview', 'description', 'arizent' ),
+        ) );
+
+        // STATS AT-A-GLANCE
+        acf_register_block_type( array(
+            'name'            => 'statsataglance',
+            'title'           => __( 'Stats at-a-Glance Block', 'arizentblocks' ),
+            'description'     => __( 'Display stats module.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/stats-at-a-glance/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'stats', 'data', 'display', 'glance', 'arizent' ),
+        ) );
+
+        // ANNOUNCEMENTS
+        acf_register_block_type( array(
+            'name'            => 'announcements',
+            'title'           => __( 'Announcements Block', 'arizentblocks' ),
+            'description'     => __( 'A block to display announcements.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/announcements/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'announcements', 'dynamic', 'arizent' ),
+        ) );
+
+        // FLIP CARDS
+        acf_register_block_type( array(
+            'name'            => 'flipcards',
+            'title'           => __( 'Flip Cards Block', 'arizentblocks' ),
+            'description'     => __( 'A block to display announcements.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/flip-cards/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'flip', 'cards', 'benefits', 'topics', 'arizent' ),
+        ) );
+
+        // TESTIMONIALS
+        acf_register_block_type( array(
+            'name'            => 'testimonials',
+            'title'           => __( 'Testimonials Block', 'arizentblocks' ),
+            'description'     => __( 'A block to display attendee testimonials.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/testimonials/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'testimonials', 'comments', 'review', 'arizent' ),
+        ) );
+
+        // AGENDA
+        acf_register_block_type( array(
+            'name'            => 'agenda',
+            'title'           => __( 'Agenda Block', 'arizentblocks' ),
+            'description'     => __( 'Displays an agenda with sessions and filters.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/agenda/render.php',
+            'category'        => 'layout',
+            'icon'            => 'schedule',
+            'keywords'        => array( 'agenda', 'sessions', 'conference' ),
+            'supports'        => array(
+                'align' => array('wide', 'full'), // Enable wide and full alignment options
+            ),
+        ) );
+
+        // SPEAKER
+        acf_register_block_type( array(
+            'name'            => 'speakers',
+            'title'           => __( 'Speakers Block', 'arizentblocks' ),
+            'description'     => __( 'Display a grid of speakers.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/speakers/render.php',
+            'category'        => 'layout',
+            'icon'            => 'groups',
+            'keywords'        => array( 'speakers', 'keynote', 'speaker' ),
+        ) );
+
+        // SPONSORS
+        acf_register_block_type( array(
+            'name'            => 'sponsors',
+            'title'           => __( 'Sponsors Block', 'arizentblocks' ),
+            'description'     => __( 'Display a grid of sponsors.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/sponsors/render.php',
+            'category'        => 'layout',
+            'icon'            => 'groups',
+            'keywords'        => array( 'sponsor', 'sponsors', 'company', 'clients' ),
+        ) );
+
+        // FEATURED SPEAKER
+        acf_register_block_type( array(
+            'name'            => 'featuredspeakers',
+            'title'           => __( 'Featured Speakers Block', 'arizentblocks' ),
+            'description'     => __( 'Display a grid of featured speakers.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/featured_speakers/render.php',
+            'category'        => 'layout',
+            'icon'            => 'groups',
+            'keywords'        => array( 'speakers', 'keynote', 'speaker', 'featured' ),
+        ) );
+
+        // TEST FILTERABLE SPEAKERS BLOCK
+        acf_register_block_type( array(
+            'name'            => 'testfilterablespeakers',
+            'title'           => __( 'Test Filterable Speakers Block', 'arizentblocks' ),
+            'description'     => __( 'Displays a specified grid of speakers using speaker role.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/test-filterable-speakers/render.php',
+            'category'        => 'layout',
+            'icon'            => 'groups',
+            'keywords'        => array( 'speakers', 'keynote', 'speaker' ),
+        ) );
+    }
+}
+add_action( 'acf/init', 'arizentblocks_register_acf_blocks' );
+
+function arizentblocks_enqueue_block_assets() {
+    // HERO
+    if (has_block('acf/hero')) {
+        wp_enqueue_script(
+            'arizentblocks-hero-view',
+            plugin_dir_url( __FILE__ ) . 'build/hero/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-hero-style',
+            plugin_dir_url( __FILE__ ) . 'build/hero/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // EVENT OVERVIEW
+    if (has_block('acf/eventoverview')) {
+        wp_enqueue_script(
+            'arizentblocks-eventoverview-view',
+            plugin_dir_url( __FILE__ ) . 'build/event-overview/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-eventoverview-style',
+            plugin_dir_url( __FILE__ ) . 'build/event-overview/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // STATS AT-A-GLANCE
+    if (has_block('acf/statsataglance')) {
+        wp_enqueue_script(
+            'arizentblocks-statsataglance-view',
+            plugin_dir_url( __FILE__ ) . 'build/stats-at-a-glance/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-statsataglance-style',
+            plugin_dir_url( __FILE__ ) . 'build/stats-at-a-glance/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // ANNOUNCEMENTS
+    if (has_block('acf/announcements')) {
+        wp_enqueue_script(
+            'arizentblocks-announcements-view',
+            plugin_dir_url( __FILE__ ) . 'build/announcements/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-announcements-style',
+            plugin_dir_url( __FILE__ ) . 'build/announcements/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // FLIP CARDS
+    if (has_block('acf/flipcards')) {
+        wp_enqueue_script(
+            'arizentblocks-flipcards-view',
+            plugin_dir_url( __FILE__ ) . 'build/flip-cards/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-flipcards-style',
+            plugin_dir_url( __FILE__ ) . 'build/flip-cards/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // TESTIMONIALS
+    if (has_block('acf/testimonials')) {
+        wp_enqueue_script(
+            'arizentblocks-testimonials-view',
+            plugin_dir_url( __FILE__ ) . 'build/testimonials/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-testimonials-style',
+            plugin_dir_url( __FILE__ ) . 'build/testimonials/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // AGENDA 
+    if (has_block('acf/agenda')) {
+        wp_enqueue_script(
+            'arizentblocks-agenda-view',
+            plugin_dir_url( __FILE__ ) . 'build/agenda/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-agenda-style',
+            plugin_dir_url( __FILE__ ) . 'build/agenda/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // SPEAKERS 
+    if (has_block('acf/speakers')) {
+        wp_enqueue_script(
+            'arizentblocks-speakers-view',
+            plugin_dir_url( __FILE__ ) . 'build/speakers/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-speakers-style',
+            plugin_dir_url( __FILE__ ) . 'build/speakers/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // SPONSORS 
+    if (has_block('acf/sponsors')) {
+        wp_enqueue_script(
+            'arizentblocks-sponsors-view',
+            plugin_dir_url( __FILE__ ) . 'build/sponsors/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-sponsors-style',
+            plugin_dir_url( __FILE__ ) . 'build/sponsors/style-index.css',
+            array(),
+            null
+        );
+    }
+
+     // FEATURED SPEAKERS 
+     if (has_block('acf/featuredspeakers')) {
+        wp_enqueue_script(
+            'arizentblocks-featuredspeakers-view',
+            plugin_dir_url( __FILE__ ) . 'build/featured_speakers/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-speakers-style',
+            plugin_dir_url( __FILE__ ) . 'build/featured_speakers/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // TEST FILTERABLE SPEAKERS 
+    if (has_block('acf/testfilterablespeakers')) {
+        wp_enqueue_script(
+            'arizentblocks-testfilterablespeakers-view',
+            plugin_dir_url( __FILE__ ) . 'build/test-filterable-speakers/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-testfilterablespeakers-style',
+            plugin_dir_url( __FILE__ ) . 'build/test-filterable-speakers/style-index.css',
+            array(),
+            null
+        );
+    }
+}
+add_action( 'enqueue_block_assets', 'arizentblocks_enqueue_block_assets' );

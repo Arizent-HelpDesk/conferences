@@ -1,0 +1,128 @@
+<?php
+// Theme setup
+function arizent_setup() {
+    // Editor support
+    add_theme_support('editor-styles');
+    add_editor_style('assets/css/editor-style.css');
+    add_theme_support('wp-block-styles');
+    add_theme_support('align-wide');
+
+    // Custom Logo
+    $defaults = array(
+		'height'               => 100,
+		'width'                => 400,
+		'flex-height'          => true,
+		'flex-width'           => true,
+		'header-text'          => array( 'site-title', 'site-description' ),
+		'unlink-homepage-logo' => true, 
+	);
+	add_theme_support( 'custom-logo', $defaults );
+
+    // Custom Color Palette
+    add_theme_support('editor-color-palette', [
+        [
+            'name'  => __('Primary', 'arizent'),
+            'slug'  => 'primary',
+            'color' => '#0055a5',
+        ],
+        [
+            'name'  => __('Secondary', 'arizent'),
+            'slug'  => 'secondary',
+            'color' => '#ffd700',
+        ],
+    ]);
+
+    // Custom Font Sizes
+    add_theme_support('editor-font-sizes', [
+        [
+            'name' => __('Small', 'arizent'),
+            'size' => 12,
+            'slug' => 'small',
+        ],
+        [
+            'name' => __('Regular', 'arizent'),
+            'size' => 16,
+            'slug' => 'regular',
+        ],
+        [
+            'name' => __('Large', 'arizent'),
+            'size' => 24,
+            'slug' => 'large',
+        ],
+    ]);
+}
+add_action('after_setup_theme', 'arizent_setup');
+
+// Register navigation menus
+function arizent_register_menus() {
+    register_nav_menus([
+        'primary' => __('Primary Menu', 'arizent'),
+    ]);
+}
+add_action('init', 'arizent_register_menus');
+
+// Enqueue Styles
+function arizent_enqueue_styles() {
+    // Enqueue Google Fonts
+    wp_enqueue_style(
+        'arizent-google-fonts',
+        'https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap',
+        [],
+        null
+    );
+
+    // Global theme stylesheet
+    wp_enqueue_style(
+        'arizent-style',
+        get_stylesheet_uri(),
+        [],
+        filemtime(get_stylesheet_directory() . '/style.css')
+    );
+
+    // Header-specific styles
+    wp_enqueue_style(
+        'header-style',
+        get_template_directory_uri() . '/assets/css/header/style.css',
+        [],
+        filemtime(get_template_directory() . '/assets/css/header/style.css')
+    );
+
+    // Footer-specific styles
+    wp_enqueue_style(
+        'footer-style',
+        get_template_directory_uri() . '/assets/css/footer/style.css',
+        [],
+        filemtime(get_template_directory() . '/assets/css/footer/style.css')
+    );
+}
+add_action('wp_enqueue_scripts', 'arizent_enqueue_styles');
+
+// Enqueue Scripts
+function arizent_enqueue_scripts() {
+    // Header-specific JavaScript
+    wp_enqueue_script(
+        'header-script',
+        get_template_directory_uri() . '/assets/js/header/header.js',
+        [],
+        filemtime(get_template_directory() . '/assets/js/header/header.js'),
+        true // Load in footer
+    );
+}
+add_action('wp_enqueue_scripts', 'arizent_enqueue_scripts');
+
+// Register Blocks Dynamically
+add_action('init', function () {
+    $blocks_dir = get_template_directory() . '/build/blocks/';
+    $block_folders = glob($blocks_dir . '*', GLOB_ONLYDIR);
+
+    foreach ($block_folders as $folder) {
+        $block_json = $folder . '/block.json';
+
+        if (file_exists($block_json)) {
+            register_block_type_from_metadata($block_json);
+            error_log("Block registered: " . basename($folder)); // Debug log
+        } else {
+            error_log("Block JSON not found in: " . $folder); // Debug log
+        }
+    }
+});
