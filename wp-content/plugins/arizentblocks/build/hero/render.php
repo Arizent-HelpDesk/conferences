@@ -33,11 +33,11 @@ if ($background_asset_type) {
     <div class="hero-block-inner">
     <div class="hero-content-wrapper align<?php echo esc_attr($text_alignment); ?>">
         <div class="hero-content">
-            <?php if ($eyebrow) ?: ?>
+            <?php if ($eyebrow) : ?>
             <div class="hero-eyebrow"><img src="<?php echo esc_url($eyebrow) ?>" ></div>
             <?php endif; ?>
             <div class="hero-title"><?php echo esc_html($title); ?></div>
-            <?php if ($subtitle) ?: ?>
+            <?php if ($subtitle) : ?>
             <div class="hero-subtitle"><?php echo esc_html($subtitle); ?></div>
             <?php endif; ?>
             <div class="hero-subtitle"><?php echo esc_html($event_dates); ?></div>
