@@ -1,14 +1,14 @@
 .hero-block {
     position: relative;
-    min-height: 400px; /* Adjust as needed */
+    min-height: 475px; /* Adjust as needed */
     background-size: cover; /* Ensures the image covers the container */
     background-position: center;
     background-repeat: no-repeat;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
     color: #fff; /* Default text color */
-    padding: 1.6rem;
+    padding: 1.6rem 1.6rem 46px;
 }
 
 .hero-block-inner {
