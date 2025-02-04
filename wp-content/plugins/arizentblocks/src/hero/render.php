@@ -1,9 +1,12 @@
 <?php
 // Fetch ACF fields
-$title = get_field('hero_title') ?: __('Default Hero Title', 'arizentblocks');
-$subtitle = get_field('hero_subtitle') ?: __('Default Hero Subtitle', 'arizentblocks');
+$eyebrow = get_field('eyebrow_unbranded_event_logo') ?: '';
+$title = get_field('hero_title') ?: '';
+$subtitle = get_field('hero_subtitle') ?: '';
 $event_dates = get_field('event_dates') ?: '';
+$background_asset_type = get_field('background_asset_type') ?: '';
 $background_image = get_field('hero_background_image') ?: ''; // Background image field
+$background_gif = get_field('asset_src_link') ?: '';
 $cta_text = get_field('hero_cta_text') ?: 'Register Now';
 $cta_link = get_field('hero_cta_link')?: '#';
 $background_color = get_field('background_color') ?: '';
@@ -12,7 +15,18 @@ $background_color = get_field('background_color') ?: '';
 $text_alignment = isset($block['align_text']) ? $block['align_text'] : 'center'; // Default alignment is 'center'
 
 // Inline styles for the block
-$inline_styles = $background_image ? "background-image: url('" . esc_url($background_image) . "');" : "background-color:" . esc_attr($background_color) . ";";
+if ($background_asset_type) {
+    switch ($background_asset_type) {
+        case 'image':
+            $inline_styles = "background-image: url('" . esc_url($background_image) . "');";
+            break;
+        case 'gif':
+            $inline_styles = "background-image: url('" . esc_url($background_gif) . "');"
+            break;
+    }
+} else {
+    $inline_styles =  "background-color:" . esc_attr($background_color) . ";"
+}
 ?>
 
 <div class="hero-block" style="<?php echo esc_attr($inline_styles); ?>">
