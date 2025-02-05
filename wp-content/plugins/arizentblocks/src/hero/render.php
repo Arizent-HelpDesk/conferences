@@ -31,7 +31,7 @@ if ($background_asset_type) {
 
 <div class="hero-block" style="<?php echo esc_attr($inline_styles); ?>">
     <div class="hero-block-inner">
-    <div class="hero-content-wrapper align<?php echo esc_attr($text_alignment); ?>">
+    <div class="hero-content-wrapper">
         <div class="hero-content">
             <?php if ($eyebrow) : ?>
             <div class="hero-eyebrow"><img src="<?php echo esc_url($eyebrow) ?>" ></div>
