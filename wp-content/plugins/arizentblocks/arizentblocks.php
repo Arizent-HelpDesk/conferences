@@ -109,6 +109,20 @@ function arizentblocks_register_acf_blocks() {
             ),
         ) );
 
+        // AGENDA AT-A-GLANCE
+        acf_register_block_type( array(
+            'name'            => 'agendaataglance',
+            'title'           => __( 'Agenda At-A-Glance Block', 'arizentblocks' ),
+            'description'     => __( 'Displays an abridged agenda with sessions and date tabs.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/agenda-at-a-glance/render.php',
+            'category'        => 'layout',
+            'icon'            => 'schedule',
+            'keywords'        => array( 'agenda', 'glance', 'sessions', 'conference' ),
+            'supports'        => array(
+                'align' => array('wide', 'full'), // Enable wide and full alignment options
+            ),
+        ) );
+
         // SPEAKER
         acf_register_block_type( array(
             'name'            => 'speakers',
@@ -278,6 +292,24 @@ function arizentblocks_enqueue_block_assets() {
         wp_enqueue_style(
             'arizentblocks-agenda-style',
             plugin_dir_url( __FILE__ ) . 'build/agenda/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // AGENDA AT-A-GLANCE
+    if (has_block('acf/agendaataglance')) {
+        wp_enqueue_script(
+            'arizentblocks-agenda-at-a-glance-view',
+            plugin_dir_url( __FILE__ ) . 'build/agenda-at-a-glance/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-agenda-at-a-glance-style',
+            plugin_dir_url( __FILE__ ) . 'build/agenda-at-a-glance/style-index.css',
             array(),
             null
         );
