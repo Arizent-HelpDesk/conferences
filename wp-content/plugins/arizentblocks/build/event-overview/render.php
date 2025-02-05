@@ -18,11 +18,9 @@ $youtube_link = get_field('youtube_link') ?: '';
             <div class="event-overview-title"><?php echo esc_html($title); ?></div>
             <div class="event-overview-description"><?php echo wp_kses_post($description); ?></div>
             <?php if (!empty($overview_link)) : ?>
-                <div class="event-overview-button-wrapper">
-                    <a class="event-overview-button" href="<?php echo esc_url($overview_link); ?>" style="text-decoration: none; color: inherit;">
-                        <?php echo esc_html($overview_cta_copy ?: 'Learn More'); ?>
-                    </a>
-                </div>
+            <a class="event-overview-button" href="<?php echo esc_url($overview_link); ?>">
+                <?php echo esc_html($overview_cta_copy ?: 'Learn More'); ?>
+            </a>
             <?php endif; ?>
         </div>
         <!-- UPDATED Asset Content -->
