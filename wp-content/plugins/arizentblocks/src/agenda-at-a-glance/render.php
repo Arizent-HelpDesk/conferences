@@ -88,7 +88,8 @@ $sessions_by_date = [];
 if ($query && $query->have_posts()) {
     while ($query->have_posts()) {
         $query->the_post();
-        $session_date = get_field('session_date');
+        $post_id = get_the_ID();
+        $session_date = get_field('session_date', $post_id);
         if ($session_date) {
             $sessions_by_date[$session_date][] = get_post();
         }
