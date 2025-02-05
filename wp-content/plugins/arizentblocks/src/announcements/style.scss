@@ -4,7 +4,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: #121212;
+    background-color: var(--module-background-color);
     padding: 64px 20px;
     overflow: hidden;
     box-sizing: border-box;
@@ -42,7 +42,7 @@
 
 .announcements-copy-wrapper {
     flex: 1;
-    color: #FFF;
+    color: var(--module-text-color);
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;
@@ -95,7 +95,7 @@
 }
 
 .announcement-dot.active {
-    background-color: #FFF;
+    background-color: var(--module-text-color);
 }
 
 
@@ -137,7 +137,7 @@
 }
 
 .progress {
-    stroke: #ffffff;
+    stroke: var(--module-text-color);
     stroke-dasharray: 113.1; /* Based on circle circumference */
     stroke-dashoffset: 113.1; /* Starts fully hidden */
     /* transition: stroke-dashoffset 0.3s linear; */
@@ -157,13 +157,13 @@
 .pause-play-button.pause::before {
     content: '❚❚';
     font-size: 16px;
-    color: #ffffff;
+    color: var(--module-text-color);
 }
 
 .pause-play-button.play::before {
     content: '▶';
     font-size: 16px;
-    color: #ffffff;
+    color: var(--module-text-color);
 }
 
 /* Arrows */
