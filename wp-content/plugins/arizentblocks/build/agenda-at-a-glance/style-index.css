@@ -5,6 +5,14 @@
 /* Header Section */
 /* Tabs Section */
 /* Content Section */
+.agenda-day {
+  display: none;
+}
+
+.agenda-day.active {
+  display: block;
+}
+
 /* Session Item */
 
 /*# sourceMappingURL=style-index.css.map*/
