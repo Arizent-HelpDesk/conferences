@@ -45,7 +45,12 @@ $youtube_link = get_field('youtube_link') ?: '';
                 </video>
             <?php endif; ?>
             <?php if ($youtube_link) : ?>
-                <iframe src="<?php echo esc_url($youtube_link); ?>"></iframe>
+                <iframe 
+                    src="<?php echo esc_url($youtube_link); ?>"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
             <?php endif; ?>
         </div>
         <?php endif; ?>
