@@ -19,7 +19,7 @@
     flex-direction: column;
     justify-content: flex-start;
     align-content: flex-start;
-    gap: 32px;
+    gap: 24px;
     text-align: left;
     flex: 1 1 50%; /* Flex basis to 50% and allow shrinking/growing */
     max-width: 50%;
@@ -32,8 +32,9 @@
 }
 
 .event-overview-title {
-    font-size: 32px;
+    font-size: 36px;
     line-height: 40px;
+    font-weight: 700;
 }
 
 .event-overview-description {
@@ -41,13 +42,19 @@
     line-height: 32px;
 }
 
+.event-overview-description p {
+    margin: 0;
+}
+
 .event-overview-button {
     color: #fff;
-    background-color: #0532C1;
-    border: 1px solid #0532C1;
+    background-color: #121212;
+    border: 1px solid #121212;
     border-radius: 5px;
     text-transform: uppercase;
     padding: 15px 55px;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .event-overview-asset-wrapper {
