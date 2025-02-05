@@ -3,7 +3,7 @@
     display: flex; 
     align-items: center;
     justify-content: center;
-    background-color: #E7E7E7;
+    background-color: var(--module-background-color);
 }
 
 .testimonial-module-content-wrapper {
@@ -12,7 +12,7 @@
 }
 
 .testimonial-module-title {
-    color: #121212;
+    color: var(--module-text-color);
     text-align: center;
     font-size: 32px;
     line-height: 40px;
@@ -67,6 +67,7 @@
     font-size: 18px;
     line-height: 32px;
     font-weight: 700;
+    color: var(--module-accent-color);
 }
 
 .testimonial-attendee-professional-wrapper {
