@@ -1,8 +1,7 @@
 <?php
 // Get block settings
-$population_method = get_field('population_method') ?: 'featured'; // Default to 'all'
+$population_method = get_field('population_method') ?: 'manual'; // Default to 'all'
 $manual_speakers = get_field('manual_speakers') ?: [];
-$speaker_role = get_field('speaker_role') ?: 'any'; // Block-specific speaker role
 $title = get_field('title') ?: 'Speakers';
 
 // Initialize query arguments
@@ -13,7 +12,9 @@ $args = array(
 
 if ($population_method === 'manual') {
     if (!empty($manual_speakers)) {
-        $args['post__in'] = wp_list_pluck($manual_speakers, 'ID');
+        $speaker_ids = wp_list_pluck($manual_speakers, 'ID'); // Extract speaker IDs
+        $args['post__in'] = $speaker_ids;
+        $args['orderby'] = 'post__in'; // Maintain manual order
     } else {
         // If no manual speakers selected, set query to null
         $args = null;
@@ -26,21 +27,12 @@ if ($population_method === 'manual') {
             'compare' => 'LIKE',
         ),
     );
+} elseif ($population_method === 'random') {
+    $args['orderby'] = 'rand'; // Random order for random population method
 }
 
-// Add taxonomy filter if a specific role is selected
-if ($speaker_role !== 'any') {
-    $args['tax_query'] = array(
-        array(
-            'taxonomy' => 'speaker_role',
-            'field'    => 'slug',
-            'terms'    => $speaker_role,
-        ),
-    );
-}
-
-// Query speakers
-$query = new WP_Query($args);
+// Query speakers if args are valid
+$query = $args ? new WP_Query($args) : null;
 ?>
 
 <section class="arizent-speaker-module-wrapper">
