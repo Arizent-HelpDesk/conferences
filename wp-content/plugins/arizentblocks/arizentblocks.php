@@ -37,8 +37,6 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'hero', 'dynamic', 'title' ),
             'supports'        => array(
                 'align' => array('wide', 'full'), // Enable wide and full alignment options
-                'align_text' => true,            // Enable text alignment
-                'align_content' => 'matrix',    // Allow content alignment control
             ),
         ) );
 
