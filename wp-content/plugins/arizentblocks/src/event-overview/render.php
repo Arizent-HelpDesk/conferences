@@ -18,12 +18,10 @@ $youtube_link = get_field('youtube_link') ?: '';
             <div class="event-overview-title"><?php echo esc_html($title); ?></div>
             <div class="event-overview-description"><?php echo wp_kses_post($description); ?></div>
             <?php if (!empty($overview_link)) : ?>
-                <div>
-                    <button class="event-overview-button">
-                        <a href="<?php echo esc_url($overview_link); ?>" style="text-decoration: none; color: inherit;">
-                            <?php echo esc_html($overview_cta_copy ?: 'Learn More'); ?>
-                        </a>
-                    </button>
+                <div class="event-overview-button">
+                    <a href="<?php echo esc_url($overview_link); ?>" style="text-decoration: none; color: inherit;">
+                        <?php echo esc_html($overview_cta_copy ?: 'Learn More'); ?>
+                    </a>
                 </div>
             <?php endif; ?>
         </div>
