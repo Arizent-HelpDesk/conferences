@@ -3,11 +3,12 @@
 $announcements = get_field('announcements');
 $background_color = get_field('background_color') ?: '#FFFFFF';
 $text_color = get_field('text_color') ?: '#121212';
+$accent_color = get_field('accent_color') ?: "#121212";
 
 // Check if there are announcements
 if (!empty($announcements)) :
     ?>
-    <div class="announcements-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>;">
+    <div class="announcements-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>">
         <div class="announcements-content-wrapper">
             <?php foreach ($announcements as $index => $announcement) : ?>
                 <div class="announcement-item <?php echo $index === 0 ? 'active' : ''; ?>" data-index="<?php echo $index; ?>">

@@ -58,6 +58,7 @@
     letter-spacing: 2.4px;
     text-transform: uppercase;
     margin-bottom: 8px;
+    color: var(--module-accent-color);
 }
 
 .announcements-title {
@@ -72,7 +73,7 @@
 }
 
 .announcements-link {
-    color: #FFF;
+    color: var(--module-accent-color);
     font-size: 18px;
     line-height: 32px;
     font-weight: 700;
