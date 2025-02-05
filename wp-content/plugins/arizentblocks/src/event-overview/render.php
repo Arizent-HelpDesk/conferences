@@ -9,23 +9,6 @@ $image_asset_url = get_field('image_asset') ?: ''; // Background image field
 $video_file = get_field('video_file') ?: ''; // need to be able to distinguish between files and links
 $video_link = get_field('video_link') ?: '';
 $youtube_link = get_field('youtube_link') ?: '';
-
-if ($youtube_link) {
-    if (strpos($youtube_link, 'watch?v=') !== false) {
-        $youtube_link = preg_replace(
-            '/watch\?v=([^\&\?\/]+)/',
-            'embed/$1',
-            $youtube_link
-        );
-    } elseif (strpos($youtube_link, 'youtu.be/') !== false) {
-        $youtube_link = preg_replace(
-            '/youtu\.be\/([^\&\?\/]+)/',
-            'www.youtube.com/embed/$1',
-            $youtube_link
-        );
-    }
-}
-
 ?>
 
 <div class="event-overview-wrapper"> 
@@ -62,13 +45,7 @@ if ($youtube_link) {
                 </video>
             <?php endif; ?>
             <?php if ($youtube_link) : ?>
-                <iframe 
-                    src="<?php echo esc_url($youtube_link); ?>" 
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen 
-                    style="width: 100%; height: 360px;">
-                </iframe>
+                <iframe src="<?php echo esc_url($youtube_link); ?>"></iframe>
             <?php endif; ?>
         </div>
         <?php endif; ?>
