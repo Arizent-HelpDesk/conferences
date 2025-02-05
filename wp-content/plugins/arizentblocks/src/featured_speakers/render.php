@@ -80,6 +80,9 @@ $query = $args ? new WP_Query($args) : null;
                     </div>
                 <?php endwhile; ?>
             </div>
+            <div class="featured-speakers-footer">
+                <a href="/speakers" class="featured-speakers-cta">View all speakers</a>
+            </div>
         <?php else : ?>
             <p><?php esc_html_e('No speakers found.', 'arizentblocks'); ?></p>
         <?php endif; ?>

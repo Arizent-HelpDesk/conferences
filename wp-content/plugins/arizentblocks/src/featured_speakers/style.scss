@@ -88,3 +88,21 @@
 .speaker-job-title {
     font-weight: 600;
 }
+
+.featured-speakers-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+}
+
+.featured-speakers-cta {
+    background-color: var(--module-accent-color);
+    color: var(--module-text-color);
+    text-decoration: none;
+    padding: 15px 32px;
+    border-radius: 5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
