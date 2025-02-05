@@ -64,6 +64,11 @@
   text-decoration: none;
 }
 
+.event-overview-button:hover {
+  text-decoration: none;
+  color: #FFF;
+}
+
 .event-overview-asset-wrapper {
   flex: 1 1 50%; /* Flex basis to 50% and allow shrinking/growing */
   max-width: 50%;
