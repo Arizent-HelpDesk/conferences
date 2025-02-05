@@ -37,7 +37,6 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 80px;
   width: 100%;
 }
 
@@ -57,13 +56,17 @@
   color: #ED1D74;
   font-size: 54px;
   font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
 }
 
-.stats-module-data-item-num span {
+.number {
+  font-size: 54px;
+  font-weight: 700;
+}
+
+.suffix {
   font-size: 40px;
-}
-
-.stats-module-data-item-title {
-  font-size: 18px;
-  line-height: 32px;
+  font-weight: 400;
 }

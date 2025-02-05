@@ -13,19 +13,27 @@ $attending_companies = get_field('attending_companies') ?: 0;
         </div>
         <div class="stats-module-body-wrapper">
             <div class="stats-module-data-item">
-                <div class="stats-module-data-item-num"  data-attendee-number="<?php echo esc_attr($attendee_count); ?>">0<span>+</span></div>
+                <div class="stats-module-data-item-num" data-target="<?php echo esc_attr($attendee_count); ?>" data-suffix="+">
+                    <span class="number">0</span><span class="suffix">+</span>
+                </div>
                 <div class="stats-module-data-item-title">Attendees</div>
             </div>
             <div class="stats-module-data-item">
-                <div class="stats-module-data-item-num"  data-decision-number="<?php echo esc_attr($decision_makers_percentage); ?>">0%</div>
+                <div class="stats-module-data-item-num" data-target="<?php echo esc_attr($decision_makers_percentage); ?>" data-suffix="%">
+                    <span class="number">0</span><span class="suffix">%</span>
+                </div>
                 <div class="stats-module-data-item-title">Decision Makers</div>
             </div>
             <div class="stats-module-data-item">
-                <div class="stats-module-data-item-num" data-speaker-number="<?php echo esc_attr($anticipated_speaker_count); ?>">0+</div>
+                <div class="stats-module-data-item-num" data-target="<?php echo esc_attr($anticipated_speaker_count); ?>" data-suffix="+">
+                    <span class="number">0</span><span class="suffix">+</span>
+                </div>
                 <div class="stats-module-data-item-title">Anticipated Speakers</div>
             </div>
             <div class="stats-module-data-item">
-                <div class="stats-module-data-item-num" data-company-number="<?php echo esc_attr($attending_companies); ?>">0+</div>
+                <div class="stats-module-data-item-num" data-target="<?php echo esc_attr($attending_companies); ?>" data-suffix="+">
+                    <span class="number">0</span><span class="suffix">+</span>
+                </div>
                 <div class="stats-module-data-item-title">Companies</div>
             </div>
         </div>
