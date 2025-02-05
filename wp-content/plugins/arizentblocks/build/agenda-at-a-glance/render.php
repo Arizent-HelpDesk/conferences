@@ -9,9 +9,24 @@ $agenda_year = get_field('agenda_year') ?: date('Y');
 $args = [
     'post_type'      => 'session',
     'posts_per_page' => -1,
-    'meta_key'       => 'session_date',
-    'orderby'        => 'meta_value',
-    'order'          => 'ASC',
+    'meta_query'     => [
+        'relation'    => 'AND',
+        'date_clause' => [
+            'key'     => 'session_date',
+            'value'   => [$agenda_year . '-01-01', $agenda_year . '-12-31'],
+            'compare' => 'BETWEEN',
+            'type'    => 'DATE',
+        ],
+        'time_clause' => [
+            'key'     => 'start_time',
+            'compare' => 'EXISTS',
+            'type'    => 'TIME',
+        ],
+    ],
+    'orderby'        => [
+        'date_clause' => 'ASC',
+        'time_clause' => 'ASC',
+    ],
 ];
 
 // Handle population methods
@@ -20,7 +35,7 @@ if ($population_method === 'manual') {
     if (!empty($manual_sessions)) {
         $session_ids = wp_list_pluck($manual_sessions, 'ID');
         $args['post__in'] = $session_ids;
-        $args['orderby'] = 'post__in';
+        $args['orderby'] = ['post__in' => 'ASC'];
     } else {
         $args = null;
     }
@@ -58,12 +73,10 @@ if ($population_method === 'manual') {
         ];
     }
 } elseif ($population_method === 'featured') {
-    $args['meta_query'] = [
-        [
-            'key'     => 'featured_session',
-            'value'   => 'Featured',
-            'compare' => 'LIKE',
-        ],
+    $args['meta_query'][] = [
+        'key'     => 'featured_session',
+        'value'   => 'Featured',
+        'compare' => 'LIKE',
     ];
 }
 
