@@ -8,6 +8,7 @@ $asset_type = get_field('asset_type') ?: '';
 $image_asset_url = get_field('image_asset') ?: ''; // Background image field
 $video_file = get_field('video_file') ?: ''; // need to be able to distinguish between files and links
 $video_link = get_field('video_link') ?: '';
+$youtube_link = get_field('youtube_link') ?: '';
 ?>
 
 <div class="event-overview-wrapper"> 
@@ -42,6 +43,9 @@ $video_link = get_field('video_link') ?: '';
                 <video controls>
                     <source src="<?php echo esc_url($video_link); ?>" type="video/mp4">
                 </video>
+            <?php endif; ?>
+            <?php if ($youtube_link) : ?>
+                <iframe src="<?php echo esc_url($youtube_link); ?>"></iframe>
             <?php endif; ?>
         </div>
         <?php endif; ?>
