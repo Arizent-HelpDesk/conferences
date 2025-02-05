@@ -51,17 +51,24 @@
 }
 
 .event-overview-asset-wrapper {
-    flex: 1 1 50%; /* Flex basis to 50% and allow shrinking/growing */
+    flex: 1 1 50%;
     max-width: 50%;
-    aspect-ratio: 16 / 9;
     box-sizing: border-box;
+    position: relative; /* For maintaining aspect ratio */
+    padding-top: 56.25%; /* 16:9 Aspect Ratio (9/16 = 0.5625) */
+    overflow: hidden;
 }
 
 .event-overview-asset-wrapper img,
 .event-overview-asset-wrapper video,
 .event-overview-asset-wrapper iframe {
+    position: absolute; /* Make iframe fill its container */
+    top: 0;
+    left: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover; /* For images and videos to cover the space neatly */
+    border: 0; /* Remove default iframe borders */
 }
 
 
@@ -72,16 +79,11 @@
         flex-direction: column;
     }
 
-    .event-overview-copy-wrapper {
-        align-content: center;
-        text-align: center;
-        max-width: 100%;
-    }
-
     .event-overview-copy-wrapper,
     .event-overview-asset-wrapper {
         flex: 1 1 100%;
-        max-width: 500px;
+        max-width: 100%; /* Adjust for full width on small screens */
+        padding-top: 56.25%; /* Maintain aspect ratio for videos/iframes */
     }
 }
 
@@ -95,8 +97,13 @@
     }
 
     .event-overview-copy-wrapper {
-        text-align: left;
-        max-width: 500px;
-        gap: unset;
+        text-align: center;
+        max-width: 100%;
+        gap: 16px;
+    }
+
+    .event-overview-asset-wrapper {
+        padding-top: 56.25%;
+        max-width: 100%;
     }
 }
