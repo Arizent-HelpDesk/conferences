@@ -2,8 +2,10 @@
 // Get block settings
 $population_method = get_field('population_method') ?: 'manual'; // Default to 'all'
 $manual_speakers = get_field('manual_speakers') ?: [];
-$title = get_field('title') ?: 'Speakers';
-
+$title = get_field('block_title') ?: 'Speakers';
+$background_color = get_field('background_color') ?: '#FFFFFF';
+$text_color = get_field('text_color') ?: '#121212';
+$accent_color = get_field('accent_color') ?: '#121212';
 // Initialize query arguments
 $args = array(
     'post_type'      => 'speaker',
@@ -35,7 +37,7 @@ if ($population_method === 'manual') {
 $query = $args ? new WP_Query($args) : null;
 ?>
 
-<section class="arizent-speaker-module-wrapper">
+<section class="arizent-speaker-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color) ?>; --module-text-color:<?php echo esc_attr($text_color) ?>; --module-accent-color:<?php echo esc_attr($accent_color) ?>;">
     <div class="speaker-container">
         <?php if ($query->have_posts()) : ?>
             <div class="arizent-speaker-module-title-wrapper">
