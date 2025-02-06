@@ -2,16 +2,14 @@
 // Fetch ACF fields
 $title = get_field('block_title') ?: 'TITLE';
 $cards = get_field('cards');
-/* Cards Sub Fields
 
-'title'
-'card_image'
-'backside_content'
-*/
+$background_color = get_field('background-color') ?: '#FFFFFF';
+$text_color = get_field('text_color') ?: "#121212";
+$accent_color = get_field('accent_field') ?: "#121212"
 
 if (!empty($cards)) :
 ?>
-<div class="flip-cards-module-wrapper">
+<div class="flip-cards-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
     <div class="flip-cards-module-content-wrapper">
         <div class="flip-cards-title"><?php echo esc_html($title); ?></div>
         <div class="flip-cards-wrapper">

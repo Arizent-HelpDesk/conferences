@@ -5,6 +5,7 @@
     align-items: center;
     padding: 40px 20px;
     width: 100%;
+    background-color: var(--module-background-color);
 }
 
 .flip-cards-module-content-wrapper {
@@ -22,7 +23,7 @@
     font-weight: 700;
     margin-bottom: 40px;
     text-align: center;
-    color: #333;
+    color: var(--module-accent-color);
 }
 
 /* Flip Cards Wrapper */
@@ -96,7 +97,7 @@
     background-size: cover; /* Ensure the background image covers the card */
     background-position: center; /* Center the image */
     background-repeat: no-repeat; /* Avoid repeating the image */
-    color: #00247F; /* Ensure text is visible */
+    color: var(--module-text-color); /* Ensure text is visible */
     font-size: 24px;
     line-height: 32px;
     font-weight: 700;
@@ -124,7 +125,7 @@
 }
 
 .flip-card-back-title { 
-    color: #00A88A;
+    color: var(--module-accent-color);
     text-align: center;
     font-weight: 700;
     font-size: 18px;
@@ -137,6 +138,7 @@
     line-height: 32px;
     font-weight: 400px;
     text-transform: capitalize;
+    color: var(--module-text-color);
 }       
 
 .flip-card-back-subtitle-wrapper ul {
