@@ -5,10 +5,14 @@
 .glance-agenda-block {
   margin: 0 auto;
   padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .glance-agenda-block-content {
   max-width: 1240px;
+  width: 100%;
 }
 
 /* Header Section */
@@ -71,7 +75,7 @@
 
 /* Session Item */
 .glance-session-item {
-  padding-top: 32px;
+  padding: 32px 0 30px;
 }
 
 .glance-session-item-content-wrapper {
@@ -79,6 +83,7 @@
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
+  gap: 48px;
 }
 
 .glance-session-time {
@@ -128,6 +133,8 @@
   background-color: #ED1D74;
   border-radius: 5px;
   padding: 15px 28px;
+  text-decoration: none;
+  font-weight: 700;
 }
 
 /*# sourceMappingURL=style-index.css.map*/
