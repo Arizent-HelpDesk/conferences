@@ -65,7 +65,7 @@ function arizentblocks_register_acf_blocks() {
         // ANNOUNCEMENTS
         acf_register_block_type( array(
             'name'            => 'announcements',
-            'title'           => __( 'Announcements Block', 'arizentblocks' ),
+            'title'           => __( 'Announcements Carousel Block', 'arizentblocks' ),
             'description'     => __( 'A block to display announcements.', 'arizentblocks' ),
             'render_template' => plugin_dir_path( __FILE__ ) . '/build/announcements/render.php',
             'category'        => 'layout',
