@@ -33,7 +33,7 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: flex-start;
 }
 
@@ -66,8 +66,8 @@
 }
 
 .speaker-highlight-cta {
-    border: 1px solid #FFFFFF;
-    color: #FFFFFF;
+    border: 1px solid var(--module-text-color);
+    color: var(--module-text-color);;
     background-color: transparent;
     font-size: 16px;
     font-weight: 700;
