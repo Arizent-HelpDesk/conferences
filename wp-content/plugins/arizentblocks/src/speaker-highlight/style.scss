@@ -1,0 +1,86 @@
+.speaker-highlight-module-wrapper {
+    margin: 0 auto;
+    width: 100%;
+    background-color: var(--module-background-color);
+}
+
+.speaker-highlight-module-content-wrapper {
+    max-width: 1240px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.speaker-highlight-module-title {
+    color: var(--module-text-color);
+    font-size: 36px;
+    line-height: 40px;
+    font-weight: 700;
+}
+
+.speaker-highlight-speaker-content-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+
+}
+
+.speaker-highlight-content-personal-info-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.speaker-highlight-name {
+    color: var(--module-accent-color);
+    font-size: 26px;
+    line-height: 40px;
+    font-weight: 700;
+
+}
+
+.speaker-highlight-job, .speaker-highlight-company {
+    font-size: 20px;
+    line-height: 32px;
+}
+
+.speaker-highlight-job {
+    font-weight: 600;
+}
+
+.speaker-highlight-description {
+    font-size: 18px;
+    line-height: 32px;
+}
+
+.speaker-highlight-cta-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.speaker-highlight-cta {
+    border: 1px solid #FFFFFF;
+    color: #FFFFFF;
+    background-color: transparent;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 15px 36px;
+}
+
+.speaker-highlight-image-wrapper {
+    flex: 1;
+    max-width: 475px;
+}
+
+.speaker-highlight-image-wrapper img {
+    width: 100%;
+    height: auto;
+}
