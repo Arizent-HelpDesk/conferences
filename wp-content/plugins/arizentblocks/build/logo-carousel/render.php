@@ -1,37 +1,129 @@
 <?php
 // Fetch ACF fields
+$block_title = get_field('block_title') ?: '';
+$block_subtitle = get_field('block_subtitle') ?: '';
+$population_method = get_field('population_method') ?: 'manual';
+$carousel_items = [];
+$sponsor_query_args = [];
+
+// Manual Population (Admin Adds Logos and Links)
+if ($population_method === 'manual') {
+    if (have_rows('carousel_item')) {
+        while (have_rows('carousel_item')) {
+            the_row();
+            $image = get_sub_field('carousel_image');
+            $link = get_sub_field('carousel_item_link');
+
+            if ($image && $link) {
+                $carousel_items[] = [
+                    'image' => $image,
+                    'link' => $link,
+                ];
+            }
+        }
+    }
+}
+
+// Automatic Population (Admin Selects Specific Sponsors)
+elseif ($population_method === 'automatic') {
+    $selected_sponsors = get_field('select_sponsors');
+
+    if ($selected_sponsors) {
+        foreach ($selected_sponsors as $sponsor_id) {
+            $image = get_field('sponsor_logo', $sponsor_id);
+            $link = get_field('sponsor_website', $sponsor_id);
+
+            if ($image && $link) {
+                $carousel_items[] = [
+                    'image' => $image,
+                    'link' => $link,
+                ];
+            }
+        }
+    }
+}
+
+// Class-Based Population (Admin Selects Sponsor Type and Tier)
+elseif ($population_method === 'class') {
+    $selected_types = get_field('selected_sponsor_types');
+    $selected_tiers = get_field('selected_sponsor_tiers');
+
+    if ($selected_types || $selected_tiers) {
+        $tax_query = [];
+
+        if ($selected_types) {
+            $tax_query[] = [
+                'taxonomy' => 'sponsor-type',
+                'field'    => 'id',
+                'terms'    => $selected_types,
+            ];
+        }
+
+        if ($selected_tiers) {
+            $tax_query[] = [
+                'taxonomy' => 'sponsor-tier',
+                'field'    => 'id',
+                'terms'    => $selected_tiers,
+            ];
+        }
+
+        $sponsor_query_args = [
+            'post_type'      => 'sponsor',
+            'post_status'    => 'publish',
+            'posts_per_page' => -1,
+            'tax_query'      => $tax_query,
+        ];
+    }
+}
+
+// All Sponsors (Fetch All Sponsor Posts)
+elseif ($population_method === 'all') {
+    $sponsor_query_args = [
+        'post_type'      => 'sponsor',
+        'post_status'    => 'publish',
+        'posts_per_page' => -1,
+    ];
+}
+
+// Run WP_Query for "class" or "all" Methods
+if (!empty($sponsor_query_args)) {
+    $sponsors = new WP_Query($sponsor_query_args);
+
+    if ($sponsors->have_posts()) {
+        while ($sponsors->have_posts()) {
+            $sponsors->the_post();
+            $image = get_field('sponsor_logo');
+            $link = get_field('sponsor_website');
+
+            if ($image && $link) {
+                $carousel_items[] = [
+                    'image' => $image,
+                    'link' => $link,
+                ];
+            }
+        }
+        wp_reset_postdata();
+    }
+}
 
 ?>
 
 <div class="logo-carousel-module-wrapper">
-    <div>TITLE</div>
-    <div>Subtitle</div>
+    <?php if ($block_title): ?>
+        <div class="carousel-title"><?php echo esc_html($block_title); ?></div>
+    <?php endif; ?>
+
+    <?php if ($block_subtitle): ?>
+        <div class="carousel-subtitle"><?php echo esc_html($block_subtitle); ?></div>
+    <?php endif; ?>
+
     <div class="logos">
         <div class="logos-slide">
-            <img
-            src="https://arizent.brightspotcdn.com/c7/52/2a17271c401b9f62a79603ad4993/abm0820-1.jpg"
-            alt="ABCover-1"
-            />
-            <img
-            src="https://arizent.brightspotcdn.com/41/71/c79383b542e4ae19790c57077876/abm-june-2019-1.jpg"
-            alt="ABCover-2"
-            />
-            <img
-            src="https://arizent.brightspotcdn.com/a4/d6/aa21d690416f821a47fad0ce00fc/0c1-abm0723.jpg"
-            alt="ABCover-4"
-            />
-            <img
-            src="https://arizent.brightspotcdn.com/8f/1c/bfa357a74fbbacf36f94a6429c3e/abm-december-2017-1.jpg"
-            alt="ABCover-5"
-            />
-            <img
-            src="https://arizent.brightspotcdn.com/1f/ff/517f169a401e9fc35b5e00e2b12e/abm-may-2018-1.jpg"
-            alt="ABCover-6"
-            />
-            <img
-            src="https://arizent.brightspotcdn.com/8a/b0/0933bb3c41619332fe57370b1a02/0c1-0c2-ab1024-spread-2.jpg"
-            alt="ABCover-7"
-            />
+            <?php foreach ($carousel_items as $item): ?>
+                <a href="<?php echo esc_url($item['link']); ?>" target="_blank">
+                    <img src="<?php echo esc_url($item['image']); ?>" alt="Sponsor Logo">
+                </a>
+            <?php endforeach; ?>
         </div>
     </div>
 </div>

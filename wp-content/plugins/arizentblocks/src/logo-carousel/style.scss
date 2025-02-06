@@ -1,79 +1,60 @@
-
-  @keyframes slide {
+@keyframes slide {
     from {
-      transform: translateX(0);
+        transform: translateX(0);
     }
     to {
-      transform: translateX(-100%);
+        transform: translateX(-50%);
     }
-  }
+}
 
-  .logos {
+.logo-carousel-module-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    width: 100%;
     overflow: hidden;
-    padding: 60px 0;
-    background: transparent;
-    white-space: nowrap;
+    padding: 40px 0;
+}
+
+.carousel-title {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.carousel-subtitle {
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logos {
+    overflow: hidden;
     position: relative;
     display: flex;
-  }
+    white-space: nowrap;
+    width: 100%;
+}
 
-  .logos:before,
-  .logos:after {
-    position: absolute;
-    top: 0;
-    width: 250px;
-    height: 100%;
-    content: "";
-    z-index: 2;
-  }
-
-  .logos:hover .logos-slide {
-    animation-play-state: paused;
-  }
-
-  .logos-slide {
+.logos-slide {
     display: flex;
     align-items: center;
     animation: 35s slide infinite linear;
-  }
-
-  .logos-slide img {
-    height: 500px;
-    width: auto;
-    margin: 0 40px;
-  }
-    
-  .logos-slide video {
-    height: 500px;
-    width: auto;
-    margin: 0 40px;
-  }
-    
-
-@media only screen and (max-width: 769px) {
-  .logos-slide img {
-    max-height: 400px;
-    margin: 0 20px;
-  }
-    
-  .logos-slide video {
-    max-height: 400px;
-    margin: 0 20px;
-  }
+    flex-wrap: nowrap;
+    min-width: 100%;
 }
 
-@media only screen and (max-width: 480px) {
-    .logos {
-        padding: 20px;
-    }
-    
-  .logos-slide img {
-    height: 300px;
-  }   
-
-    .logos-slide video {
-    height: 300px;
-  }   
+.logos-slide img {
+    height: 80px;
+    width: auto;
+    margin: 0 20px;
 }
 
-
+.clone {
+    position: absolute;
+    left: 100%;
+    top: 0;
+}
