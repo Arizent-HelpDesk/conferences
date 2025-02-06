@@ -113,13 +113,13 @@
   gap: 12px;
 }
 
-.session-chip, .tag-chip, .type-chip {
+.session-chip {
   background-color: #FFF;
   border: 1px solid #121212;
   border-radius: 5px;
   color: #121212;
   font-size: 14px;
-  padding: 8px 28px;
+  padding: 4px 16px;
 }
 
 .glance-session-title {
