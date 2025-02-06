@@ -36,7 +36,7 @@
 }
 
 .speaker-highlight-content-personal-info-wrapper {
-  flex: 0 50%;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -86,8 +86,8 @@
 }
 
 .speaker-highlight-image-wrapper {
-  flex: 0 50%;
-  max-width: 475px;
+  flex: 1;
+  max-width: 560px;
 }
 
 .speaker-highlight-image-wrapper img {
