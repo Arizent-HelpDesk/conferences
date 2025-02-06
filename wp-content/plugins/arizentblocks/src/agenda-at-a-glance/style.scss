@@ -1,56 +1,133 @@
 /* Agenda Block Wrapper */
-.agenda-block {
+.glance-agenda-block {
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.glance-agenda-block-content {
+    max-width: 1240px;
 
 }
 
 /* Header Section */
-.agenda-header {
-
+.glance-agenda-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 42px;
 }
 
-.agenda-header h2 {
-
+.glance-agenda-header-title {
+    font-size: 36px;
+    line-height: 40px;
+    font-weight: 700;
 }
 
-.agenda-header p {
-
+.glance-agenda-header-subtitle {
+    font-size: 20px;
+    line-height: 32px;
 }
 
 /* Tabs Section */
-.agenda-tabs {
-
+.glance-agenda-tabs {
+    display: flex;
+    border-bottom: 2px solid #121212;
+    gap: 2px;
 }
 
-.agenda-tab {
-
+.glance-agenda-tab {
+    flex: 1;
+    font-size: 18px;
+    font-weight: 400;
+    color: #03174A;
+    padding: 15px;
+    border: none;
+    background-color: #F5F5F5;
+    cursor: pointer;
 }
 
-.agenda-tab.active {
-
+.glance-agenda-tab.active {
+    background-color: #FFF;
+    color: #03174A;
+    font-weight: 700;
+    cursor: default;
 }
 
 /* Content Section */
-.agenda-content {
-
+.glance-agenda-content {
+    padding: 0 32px 32px;
 }
 
-.agenda-day {
+.glance-agenda-day {
     display: none;
 }
 
-.agenda-day.active {
+.glance-agenda-day.active {
     display: block;
 }
 
 /* Session Item */
-.session-item {
+.glance-session-item {
+    padding-top: 32px;
+}
+
+.glance-session-item-content-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.glance-session-time {
+    border: 1px solid #C0C0C0;
+    color: #ED1D74;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    padding: 10px 20px;
+    text-transform: uppercase;
+}
+
+.glance-session-details-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.glance-session-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.session-chip, .type-chip, .type-chip {
+    background-color: #FFF;
+    border: 1px solid #121212;
+    border-radius: 5px;
+    color: #121212;
+    font-size: 14px;
+    padding: 8px 28px;
+}
+
+.glance-session-title {
 
 }
 
-.session-item h3 {
-
+.glance-agenda-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top:32px;
 }
 
-.session-item p {
-
+.glance-agenda-footer a {
+    text-transform: uppercase;
+    color: #FFFFFF;
+    background-color: #ED1D74;
+    border-radius: 5px;
+    padding: 15px 28px;
 }
