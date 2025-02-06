@@ -95,6 +95,50 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'testimonials', 'comments', 'review', 'arizent' ),
         ) );
 
+        // FEATURED CURATED PROGRAMS
+        acf_register_block_type( array(
+            'name'            => 'curatedprograms',
+            'title'           => __( 'Featured Curated Programs Block', 'arizentblocks' ),
+            'description'     => __( 'A block to display programs or experiences.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/featured-curated-programs/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'programs', 'grid', 'experience', 'arizent' ),
+        ) );
+
+        // LOGO CAROUSEL
+        acf_register_block_type( array(
+            'name'            => 'logocarousel',
+            'title'           => __( 'Logo Carousel Block', 'arizentblocks' ),
+            'description'     => __( 'A block to display a rotating array of logos.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/logo-carousel/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'logo', 'sponsor', 'carousel', 'arizent' ),
+        ) );
+
+        // SPEAKER HIGHLIGHT
+        acf_register_block_type( array(
+            'name'            => 'speakerhighlight',
+            'title'           => __( 'Speaker Highlight Block', 'arizentblocks' ),
+            'description'     => __( 'A block to display a single speaker - keynote.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/speaker-highlight/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'keynote', 'speaker', 'arizent' ),
+        ) );
+
+        // SPONSORSHIP TOUT
+        acf_register_block_type( array(
+            'name'            => 'sponsorshiptout',
+            'title'           => __( 'Sponsorship Tout Block', 'arizentblocks' ),
+            'description'     => __( 'A block to promote sponsorships.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/sponsorship-tout/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'sponsor', 'promo', 'arizent' ),
+        ) );
+
         // AGENDA
         acf_register_block_type( array(
             'name'            => 'agenda',
@@ -274,6 +318,78 @@ function arizentblocks_enqueue_block_assets() {
         wp_enqueue_style(
             'arizentblocks-testimonials-style',
             plugin_dir_url( __FILE__ ) . 'build/testimonials/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // FEATURED CURATED PROGRAMS
+    if (has_block('acf/curatedprograms')) {
+        wp_enqueue_script(
+            'arizentblocks-curatedprograms-view',
+            plugin_dir_url( __FILE__ ) . 'build/featured-curated-programs/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-curatedprograms-style',
+            plugin_dir_url( __FILE__ ) . 'build/featured-curated-programs/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // LOGO CAROUSEL
+    if (has_block('acf/logocarousel')) {
+        wp_enqueue_script(
+            'arizentblocks-logocarousel-view',
+            plugin_dir_url( __FILE__ ) . 'build/logo-carousel/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-logocarousel-style',
+            plugin_dir_url( __FILE__ ) . 'build/logo-carousel/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // SPEAKER HIGHLIGHT
+    if (has_block('acf/speakerhighlight')) {
+        wp_enqueue_script(
+            'arizentblocks-speakerhighlight-view',
+            plugin_dir_url( __FILE__ ) . 'build/speaker-highlight/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-speakerhighlight-style',
+            plugin_dir_url( __FILE__ ) . 'build/speaker-highlight/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // SPONSOSHIP TOUT
+    if (has_block('acf/sponsorshiptout')) {
+        wp_enqueue_script(
+            'arizentblocks-sponsorshiptout-view',
+            plugin_dir_url( __FILE__ ) . 'build/sponsorship-tout/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-sponsorshiptout-style',
+            plugin_dir_url( __FILE__ ) . 'build/sponsorship-tout/style-index.css',
             array(),
             null
         );
