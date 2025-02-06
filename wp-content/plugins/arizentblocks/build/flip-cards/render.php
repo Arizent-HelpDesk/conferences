@@ -3,9 +3,9 @@
 $title = get_field('block_title') ?: 'TITLE';
 $cards = get_field('cards');
 
-$background_color = get_field('background-color') ?: '#FFFFFF';
+$background_color = get_field('background_color') ?: '#FFFFFF';
 $text_color = get_field('text_color') ?: "#121212";
-$accent_color = get_field('accent_field') ?: "#121212"
+$accent_color = get_field('accent_color') ?: "#121212"
 
 if (!empty($cards)) :
 ?>
