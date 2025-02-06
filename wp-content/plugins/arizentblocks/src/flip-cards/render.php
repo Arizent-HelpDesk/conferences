@@ -7,6 +7,8 @@ $background_color = get_field('background_color') ?: '#FFFFFF';
 $text_color = get_field('text_color') ?: "#121212";
 $accent_color = get_field('accent_color') ?: "#121212";
 
+$image_tint_overlay = get_field('image_tint_overlay_color')?: 'rgba(0,0,0,0)';
+
 if (!empty($cards)) :
 ?>
 <div class="flip-cards-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
@@ -19,7 +21,7 @@ if (!empty($cards)) :
             ?>
                 <div class="flip-card-item">
                     <div class="flip-card-inner">
-                        <div class="flip-card-front"  style="background-image: url('<?php echo $card_image; ?>');">
+                        <div class="flip-card-front"  style="background: url('<?php echo $card_image; ?>') <?php echo esc_attr($image_tint_overlay) ?> 50% / cover no-repeat;">
                             <div class="flip-card-title"><?php echo esc_html($card['title']); ?></div>
                         </div>
                         <div class="flip-card-back">
