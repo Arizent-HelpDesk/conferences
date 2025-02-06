@@ -6,7 +6,7 @@
     transform: translateX(0);
   }
   to {
-    transform: translateX(50%);
+    transform: translateX(100%);
   }
 }
 .logo-carousel-module-wrapper {
@@ -14,10 +14,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin: 0 auto;
   width: 100%;
-  overflow: hidden;
   padding: 40px 0;
+  overflow: hidden;
 }
 
 .carousel-title {
@@ -34,29 +33,23 @@
 }
 
 .logos {
-  overflow: hidden;
   position: relative;
   display: flex;
+  overflow: hidden;
   white-space: nowrap;
   width: 100%;
+  justify-content: center;
 }
 
 .logos-slide {
   display: flex;
   align-items: center;
+  gap: 40px; /* Ensures consistent spacing */
   animation: 35s slide infinite linear;
   flex-wrap: nowrap;
-  min-width: 100%;
 }
 
 .logos-slide img {
   height: 80px;
   width: auto;
-  margin: 0 20px;
-}
-
-.clone {
-  position: absolute;
-  right: 100%;
-  top: 0;
 }
