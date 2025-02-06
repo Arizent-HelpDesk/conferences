@@ -7,7 +7,7 @@ $background_color = get_field('background_color') ?: '#FFFFFF';
 $text_color = get_field('text_color') ?: "#121212";
 $accent_color = get_field('accent_color') ?: "#121212";
 
-$image_tint_overlay = get_field('image_tint_overlay_color')?: 'rgba(0,0,0,0)';
+$image_tint_overlay = get_field('image_tint_color')?: 'rgba(0,0,0,0)';
 
 if (!empty($cards)) :
 ?>
