@@ -89,11 +89,12 @@
     font-size: 16px;
     font-weight: 700;
     text-align: center;
-    padding: 10px 20px;
+    padding: 10px 0;
     text-transform: uppercase;
+    min-width: 120px;
 }
 
-.glance-session-details-wrapper {
+.glance-session-info-wrapper {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -108,7 +109,7 @@
     gap: 12px;
 }
 
-.session-chip, .type-chip, .type-chip {
+.session-chip, .tag-chip, .type-chip {
     background-color: #FFF;
     border: 1px solid #121212;
     border-radius: 5px;
@@ -118,7 +119,24 @@
 }
 
 .glance-session-title {
+    color: #121212;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 700;
+}
 
+.glance-session-details-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 24px;
+}
+
+.glance-session-detail-item {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
 }
 
 .glance-agenda-footer {
