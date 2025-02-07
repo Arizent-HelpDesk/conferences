@@ -14,18 +14,21 @@ document.addEventListener('DOMContentLoaded', function () {
             slide.appendChild(clone);
         }
 
-        // Shift the first item to the end when it moves out of view
+        let scrollSpeed = 2; // Adjust this value for slower or faster movement
+
         function loopCarousel() {
             let firstLogo = slide.children[0];
 
+            // Move the first item to the end when it fully exits
             if (slide.getBoundingClientRect().left <= -logoWidth) {
                 slide.appendChild(firstLogo); // Move first item to the end
                 slide.style.transition = "none"; // Reset transition to prevent snapping
                 slide.style.transform = "translateX(0)"; // Reset position
                 requestAnimationFrame(() => {
-                    slide.style.transition = "transform 5s linear"; // Restore smooth animation
+                    slide.style.transition = `transform ${scrollSpeed}s linear`; // Slow smooth animation
                 });
             }
+
             requestAnimationFrame(loopCarousel);
         }
 
