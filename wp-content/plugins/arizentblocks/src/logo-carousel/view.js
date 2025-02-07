@@ -3,21 +3,32 @@ document.addEventListener('DOMContentLoaded', function () {
 
     logoWrappers.forEach(wrapper => {
         let slide = wrapper.querySelector(".logos-slide");
-        let logos = slide.children;
-
-        let totalWidth = 0;
-        let minClones = 2; // Minimum clone set to prevent gaps
-        let logoWidth = logos[0].offsetWidth; // Assuming all logos have the same width
+        let logos = Array.from(slide.children);
+        let logoWidth = logos[0].offsetWidth + 40; // Image width + spacing
         let wrapperWidth = wrapper.offsetWidth;
+        let numClones = Math.ceil(wrapperWidth / logoWidth); // Ensures the loop remains continuous
 
-        // Calculate how many logos are needed to fill the screen
-        while (totalWidth < wrapperWidth * 2) {
-            for (let i = 0; i < logos.length; i++) {
-                let clone = logos[i].cloneNode(true);
-                slide.appendChild(clone);
-                totalWidth += logoWidth;
-                if (totalWidth >= wrapperWidth * 2) break;
-            }
+        // Clone necessary items to fill space
+        for (let i = 0; i < numClones; i++) {
+            let clone = logos[i % logos.length].cloneNode(true);
+            slide.appendChild(clone);
         }
+
+        // Shift the first item to the end when it moves out of view
+        function loopCarousel() {
+            let firstLogo = slide.children[0];
+
+            if (slide.getBoundingClientRect().left <= -logoWidth) {
+                slide.appendChild(firstLogo); // Move first item to the end
+                slide.style.transition = "none"; // Reset transition to prevent snapping
+                slide.style.transform = "translateX(0)"; // Reset position
+                requestAnimationFrame(() => {
+                    slide.style.transition = "transform 0.5s linear"; // Restore smooth animation
+                });
+            }
+            requestAnimationFrame(loopCarousel);
+        }
+
+        loopCarousel(); // Start the infinite loop
     });
 });

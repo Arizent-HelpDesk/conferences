@@ -42,9 +42,9 @@
 .logos-slide {
     display: flex;
     align-items: center;
-    gap: 40px; /* Ensures consistent spacing */
-    animation: 35s slide infinite linear;
+    gap: 40px; /* Keeps consistent spacing */
     flex-wrap: nowrap;
+    transition: transform 0.5s linear; /* Smooth movement */
 }
 
 .logos-slide img {
