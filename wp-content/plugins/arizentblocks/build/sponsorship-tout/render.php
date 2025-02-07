@@ -9,9 +9,9 @@ $sponsor_quote_company_logo = get_field('quote_source_company_logo') ?: '';
 
 $opportunity = get_field('sponsorship_options') ?: [];
 
-$background_color = get_field('') ?: '#FFFFFF';
-$text_color = get_field('') ?: '#121212';
-$accent_color = get_field('') ?: '#121212';
+$background_color = get_field('background_color') ?: '#FFFFFF';
+$text_color = get_field('text_color') ?: '#121212';
+$accent_color = get_field('accent_color') ?: '#121212';
 ?>
 
 <div class="sponsor-tout-module-wrapper">
@@ -50,13 +50,14 @@ $accent_color = get_field('') ?: '#121212';
                 $sponsor_prompt_cta_text = $option['cta_text'] ?: '';
                 $sponsor_prompt_cta_url = $option['cta_link'] ?: '';
             ?>
-            <div class="sponsor-tout-item option" style="background-image: url(<?php echo esc_url($sponsor_prompt_cta_url) ?>);">
-                <div class="sponsor-tout-item-title"><?php echo esc_html($sponsor_prompt_title) ?></div>
+            <div class="sponsor-tout-item option" style="background-image: url(<?php echo esc_url($sponsor_prompt_background_image) ?>);">
+                <div class="sponsor-tout-item-title"><?php echo esc_html($sponsor_prompt_text) ?></div>
                 <div class="sponsor-tout-item-subtitle"><?php echo esc_html($sponsor_prompt_subtitle) ?></div>
                 <div class="sponsor-tout-item-cta-wrapper">
                     <a href="<?php echo esc_url($sponsor_prompt_cta_url) ?>"><?php echo esc_html($sponsor_prompt_cta_text) ?></a>
                 </div>
             </div>
+            <?php endforeach; ?>
         </div>
     </div>
 </div>
