@@ -16,23 +16,19 @@ document.addEventListener('DOMContentLoaded', function () {
       let clone = logos[i % logos.length].cloneNode(true);
       slide.appendChild(clone);
     }
-    let scrollSpeed = 4; // Adjust this value for slower or faster movement
-
-    function loopCarousel() {
-      let firstLogo = slide.children[0];
-
-      // Move the first item to the end when it fully exits
-      if (slide.getBoundingClientRect().left <= -logoWidth) {
-        slide.appendChild(firstLogo); // Move first item to the end
-        slide.style.transition = "none"; // Reset transition to prevent snapping
-        slide.style.transform = "translateX(0)"; // Reset position
-        requestAnimationFrame(() => {
-          slide.style.transition = `transform ${scrollSpeed}s linear`; // Slow smooth animation
-        });
+    let speed = 0.5; // Lower values make it move slower (e.g., 0.3, 0.1)
+    let position = 0;
+    function moveCarousel() {
+      position -= speed; // Decrement position slowly
+      slide.style.transform = `translateX(${position}px)`;
+      if (Math.abs(position) >= logoWidth) {
+        slide.appendChild(slide.children[0]); // Move first item to end
+        position = 0; // Reset position smoothly
+        slide.style.transform = `translateX(${position}px)`;
       }
-      requestAnimationFrame(loopCarousel);
+      requestAnimationFrame(moveCarousel);
     }
-    loopCarousel(); // Start the infinite loop
+    moveCarousel(); // Start animation
   });
 });
 /******/ })()
