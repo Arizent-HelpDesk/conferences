@@ -16,7 +16,7 @@ $accent_color = get_field('') ?: '#121212';
 
 <div class="sponsor-tout-module-wrapper">
     <div class="sponsor-tout-content-wrapper">
-        <div class="sponsor-tout-title"></div>
+        <div class="sponsor-tout-title"><?php echo esc_html($block_title) ?></div>
         <div class="sponsor-tout-items-wrapper">
             <div class="sponsor-tout-item quote">
                 <div class="sponsor-tout-quote-svg">
@@ -31,14 +31,14 @@ $accent_color = get_field('') ?: '#121212';
                         </defs>
                     </svg>
                 </div>
-                <div class="sponsor-tout-quote"></div>
-                <div class="sponsor-tout-quote-source-name"></div>
+                <div class="sponsor-tout-quote"><?php echo esc_html($sponsor_quote) ?></div>
+                <div class="sponsor-tout-quote-source-name"><?php echo esc_html($sponsor_quote_name) ?></div>
                 <div class="sponsor-tout-quote-source-pro-wrapper">
-                    <div class="sponsor-tout-quote-source-job"></div>
-                    <div class="sponsor-tout-quote-source-company"></div>
+                    <div class="sponsor-tout-quote-source-job"><?php echo esc_html($sponsor_quote_job) ?></div>
+                    <div class="sponsor-tout-quote-source-company"><?php echo esc_html($sponsor_quote_company) ?></div>
                 </div>
                 <div class="sponsor-tout-quote-source-company-logo-wrapper">
-                    <img src="#" >
+                    <img src="<?php echo esc_url($sponsor_quote_company_logo) ?>" >
                 </div>
             </div>
             <?php 
@@ -50,7 +50,7 @@ $accent_color = get_field('') ?: '#121212';
                 $sponsor_prompt_cta_text = $option['cta_text'] ?: '';
                 $sponsor_prompt_cta_url = $option['cta_link'] ?: '';
             ?>
-            <div class="sponsor-tout-item option" style=background-image: url(<?php echo esc_url($sponsor_prompt_cta_url) ?>;)>
+            <div class="sponsor-tout-item option" style="background-image: url(<?php echo esc_url($sponsor_prompt_cta_url) ?>);">
                 <div class="sponsor-tout-item-title"><?php echo esc_html($sponsor_prompt_title) ?></div>
                 <div class="sponsor-tout-item-subtitle"><?php echo esc_html($sponsor_prompt_subtitle) ?></div>
                 <div class="sponsor-tout-item-cta-wrapper">
