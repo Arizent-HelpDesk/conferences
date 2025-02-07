@@ -11,7 +11,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
 
 ?>
 
-<div class="featured-programs-module-wrapper" style="--module-background-color:<?php echo esc_attr() ?>; --module-text-color:<?php echo esc_attr() ?>; --module-accent-color:<?php echo esc_attr() ?>">
+<div class="featured-programs-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color) ?>; --module-text-color:<?php echo esc_attr($text_color) ?>; --module-accent-color:<?php echo esc_attr($accent_color) ?>">
     <div class="featured-programs-content-wrapper">
         <div class="featured-programs-title">TITLE</div>
         <div class="featured-programs-items-wrapper">

@@ -5,6 +5,7 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
+    background-color: var(--module-background-color);
 }
 
 .featured-programs-content-wrapper {
@@ -56,7 +57,7 @@
 .featured-program-item-title {
     font-size: 24px;
     line-height: 32px;
-    color: #03174A;
+    color: var(--module-text-color);
     font-weight: 700;
 }
 
