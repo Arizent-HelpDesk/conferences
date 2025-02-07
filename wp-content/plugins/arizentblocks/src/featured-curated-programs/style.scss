@@ -12,6 +12,10 @@
     max-width: 1240px;
     width: 100%;
     box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
 }
 
 .featured-programs-title {
@@ -39,6 +43,7 @@
     justify-content: flex-start;
     gap: 16px;
     flex: 1;
+    padding-bottom: 48px;
 }
 
 .featured-program-item-image {
@@ -61,6 +66,7 @@
     line-height: 32px;
     color: var(--module-text-color);
     font-weight: 700;
+    text-align: center;
 }
 
 .featured-program-item-benefits-wrapper {
@@ -88,6 +94,7 @@
     text-decoration: none;
     text-transform: uppercase;
     border: 1px solid #ED1D74;
+    border-radius: 5px;
     color: #121212;
     font-size: 16px;
     font-weight: 700;

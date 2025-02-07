@@ -20,7 +20,6 @@ $accent_color = get_field('accent_color') ?: '#121212';
                 foreach ($programs as $index => $program) :
                     $program_image = !empty($program['program_image']) ? esc_url($program['program_image']) : '';
                     $program_name = $program['program_name'] ?: '';
-                    $program_benefits = wp_kses_post($program['program_benefits']) ?: '';
                     $program_link = $program['program_link'] ?: '';
             ?>
                 <div class="featured-program-item">
@@ -29,7 +28,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
                         <div class="featured-program-item-title"><?php echo esc_html($program_name) ?></div>
                         <div class="featured-program-item-benefits-wrapper">
                             <div class="featured-program-item-benefits-lead">Program benefits</div>
-                            <div class="featured-program-item-benefits"><?php echo esc_html($program_benefits) ?></div>
+                            <div class="featured-program-item-benefits"><?php echo wp_kses_post($program['program_benefits']) ?></div>
                         </div>
                         <a class="featured-program-item-cta" href="<?php echo esc_url($program_link) ?>">Learn more</a>
                     </div>
