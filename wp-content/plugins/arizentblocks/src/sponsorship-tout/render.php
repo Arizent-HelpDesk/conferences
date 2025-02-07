@@ -14,7 +14,7 @@ $text_color = get_field('text_color') ?: '#121212';
 $accent_color = get_field('accent_color') ?: '#121212';
 ?>
 
-<div class="sponsor-tout-module-wrapper">
+<div class="sponsor-tout-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
     <div class="sponsor-tout-content-wrapper">
         <div class="sponsor-tout-title"><?php echo esc_html($block_title) ?></div>
         <div class="sponsor-tout-items-wrapper">
@@ -33,10 +33,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
                 </div>
                 <div class="sponsor-tout-quote"><?php echo esc_html($sponsor_quote) ?></div>
                 <div class="sponsor-tout-quote-source-name"><?php echo esc_html($sponsor_quote_name) ?></div>
-                <div class="sponsor-tout-quote-source-pro-wrapper">
-                    <div class="sponsor-tout-quote-source-job"><?php echo esc_html($sponsor_quote_job) ?></div>
-                    <div class="sponsor-tout-quote-source-company"><?php echo esc_html($sponsor_quote_company) ?></div>
-                </div>
+                <div class="sponsor-tout-quote-source-pro-wrapper"><?php echo esc_html($sponsor_quote_job) ?>, <?php echo esc_html($sponsor_quote_company) ?></div>
                 <div class="sponsor-tout-quote-source-company-logo-wrapper">
                     <img src="<?php echo esc_url($sponsor_quote_company_logo) ?>" >
                 </div>
