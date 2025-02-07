@@ -14,8 +14,8 @@ $accent_color = get_field('accent_color') ?: "#121212";
             <!-- loop through testimonials -->
             <?php foreach ($testimonials as $index => $testimonial) : 
                 $attendee_image = !empty($testimonial['attendee_image']) ? esc_url($testimonial['attendee_image']) : '';
-                $star_count = $testimonials['testimonial_stars'] ?: 5;
-                $testimonial_video = $testimonials['testimonial_video'] ?: ''
+                $star_count = $testimonial['testimonial_stars'] ?: 5;
+                $testimonial_video = $testimonial['testimonial_video'] ?: '';
                 ?>
                 <div class="testimonial-item">
                     <div class="testimonial-attendee-wrapper">
