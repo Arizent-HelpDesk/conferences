@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 slide.style.transition = "none"; // Reset transition to prevent snapping
                 slide.style.transform = "translateX(0)"; // Reset position
                 requestAnimationFrame(() => {
-                    slide.style.transition = "transform 0.5s linear"; // Restore smooth animation
+                    slide.style.transition = "transform 5s linear"; // Restore smooth animation
                 });
             }
             requestAnimationFrame(loopCarousel);
