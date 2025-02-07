@@ -21,6 +21,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
                     $program_image = !empty($program['program_image']) ? esc_url($program['program_image']) : '';
                     $program_name = $program['program_name'] ?: '';
                     $program_benefits = wp_kses_post($program['program_benefits']) ?: '';
+                    $program_link = $program['program_link'] ?: '';
             ?>
                 <div class="featured-program-item">
                     <img class="featured-program-item-image" src="<?php echo esc_url($program_image) ?>"></img>
@@ -31,7 +32,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
                             <div class="featured-program-item-benefits"><?php echo esc_html($program_benefits) ?></div>
                         <div>
                         <div class="featured-program-item-cta-wrapper">
-                            <a href="#">Learn more</a>
+                            <a href="<?php echo esc_url($program_link) ?>">Learn more</a>
                         </div>
                     </div>
                 </div>
