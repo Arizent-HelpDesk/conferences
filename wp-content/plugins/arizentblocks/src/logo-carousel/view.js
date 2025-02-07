@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
             slide.appendChild(clone);
         }
 
-        let scrollSpeed = 2; // Adjust this value for slower or faster movement
+        let scrollSpeed = 4; // Adjust this value for slower or faster movement
 
         function loopCarousel() {
             let firstLogo = slide.children[0];

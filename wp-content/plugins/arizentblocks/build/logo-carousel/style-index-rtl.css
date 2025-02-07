@@ -46,7 +46,7 @@
   align-items: center;
   gap: 40px; /* Keeps consistent spacing */
   flex-wrap: nowrap;
-  transition: transform 2s linear; /* Slower movement */
+  transition: transform 3s linear; /* Slower movement */
 }
 
 .logos-slide img {
