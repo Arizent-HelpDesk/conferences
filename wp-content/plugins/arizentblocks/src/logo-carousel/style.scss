@@ -1,3 +1,25 @@
+.logo-carousel-module-wrapper {
+    margin: 0;
+    padding: 42px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.carousel-title {
+    font-size: 36px;
+    line-height: 40px;
+    font-weight: 700;
+    padding-bottom: 16px;
+}
+
+.carousel-subtitle {
+    font-size: 20px;
+    line-height: 32px;
+}
+
 @keyframes slide {
     from {
         transform: translateX(0);
@@ -8,20 +30,27 @@
 
 .logos {
     overflow: hidden;
-    padding: 40px 0;
+    padding: 24px 0 10px;
     white-space: nowrap;
+    display: flex;
 }
 
-.logos:hover {
+.logos:hover .logos-slide {
     animation-play-state: paused;
 }
 
 .logos-slide {
-    display: inline-block;
+    display: flex;
+    flex-direction: row;
     animation: 20s slide infinite linear;
 }
 
+.logos-slide a {
+    flex: 1;
+}
+
 .logos-slide a img {
-    height: 100px;
+    height: 200px;
+    width: auto;
     margin: 0 30px;
 }
