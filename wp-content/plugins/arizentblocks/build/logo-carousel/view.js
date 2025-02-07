@@ -2,11 +2,7 @@
 /*!***********************************!*\
   !*** ./src/logo-carousel/view.js ***!
   \***********************************/
-document.addEventListener('DOMContentLoaded', function () {
-  const slide = document.querySelector(".logos-slide");
-  const clone = slide.cloneNode(true);
-  slide.parentNode.appendChild(clone);
-});
+document.addEventListener('DOMContentLoaded', function () {});
 /******/ })()
 ;
 //# sourceMappingURL=view.js.map

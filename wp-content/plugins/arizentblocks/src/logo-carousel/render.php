@@ -124,6 +124,11 @@ if (!empty($sponsor_query_args)) {
                     <img src="<?php echo esc_url($item['image']); ?>" alt="Sponsor Logo">
                 </a>
             <?php endforeach; ?>
+            <?php foreach ($carousel_items as $item): ?>
+                <a href="<?php echo esc_url($item['link']); ?>" target="_blank">
+                    <img src="<?php echo esc_url($item['image']); ?>" alt="Sponsor Logo">
+                </a>
+            <?php endforeach; ?>
         </div>
     </div>
 </div>

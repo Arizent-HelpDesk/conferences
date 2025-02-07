@@ -1,42 +1,30 @@
 /*!*****************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/logo-carousel/style.scss ***!
   \*****************************************************************************************************************************************************************************************************************************************************/
-@keyframes scroll {
+@keyframes slide {
   from {
     transform: translateX(0);
   }
   to {
-    transform: translateX(50%);
+    transform: translateX(100%);
   }
 }
-.logo-carousel-module-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 40px 0;
+.logos {
   overflow: hidden;
+  padding: 40px 0;
+  white-space: nowrap;
 }
 
-.logos {
-  display: flex;
-  overflow: hidden;
-  white-space: nowrap;
-  position: relative;
-  width: 100%;
+.logos:hover {
+  animation-play-state: paused;
 }
 
 .logos-slide {
-  display: flex;
-  align-items: center;
-  gap: 40px; /* Ensures even spacing */
-  flex-wrap: nowrap;
-  animation: scroll 15s linear infinite; /* Adjust time for speed */
+  display: inline-block;
+  animation: 20s slide infinite linear;
 }
 
-.logos-slide img {
-  height: 80px;
-  width: auto;
-  flex-shrink: 0; /* Prevents shrinking */
+.logos-slide a img {
+  height: 100px;
+  margin: 0 30px;
 }
