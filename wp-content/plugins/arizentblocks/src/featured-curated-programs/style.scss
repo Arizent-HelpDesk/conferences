@@ -38,6 +38,7 @@
     align-items: center;
     justify-content: flex-start;
     gap: 16px;
+    flex: 1;
 }
 
 .featured-program-item-image {
@@ -49,9 +50,10 @@
 .featured-program-item-content-wrapper {
     padding: 0 16px;
     display: flex;
-    align-items: flex-start;
-    justify-content: center;
+    align-items: center;
+    justify-content: flex-start;
     gap: 16px;
+    flex-direction: column;
 }
 
 .featured-program-item-title {
@@ -82,6 +84,7 @@
 }
 
 .featured-program-item-cta-wrapper a {
+    margin-top: 16px;
     text-decoration: none;
     text-transform: uppercase;
     border: 1px solid #ED1D74;

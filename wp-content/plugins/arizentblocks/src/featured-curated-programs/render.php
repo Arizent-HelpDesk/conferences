@@ -31,9 +31,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
                             <div class="featured-program-item-benefits-lead">Program benefits</div>
                             <div class="featured-program-item-benefits"><?php echo esc_html($program_benefits) ?></div>
                         </div>
-                        <div class="featured-program-item-cta-wrapper">
-                            <a href="<?php echo esc_url($program_link) ?>">Learn more</a>
-                        </div>
+                        <a href="<?php echo esc_url($program_link) ?>">Learn more</a>
                     </div>
                 </div>
             <?php endforeach; ?>
