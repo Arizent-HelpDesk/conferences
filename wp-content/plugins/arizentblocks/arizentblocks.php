@@ -161,6 +161,17 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'side-by-side', 'general', 'images', 'arizent' ),
         ) );
 
+        // REGISTER
+        acf_register_block_type( array(
+            'name'            => 'register',
+            'title'           => __( 'Registration Block', 'arizentblocks' ),
+            'description'     => __( 'Ticket Registration block.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/register/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'register', 'ticket', 'pricing', 'box', 'arizent' ),
+        ) );
+
         // AGENDA
         acf_register_block_type( array(
             'name'            => 'agenda',
@@ -448,6 +459,24 @@ function arizentblocks_enqueue_block_assets() {
         wp_enqueue_style(
             'arizentblocks-sidebyside-style',
             plugin_dir_url( __FILE__ ) . 'build/side-by-side/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // REGISTER
+    if (has_block('acf/register')) {
+        wp_enqueue_script(
+            'arizentblocks-register-view',
+            plugin_dir_url( __FILE__ ) . 'build/register/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-register-style',
+            plugin_dir_url( __FILE__ ) . 'build/register/style-index.css',
             array(),
             null
         );
