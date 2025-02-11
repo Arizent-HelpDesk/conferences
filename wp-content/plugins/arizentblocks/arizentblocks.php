@@ -141,8 +141,8 @@ function arizentblocks_register_acf_blocks() {
 
         // GALLERY
         acf_register_block_type( array(
-            'name'            => 'gallery',
-            'title'           => __( 'Gallery Block', 'arizentblocks' ),
+            'name'            => 'eventgallery',
+            'title'           => __( 'Event Gallery Block', 'arizentblocks' ),
             'description'     => __( 'A block to highlight images from the event.', 'arizentblocks' ),
             'render_template' => plugin_dir_path( __FILE__ ) . '/build/gallery/render.php',
             'category'        => 'layout',
@@ -407,9 +407,9 @@ function arizentblocks_enqueue_block_assets() {
     }
 
     // GALLERY
-    if (has_block('acf/gallery')) {
+    if (has_block('acf/eventgallery')) {
         wp_enqueue_script(
-            'arizentblocks-gallery-view',
+            'arizentblocks-eventgallery-view',
             plugin_dir_url( __FILE__ ) . 'build/gallery/view.js',
             array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
             null,
@@ -417,7 +417,7 @@ function arizentblocks_enqueue_block_assets() {
         );
 
         wp_enqueue_style(
-            'arizentblocks-gallery-style',
+            'arizentblocks-eventgallery-style',
             plugin_dir_url( __FILE__ ) . 'build/gallery/style-index.css',
             array(),
             null
