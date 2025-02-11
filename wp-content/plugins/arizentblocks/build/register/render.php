@@ -18,7 +18,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
             <div class="register-header-content-title"><?php echo esc_html($block_title) ?></div>
             <div class="register-header-content-subtitle"><?php echo esc_html($block_subtitle) ?></div>
             <a class="register-header-content-anchor-included">See what's included</a>
-            <?php if (!empty($reg_sponsor_logo)) ?>
+            <?php if (!empty($reg_sponsor_logo)) : ?>
             <div class="register-header-content-sponsorship-wrapper">
                 <div class="register-header-content-sponsorship-lead"><?php echo esc_html($reg_sponsor_copy) ?></div>
                 <div class="register-header-content-sponsorship-logo-wrapper">
