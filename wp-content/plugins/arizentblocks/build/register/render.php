@@ -36,7 +36,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
                     $ticket_checkout_url = $ticket['checkout_url'] ?: '';
 
                 ?>
-                <div class="register-box-item<?php if(!empty($ticket_savings)) ?: ' ' . echo esc_html('w-bug') ?>">
+                <div class="register-box-item<?php echo !empty($ticket_savings) ? ' w-bug' : ''; ?>">
                     <?php if (!empty($ticket_savings)) : ?>
                     <div class="register-box-item-bug">SAVE <?php echo esc_html($ticket_savings) ?></div>
                     <?php endif; ?>
