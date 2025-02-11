@@ -139,6 +139,17 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'sponsor', 'promo', 'arizent' ),
         ) );
 
+        // GALLERY
+        acf_register_block_type( array(
+            'name'            => 'gallery',
+            'title'           => __( 'Gallery Block', 'arizentblocks' ),
+            'description'     => __( 'A block to highlight images from the event.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/gallery/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'gallery', 'pictures', 'images', 'arizent' ),
+        ) );
+
         // AGENDA
         acf_register_block_type( array(
             'name'            => 'agenda',
@@ -390,6 +401,24 @@ function arizentblocks_enqueue_block_assets() {
         wp_enqueue_style(
             'arizentblocks-sponsorshiptout-style',
             plugin_dir_url( __FILE__ ) . 'build/sponsorship-tout/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // GALLERY
+    if (has_block('acf/gallery')) {
+        wp_enqueue_script(
+            'arizentblocks-gallery-view',
+            plugin_dir_url( __FILE__ ) . 'build/gallery/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-gallery-style',
+            plugin_dir_url( __FILE__ ) . 'build/gallery/style-index.css',
             array(),
             null
         );

@@ -1,0 +1,24 @@
+.gallery-module-wrapper {
+    margin: 0 auto;
+    padding: 48px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: var(--module-background-color);
+    color: var(--module-text-color);
+}
+
+.gallery-content-wrapper {
+    max-width: 1240px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+}
+
+.gallery-content-wrapper img {
+    max-height: 200px;
+    height: 100%;
+    width: auto;
+}
