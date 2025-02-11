@@ -70,8 +70,8 @@
                 </div>
             </div>
         </div>
-        <div>
-            <div>Disclaimer: Arizent reserves the right to cancel an event at any time. Arizent reserves the right to replace or cancel speakers or make any other changes to the agenda without notice. All information is subject to change.</div>
+        <div class="disclaimer-wrapper">
+            <div><strong>Disclaimer</strong>: Arizent reserves the right to cancel an event at any time. Arizent reserves the right to replace or cancel speakers or make any other changes to the agenda without notice. All information is subject to change.</div>
             <div>View the terms and conditions here.</div>
         </div>
     </div>
