@@ -9,6 +9,12 @@
     color: var(--module-text-color);
 }
 
+.gallery-module-block-title {
+    font-size: 36px;
+    line-height: 40px;
+    font-weight: 700;
+}
+
 .gallery-content-wrapper {
     max-width: 1240px;
     display: flex;

@@ -9,6 +9,7 @@ $text_color = get_field('text_color') ?: '#FFFFFF';
 ?>
 
 <div class="gallery-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>;">
+    <div class="gallery-module-block-title"><?php echo esc_html($block_title) ?></div>
     <div class="gallery-content-wrapper">
         <?php foreach ($gallery_images as $index => $image) : 
             $image_url = $image['image'];
