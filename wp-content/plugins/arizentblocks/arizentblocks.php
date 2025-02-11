@@ -150,6 +150,17 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'gallery', 'pictures', 'images', 'arizent' ),
         ) );
 
+        // SIDE-BY-SIDE
+        acf_register_block_type( array(
+            'name'            => 'sidebyside',
+            'title'           => __( 'Side-by-side Block', 'arizentblocks' ),
+            'description'     => __( 'A general side-by-side block.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/side-by-side/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'side-by-side', 'general', 'images', 'arizent' ),
+        ) );
+
         // AGENDA
         acf_register_block_type( array(
             'name'            => 'agenda',
@@ -419,6 +430,24 @@ function arizentblocks_enqueue_block_assets() {
         wp_enqueue_style(
             'arizentblocks-eventgallery-style',
             plugin_dir_url( __FILE__ ) . 'build/gallery/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // SIDE-BY-SIDE
+    if (has_block('acf/sidebyside')) {
+        wp_enqueue_script(
+            'arizentblocks-sidebyside-view',
+            plugin_dir_url( __FILE__ ) . 'build/side-by-side/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-sidebyside-style',
+            plugin_dir_url( __FILE__ ) . 'build/side-by-side/style-index.css',
             array(),
             null
         );
