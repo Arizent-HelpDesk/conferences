@@ -174,13 +174,13 @@ function arizentblocks_register_acf_blocks() {
 
         // Q & A
         acf_register_block_type( array(
-            'name'            => 'qanda',
-            'title'           => __( 'Q & A Block', 'arizentblocks' ),
-            'description'     => __( 'Q & A block.', 'arizentblocks' ),
-            'render_template' => plugin_dir_path( __FILE__ ) . '/build/q-and-a/render.php',
+            'name'            => 'faq',
+            'title'           => __( 'FAQ Block', 'arizentblocks' ),
+            'description'     => __( 'FAQ block.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/faq/render.php',
             'category'        => 'layout',
             'icon'            => 'format-image',
-            'keywords'        => array( 'Q & A', 'question', 'answer', 'terms', 'arizent' ),
+            'keywords'        => array( 'FAQ', 'question', 'answer', 'terms', 'arizent' ),
         ) );
 
         // AGENDA
@@ -494,18 +494,18 @@ function arizentblocks_enqueue_block_assets() {
     }
 
     // Q & A
-    if (has_block('acf/qanda')) {
+    if (has_block('acf/faq')) {
         wp_enqueue_script(
-            'arizentblocks-qanda-view',
-            plugin_dir_url( __FILE__ ) . 'build/q-and-a/view.js',
+            'arizentblocks-faq-view',
+            plugin_dir_url( __FILE__ ) . 'build/faq/view.js',
             array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
             null,
             true
         );
 
         wp_enqueue_style(
-            'arizentblocks-qanda-style',
-            plugin_dir_url( __FILE__ ) . 'build/q-and-a/style-index.css',
+            'arizentblocks-faq-style',
+            plugin_dir_url( __FILE__ ) . 'build/faq/style-index.css',
             array(),
             null
         );

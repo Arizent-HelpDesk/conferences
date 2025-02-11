@@ -1,7 +1,7 @@
 /******/ (() => { // webpackBootstrap
-/*!*****************************!*\
-  !*** ./src/q-and-a/view.js ***!
-  \*****************************/
+/*!*************************!*\
+  !*** ./src/faq/view.js ***!
+  \*************************/
 document.addEventListener('DOMContentLoaded', function () {
   var accordionArr = document.querySelectorAll('#faqAccordion');
   for (let i = 0; i < accordionArr.length; i++) {
