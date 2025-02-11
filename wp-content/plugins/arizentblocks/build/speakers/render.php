@@ -67,6 +67,15 @@ if (empty($speakers)) {
     $speakers = get_posts($speakers_query_args);
 }
 
+// Sort speakers by last name only if not manually selected
+if ($population_method !== 'manual') {
+    usort($speakers, function($a, $b) {
+        $last_name_a = get_field('last_name', $a->ID) ?: '';
+        $last_name_b = get_field('last_name', $b->ID) ?: '';
+        return strcasecmp($last_name_a, $last_name_b); // Case-insensitive comparison
+    });
+}
+
 // Organize speakers into groups
 $speaker_groups = [];
 foreach ($speakers as $speaker) {
