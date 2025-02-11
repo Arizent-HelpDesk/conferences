@@ -41,6 +41,7 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  box-sizing: border-box;
 }
 
 .sponsor-tout-item.quote {
@@ -75,8 +76,13 @@
   height: auto;
 }
 
+.sponsor-tout-item.option {
+  padding: 0 20px;
+}
+
 .sponsor-tout-item-title {
   text-transform: uppercase;
+  text-align: center;
   font-size: 24px;
   line-height: 32px;
   font-weight: 700;
@@ -98,8 +104,7 @@
   line-height: 48px;
   font-weight: 700;
   text-align: center;
-  height: 48px;
-  width: 200px;
-  padding: 0 20px;
+  padding: 15px 42px;
   text-transform: uppercase;
+  text-decoration: none;
 }
