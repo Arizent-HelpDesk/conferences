@@ -10,26 +10,30 @@
 }
 
 .sidebyside-content-wrapper {
+    max-width: 1240px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 42px;
 }
 
-.content-flex-item {
+.sidebyside-flex-item {
     flex: 1;
 }
 
-.content-flex-item.sidebyside-image {
+.sidebyside-flex-item.sidebyside-image {
 
 }
 
-.content-flex-item.sidebyside-content {
+.sidebyside-flex-item.sidebyside-content {
 
 }
 
-.content-flex-item img {
-
+.sidebyside-flex-item.sidebyside-image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
 }
 
 .sidebyside-item-title {
@@ -59,4 +63,5 @@
     text-transform: uppercase;
     text-decoration: none;
     background-color: var(--module-background-color);
+    display: inline-block;
 }
