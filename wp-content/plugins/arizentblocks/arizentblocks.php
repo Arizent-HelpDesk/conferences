@@ -172,6 +172,17 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'register', 'ticket', 'pricing', 'box', 'arizent' ),
         ) );
 
+        // Q & A
+        acf_register_block_type( array(
+            'name'            => 'qanda',
+            'title'           => __( 'Q & A Block', 'arizentblocks' ),
+            'description'     => __( 'Q & A block.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/q-and-a/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'Q & A', 'question', 'answer', 'terms', 'arizent' ),
+        ) );
+
         // AGENDA
         acf_register_block_type( array(
             'name'            => 'agenda',
@@ -477,6 +488,24 @@ function arizentblocks_enqueue_block_assets() {
         wp_enqueue_style(
             'arizentblocks-register-style',
             plugin_dir_url( __FILE__ ) . 'build/register/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // Q & A
+    if (has_block('acf/qanda')) {
+        wp_enqueue_script(
+            'arizentblocks-qanda-view',
+            plugin_dir_url( __FILE__ ) . 'build/q-and-a/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-qanda-style',
+            plugin_dir_url( __FILE__ ) . 'build/q-and-a/style-index.css',
             array(),
             null
         );

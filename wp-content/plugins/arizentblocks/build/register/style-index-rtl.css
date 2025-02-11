@@ -51,6 +51,7 @@
   text-transform: uppercase;
   text-decoration: none;
   border-bottom: 1px solid var(--module-text-color);
+  cursor: pointer;
 }
 
 .register-header-content-sponsorship-wrapper {
