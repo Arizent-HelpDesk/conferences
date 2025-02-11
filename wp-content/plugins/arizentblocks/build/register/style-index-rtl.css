@@ -107,7 +107,7 @@
 }
 
 .register-box-item.w-bug .register-box-item-industry {
-  padding-top: 40px;
+  padding-top: 32px;
 }
 
 .register-box-item-bug {
@@ -116,6 +116,8 @@
   font-size: 14px;
   width: 188px;
   box-sizing: border-box;
+  line-height: 32px;
+  margin: -16px;
 }
 
 .register-box-item-industry {
@@ -129,6 +131,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-direction: column;
   gap: 4px;
 }
 
