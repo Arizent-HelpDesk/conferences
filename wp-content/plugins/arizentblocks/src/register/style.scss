@@ -89,6 +89,22 @@
     width: 100%;
     box-sizing: border-box;
     position: relative;
+    background-color: #FFF;
+    color: #121212;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 20px 0;
+    text-align: center;
+}
+
+.register-box-item.w-bug {
+    padding: 0 20px;
+}
+
+.register-box-item.w-bug .register-box-item-industry {
+    padding-top: 40px;
 }
 
 .register-box-item-bug {
@@ -99,15 +115,33 @@
     box-sizing: border-box;
 }
 
-.register-box-item-industry {}
+.register-box-item-industry {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 700;
+}
 
 .register-box-item-price-wrapper {
     padding-bottom: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
 }
 
-.register-box-item-price {}
+.register-box-item-price {
+    font-size: 40px;
+    line-height: 46px;
+    font-weight: 700;
+}
 
-.register-box-item-rack {}
+.register-box-item-rack {
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 700;
+    text-decoration: line-through;
+    color: #808080;
+}
 
 .register-box-item-cta-wrapper {
     position: absolute;
