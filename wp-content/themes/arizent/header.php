@@ -93,9 +93,8 @@
             <ul class="secondary-menu">
                 <?php
                 foreach ($menu_items as $menu_item) {
-                    if ($menu_item->menu_item_parent == $top_level_parent_id) {
-                        echo '<li><a href="' . esc_url($menu_item->url) . '">' . esc_html($menu_item->title) . '</a></li>';
-                    }
+                    $active_class = ($menu_item->object_id == $current_object_id) ? 'active' : '';
+                    echo '<li class="' . esc_attr($active_class) . '"><a href="' . esc_url($menu_item->url) . '">' . esc_html($menu_item->title) . '</a></li>';
                 }
                 ?>
             </ul>

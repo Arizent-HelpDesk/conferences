@@ -183,6 +183,18 @@
     text-decoration: underline;
 }
 
+/* Active state handler */
+.primary-menu .current-menu-item > a,
+.primary-menu .current-menu-ancestor > a,
+.primary-menu .current-menu-parent > a {
+    text-decoration: underline;
+}
+
+.secondary-menu .active > a {
+    text-decoration: underline;
+}
+
+
 @media (max-width: 1280px) {
     .custom-logo {
         max-height: 40px;
