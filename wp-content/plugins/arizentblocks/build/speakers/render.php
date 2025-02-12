@@ -9,6 +9,7 @@ $show_search_bar = get_field('show_search_bar') ?: false;
 $targeted_years = get_field('targeted_year') ?: [date('Y')];
 $registrationOpen = false;
 
+
 if (empty($targeted_years)) {
     $targeted_years = [date('Y')];  // Default to the current year
 }
@@ -78,6 +79,7 @@ if (empty($speakers)) {
     $speakers = get_posts($speakers_query_args);
 }
 
+error_log(print_r($targeted_years, true));
 error_log(print_r($speakers_query_args, true));
 error_log('Found ' . count($speakers) . ' speakers.');
 
