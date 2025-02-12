@@ -6,7 +6,7 @@ $manual_speakers = get_field('manual_speakers') ?: [];
 $selected_roles = get_field('speaker_role') ?: [];
 $group_by_role = get_field('group_by_role') ?: false;
 $show_search_bar = get_field('show_search_bar') ?: false;
-
+$targeted_years = get_field('targeted_year') ?: [date('Y')];
 $registrationOpen = false;
 
 // Convert selected role IDs to names
@@ -42,6 +42,13 @@ $speakers_query_args = [
     'post_type' => 'speaker',
     'post_status' => 'publish',
     'numberposts' => -1,
+    'meta_query' => [
+        [
+            'key'     => 'active_years',  // This is the name of the multi-select ACF field
+            'value'   => $targeted_years,
+            'compare' => 'IN',           // Checks if any value in active_years matches any value in $targeted_years
+        ],
+    ],
 ];
 
 if ($population_method === 'featured') {
