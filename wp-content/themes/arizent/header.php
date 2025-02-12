@@ -52,7 +52,28 @@
                     }
                     ?>
             </nav>
+            <!-- Secondary Menu -->
+            <nav class="secondary-nav">
+                <?php
+                // Get the current menu item
+                $menu_locations = get_nav_menu_locations();
+                $primary_menu = wp_get_nav_menu_object($menu_locations['primary-menu']);
+                $menu_items = wp_get_nav_menu_items($primary_menu->term_id);
 
+                // Filter submenu items for the current top-level menu item
+                $current_parent_id = wp_get_post_parent_id();
+
+                if ($current_parent_id) {
+                    echo '<ul class="secondary-menu">';
+                    foreach ($menu_items as $menu_item) {
+                        if ($menu_item->menu_item_parent == $current_parent_id) {
+                            echo '<li><a href="' . $menu_item->url . '">' . $menu_item->title . '</a></li>';
+                        }
+                    }
+                    echo '</ul>';
+                }
+                ?>
+            </nav>
             <!-- Register Button -->
             <!-- Set up dynamic display -->
         </div>
