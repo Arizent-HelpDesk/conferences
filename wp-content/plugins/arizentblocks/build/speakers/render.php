@@ -6,7 +6,7 @@ $manual_speakers = get_field('manual_speakers') ?: [];
 $selected_roles = get_field('speaker_role') ?: [];
 $group_by_role = get_field('group_by_role') ?: false;
 $show_search_bar = get_field('show_search_bar') ?: false;
-$event_years = get_field('event_year') ?: [];
+$targeted_event_years = get_field('event_year') ?: [];
 $registrationOpen = false;
 
 // Convert selected role IDs to names
