@@ -6,17 +6,8 @@ $manual_speakers = get_field('manual_speakers') ?: [];
 $selected_roles = get_field('speaker_role') ?: [];
 $group_by_role = get_field('group_by_role') ?: false;
 $show_search_bar = get_field('show_search_bar') ?: false;
-$targeted_years = get_field('targeted_year') ?: [date('Y')];
+$event_years = get_field('event_year') ?: [date('Y')];
 $registrationOpen = false;
-
-
-if (empty($targeted_years)) {
-    $targeted_years = [date('Y')];  // Default to the current year
-}
-
-if (!is_array($targeted_years)) {
-    $targeted_years = [$targeted_years]; // Convert it to an array if it's not
-}
 
 // Convert selected role IDs to names
 $selected_role_names = [];
@@ -76,8 +67,8 @@ if (empty($speakers)) {
     $speakers = get_posts($speakers_query_args);
 }
 
-error_log('Targeted Years: ' . print_r($targeted_years, true));
-error_log('Speaker query: ' . print_r($speakers_query_args, true));
+error_log('Targeted Years: ' . print_r($targeted_years));
+error_log('Speaker query: ' . print_r($speakers_query_args));
 error_log('Found ' . count($speakers) . ' speakers.');
 
 // Sort speakers by last name only if not manually selected
