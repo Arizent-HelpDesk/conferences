@@ -53,38 +53,38 @@
                     }
                     ?>
             </nav>
-            <!-- Secondary Menu -->
-            <nav class="secondary-nav">
-                <?php
-                // Get the current menu item
-                $current_object_id = get_queried_object_id();
-                $menu_locations = get_nav_menu_locations();
-                $primary_menu = wp_get_nav_menu_object($menu_locations['primary']);
-                $menu_items = wp_get_nav_menu_items($primary_menu->term_id);
-
-                // Find the parent menu item
-                $parent_id = 0;
-                foreach ($menu_items as $menu_item) {
-                    if ($menu_item->object_id == $current_object_id) {
-                        $parent_id = $menu_item->menu_item_parent;
-                        break;
-                    }
-                }
-
-                // Display child menu items if they exist
-                if ($parent_id) {
-                    echo '<ul class="secondary-menu">';
-                    foreach ($menu_items as $menu_item) {
-                        if ($menu_item->menu_item_parent == $parent_id) {
-                            echo '<li><a href="' . $menu_item->url . '">' . $menu_item->title . '</a></li>';
-                        }
-                    }
-                    echo '</ul>';
-                }
-                ?>
-            </nav>
 
             <!-- Register Button -->
             <!-- Set up dynamic display -->
+        </div>
+        <!-- SECONDARY NAV -->
+        <div class="secondary-navigation">
+            <?php
+            $menu_locations = get_nav_menu_locations();
+            $primary_menu = wp_get_nav_menu_object($menu_locations['primary']);
+            $menu_items = wp_get_nav_menu_items($primary_menu->term_id);
+            $current_object_id = get_queried_object_id();
+
+            // Find the top-level parent menu item
+            $top_level_parent_id = 0;
+            foreach ($menu_items as $menu_item) {
+                if ($menu_item->object_id == $current_object_id) {
+                    // If it's a top-level item, use its own ID
+                    $top_level_parent_id = ($menu_item->menu_item_parent == 0) ? $menu_item->ID : $menu_item->menu_item_parent;
+                    break;
+                }
+            }
+
+            // Display child menu items if they exist
+            if ($top_level_parent_id) {
+                echo '<ul class="secondary-menu">';
+                foreach ($menu_items as $menu_item) {
+                    if ($menu_item->menu_item_parent == $top_level_parent_id) {
+                        echo '<li><a href="' . $menu_item->url . '">' . $menu_item->title . '</a></li>';
+                    }
+                }
+                echo '</ul>';
+            }
+            ?>
         </div>
     </header>
