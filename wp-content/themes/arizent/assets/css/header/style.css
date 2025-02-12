@@ -149,41 +149,34 @@
     text-transform: uppercase;
 }
 
+/* HIDE DEFAULT WP SUB MENU */
+.primary-menu .sub-menu {
+    display: none !important;
+    visibility: hidden;
+    position: absolute;
+}
+
 /* SECONDARY NAV */
-.primary-nav {
-    display: flex;
-    gap: 20px;
-}
-
-.primary-nav .menu-item {
-    position: relative;
-}
-
 .secondary-nav {
-    display: none;
     margin-top: 20px;
-    padding: 10px 0;
     border-top: 1px solid #ddd;
+    padding: 10px 0;
+    background: #f9f9f9;
 }
 
-.secondary-nav ul {
+.secondary-menu {
     display: flex;
     gap: 20px;
 }
 
-.secondary-nav li {
+.secondary-menu li {
     list-style: none;
 }
 
-.secondary-nav a {
+.secondary-menu a {
     text-decoration: none;
     color: #333;
     font-weight: bold;
-}
-
-.menu-item.current-menu-item .secondary-nav,
-.menu-item.current-menu-ancestor .secondary-nav {
-    display: flex;
 }
 
 

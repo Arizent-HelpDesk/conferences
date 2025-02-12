@@ -45,7 +45,8 @@
                             'theme_location' => 'primary',
                             'menu_class'     => 'primary-menu',
                             'container'      => false,
-                            'fallback_cb'    => false
+                            'fallback_cb'    => false,
+                            'walker'         => new NoSubMenuWalker(),
                         ]);
                     } else {
                         echo '<p>Please assign a menu to the Primary Menu location.</p>';
@@ -56,17 +57,25 @@
             <nav class="secondary-nav">
                 <?php
                 // Get the current menu item
+                $current_object_id = get_queried_object_id();
                 $menu_locations = get_nav_menu_locations();
-                $primary_menu = wp_get_nav_menu_object($menu_locations['primary-menu']);
+                $primary_menu = wp_get_nav_menu_object($menu_locations['primary']);
                 $menu_items = wp_get_nav_menu_items($primary_menu->term_id);
 
-                // Filter submenu items for the current top-level menu item
-                $current_parent_id = wp_get_post_parent_id();
+                // Find the parent menu item
+                $parent_id = 0;
+                foreach ($menu_items as $menu_item) {
+                    if ($menu_item->object_id == $current_object_id) {
+                        $parent_id = $menu_item->menu_item_parent;
+                        break;
+                    }
+                }
 
-                if ($current_parent_id) {
+                // Display child menu items if they exist
+                if ($parent_id) {
                     echo '<ul class="secondary-menu">';
                     foreach ($menu_items as $menu_item) {
-                        if ($menu_item->menu_item_parent == $current_parent_id) {
+                        if ($menu_item->menu_item_parent == $parent_id) {
                             echo '<li><a href="' . $menu_item->url . '">' . $menu_item->title . '</a></li>';
                         }
                     }
@@ -74,6 +83,7 @@
                 }
                 ?>
             </nav>
+
             <!-- Register Button -->
             <!-- Set up dynamic display -->
         </div>

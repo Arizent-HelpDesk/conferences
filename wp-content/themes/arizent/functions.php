@@ -62,6 +62,12 @@ function arizent_register_menus() {
 }
 add_action('init', 'arizent_register_menus');
 
+class NoSubMenuWalker extends Walker_Nav_Menu {
+    public function start_lvl(&$output, $depth = 0, $args = null) {
+        // Do nothing to prevent submenu items from rendering
+    }
+}
+
 // Enqueue Styles
 function arizent_enqueue_styles() {
     // Enqueue Google Fonts
