@@ -48,7 +48,7 @@
 }
 
 /* REG BTN */
-.primary-menu li:last-child a {
+.primary-menu li.nav-button a {
     border-radius: 5px;
     background: #ED1D74;
     color: #FFFFFF;
@@ -58,7 +58,7 @@
     font-size: 16px;
 }
 
-.primary-menu li:last-child a:hover {
+.primary-menu li.nav-button a:hover {
     cursor: pointer;
     text-decoration: none;
     border-bottom: none;
@@ -166,11 +166,17 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    /*
+    position: sticky;
+    top: 116px; // Need to make sure this scales
+    z-index: 10000;
+    */
 }
 
 .secondary-menu {
     display: flex;
     gap: 32px;
+    margin: 6px;
 }
 
 .secondary-menu li {
@@ -194,6 +200,10 @@
 .primary-menu .current-menu-ancestor > a,
 .primary-menu .current-menu-parent > a {
     border-bottom: 2px solid;
+}
+
+.primary-menu li..nav-button.current-menu-item a {
+    border-bottom: none;
 }
 
 .secondary-menu .active > a {
@@ -246,7 +256,7 @@
         color: #121212;
     }
 
-    .primary-menu li:last-child a {
+    .primary-menu li.nav-button a {
         display: inline-block;
     }
 
