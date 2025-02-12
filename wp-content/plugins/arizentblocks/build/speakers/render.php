@@ -14,6 +14,10 @@ if (empty($targeted_years)) {
     $targeted_years = [date('Y')];  // Default to the current year
 }
 
+if (!is_array($targeted_years)) {
+    $targeted_years = [$targeted_years]; // Convert it to an array if it's not
+}
+
 // Convert selected role IDs to names
 $selected_role_names = [];
 if (!empty($selected_roles)) {
