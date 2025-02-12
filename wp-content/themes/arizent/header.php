@@ -57,34 +57,47 @@
             <!-- Register Button -->
             <!-- Set up dynamic display -->
         </div>
-        <!-- SECONDARY NAV -->
-        <div class="secondary-navigation">
-            <?php
-            $menu_locations = get_nav_menu_locations();
-            $primary_menu = wp_get_nav_menu_object($menu_locations['primary']);
-            $menu_items = wp_get_nav_menu_items($primary_menu->term_id);
-            $current_object_id = get_queried_object_id();
+    </header>
+    <!-- SECONDARY NAV -->
+    <?php
+    $menu_locations = get_nav_menu_locations();
+    $primary_menu = wp_get_nav_menu_object($menu_locations['primary']);
+    $menu_items = wp_get_nav_menu_items($primary_menu->term_id);
+    $current_object_id = get_queried_object_id();
 
-            // Find the top-level parent menu item
-            $top_level_parent_id = 0;
-            foreach ($menu_items as $menu_item) {
-                if ($menu_item->object_id == $current_object_id) {
-                    // If it's a top-level item, use its own ID
-                    $top_level_parent_id = ($menu_item->menu_item_parent == 0) ? $menu_item->ID : $menu_item->menu_item_parent;
-                    break;
-                }
+    $top_level_parent_id = 0;
+    $has_sub_items = false;
+
+    // Find the top-level parent menu item and check for sub-items
+    foreach ($menu_items as $menu_item) {
+        if ($menu_item->object_id == $current_object_id) {
+            $top_level_parent_id = ($menu_item->menu_item_parent == 0) ? $menu_item->ID : $menu_item->menu_item_parent;
+            break;
+        }
+    }
+
+    // Check if there are sub-items for the top-level parent
+    if ($top_level_parent_id) {
+        foreach ($menu_items as $menu_item) {
+            if ($menu_item->menu_item_parent == $top_level_parent_id) {
+                $has_sub_items = true;
+                break;
             }
+        }
+    }
 
-            // Display child menu items if they exist
-            if ($top_level_parent_id) {
-                echo '<ul class="secondary-menu">';
+    // Render the secondary navigation only if there are sub-items
+    if ($has_sub_items) :
+    ?>
+        <div class="secondary-navigation">
+            <ul class="secondary-menu">
+                <?php
                 foreach ($menu_items as $menu_item) {
                     if ($menu_item->menu_item_parent == $top_level_parent_id) {
-                        echo '<li><a href="' . $menu_item->url . '">' . $menu_item->title . '</a></li>';
+                        echo '<li><a href="' . esc_url($menu_item->url) . '">' . esc_html($menu_item->title) . '</a></li>';
                     }
                 }
-                echo '</ul>';
-            }
-            ?>
+                ?>
+            </ul>
         </div>
-    </header>
+    <?php endif; ?>
