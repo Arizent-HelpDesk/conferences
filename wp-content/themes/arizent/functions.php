@@ -62,11 +62,22 @@ function arizent_register_menus() {
 }
 add_action('init', 'arizent_register_menus');
 
-class NoSubMenuWalker extends Walker_Nav_Menu {
+class TopLevelWalker extends Walker_Nav_Menu {
     public function start_lvl(&$output, $depth = 0, $args = null) {
-        // Do nothing to prevent submenu items from rendering
+        // Prevent rendering submenus in the primary menu
+    }
+
+    public function end_lvl(&$output, $depth = 0, $args = null) {
+        // Prevent rendering submenus in the primary menu
+    }
+
+    public function display_element($element, &$children_elements, $max_depth, $depth = 0, $args = [], &$output = '') {
+        if ($depth == 0) {
+            parent::display_element($element, $children_elements, $max_depth, $depth, $args, $output);
+        }
     }
 }
+
 
 // Enqueue Styles
 function arizent_enqueue_styles() {

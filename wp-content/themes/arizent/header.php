@@ -46,7 +46,7 @@
                             'menu_class'     => 'primary-menu',
                             'container'      => false,
                             'fallback_cb'    => false,
-                            'walker'         => new NoSubMenuWalker(),
+                            'walker'         => new TopLevelWalker(),
                         ]);
                     } else {
                         echo '<p>Please assign a menu to the Primary Menu location.</p>';
