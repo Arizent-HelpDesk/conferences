@@ -83,8 +83,8 @@ if (empty($speakers)) {
     $speakers = get_posts($speakers_query_args);
 }
 
-error_log(print_r($targeted_years, true));
-error_log(print_r($speakers_query_args, true));
+error_log('Targeted Years: ' . print_r($targeted_years, true));
+error_log('Speaker query: ' . print_r($speakers_query_args, true));
 error_log('Found ' . count($speakers) . ' speakers.');
 
 // Sort speakers by last name only if not manually selected
