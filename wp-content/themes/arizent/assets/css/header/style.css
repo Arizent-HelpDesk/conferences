@@ -40,10 +40,11 @@
     text-decoration: none;
     font-weight: 600;
     font-size: 18px;
+    padding-bottom: 2px;
 }
 
 .primary-menu li a:hover {
-    border-bottom: 1px solid;
+    border-bottom: 2px solid;
 }
 
 /* REG BTN */
@@ -60,6 +61,7 @@
 .primary-menu li:last-child a:hover {
     cursor: pointer;
     text-decoration: none;
+    border-bottom: none;
 }
 
 /* Restrict logo height */
@@ -180,21 +182,22 @@
     color: #000;
     font-size: 14px;
     line-height: 20px;
+    padding-bottom: 2px;
 }
 
 .secondary-menu a:hover {
-    border-bottom: 1px solid;
+    border-bottom: 2px solid;
 }
 
 /* Active state handler */
 .primary-menu .current-menu-item > a,
 .primary-menu .current-menu-ancestor > a,
 .primary-menu .current-menu-parent > a {
-    border-bottom: 1px solid;
+    border-bottom: 2px solid;
 }
 
 .secondary-menu .active > a {
-    border-bottom: 1px solid #C0C0C0;
+    border-bottom: 2px solid #C0C0C0;
 }
 
 
