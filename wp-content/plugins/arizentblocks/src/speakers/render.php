@@ -51,13 +51,6 @@ $speakers_query_args = [
     'post_type' => 'speaker',
     'post_status' => 'publish',
     'numberposts' => -1,
-    'meta_query' => [
-        [
-            'key'     => 'active_years',  // This is the name of the multi-select ACF field
-            'value'   => $targeted_years,
-            'compare' => 'IN',           // Checks if any value in active_years matches any value in $targeted_years
-        ],
-    ],
 ];
 
 if ($population_method === 'featured') {
@@ -103,6 +96,8 @@ foreach ($speakers as $speaker) {
     $acf_fields = get_fields($speaker->ID);
     $primary_role_id = $acf_fields['primary_speaker_role'] ?? null;
     $primary_role_name = $primary_role_id ? get_term($primary_role_id)->name ?? 'Speaker' : 'Speaker';
+    $active_years = get_field('active_years', $speaker->ID);
+    error_log('Speaker: ' . $speaker->post_title . ' | Active Years: ' . print_r($active_years, true));
     // Grouping logic
     if (!empty($selected_roles)) {
         if (in_array($primary_role_id, $selected_roles) || in_array($primary_role_name, $selected_role_names)) {
