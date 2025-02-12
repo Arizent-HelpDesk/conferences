@@ -6,7 +6,7 @@ $manual_speakers = get_field('manual_speakers') ?: [];
 $selected_roles = get_field('speaker_role') ?: [];
 $group_by_role = get_field('group_by_role') ?: false;
 $show_search_bar = get_field('show_search_bar') ?: false;
-$event_years = get_field('event_year') ?: [date('Y')];
+$event_years = get_field('event_year') ?: [];
 $registrationOpen = false;
 
 // Convert selected role IDs to names
@@ -37,12 +37,26 @@ if (!empty($selected_roles)) {
     ];
 }
 
+// Ensure it's an array
+if (!is_array($targeted_event_years)) {
+    $targeted_event_years = [$targeted_event_years];
+}
+
 // Retrieve speakers based on the population method
 $speakers_query_args = [
     'post_type' => 'speaker',
     'post_status' => 'publish',
     'numberposts' => -1,
 ];
+
+if (!empty($targeted_event_years)) {
+    $speakers_query_args['tax_query'][] = [
+        'taxonomy' => 'event-year',
+        'field'    => 'term_id',  // We're using term IDs here
+        'terms'    => $targeted_event_years,
+        'operator' => 'IN',
+    ];
+}
 
 if ($population_method === 'featured') {
     $speakers_query_args['meta_query'] = [
@@ -67,8 +81,9 @@ if (empty($speakers)) {
     $speakers = get_posts($speakers_query_args);
 }
 
-error_log('Targeted Years: ' . print_r($targeted_years));
-error_log('Speaker query: ' . print_r($speakers_query_args));
+// Debugging
+error_log('Targeted Event Years: ' . print_r($targeted_event_years, true));
+error_log('Speaker query args: ' . print_r($speakers_query_args, true));
 error_log('Found ' . count($speakers) . ' speakers.');
 
 // Sort speakers by last name only if not manually selected
@@ -87,7 +102,7 @@ foreach ($speakers as $speaker) {
     $acf_fields = get_fields($speaker->ID);
     $primary_role_id = $acf_fields['primary_speaker_role'] ?? null;
     $primary_role_name = $primary_role_id ? get_term($primary_role_id)->name ?? 'Speaker' : 'Speaker';
-    $active_years = get_field('active_years', $speaker->ID);
+    $active_years = $acf_fields['event_years'];
     error_log('Speaker: ' . $speaker->post_title . ' | Active Years: ' . print_r($active_years, true));
     // Grouping logic
     if (!empty($selected_roles)) {
