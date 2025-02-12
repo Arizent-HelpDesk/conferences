@@ -1,27 +1,27 @@
 <?php get_header(); ?>
 
-<div class="speaker-page-wrapper">
-    <div class="speaker-content">
+<div class="single-speaker-page-wrapper">
+    <div class="single-speaker-content">
         <!-- Speaker Header -->
-        <div class="speaker-header">
-            <div class="speaker-header-content">
+        <div class="single-speaker-header">
+            <div class="single-speaker-header-content">
                 <?php if (has_post_thumbnail()): ?>
-                    <img class="speaker-image" src="<?php the_field('speaker_image'); ?>" alt="<?php the_title(); ?>">
+                    <img class="single-speaker-image" src="<?php the_field('speaker_image'); ?>" alt="<?php the_title(); ?>">
                 <?php endif; ?>
-                <div class="speaker-info">
-                    <h1 class="speaker-name"><?php the_title(); ?></h1>
+                <div class="single-speaker-info">
+                    <h1 class="single-speaker-name"><?php the_title(); ?></h1>
                     <?php if (get_field('job_title')): ?>
-                        <p class="speaker-job"><?php the_field('job_title'); ?></p>
+                        <p class="single-speaker-job"><?php the_field('job_title'); ?></p>
                     <?php endif; ?>
                     <?php if (get_field('company')): ?>
-                        <p class="speaker-company"><?php the_field('company'); ?></p>
+                        <p class="single-speaker-company"><?php the_field('company'); ?></p>
                     <?php endif; ?>
                 </div>
             </div>
         </div>
 
         <!-- Speaker Description -->
-        <div class="speaker-description">
+        <div class="single-speaker-description">
             <?php the_content(); ?>
         </div>
 
@@ -40,11 +40,11 @@
 
                 if ($sessions->have_posts()) :
         ?>
-        <div class="speaker-sessions">
+        <div class="single-speaker-sessions">
             <h2>Featured Sessions</h2>
-            <div class="sessions-list">
+            <div class="single-sessions-list">
                 <?php while ($sessions->have_posts()) : $sessions->the_post(); ?>
-                    <div class="session-item">
+                    <div class="single-session-item">
                         <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
                         <p><?php the_excerpt(); ?></p>
                     </div>
