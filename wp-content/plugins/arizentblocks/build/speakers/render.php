@@ -81,11 +81,6 @@ if (empty($speakers)) {
     $speakers = get_posts($speakers_query_args);
 }
 
-// Debugging
-error_log('Targeted Event Years: ' . print_r($targeted_event_years, true));
-error_log('Speaker query args: ' . print_r($speakers_query_args, true));
-error_log('Found ' . count($speakers) . ' speakers.');
-
 // Sort speakers by last name only if not manually selected
 if ($population_method !== 'manual') {
     usort($speakers, function($a, $b) {
@@ -102,8 +97,6 @@ foreach ($speakers as $speaker) {
     $acf_fields = get_fields($speaker->ID);
     $primary_role_id = $acf_fields['primary_speaker_role'] ?? null;
     $primary_role_name = $primary_role_id ? get_term($primary_role_id)->name ?? 'Speaker' : 'Speaker';
-    $active_years = $acf_fields['event_years'];
-    error_log('Speaker: ' . $speaker->post_title . ' | Active Years: ' . print_r($active_years, true));
     // Grouping logic
     if (!empty($selected_roles)) {
         if (in_array($primary_role_id, $selected_roles) || in_array($primary_role_name, $selected_role_names)) {
