@@ -9,6 +9,10 @@ $show_search_bar = get_field('show_search_bar') ?: false;
 $targeted_years = get_field('targeted_year') ?: [date('Y')];
 $registrationOpen = false;
 
+if (empty($targeted_years)) {
+    $targeted_years = [date('Y')];  // Default to the current year
+}
+
 // Convert selected role IDs to names
 $selected_role_names = [];
 if (!empty($selected_roles)) {
@@ -73,6 +77,9 @@ if ($population_method === 'featured') {
 if (empty($speakers)) {
     $speakers = get_posts($speakers_query_args);
 }
+
+error_log(print_r($speakers_query_args, true));
+error_log('Found ' . count($speakers) . ' speakers.');
 
 // Sort speakers by last name only if not manually selected
 if ($population_method !== 'manual') {
