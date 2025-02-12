@@ -6,7 +6,7 @@
         <div class="speaker-header">
             <div class="speaker-header-content">
                 <?php if (has_post_thumbnail()): ?>
-                    <img class="speaker-image" src="<?php the_post_thumbnail_url('large'); ?>" alt="<?php the_title(); ?>">
+                    <img class="speaker-image" src="<?php the_field('speaker_image'); ?>" alt="<?php the_title(); ?>">
                 <?php endif; ?>
                 <div class="speaker-info">
                     <h1 class="speaker-name"><?php the_title(); ?></h1>
@@ -26,10 +26,7 @@
         </div>
 
         <!-- Featured Sessions -->
-        <div class="speaker-sessions">
-            <h2>Featured Sessions</h2>
-            <div class="sessions-list">
-                <?php
+        <?php
                 $sessions = new WP_Query(array(
                     'post_type' => 'session',
                     'meta_query' => array(
@@ -42,18 +39,21 @@
                 ));
 
                 if ($sessions->have_posts()) :
-                    while ($sessions->have_posts()) : $sessions->the_post(); ?>
-                        <div class="session-item">
-                            <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-                            <p><?php the_excerpt(); ?></p>
-                        </div>
-                    <?php endwhile;
-                    wp_reset_postdata();
-                else : ?>
-                    <p>No sessions found for this speaker.</p>
-                <?php endif; ?>
+        ?>
+        <div class="speaker-sessions">
+            <h2>Featured Sessions</h2>
+            <div class="sessions-list">
+                <?php while ($sessions->have_posts()) : $sessions->the_post(); ?>
+                    <div class="session-item">
+                        <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+                        <p><?php the_excerpt(); ?></p>
+                    </div>
+                <?php endwhile;
+                wp_reset_postdata(); 
+                ?>
             </div>
         </div>
+        <?php endif; ?>
     </div>
 </div>
 
