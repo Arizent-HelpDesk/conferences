@@ -72,4 +72,26 @@
   font-weight: 700;
 }
 
+@media only screen and (max-width: 1080px) {
+  .number {
+    font-size: 40px;
+  }
+  .suffix {
+    font-size: 32px;
+  }
+}
+@media only screen and (max-width: 1080px) {
+  .stats-module-content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stats-module-body-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 50%);
+    row-gap: 24px;
+    width: 500px;
+  }
+}
+
 /*# sourceMappingURL=style-index.css.map*/
