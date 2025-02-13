@@ -66,10 +66,10 @@ $query = $args ? new WP_Query($args) : null;
                         <div class="speaker-details">
                             <h3 class="speaker-name"><?php echo esc_html($name); ?></h3>
                             <?php if ($job_title) : ?>
-                                <p class="speaker-job-title"><?php echo esc_html($job_title); ?></p>
+                                <div class="speaker-job-title"><?php echo esc_html($job_title); ?></div>
                             <?php endif; ?>
                             <?php if ($company) : ?>
-                                <p class="speaker-company"><?php echo esc_html($company); ?></p>
+                                <div class="speaker-company"><?php echo esc_html($company); ?></div>
                             <?php endif; ?>
                             <!--
                             <?php if (!empty($role_names)) : ?>
