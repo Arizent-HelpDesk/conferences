@@ -20,7 +20,7 @@ if (!empty($announcements)) :
                     <?php endif; ?>
 
                     <div class="announcements-copy-wrapper">
-                        <div class="announcements-eyebrow">Announcements</div>
+                        <div class="announcements-eyebrow desktop">Announcements</div>
                         
                         <?php if (!empty($announcement['title'])) : ?>
                             <h2 class="announcements-title">
