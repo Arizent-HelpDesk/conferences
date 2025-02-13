@@ -19,17 +19,7 @@
     align-items: center;
     justify-content: center;
     padding-bottom: 42px;
-}
-
-.glance-agenda-header-title {
-    font-size: 36px;
-    line-height: 40px;
-    font-weight: 700;
-}
-
-.glance-agenda-header-subtitle {
-    font-size: 20px;
-    line-height: 32px;
+    gap: 24px;
 }
 
 /* Tabs Section */
@@ -121,9 +111,6 @@
 
 .glance-session-title {
     color: #121212;
-    font-size: 24px;
-    line-height: 32px;
-    font-weight: 700;
 }
 
 .glance-session-details-wrapper {
@@ -155,4 +142,20 @@
     padding: 15px 28px;
     text-decoration: none;
     font-weight: 700;
+}
+
+@media only screen and (max-width: 1020px) {
+    .glance-session-item-content-wrapper {
+        gap: 24px;
+    }
+}
+
+@media only screen and (max-width: 687px) {
+    .glance-session-item-content-wrapper {
+        flex-direction: column;
+    }
+
+    .glance-session-time {
+        margin-top: 0;
+    }
 }

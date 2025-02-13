@@ -168,9 +168,9 @@ wp_reset_postdata();
 <section class="glance-agenda-block">
     <div class="glance-agenda-block-content">
         <div class="glance-agenda-header">
-            <div class="glance-agenda-header-title"><?php echo esc_html($block_title); ?></div>
+            <h1 class="glance-agenda-header-title"><?php echo esc_html($block_title); ?></h1>
             <?php if ($block_subtitle) : ?>
-                <div class="glance-agenda-header-subtitle"><?php echo esc_html($block_subtitle); ?></div>
+                <h3 class="glance-agenda-header-subtitle"><?php echo esc_html($block_subtitle); ?></h3>
             <?php endif; ?>
         </div>
 
@@ -216,7 +216,7 @@ wp_reset_postdata();
                                                 <!-- REMOVED TAG AND TYPE CHIP DISPLAY -->
                                             </div>
                                         <?php endif; ?>
-                                        <div class="glance-session-title"><?php echo esc_html($session['title']); ?></div>
+                                        <h2 class="glance-session-title"><?php echo esc_html($session['title']); ?></h2>
                                         <?php if ( ! empty( $session['duration'] ) || ! empty( $session['location'] )) : ?>
                                         <div class="glance-session-details-wrapper">
                                             <?php if ( ! empty( $session['duration'] ) ) : ?>
