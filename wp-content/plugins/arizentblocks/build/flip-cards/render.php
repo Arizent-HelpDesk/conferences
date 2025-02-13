@@ -11,7 +11,7 @@ $image_tint_overlay = get_field('image_tint_color')?: 'rgba(0,0,0,0)';
 
 if (!empty($cards)) :
 ?>
-<div class="flip-cards-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
+<section class="flip-cards-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
     <div class="flip-cards-module-content-wrapper">
         <h1 class="flip-cards-title"><?php echo esc_html($title); ?></h1>
         <div class="flip-cards-wrapper">
@@ -38,7 +38,7 @@ if (!empty($cards)) :
             <?php endforeach; ?>
         </div>
     </div>
-</div>
+</section>
 <?php
 else :
     echo '<p>No card information available at the moment.</p>';

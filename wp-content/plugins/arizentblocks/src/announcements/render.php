@@ -8,7 +8,7 @@ $accent_color = get_field('accent_color') ?: "#121212";
 // Check if there are announcements
 if (!empty($announcements)) :
     ?>
-    <div class="announcements-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>">
+    <section class="announcements-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>">
         <div class="announcements-content-wrapper">
             <?php foreach ($announcements as $index => $announcement) : ?>
                 <div class="announcement-item <?php echo $index === 0 ? 'active' : ''; ?>" data-index="<?php echo $index; ?>">
@@ -70,7 +70,7 @@ if (!empty($announcements)) :
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 <?php
 else :
     echo '<p>No announcements available at the moment.</p>';
