@@ -12,11 +12,11 @@ $accent_color = get_field('accent_color') ?: '#121212';
 
 ?>
 
-<div class="register-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
+<section class="register-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
     <div class="register-content-wrapper">
         <div class="register-header-content-wrapper">
-            <div class="register-header-content-title"><?php echo esc_html($block_title) ?></div>
-            <div class="register-header-content-subtitle"><?php echo esc_html($block_subtitle) ?></div>
+            <h1 class="register-header-content-title"><?php echo esc_html($block_title) ?></h1>
+            <h3 class="register-header-content-subtitle"><?php echo esc_html($block_subtitle) ?></h3>
             <a class="register-header-content-anchor-included">See what's included</a>
             <?php if (!empty($reg_sponsor_logo)) : ?>
             <div class="register-header-content-sponsorship-wrapper">
@@ -52,4 +52,4 @@ $accent_color = get_field('accent_color') ?: '#121212';
             <?php endforeach; ?>
         </div>
     </div>
-</div>
+</section>

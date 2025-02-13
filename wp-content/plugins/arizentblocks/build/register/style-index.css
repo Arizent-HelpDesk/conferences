@@ -34,12 +34,10 @@
 }
 
 .register-header-content-title {
-  font-size: 32px;
-  font-weight: 700;
+  text-align: center;
 }
 
 .register-header-content-subtitle {
-  font-size: 18px;
   font-weight: 700;
 }
 
@@ -162,7 +160,7 @@
 }
 
 .register-box-item-cta-wrapper a {
-  padding: 15px 68px;
+  padding: 15px 40px;
   font-size: 16px;
   font-weight: 700;
   color: #fff;
@@ -170,6 +168,22 @@
   border-radius: 5px;
   text-decoration: none;
   text-transform: uppercase;
+}
+
+@media only screen and (max-width: 1080px) {
+  .register-boxes-wrapper {
+    align-items: center;
+    flex-direction: column;
+    gap: 42px;
+  }
+  .register-box-item {
+    max-width: 500px;
+  }
+}
+@media only screen and (max-width: 576px) {
+  .register-box-item {
+    max-width: 90%;
+  }
 }
 
 /*# sourceMappingURL=style-index.css.map*/
