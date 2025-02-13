@@ -87,7 +87,8 @@
 
 .sponsor-tout-item.option {
   padding: 0 20px;
-  background-size: cover;
+  background-size: cover !important;
+  border-radius: 5px;
 }
 
 .sponsor-tout-item-title {
@@ -125,6 +126,9 @@
     flex-direction: column;
   }
   .sponsor-tout-item.quote {
+    max-width: 650px;
+  }
+  .sponsor-tout-item-options-wrapper {
     max-width: 650px;
   }
   .sponsor-tout-item.option {

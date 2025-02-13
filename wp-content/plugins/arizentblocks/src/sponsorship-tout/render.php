@@ -48,7 +48,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
                     $sponsor_prompt_cta_text = $option['cta_text'] ?: '';
                     $sponsor_prompt_cta_url = $option['cta_link'] ?: '';
                 ?>
-                <div class="sponsor-tout-item option" style="background: url(<?php echo esc_url($sponsor_prompt_background_image) ?>) no-repeat center;">
+                <div class="sponsor-tout-item option" style="background: url(<?php echo esc_url($sponsor_prompt_background_image) ?>) center no-repeat;">
                     <div class="sponsor-tout-item-title"><?php echo esc_html($sponsor_prompt_text) ?></div>
                     <div class="sponsor-tout-item-subtitle"><?php echo esc_html($sponsor_prompt_subtitle) ?></div>
                     <div class="sponsor-tout-item-cta-wrapper">
