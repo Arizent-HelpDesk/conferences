@@ -22,11 +22,9 @@
 }
 
 .featured-programs-title {
-  font-size: 36px;
-  line-height: 40px;
-  font-weight: 700;
   color: var(--module-text-color);
-  padding-bottom: 40px;
+  padding-bottom: 42px;
+  text-align: center;
 }
 
 .featured-programs-items-wrapper {
@@ -113,4 +111,23 @@
   padding: 15px 42px;
   position: absolute;
   bottom: 48px;
+}
+
+@media only screen and (max-width: 1280px) {
+  .featured-programs-items-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 40%);
+  }
+  .featured-program-item-image {
+    max-width: unset;
+  }
+  .featured-program-item-title {
+    font-size: 20px;
+  }
+}
+@media only screen and (max-width: 768px) {
+  .featured-programs-items-wrapper {
+    display: grid;
+    grid-template-columns: repeat(1, 90%);
+  }
 }

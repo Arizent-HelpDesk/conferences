@@ -11,10 +11,10 @@ $accent_color = get_field('accent_color') ?: '#121212';
 
 ?>
 
-<div class="featured-programs-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color) ?>; --module-text-color:<?php echo esc_attr($text_color) ?>; --module-accent-color:<?php echo esc_attr($accent_color) ?>">
+<section class="featured-programs-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color) ?>; --module-text-color:<?php echo esc_attr($text_color) ?>; --module-accent-color:<?php echo esc_attr($accent_color) ?>">
     <div class="featured-programs-content-wrapper">
         <?php if (!empty($block_title)) : ?>
-        <div class="featured-programs-title"><?php echo esc_html($block_title) ?></div>
+        <h1 class="featured-programs-title"><?php echo esc_html($block_title) ?></h1>
         <?php endif; ?>
         <div class="featured-programs-items-wrapper">
             <?php 
@@ -38,4 +38,4 @@ $accent_color = get_field('accent_color') ?: '#121212';
             <?php endforeach; ?>
         </div>
     </div>
-</div>
+</section>
