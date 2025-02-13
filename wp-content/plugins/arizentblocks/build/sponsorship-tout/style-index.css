@@ -76,6 +76,14 @@
   height: auto;
 }
 
+.sponsor-tout-item-options-wrapper {
+  display: flex;
+  align-items: row;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: 32px;
+}
+
 .sponsor-tout-item.option {
   padding: 0 20px;
 }

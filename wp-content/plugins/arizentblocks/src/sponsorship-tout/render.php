@@ -14,7 +14,7 @@ $text_color = get_field('text_color') ?: '#121212';
 $accent_color = get_field('accent_color') ?: '#121212';
 ?>
 
-<div class="sponsor-tout-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
+<section class="sponsor-tout-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
     <div class="sponsor-tout-content-wrapper">
         <div class="sponsor-tout-title"><?php echo esc_html($block_title) ?></div>
         <div class="sponsor-tout-items-wrapper">
@@ -38,23 +38,25 @@ $accent_color = get_field('accent_color') ?: '#121212';
                     <img src="<?php echo esc_url($sponsor_quote_company_logo) ?>" >
                 </div>
             </div>
-            <?php 
-            // loop through repeating sponsor options? 
-            foreach ($opportunity as $index => $option) :
-                $sponsor_prompt_background_image = $option['background_image'] ?: '';
-                $sponsor_prompt_text = $option['title'] ?: '';
-                $sponsor_prompt_subtitle = $option['subtitle'] ?: '';
-                $sponsor_prompt_cta_text = $option['cta_text'] ?: '';
-                $sponsor_prompt_cta_url = $option['cta_link'] ?: '';
-            ?>
-            <div class="sponsor-tout-item option" style="background: url(<?php echo esc_url($sponsor_prompt_background_image) ?>) no-repeat center;">
-                <div class="sponsor-tout-item-title"><?php echo esc_html($sponsor_prompt_text) ?></div>
-                <div class="sponsor-tout-item-subtitle"><?php echo esc_html($sponsor_prompt_subtitle) ?></div>
-                <div class="sponsor-tout-item-cta-wrapper">
-                    <a href="<?php echo esc_url($sponsor_prompt_cta_url) ?>"><?php echo esc_html($sponsor_prompt_cta_text) ?></a>
+            <div class="sponsor-tout-item-options-wrapper">
+                <?php 
+                // loop through repeating sponsor options? 
+                foreach ($opportunity as $index => $option) :
+                    $sponsor_prompt_background_image = $option['background_image'] ?: '';
+                    $sponsor_prompt_text = $option['title'] ?: '';
+                    $sponsor_prompt_subtitle = $option['subtitle'] ?: '';
+                    $sponsor_prompt_cta_text = $option['cta_text'] ?: '';
+                    $sponsor_prompt_cta_url = $option['cta_link'] ?: '';
+                ?>
+                <div class="sponsor-tout-item option" style="background: url(<?php echo esc_url($sponsor_prompt_background_image) ?>) no-repeat center;">
+                    <div class="sponsor-tout-item-title"><?php echo esc_html($sponsor_prompt_text) ?></div>
+                    <div class="sponsor-tout-item-subtitle"><?php echo esc_html($sponsor_prompt_subtitle) ?></div>
+                    <div class="sponsor-tout-item-cta-wrapper">
+                        <a href="<?php echo esc_url($sponsor_prompt_cta_url) ?>"><?php echo esc_html($sponsor_prompt_cta_text) ?></a>
+                    </div>
                 </div>
+                <?php endforeach; ?>
             </div>
-            <?php endforeach; ?>
         </div>
     </div>
-</div>
+</section>

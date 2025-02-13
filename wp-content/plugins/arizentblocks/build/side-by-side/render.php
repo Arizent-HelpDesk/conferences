@@ -11,7 +11,7 @@ $text_color = get_field('text_color') ?: '#121212';
 $accent_color = get_field('accent_color') ?: '#121212';
 ?>
 
-<div class="sidebyside-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
+<section class="sidebyside-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
     <div class="sidebyside-content-wrapper">
         <div class="sidebyside-flex-item sidebyside-image">
             <img src="<?php echo esc_url($image_url) ?>">
@@ -24,4 +24,4 @@ $accent_color = get_field('accent_color') ?: '#121212';
             </div>
         </div>
     </div>
-</div>
+</section>
