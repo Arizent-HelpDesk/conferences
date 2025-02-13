@@ -155,6 +155,7 @@ if ($query && $query->have_posts()) {
                 'tags'        => $tag_names,
                 'track'       => $track_data,
                 'session_type' => $session_type,
+                'speakers'    => '',
             );
         }
     }
