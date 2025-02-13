@@ -92,4 +92,23 @@
         row-gap: 24px;
         width: 500px;
     }
+
+    .stats-module-data-item:not(:last-child) {
+        border-right: none;
+    }
 }
+
+@media only screen and (max-width: 576px) {
+    .stats-module-body-wrapper {
+        grid-template-columns: repeat(1, 100%);
+    }
+
+    .number {
+        font-size: 54px;
+    }
+    
+    .suffix {
+        font-size: 40px;
+    }
+}
+
