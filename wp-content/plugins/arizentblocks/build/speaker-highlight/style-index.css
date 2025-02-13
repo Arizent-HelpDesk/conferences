@@ -24,9 +24,6 @@
 
 .speaker-highlight-module-title {
   color: var(--module-text-color);
-  font-size: 36px;
-  line-height: 40px;
-  font-weight: 700;
 }
 
 .speaker-highlight-speaker-content-wrapper {
@@ -48,14 +45,6 @@
 
 .speaker-highlight-name {
   color: var(--module-accent-color);
-  font-size: 26px;
-  line-height: 40px;
-  font-weight: 700;
-}
-
-.speaker-highlight-job, .speaker-highlight-company {
-  font-size: 20px;
-  line-height: 32px;
 }
 
 .speaker-highlight-job {
@@ -63,16 +52,14 @@
 }
 
 .speaker-highlight-description {
-  font-size: 18px;
-  line-height: 32px;
-  padding-top: 18px;
+  padding-top: 10px;
 }
 
 .speaker-highlight-cta-wrapper {
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
-  padding-top: 35px;
+  padding-top: 26px;
 }
 
 .speaker-highlight-cta {

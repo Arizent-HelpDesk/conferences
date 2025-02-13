@@ -6,7 +6,7 @@ $anticipated_speaker_count = get_field('anticipated_speakers_count') ?: 0;
 $attending_companies = get_field('attending_companies') ?: 0;
 ?>
 
-<div class="stats-module-wrapper">
+<section class="stats-module-wrapper">
     <div class="stats-module-content-wrapper">
         <!-- <div class="stats-module-header">
             <div class="stats-module-title">Stats at-a-glance</div>
@@ -38,4 +38,4 @@ $attending_companies = get_field('attending_companies') ?: 0;
             </div>
         </div>
     </div>
-</div>
+</section>

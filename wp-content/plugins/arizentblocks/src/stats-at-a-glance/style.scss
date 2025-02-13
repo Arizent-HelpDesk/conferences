@@ -4,10 +4,10 @@
     justify-content: center;
     margin: 0;
     background-color: #121212;
+    padding: 48px 20px;
 }
 
 .stats-module-content-wrapper {
-    padding: 64px 24px;
     background-color: #121212;
     max-width: 1240px;
     width: 100%;
@@ -79,7 +79,7 @@
     }
 }
 
-@media only screen and (max-width: 1080px) {
+@media only screen and (max-width: 867px) {
     .stats-module-content-wrapper {
         display: flex;
         align-items: center;

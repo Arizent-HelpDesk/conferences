@@ -41,28 +41,28 @@ if ($population_method === 'manual') {
 
 ?>
 
-<div class="speaker-highlight-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color); ?>; --module-text-color:<?php echo esc_attr($text_color); ?>; --module-accent-color:<?php echo esc_attr($accent_color); ?>;">
+<section class="speaker-highlight-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color); ?>; --module-text-color:<?php echo esc_attr($text_color); ?>; --module-accent-color:<?php echo esc_attr($accent_color); ?>;">
     <div class="speaker-highlight-module-content-wrapper">
         <?php if ($block_title): ?>
-            <div class="speaker-highlight-module-title"><?php echo esc_html($block_title); ?></div>
+            <h1 class="speaker-highlight-module-title"><?php echo esc_html($block_title); ?></h1>
         <?php endif; ?>
         
         <div class="speaker-highlight-speaker-content-wrapper">
             <div class="speaker-highlight-content-personal-info-wrapper">
                 <?php if ($speaker_name): ?>
-                    <div class="speaker-highlight-name"><?php echo esc_html($speaker_name); ?></div>
+                    <h2 class="speaker-highlight-name"><?php echo esc_html($speaker_name); ?></h2>
                 <?php endif; ?>
 
                 <?php if ($speaker_job_title): ?>
-                    <div class="speaker-highlight-job"><?php echo esc_html($speaker_job_title); ?></div>
+                    <h3 class="speaker-highlight-job"><?php echo esc_html($speaker_job_title); ?></h3>
                 <?php endif; ?>
 
                 <?php if ($speaker_company_name): ?>
-                    <div class="speaker-highlight-company"><?php echo esc_html($speaker_company_name); ?></div>
+                    <h3 class="speaker-highlight-company"><?php echo esc_html($speaker_company_name); ?></h3>
                 <?php endif; ?>
 
                 <?php if ($speaker_description): ?>
-                    <div class="speaker-highlight-description"><?php echo esc_html($speaker_description); ?></div>
+                    <p class="speaker-highlight-description"><?php echo esc_html($speaker_description); ?></p>
                 <?php endif; ?>
 
                 <?php if ($cta_text && $cta_link): ?>
@@ -79,4 +79,4 @@ if ($population_method === 'manual') {
             </div>
         </div>
     </div>
-</div>
+</section>

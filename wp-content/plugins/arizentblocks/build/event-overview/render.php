@@ -21,11 +21,11 @@ function get_youtube_thumbnail($youtube_link) {
 
 ?>
 
-<div class="event-overview-wrapper"> 
+<section class="event-overview-wrapper"> 
     <div class="event-overview-content-wrapper">
         <!-- Text Content -->
         <div class="event-overview-copy-wrapper<?php echo empty($asset_type) ? ' single-col' : ''; ?>">
-            <div class="event-overview-title"><?php echo esc_html($title); ?></div>
+            <h1 class="event-overview-title"><?php echo esc_html($title); ?></h1>
             <div class="event-overview-description"><?php echo wp_kses_post($description); ?></div>
             <?php if (!empty($overview_link)) : ?>
             <a class="event-overview-button" href="<?php echo esc_url($overview_link); ?>">
@@ -72,4 +72,4 @@ function get_youtube_thumbnail($youtube_link) {
         </div>
         <?php endif; ?>
     </div>
-</div>
+</section>
