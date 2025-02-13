@@ -29,7 +29,7 @@ if ($background_asset_type) {
 }
 ?>
 
-<div class="hero-block" style="<?php echo esc_attr($inline_styles); ?>">
+<section class="hero-block" style="<?php echo esc_attr($inline_styles); ?>">
     <div class="hero-block-inner">
     <div class="hero-content-wrapper">
         <div class="hero-content">
@@ -47,4 +47,4 @@ if ($background_asset_type) {
         </div>
     </div>
     </div>
-</div>
+</section>
