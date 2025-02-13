@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function() {
       console.log(videoId);
 
       if (videoId) {
-        facade.style.backgroundImage = `url('https://img.youtube.com/vi/${videoId}/hqdefault.jpg')`;
+        facade.style.backgroundImage = `url('https://i.ytimg.com/vi/${videoId}/sddefault.jpg')`;
         facade.innerHTML = `<button class="play-button" aria-label="Play video"></button>`;
   
         facade.addEventListener('click', function() {
