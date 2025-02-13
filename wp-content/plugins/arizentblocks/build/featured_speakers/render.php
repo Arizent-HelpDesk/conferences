@@ -41,7 +41,7 @@ $query = $args ? new WP_Query($args) : null;
     <div class="speaker-container">
         <?php if ($query->have_posts()) : ?>
             <div class="arizent-speaker-module-title-wrapper">
-				<div class="arizent-speaker-module-title"><?php echo esc_html($title); ?></div>
+				<h1 class="arizent-speaker-module-title"><?php echo esc_html($title); ?></h1>
             </div>
             <div class="speaker-list">
                 <?php while ($query->have_posts()) : $query->the_post(); ?>

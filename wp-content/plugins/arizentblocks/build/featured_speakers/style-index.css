@@ -4,13 +4,13 @@
 .arizent-speaker-module-wrapper {
   background-color: var(--module-background-color);
   margin: 0 auto;
+  padding: 24px 20px;
 }
 
 .speaker-container {
   max-width: 1240px;
   margin: 0 auto; /* Center the block on the page */
-  padding-top: 20px;
-  padding-bottom: 20px;
+  box-sizing: border-box;
 }
 
 .arizent-speaker-module-title-wrapper {
@@ -23,9 +23,6 @@
 .arizent-speaker-module-title {
   color: var(--module-text-color);
   text-align: center;
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 40px;
 }
 
 .speaker-list {
@@ -42,7 +39,7 @@
   align-items: center;
   justify-content: flex-start;
   text-align: center;
-  border-radius: 5px; /* Optional: Rounded corners */
+  box-sizing: border-box;
 }
 
 .speaker-image {
@@ -67,14 +64,13 @@
   align-items: flex-start;
   justify-content: flex-start;
   gap: 1px;
-  width: calc(100% - 32px);
+  width: 100%;
   padding: 16px;
   text-align: left;
+  box-sizing: border-box;
 }
 
 .speaker-name {
-  font-size: 20px;
-  line-height: 32px;
   font-weight: bold;
   margin: 0;
   color: var(--module-accent-color);
@@ -108,6 +104,33 @@
   font-weight: 700;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+@media only screen and (max-width: 1080px) {
+  .speaker-details {
+    padding: 10px;
+  }
+}
+@media only screen and (max-width: 1020px) {
+  .speaker-item {
+    width: 30%;
+  }
+}
+@media only screen and (max-width: 867px) {
+  .speaker-item {
+    width: 40%;
+  }
+}
+@media only screen and (max-width: 576px) {
+  .speaker-item {
+    width: 100%;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  .speaker-image {
+    width: 40%;
+  }
 }
 
 /*# sourceMappingURL=style-index.css.map*/
