@@ -6,7 +6,7 @@
   align-items: flex-end;
   justify-content: center;
   width: 100%;
-  min-height: 286px;
+  min-height: 310px;
   background-size: cover;
   background-position: center;
   color: var(--module-text-color);
@@ -17,7 +17,6 @@
 .mini-hero-content-wrapper {
   max-width: 1240px;
   width: 100%;
-  padding: 0 20px;
 }
 
 .mini-hero-title {
@@ -25,8 +24,24 @@
   font-weight: 700;
   color: var(--module-text-color);
   max-width: 600px;
-  /* background-color: rgb(255 255 255 / 30%); */
-  /* backdrop-filter: blur(1px); */
+  background-color: rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: blur(4px);
+          backdrop-filter: blur(4px);
+  padding: 10px;
+}
+
+@media only screen and (max-width: 1080px) {
+  .mini-hero-title {
+    font-size: 32px;
+  }
+}
+@media only screen and (max-width: 576px) {
+  .mini-hero-module-wrapper {
+    min-height: 250px;
+  }
+  .mini-hero-title {
+    max-width: 100%;
+  }
 }
 
 /*# sourceMappingURL=style-index.css.map*/
