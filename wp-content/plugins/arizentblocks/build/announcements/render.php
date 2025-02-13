@@ -12,6 +12,7 @@ if (!empty($announcements)) :
         <div class="announcements-content-wrapper">
             <?php foreach ($announcements as $index => $announcement) : ?>
                 <div class="announcement-item <?php echo $index === 0 ? 'active' : ''; ?>" data-index="<?php echo $index; ?>">
+                    <div class="announcements-eyebrow mobile">Announcements</div>
                     <?php if (!empty($announcement['image'])) : ?>
                         <div class="announcements-img-wrapper">
                             <img src="<?php echo esc_url($announcement['image']); ?>" style="width: 100%;">
@@ -22,15 +23,15 @@ if (!empty($announcements)) :
                         <div class="announcements-eyebrow">Announcements</div>
                         
                         <?php if (!empty($announcement['title'])) : ?>
-                            <div class="announcements-title">
+                            <h2 class="announcements-title">
                                 <?php echo esc_html($announcement['title']); ?>
-                            </div>
+                            </h2>
                         <?php endif; ?>
 
                         <?php if (!empty($announcement['description'])) : ?>
-                            <div class="announcements-description">
+                            <p class="announcements-description">
                                 <?php echo wp_kses_post($announcement['description']); ?>
-                            </div>
+                            </p>
                         <?php endif; ?>
 
                         <?php if (!empty($announcement['cta_text']) && !empty($announcement['cta_link'])) : ?>
