@@ -1,0 +1,18 @@
+.mini-hero-module-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 24px 20px;
+    background-size: cover;
+}
+
+.mini-hero-content-wrapper {
+
+}
+
+.mini-hero-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--module-text-color);
+}

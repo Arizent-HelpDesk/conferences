@@ -172,7 +172,7 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'register', 'ticket', 'pricing', 'box', 'arizent' ),
         ) );
 
-        // Q & A
+        // FAQ
         acf_register_block_type( array(
             'name'            => 'faq',
             'title'           => __( 'FAQ Block', 'arizentblocks' ),
@@ -181,6 +181,17 @@ function arizentblocks_register_acf_blocks() {
             'category'        => 'layout',
             'icon'            => 'format-image',
             'keywords'        => array( 'FAQ', 'question', 'answer', 'terms', 'arizent' ),
+        ) );
+
+        // MINI HERO
+        acf_register_block_type( array(
+            'name'            => 'minihero',
+            'title'           => __( 'Micro Hero Block', 'arizentblocks' ),
+            'description'     => __( 'Micro Hero block.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/mini-hero/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'hero', 'header', 'micro', 'mini', 'title', 'arizent' ),
         ) );
 
         // AGENDA
@@ -506,6 +517,25 @@ function arizentblocks_enqueue_block_assets() {
         wp_enqueue_style(
             'arizentblocks-faq-style',
             plugin_dir_url( __FILE__ ) . 'build/faq/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    
+    // MINI HERO
+    if (has_block('acf/minihero')) {
+        wp_enqueue_script(
+            'arizentblocks-minihero-view',
+            plugin_dir_url( __FILE__ ) . 'build/mini-hero/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-minihero-style',
+            plugin_dir_url( __FILE__ ) . 'build/mini-hero/style-index.css',
             array(),
             null
         );
