@@ -3,17 +3,28 @@
   \*************************************************************************************************************************************************************************************************************************************************/
 .mini-hero-module-wrapper {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   width: 100%;
-  padding: 24px 20px;
+  min-height: 286px;
   background-size: cover;
+  background-position: center;
+  color: var(--module-text-color);
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.mini-hero-content-wrapper {
+  max-width: 1240px;
+  width: 100%;
+  padding: 0 20px;
 }
 
 .mini-hero-title {
   font-size: 42px;
   font-weight: 700;
   color: var(--module-text-color);
+  max-width: 600px;
 }
 
 /*# sourceMappingURL=style-index.css.map*/

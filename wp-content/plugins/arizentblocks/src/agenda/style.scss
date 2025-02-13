@@ -5,12 +5,14 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
 /* Block content wrapper */
 .arizent-agenda-content-wrapper {
     background-color: #FFFFFF;
-    padding: 40px 20px;
+    padding: 40px 0px;
     color: #121212;
     max-width: 1240px;
     margin: 0 auto;
@@ -34,7 +36,6 @@
     justify-content: flex-start;
     width: 100%;
     max-width: 1240px;
-    padding: 0 20px;
     box-sizing: border-box;
 }
 
@@ -892,7 +893,7 @@
 @media only screen and (max-width: 769px) {
     /* content wrapper */
     .arizent-agenda-content-wrapper {
-        padding: 20px;
+        padding: 20px 0;
     }
 
     /* Filter Section */
