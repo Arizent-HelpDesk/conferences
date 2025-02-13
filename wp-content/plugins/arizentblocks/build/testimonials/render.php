@@ -9,7 +9,7 @@ $accent_color = get_field('accent_color') ?: "#121212";
 
 <div class="testimonial-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>">
     <div class="testimonial-module-content-wrapper">
-        <div class="testimonial-module-title"><?php echo esc_html($title) ?></div>
+        <h1 class="testimonial-module-title"><?php echo esc_html($title) ?></h1>
         <div class="testimonial-items-wrapper">
             <!-- loop through testimonials -->
             <?php foreach ($testimonials as $index => $testimonial) : 
