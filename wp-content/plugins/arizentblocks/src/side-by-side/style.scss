@@ -38,16 +38,8 @@
 
 .sidebyside-item-title {
     color: var(--module-accent-color);
-    font-size: 32px;
-    line-height: 40px;
-    font-weight: 700;
     padding-bottom: 24px;
 }
-
-.sidebyside-item-description {
-    font-size: 18px;
-    line-height: 32px;
-}   
 
 .sidebyside-item-button-wrapper {
     padding-top: 32px;
@@ -65,4 +57,16 @@
     background-color: var(--module-background-color);
     display: inline-block;
     cursor: pointer;
+}
+
+@media only screen and (max-width: 876px) {
+    .sidebyside-content-wrapper {
+        max-width: 600px;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .sidebyside-item-title { 
+        padding-bottom: 12px;
+    }
 }

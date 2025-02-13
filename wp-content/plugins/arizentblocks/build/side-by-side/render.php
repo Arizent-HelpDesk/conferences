@@ -17,8 +17,8 @@ $accent_color = get_field('accent_color') ?: '#121212';
             <img src="<?php echo esc_url($image_url) ?>">
         </div>
         <div class="sidebyside-flex-item sidebyside-content">
-            <div class="sidebyside-item-title"><?php echo esc_html($block_title) ?></div>
-            <div class="sidebyside-item-description"><?php echo esc_html($block_description) ?></div>
+            <h1 class="sidebyside-item-title"><?php echo esc_html($block_title) ?></h1>
+            <p class="sidebyside-item-description"><?php echo esc_html($block_description) ?></p>
             <div class="sidebyside-item-button-wrapper">
                 <a class="sidebyside-item-button" src="<?php echo esc_url($cta_url) ?>"><?php echo esc_html($cta_text) ?></a>
             </div>
