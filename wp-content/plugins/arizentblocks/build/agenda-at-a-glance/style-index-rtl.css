@@ -159,4 +159,7 @@
   .glance-session-time {
     margin-top: 0;
   }
+  .glance-agenda-content {
+    padding: 0 0 32px;
+  }
 }
