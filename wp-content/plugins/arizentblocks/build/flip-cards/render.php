@@ -13,7 +13,7 @@ if (!empty($cards)) :
 ?>
 <div class="flip-cards-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
     <div class="flip-cards-module-content-wrapper">
-        <div class="flip-cards-title"><?php echo esc_html($title); ?></div>
+        <h1 class="flip-cards-title"><?php echo esc_html($title); ?></h1>
         <div class="flip-cards-wrapper">
             <!-- loop through number of rows added to the block editor -->
             <?php foreach ($cards as $index => $card) : 
