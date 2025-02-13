@@ -10,13 +10,16 @@ $video_file = get_field('video_file') ?: ''; // need to be able to distinguish b
 $video_link = get_field('video_link') ?: '';
 $youtube_link = get_field('youtube_link') ?: '';
 
-function get_youtube_thumbnail($youtube_link) {
-    // Use regex to extract the video ID
-    if (preg_match('/(?:https?:\/\/(?:www\.)?youtube\.com\/(?:embed\/|.*[?&]v=)|https?:\/\/(?:www\.)?youtu\.be\/)([^&#]+)/', $youtube_link, $matches)) {
-        $video_id = $matches[1];
-        return "https://i.ytimg.com/vi/$video_id/hqdefault.jpg";
+
+if (!function_exists('get_youtube_thumbnail')) {
+    function get_youtube_thumbnail($youtube_link) {
+        // Use regex to extract the video ID
+        if (preg_match('/(?:https?:\/\/(?:www\.)?youtube\.com\/(?:embed\/|.*[?&]v=)|https?:\/\/(?:www\.)?youtu\.be\/)([^&#]+)/', $youtube_link, $matches)) {
+            $video_id = $matches[1];
+            return "https://i.ytimg.com/vi/$video_id/hqdefault.jpg";
+        }
+        return '';
     }
-    return '';
 }
 
 ?>
