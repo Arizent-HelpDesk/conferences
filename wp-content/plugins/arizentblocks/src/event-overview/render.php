@@ -41,7 +41,7 @@ $youtube_link = get_field('youtube_link') ?: '';
                 </video>
             <?php endif; ?>
             <?php if ($youtube_link) : ?>
-                <div class="youtube-facade" data-video-id="<?php echo esc_attr(get_youtube_video_id($youtube_link)); ?>">
+                <div class="youtube-facade" data-youtube-url="<?php echo esc_url($youtube_link); ?>">
                     <button class="youtube-play-button" aria-label="Play video"></button>
                 </div>
             <?php endif; ?>
