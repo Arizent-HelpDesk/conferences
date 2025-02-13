@@ -83,3 +83,15 @@
   width: 100%;
   height: auto;
 }
+
+@media only screen and (max-width: 1020px) {
+  .speaker-highlight-speaker-content-wrapper {
+    flex-direction: column-reverse;
+    max-width: 650px;
+    gap: 12px;
+  }
+  .speaker-highlight-image-wrapper {
+    max-width: unset;
+    width: 100%;
+  }
+}
