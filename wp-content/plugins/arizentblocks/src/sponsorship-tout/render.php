@@ -16,7 +16,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
 
 <section class="sponsor-tout-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
     <div class="sponsor-tout-content-wrapper">
-        <div class="sponsor-tout-title"><?php echo esc_html($block_title) ?></div>
+        <h1 class="sponsor-tout-title"><?php echo esc_html($block_title) ?></h1>
         <div class="sponsor-tout-items-wrapper">
             <div class="sponsor-tout-item quote">
                 <div class="sponsor-tout-quote-svg">
