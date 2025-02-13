@@ -8,8 +8,8 @@ $text_color = get_field('text_color') ?: '#FFFFFF';
 
 ?>
 
-<div class="gallery-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>;">
-    <div class="gallery-module-block-title"><?php echo esc_html($block_title) ?></div>
+<section class="gallery-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>;">
+    <h1 class="gallery-module-block-title"><?php echo esc_html($block_title) ?></h1>
     <div class="gallery-content-wrapper">
         <?php foreach ($gallery_images as $index => $image) : 
             $image_url = $image['image'];
@@ -17,4 +17,4 @@ $text_color = get_field('text_color') ?: '#FFFFFF';
         <img src="<?php echo esc_url($image_url) ?>" >
         <?php endforeach; ?>
     </div>
-</div>
+</section>

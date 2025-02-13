@@ -10,12 +10,6 @@
     gap: 40px;
 }
 
-.gallery-module-block-title {
-    font-size: 36px;
-    line-height: 40px;
-    font-weight: 700;
-}
-
 .gallery-content-wrapper {
     max-width: 1240px;
     display: flex;
@@ -29,4 +23,13 @@
     max-height: 200px;
     height: 100%;
     width: auto;
+}
+
+@media only screen and (max-width: 576px) {
+    .gallery-content-wrapper img {
+        max-height: unset;
+        width: 100%;
+        max-width: 295px;
+        height: auto;
+    }
 }
