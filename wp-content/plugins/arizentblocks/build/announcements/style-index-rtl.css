@@ -215,7 +215,21 @@
   .announcements-content-wrapper {
     width: 650px;
   }
+  .announcements-dots-wrapper {
+    margin-top: 4px;
+  }
   .announcements-controls-wrapper {
-    width: 650px;
+    max-width: 650px;
+    width: 80%;
+    padding-top: 18px;
+  }
+}
+@media only screen and (max-width: 687px) {
+  .announcements-content-wrapper {
+    width: 90%;
+    align-items: flex-start;
+  }
+  .announcements-controls-wrapper {
+    width: 90%;
   }
 }
