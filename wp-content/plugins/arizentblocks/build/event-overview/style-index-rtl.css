@@ -85,6 +85,10 @@
   height: 100%;
 }
 
+.youtube-facade {
+  position: relative;
+}
+
 .youtube-play-button {
   position: absolute;
   top: 50%;

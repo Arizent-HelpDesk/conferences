@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
   function getYoutubeVideoId(url) {
-    const match = url.match(/(?:https?:\/\/(?:www\.)?youtube\.com\/.*[?&]v=|https?:\/\/(?:www\.)?youtu\.be\/)([^&#]+)/);
+    const match = url.match(/(?:https?:\/\/(?:www\.)?youtube\.com\/(?:embed\/|.*[?&]v=)|https?:\/\/(?:www\.)?youtu\.be\/)([^&#]+)/);
     return match ? match[1] : null;
   }
 });

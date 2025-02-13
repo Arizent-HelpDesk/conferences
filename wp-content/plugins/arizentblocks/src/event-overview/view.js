@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
       console.log(youtubeUrl);
       const videoId = getYoutubeVideoId(youtubeUrl);
       console.log(videoId);
-      
+
       if (videoId) {
         facade.style.backgroundImage = `url('https://img.youtube.com/vi/${videoId}/hqdefault.jpg')`;
         facade.innerHTML = `<button class="play-button" aria-label="Play video"></button>`;
@@ -23,8 +23,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   
     function getYoutubeVideoId(url) {
-      const match = url.match(/(?:https?:\/\/(?:www\.)?youtube\.com\/.*[?&]v=|https?:\/\/(?:www\.)?youtu\.be\/)([^&#]+)/);
-      return match ? match[1] : null;
+        const match = url.match(/(?:https?:\/\/(?:www\.)?youtube\.com\/(?:embed\/|.*[?&]v=)|https?:\/\/(?:www\.)?youtu\.be\/)([^&#]+)/);
+        return match ? match[1] : null;
     }
   });
   
