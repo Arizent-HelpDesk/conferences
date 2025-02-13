@@ -152,7 +152,6 @@ if ($query && $query->have_posts()) {
                 'description' => apply_filters('the_content', get_post_field('post_content', $post_id)),
                 'virtual_link'=> get_field( 'virtual_session_link', $post_id),
                 'featured'    => get_field( 'featured_session', $post_id ),
-                'speakers'    => $speaker_json,
                 'tags'        => $tag_names,
                 'track'       => $track_data,
                 'session_type' => $session_type,

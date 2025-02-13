@@ -6,7 +6,9 @@ document.addEventListener('DOMContentLoaded', function () {
   const youtubeFacades = document.querySelectorAll('.youtube-facade');
   youtubeFacades.forEach(function (facade) {
     const youtubeUrl = facade.dataset.youtubeUrl;
+    console.log(youtubeUrl);
     const videoId = getYoutubeVideoId(youtubeUrl);
+    console.log(videoId);
     if (videoId) {
       facade.style.backgroundImage = `url('https://img.youtube.com/vi/${videoId}/hqdefault.jpg')`;
       facade.innerHTML = `<button class="play-button" aria-label="Play video"></button>`;
