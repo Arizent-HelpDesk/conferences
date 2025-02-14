@@ -7,6 +7,7 @@ $event_dates = get_field('event_dates') ?: '';
 $background_asset_type = get_field('background_asset_type') ?: '';
 $background_image = get_field('hero_background_image') ?: ''; // Background image field
 $background_gif = get_field('asset_src_link') ?: '';
+$background_video = get_field('video_file') ?: '';
 $cta_text = get_field('hero_cta_text') ?: 'Register Now';
 $cta_link = get_field('hero_cta_link')?: '#';
 $background_color = get_field('background_color') ?: '';
