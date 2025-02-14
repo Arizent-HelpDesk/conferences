@@ -116,7 +116,7 @@ foreach ($speakers as $speaker) {
     // Find the first matching role based on the block's selected roles and prioritize it
     $matched_role = null;
     foreach ($all_roles as $role_name) {
-        if (in_array($role_name, $selected_role_names)) {
+        if (empty($selected_roles) || in_array($role_name, $selected_role_names)) {
             $matched_role = $role_name;
             break;  // Stop at the first match
         }
