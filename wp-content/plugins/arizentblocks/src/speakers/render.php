@@ -169,10 +169,12 @@ if ($group_by_role && !empty($role_priorities)) {
             $section_title = $section_headers[$role] ?? $role;
         ?>
             <div class="speaker-group">
-                <?php if (!empty($manual_speakers)) : ?>
-                <div class="speaker-group-title"><?php echo esc_html($block_title); ?></div>
+                <?php
+                $is_primary_title = !$group_by_role || in_array($population_method, ['manual', 'featured', 'random']);
+                if ($is_primary_title) : ?>
+                    <div class="speaker-group-title"><?php echo esc_html($block_title); ?></div>
                 <?php else : ?>
-                <div class="speaker-group-title"><?php echo esc_html($section_title); ?></div>
+                    <div class="speaker-group-title"><?php echo esc_html($section_title); ?></div>
                 <?php endif; ?>
                 <div class="speaker-list">
                     <?php foreach ($speakers as $speaker): ?>
