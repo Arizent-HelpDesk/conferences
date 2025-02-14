@@ -95,6 +95,9 @@ $speaker_groups = [];
 foreach ($speakers as $speaker) {
 
     $acf_fields = get_fields($speaker->ID);
+    $speaker_image = !empty($acf_fields['speaker_image']) 
+    ? esc_url($acf_fields['speaker_image']) 
+    : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/generic_avatar_@2x.png';
     $primary_role_id = $acf_fields['primary_speaker_role'] ?? null;
     $additional_roles = $acf_fields['additional_speaker_roles'] ?? [];
     
@@ -242,12 +245,10 @@ if ($group_by_role && !empty($role_priorities)) {
                              data-last-name="<?php echo esc_attr($acf_fields['last_name']); ?>"
                              data-job="<?php echo esc_attr($acf_fields['job_title']); ?>"
                              data-company="<?php echo esc_attr($acf_fields['company']); ?>"
-                             data-image="<?php echo esc_url($acf_fields['speaker_image']); ?>"
+                             data-image="<?php echo $speaker_image; ?>"
                              data-description="<?php echo esc_attr(apply_filters('the_content', get_post_field('post_content', $speaker->ID))); ?>"
                              data-sessions="<?php echo esc_attr(json_encode($sessions_data)); ?>">
-                            <?php if (!empty($acf_fields['speaker_image'])): ?>
-                                <img src="<?php echo esc_url($acf_fields['speaker_image']); ?>" alt="<?php echo esc_attr($speaker->post_title); ?>">
-                            <?php endif; ?>
+                            <img src="<?php echo $speaker_image; ?>" alt="<?php echo esc_attr($speaker->post_title); ?>">
                             <div class="speaker-info">
                                 <?php if ( !empty($acf_fields['first_name']) && !empty($acf_fields['last_name']) ) : ?>
                                 <div class="speaker-info-name"><?php echo esc_html($acf_fields['first_name'] . ' ' . $acf_fields['last_name']); ?></div>
