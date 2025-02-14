@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', function () {
     const searchInput = document.querySelector('.speaker-search-bar');
     const speakerGroups = document.querySelectorAll('.speaker-group');
-    const noResultsMessage = document.querySelector('.no-results-message');
+    const noResultsMessage = document.querySelector('.speaker-no-results');
     const speakerItems = document.querySelectorAll('.speaker-item');
 
     const modal = document.getElementById('speaker-modal');
@@ -220,9 +220,9 @@ document.addEventListener('DOMContentLoaded', function () {
             // Show or hide the "No results" message
             if (noResultsMessage) {
                 if (!hasResults) {
-                    noResultsMessage.classList.add('visible'); // Fade in the message
+                    noResultsMessage.style.display = 'block'; // Fade in the message
                 } else {
-                    noResultsMessage.classList.remove('visible'); // Fade out the message
+                    noResultsMessage.style.display = 'none'; // Fade out the message
                 }
             }
 
