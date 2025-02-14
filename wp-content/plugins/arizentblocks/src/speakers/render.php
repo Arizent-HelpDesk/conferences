@@ -96,20 +96,39 @@ foreach ($speakers as $speaker) {
 
     $acf_fields = get_fields($speaker->ID);
     $primary_role_id = $acf_fields['primary_speaker_role'] ?? null;
-    $primary_role_name = $primary_role_id ? get_term($primary_role_id)->name ?? 'Speaker' : 'Speaker';
-    // Grouping logic
-    if (!empty($selected_roles)) {
-        if (in_array($primary_role_id, $selected_roles) || in_array($primary_role_name, $selected_role_names)) {
-            if ($group_by_role) {
-                $speaker_groups[$primary_role_name][] = $speaker;
-            } else {
-                $speaker_groups['Speaker'][] = $speaker;
-            }
-        } elseif (in_array('Speaker', $selected_role_names)) {
-            $speaker_groups['Speaker'][] = $speaker;
+    $additional_roles = $acf_fields['additional_speaker_roles'] ?? [];
+    
+    // Determine primary role name
+    $primary_role_name = $primary_role_id ? get_term($primary_role_id)->name : null;
+
+    // Prepare an array of potential roles, starting with primary, followed by additional roles
+    $all_roles = [];
+    if ($primary_role_name) {
+        $all_roles[] = $primary_role_name;
+    }
+    foreach ($additional_roles as $role_id) {
+        $role = get_term($role_id);
+        if ($role && !is_wp_error($role)) {
+            $all_roles[] = $role->name;
         }
-    } else {
-        $speaker_groups['Speaker'][] = $speaker;
+    }
+
+    // Find the first matching role based on the block's selected roles and prioritize it
+    $matched_role = null;
+    foreach ($all_roles as $role_name) {
+        if (in_array($role_name, $selected_role_names)) {
+            $matched_role = $role_name;
+            break;  // Stop at the first match
+        }
+    }
+
+    // Add the speaker to the appropriate group if a match is found
+    if ($matched_role) {
+        if ($group_by_role) {
+            $speaker_groups[$matched_role][] = $speaker;
+        } else {
+            $speaker_groups['Speaker'][] = $speaker;  // Default group if not grouped by role
+        }
     }
 }
 
