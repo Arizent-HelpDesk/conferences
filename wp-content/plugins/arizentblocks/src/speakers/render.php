@@ -95,9 +95,6 @@ $speaker_groups = [];
 foreach ($speakers as $speaker) {
 
     $acf_fields = get_fields($speaker->ID);
-    $speaker_image = !empty($acf_fields['speaker_image']) 
-    ? esc_url($acf_fields['speaker_image']) 
-    : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/generic_avatar_@2x.png';
     $primary_role_id = $acf_fields['primary_speaker_role'] ?? null;
     $additional_roles = $acf_fields['additional_speaker_roles'] ?? [];
     
@@ -183,7 +180,10 @@ if ($group_by_role && !empty($role_priorities)) {
                     <?php foreach ($speakers as $speaker): ?>
                         <?php 
                             $acf_fields = get_fields($speaker->ID);
-
+                            $speaker_image = !empty($acf_fields['speaker_image']) 
+                            ? esc_url($acf_fields['speaker_image']) 
+                            : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/generic_avatar_@2x.png';
+                            
                             // Query sessions linked to this speaker
                             $linked_sessions_query_args = [
                                 'post_type' => 'session',
