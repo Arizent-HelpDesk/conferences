@@ -23,7 +23,7 @@ if ($background_asset_type) {
         case 'gif':
             $inline_styles = "background-image: url('" . esc_url($background_gif) . "');";
             break;
-        case 'video':
+        case 'video_file':
             // Video doesn't need inline styles, handled differently below.
             break;
         case 'color':
@@ -39,7 +39,7 @@ if ($background_asset_type) {
 ?>
 
 <section class="hero-block" style="<?php echo esc_attr($inline_styles); ?>">
-    <?php if ($background_asset_type === 'video' && $background_video) : ?>
+    <?php if ($background_asset_type === 'video_file' && $background_video) : ?>
         <video class="hero-background-video" autoplay muted loop playsinline>
             <source src="<?php echo esc_url($background_video); ?>" type="video/mp4">
             Your browser does not support the video tag.
