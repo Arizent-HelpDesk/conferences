@@ -23,6 +23,15 @@ if ($background_asset_type) {
         case 'gif':
             $inline_styles = "background-image: url('" . esc_url($background_gif) . "');";
             break;
+        case 'video':
+            // Video doesn't need inline styles, handled differently below.
+            break;
+        case 'color':
+            $inline_styles = "background-color:" . esc_attr($background_color) . ";";
+            break;
+        default:
+            $inline_styles = "background-color:" . esc_attr($background_color) . ";";
+            break;
     }
 } else {
     $inline_styles =  "background-color:" . esc_attr($background_color) . ";";
@@ -30,6 +39,12 @@ if ($background_asset_type) {
 ?>
 
 <section class="hero-block" style="<?php echo esc_attr($inline_styles); ?>">
+    <?php if ($background_asset_type === 'video' && $background_video) : ?>
+        <video class="hero-background-video" autoplay muted loop playsinline>
+            <source src="<?php echo esc_url($background_video); ?>" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    <?php endif; ?>
     <div class="hero-block-inner">
     <div class="hero-content-wrapper">
         <div class="hero-content">
