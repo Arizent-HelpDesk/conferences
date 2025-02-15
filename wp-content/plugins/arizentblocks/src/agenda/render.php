@@ -180,6 +180,30 @@ if ( $query && $query->have_posts() ) {
                 }
             }
 
+            // sponsorship variable declarations
+            // Sponsor logic for each session
+            $sponsor = [
+                'logo' => '',
+                'name' => '',
+                'url'  => '',
+            ];
+
+            // Get sponsor population method
+            $sponsor_population_method = get_field('sponsor_population_method', $post_id);
+
+            if ($sponsor_population_method === 'post') {
+                $sponsor_post = get_field('sponsor_post', $post_id);
+                if ($sponsor_post) {
+                    $sponsor['logo'] = get_field('logo', $sponsor_post->ID) ?: ''; // Sponsor logo from post
+                    $sponsor['name'] = get_the_title($sponsor_post->ID);
+                    $sponsor['url']  = get_field('company_url', $sponsor_post->ID) ?: '';
+                }
+            } elseif ($sponsor_population_method === 'manual') {
+                $sponsor['logo'] = get_field('sponsor_logo', $post_id) ?: ''; // Manual logo upload
+                $sponsor['name'] = get_field('sponsor_name', $post_id) ?: '';
+                $sponsor['url']  = get_field('sponsor_url', $post_id) ?: '';
+            }
+
             // Add session to the date group
             $sessions_by_date[ $formatted_date ][] = array(
                 'id'          => $post_id,
@@ -188,6 +212,7 @@ if ( $query && $query->have_posts() ) {
                 'end_time'    => $end_time,
                 'duration'    => $duration,
                 'location'    => get_field('location', $post_id),
+                'sponsor'     => $sponsor,
                 'description' => apply_filters('the_content', get_post_field('post_content', $post_id)),
                 'virtual_link'=> get_field( 'virtual_session_link', $post_id),
                 'featured'    => get_field( 'featured_session', $post_id ),
@@ -340,6 +365,9 @@ wp_reset_postdata();
                                                     data-description="<?php echo esc_attr( $session['description'] ); ?>"
                                                     data-session-virtual-link="<?php echo esc_attr( $session['virtual_link'] ); ?>"  
                                                     data-speakers="<?php echo esc_attr( $session['speakers'] ); ?>"
+                                                    data-sponsor-logo="<?php echo esc_attr($sponsor['logo']); ?>"
+                                                    data-sponsor-name="<?php echo esc_attr($sponsor['name']); ?>"
+                                                    data-sponsor-url="<?php echo esc_attr($sponsor['url']); ?>"
                                                     data-tags="<?php echo esc_attr( implode( ',', $session['tags'] ) ); ?>" 
                                                     data-location="<?php echo esc_attr( $session['location'] ); ?>" 
                                                     data-duration="<?php echo esc_attr( $session['duration'] ); ?>" 
@@ -378,6 +406,15 @@ wp_reset_postdata();
                                                         </div>
                                                         <?php endif; ?>
                                                     </div>
+                                                    <!-- Sponsorship feature -->
+                                                    <?php if (!empty($session['sponsor']['logo'])) : ?>
+                                                        <div class="session-sponsor">
+                                                            <div>Sponsored by</div>
+                                                            <a href="<?php echo esc_url($session['sponsor']['url']); ?>" target="_blank">
+                                                                <img src="<?php echo esc_url($session['sponsor']['logo']); ?>" alt="<?php echo esc_attr($session['sponsor']['name']); ?>" />
+                                                            </a>
+                                                        </div>
+                                                    <?php endif; ?>
                                                     <?php if (!empty($session['speakers'])) : ?>
                                                     <?php 
                                                     $decoded_speakers = json_decode($session['speakers'], true); 
