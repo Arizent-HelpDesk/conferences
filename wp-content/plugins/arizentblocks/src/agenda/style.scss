@@ -441,6 +441,28 @@
     gap: 8px;
 }
 
+/* Session Item Sponsor Wrapper */
+.session-sponsor {
+    padding-top: 28px;
+}
+
+.session-sponsor-text {
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    color: #777;
+    font-weight: 600;
+    padding-bottom: 8px;
+}
+
+.session-sponsor a {
+
+}
+
+.session-sponsor a img {
+    height: 64px;
+    width: auto;
+}
 
 /* Session Item Speaker Wrapper */
 .agenda-session-speakers {

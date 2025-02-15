@@ -365,9 +365,9 @@ wp_reset_postdata();
                                                     data-description="<?php echo esc_attr( $session['description'] ); ?>"
                                                     data-session-virtual-link="<?php echo esc_attr( $session['virtual_link'] ); ?>"  
                                                     data-speakers="<?php echo esc_attr( $session['speakers'] ); ?>"
-                                                    data-sponsor-logo="<?php echo esc_attr($sponsor['logo']); ?>"
-                                                    data-sponsor-name="<?php echo esc_attr($sponsor['name']); ?>"
-                                                    data-sponsor-url="<?php echo esc_attr($sponsor['url']); ?>"
+                                                    data-sponsor-logo="<?php echo esc_attr($session['sponsor']['logo']); ?>"
+                                                    data-sponsor-name="<?php echo esc_attr($session['sponsor']['name']); ?>"
+                                                    data-sponsor-url="<?php echo esc_attr($session['sponsor']['url']); ?>"
                                                     data-tags="<?php echo esc_attr( implode( ',', $session['tags'] ) ); ?>" 
                                                     data-location="<?php echo esc_attr( $session['location'] ); ?>" 
                                                     data-duration="<?php echo esc_attr( $session['duration'] ); ?>" 
@@ -409,7 +409,7 @@ wp_reset_postdata();
                                                     <!-- Sponsorship feature -->
                                                     <?php if (!empty($session['sponsor']['logo'])) : ?>
                                                         <div class="session-sponsor">
-                                                            <div>Sponsored by</div>
+                                                            <div class="session-sponsor-text">Sponsored by</div>
                                                             <a href="<?php echo esc_url($session['sponsor']['url']); ?>" target="_blank">
                                                                 <img src="<?php echo esc_url($session['sponsor']['logo']); ?>" alt="<?php echo esc_attr($session['sponsor']['name']); ?>" />
                                                             </a>
