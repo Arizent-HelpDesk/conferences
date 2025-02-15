@@ -243,10 +243,18 @@ if ($group_by_role && !empty($role_priorities)) {
                              data-last-name="<?php echo esc_attr($acf_fields['last_name']); ?>"
                              data-job="<?php echo esc_attr($acf_fields['job_title']); ?>"
                              data-company="<?php echo esc_attr($acf_fields['company']); ?>"
+                             data-company-logo="<?php echo esc_url($acf_fields['company_logo']); ?>"
                              data-image="<?php echo $speaker_image; ?>"
                              data-description="<?php echo esc_attr(apply_filters('the_content', get_post_field('post_content', $speaker->ID))); ?>"
                              data-sessions="<?php echo esc_attr(json_encode($sessions_data)); ?>">
-                            <img src="<?php echo $speaker_image; ?>" alt="<?php echo esc_attr($speaker->post_title); ?>">
+                             <div class="speaker-image-wrapper">
+                                <img src="<?php echo $speaker_image; ?>" alt="<?php echo esc_attr($speaker->post_title); ?>" class="speaker-image">
+                                <?php if ($company_logo) : ?>
+                                    <div class="company-logo-overlay">
+                                        <img src="<?php echo $company_logo; ?>" alt="Company Logo">
+                                    </div>
+                                <?php endif; ?>
+                            </div>
                             <div class="speaker-info">
                                 <?php if ( !empty($acf_fields['first_name']) && !empty($acf_fields['last_name']) ) : ?>
                                 <div class="speaker-info-name"><?php echo esc_html($acf_fields['first_name'] . ' ' . $acf_fields['last_name']); ?></div>

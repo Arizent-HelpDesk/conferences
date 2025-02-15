@@ -173,19 +173,23 @@ document.addEventListener('DOMContentLoaded', function () {
   modalClose.addEventListener('click', closeModal);
 
   // Auto Scroll Hover event handler
+  // Auto scroll removed - need to optimize for mobile
+  /* 
   let isScrolling = false;
   speakerScrollPrompt.addEventListener('mouseover', () => {
-    isScrolling = true;
-    scrollInterval = setInterval(() => {
+      isScrolling = true;
+      scrollInterval = setInterval(() => {
       if (isScrolling) {
-        modalBodyWrapper.scrollTop += 1;
+          modalBodyWrapper.scrollTop += 1;
       }
-    }, 5);
+      }, 5);
   });
-  speakerScrollPrompt.addEventListener('mouseout', () => {
-    isScrolling = false;
-    clearInterval(scrollInterval);
+   speakerScrollPrompt.addEventListener('mouseout', () => {
+      isScrolling = false;
+      clearInterval(scrollInterval);
   });
+  */
+
   // placed to accomodate speaker modules without search enabled
   if (searchInput) {
     searchInput.addEventListener('input', function () {
