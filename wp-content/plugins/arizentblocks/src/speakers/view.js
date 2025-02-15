@@ -220,9 +220,21 @@ document.addEventListener('DOMContentLoaded', function () {
             // Show or hide the "No results" message
             if (noResultsMessage) {
                 if (!hasResults) {
-                    noResultsMessage.style.display = 'block'; // Fade in the message
+                    noResultsMessage.innerHTML = `
+                    <div class="speaker-module-content-wrapper">    
+                        <div class="speaker-group">
+                            <div class="speaker-list">
+                                <div class="no-results-speaker-item">
+                                    <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/generic_avatar_@2x.png" alt="no results">
+                                    <div class="speaker-info">
+                                        <div class="speaker-info-name">No speakers match the search criteria</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
                 } else {
-                    noResultsMessage.style.display = 'none'; // Fade out the message
+                    noResultsMessage.innerHTML = ''; // Fade out the message
                 }
             }
 

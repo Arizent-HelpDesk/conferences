@@ -150,20 +150,7 @@ if ($group_by_role && !empty($role_priorities)) {
             <input type="text" placeholder="<?php esc_attr_e( 'Search speakers...', 'arizentblocks' ); ?>" class="speaker-search-bar" />
         </label>
     </div>
-    <div class="speaker-no-results" style="display: none; text-align: center; margin: 20px 0; font-size: 18px; color: #555;">
-        <div class="speaker-module-content-wrapper">    
-            <div class="speaker-group">
-                <div class="speaker-list">
-                    <div class="no-results-speaker-item">
-                        <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/generic_avatar_@2x.png" alt="no results">
-                        <div class="speaker-info">
-                            <div class="speaker-info-name">No speakers match the search criteria</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <div class="speaker-no-results"></div>
     <?php endif; ?>
     <div class="speaker-module-content-wrapper">
         <?php 
