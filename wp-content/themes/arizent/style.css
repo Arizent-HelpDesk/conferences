@@ -50,7 +50,7 @@ body {
 }
 
 .gform-body .gform_fields {
-    display: inline-block;
+    display: inline-block !important;
 }
 
 .gform_wrapper form .gform-footer {
