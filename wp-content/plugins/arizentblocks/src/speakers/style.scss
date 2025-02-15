@@ -51,6 +51,15 @@
     flex-direction: column;
 }
 
+/* No results wrapper */
+.speaker-no-results {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
 /* Speaker Group Wrapper */
 .speaker-group {
     width: 100%;
