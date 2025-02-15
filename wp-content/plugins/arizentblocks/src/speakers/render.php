@@ -181,7 +181,7 @@ if ($group_by_role && !empty($role_priorities)) {
                             $speaker_image = !empty($acf_fields['speaker_image']) 
                             ? esc_url($acf_fields['speaker_image']) 
                             : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/generic_avatar_@2x.png';
-
+                            $company_logo = !empty($acf_fields['company_logo']) ? esc_url($acf_fields['company_logo']) : null;
                             // Query sessions linked to this speaker
                             $linked_sessions_query_args = [
                                 'post_type' => 'session',
@@ -243,7 +243,7 @@ if ($group_by_role && !empty($role_priorities)) {
                              data-last-name="<?php echo esc_attr($acf_fields['last_name']); ?>"
                              data-job="<?php echo esc_attr($acf_fields['job_title']); ?>"
                              data-company="<?php echo esc_attr($acf_fields['company']); ?>"
-                             data-company-logo="<?php echo esc_url($acf_fields['company_logo']); ?>"
+                             data-company-logo="<?php echo esc_url($company_logo); ?>"
                              data-image="<?php echo $speaker_image; ?>"
                              data-description="<?php echo esc_attr(apply_filters('the_content', get_post_field('post_content', $speaker->ID))); ?>"
                              data-sessions="<?php echo esc_attr(json_encode($sessions_data)); ?>">
