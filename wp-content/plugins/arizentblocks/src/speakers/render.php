@@ -170,9 +170,9 @@ if ($group_by_role && !empty($role_priorities)) {
                 <?php
                 $is_primary_title = !$group_by_role || in_array($population_method, ['manual', 'featured', 'random']);
                 if ($is_primary_title) : ?>
-                    <div class="speaker-group-title"><?php echo esc_html($block_title); ?></div>
+                    <h1 class="speaker-group-title"><?php echo esc_html($block_title); ?></h1>
                 <?php else : ?>
-                    <div class="speaker-group-title"><?php echo esc_html($section_title); ?></div>
+                    <h1 class="speaker-group-title"><?php echo esc_html($section_title); ?></h1>
                 <?php endif; ?>
                 <div class="speaker-list">
                     <?php foreach ($speakers as $speaker): ?>

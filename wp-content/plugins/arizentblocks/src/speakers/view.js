@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
 
                 if (groupHasResults) {
-                    group.style.display = 'block'; // Show groups with matching items
+                    group.style.display = 'flex'; // Show groups with matching items
                     hasResults = true;
                 } else {
                     group.style.display = 'none'; // Completely hide groups without matching items
