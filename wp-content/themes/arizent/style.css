@@ -31,6 +31,32 @@ body {
 /* Block Styles */
 .wp-block { margin-bottom: 2rem; }
 
+/* GRAVITY FORMS */
+.gform_wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 42px 20px;
+}
+
+.gform_wrapper .gform_heading {
+    padding-bottom: 36px;
+}
+
+.gform_wrapper form {
+    max-width: 650px;
+    width: 100%;
+}
+
+.gform-body .gform_fields {
+    display: inline-block;
+}
+
+.gform_wrapper form .gform-footer {
+    margin-block-start: 42px !important;
+}
+
 /* FONT STYLE DECLARATIONS */
 /* 36px */
 h1 {
