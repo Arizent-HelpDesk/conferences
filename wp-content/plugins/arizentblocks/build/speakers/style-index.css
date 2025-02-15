@@ -107,8 +107,8 @@
 /* Speaker Image */
 .speaker-image-wrapper {
   position: relative;
-  display: inline-block;
-  max-height: 284px;
+  aspect-ratio: 1;
+  overflow: hidden;
 }
 
 .speaker-item img, .no-results-speaker-item img {
@@ -126,8 +126,8 @@
   position: absolute;
   bottom: 0px;
   right: 0px;
-  width: 64px; /* Adjust the size as needed */
-  height: 64px;
+  width: 23%; /* Adjust the size as needed */
+  height: 23%;
   border-radius: 0px;
   border-bottom: 1px solid #C0C0C0;
   border-left: 1px solid #C0C0C0;
@@ -140,7 +140,7 @@
   height: 100%;
   -o-object-fit: cover;
      object-fit: cover;
-  border-radius: 0px;
+  border-radius: 0px !important;
 }
 
 /* Speaker Info Wrapper */
@@ -430,6 +430,12 @@
     flex: 1;
     height: 100%;
     max-height: unset;
+  }
+  .company-logo-overlay {
+    border-bottom: 0;
+    border-left: 1px solid #C0C0C0;
+    border-top: 1px solid #C0C0C0;
+    border-right: 1px solid #C0C0C0;
   }
   .speaker-info {
     padding: 10px 8px 8px 10px;
