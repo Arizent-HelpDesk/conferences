@@ -64,6 +64,11 @@
 .speaker-group {
     width: 100%;
     padding: 1.6rem;
+    /* NEW */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
 }
 
 /* Speaker Group Title */
@@ -73,6 +78,7 @@
     font-size: 32px;
     font-weight: 700;
     line-height: 40px;
+    max-width: 980px;
 }
 
 /* Speaker List Wrapper */
