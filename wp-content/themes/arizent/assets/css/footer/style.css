@@ -72,8 +72,14 @@ ul#menu-footer-menu li a {
     line-height: 26px;
 }
 
+ul#menu-footer-menu li a:hover {
+    border-bottom: 1px solid;
+}
+
 .site-footer .footer-content-wrapper .footer-copyrights-wrapper {
     display: flex;
     align-items: flex-start;
     justify-content: flex-start;
+    font-size: 12px;
+    line-height: 18px;
 }
