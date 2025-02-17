@@ -16,6 +16,25 @@
             </div>
             <p>&copy; <?php echo date( 'Y' ); ?> <?php bloginfo( 'name' ); ?>. All rights reserved.</p>
         </div>
+        <div>
+            <div>
+                <div>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas tempor, magna vel vulputate vulputate, sem sapien viverra dolor.</div>
+                <div>#DigitalBanking2025</div>
+            </div>
+            <div>
+                <nav class="footer-nav">
+                    <?php
+                    wp_nav_menu(array(
+                        'theme_location' => 'footer-menu',
+                        'container'      => 'div',
+                        'container_class'=> 'footer-menu-container',
+                        'menu_class'     => 'footer-menu',
+                        'fallback_cb'    => false
+                    ));
+                    ?>
+                </nav>
+            </div>
+        </div>
     </footer>
     <?php wp_footer(); ?>
 </body>
