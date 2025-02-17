@@ -12,30 +12,31 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
+    box-sizing: border-box;
 }
 
-.site-footer .top-container {
+.site-footer .footer-content-wrapper .top-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.site-footer .top-container .logo-social-wrapper .footer-logo-wrapper {
+.site-footer .footer-content-wrapper .top-container .logo-social-wrapper .footer-logo-wrapper {
 
 }
 
-.site-footer .top-container .logo-social-wrapper .footer-social-wrapper {
+.site-footer .footer-content-wrapper .top-container .logo-social-wrapper .footer-social-wrapper {
     
 }
 
-.site-footer .middle-container {
+.site-footer .footer-content-wrapper .middle-container {
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
     align-items: flex-start;
 }
 
-.site-footer .middle-container .footer-description-wrapper {
+.site-footer .footer-content-wrapper .middle-container .footer-description-wrapper {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -44,16 +45,16 @@
     gap: 8px;
 }
 
-.site-footer .middle-container .footer-description-wrapper p {
+.site-footer .footer-content-wrapper .middle-container .footer-description-wrapper p {
     color: rgba(255, 255, 255, 0.70);
     text-align: left;
 }
 
-.site-footer .middle-container .footer-navigation-wrapper {
+.site-footer .footer-content-wrapper .middle-container .footer-navigation-wrapper {
     flex: 3;
 }
 
-.site-footer .middle-container .footer-navigation-wrapper .footer-nav .footer-menu-container .footer-menu {
+.site-footer .footer-content-wrapper .middle-container .footer-navigation-wrapper .footer-nav .footer-menu-container .footer-menu {
     list-style: none;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -68,7 +69,7 @@ ul#menu-footer-menu li a {
     line-height: 26px;
 }
 
-.site-footer .footer-copyrights-wrapper {
+.site-footer .footer-content-wrapper .footer-copyrights-wrapper {
     display: flex;
     align-items: flex-start;
     justify-content: flex-start;
