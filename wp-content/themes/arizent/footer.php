@@ -1,19 +1,17 @@
 <footer class="site-footer">
         <div class="top-container">
-            <div class="logo-social-wrapper">
-                <div class="footer-logo-wrapper">
-                    <a href="<?php echo esc_url( home_url( '/' ) ); ?>">
-                        <?php
-                        if ( has_custom_logo() ) {
-                            the_custom_logo();
-                        } else {
-                            bloginfo( 'name' );
-                        }
-                        ?>
-                    </a>
-                </div>
-                <div class="footer-social-wrapper">SOCIAL ICONS</div>
+            <div class="footer-logo-wrapper">
+                <a href="<?php echo esc_url( home_url( '/' ) ); ?>">
+                    <?php
+                    if ( has_custom_logo() ) {
+                        the_custom_logo();
+                    } else {
+                        bloginfo( 'name' );
+                    }
+                    ?>
+                </a>
             </div>
+            <div class="footer-social-wrapper">SOCIAL ICONS</div>
         </div>
         <div class="middle-container">
             <div class="footer-description-wrapper">

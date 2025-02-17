@@ -7,10 +7,6 @@
 }
 
 .site-footer .top-container {
-
-}
-
-.site-footer .top-container .logo-social-wrapper {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -42,16 +38,22 @@
 
 .site-footer .middle-container .footer-description-wrapper p {
     color: rgba(255, 255, 255, 0.70);
+    text-align: left;
 }
 
 .site-footer .middle-container .footer-navigation-wrapper {
     flex: 3;
 }
 
-.site-footer .middle-container .footer-navigation-wrapper .footer-nav {
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
+.site-footer .middle-container .footer-navigation-wrapper .footer-nav .footer-menu-container .footer-menu {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(1fr, 3);
+}
+
+ul#menu-footer-menu li a {
+    color: #FFFFFF !important;
+    text-decoration: none;
 }
 
 .site-footer .footer-copyrights-wrapper {
