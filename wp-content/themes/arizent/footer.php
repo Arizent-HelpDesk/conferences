@@ -1,4 +1,5 @@
 <footer class="site-footer">
+    <div class="footer-content-wrapper">
         <div class="top-container">
             <div class="footer-logo-wrapper">
                 <a href="<?php echo esc_url( home_url( '/' ) ); ?>">
@@ -34,7 +35,8 @@
             </div>
         </div>
         <div class="footer-copyrights-wrapper">&copy; <?php echo date( 'Y' ); ?> <?php bloginfo( 'name' ); ?>. All rights reserved.</div>
-    </footer>
-    <?php wp_footer(); ?>
+    </div>
+</footer>
+<?php wp_footer(); ?>
 </body>
 </html>
