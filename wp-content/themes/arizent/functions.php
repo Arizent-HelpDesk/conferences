@@ -58,7 +58,7 @@ function arizent_register_menus() {
     register_nav_menus([
         'primary' => __('Primary Menu', 'arizent'),
         'secondary-menu' => __('Secondary Menu', 'arizent'),
-        'footer-nav' +> __('Footer Menu', 'arizent'),
+        'footer-menu' => __('Footer Menu', 'arizent'),
     ]);
 }
 add_action('init', 'arizent_register_menus');
