@@ -59,7 +59,7 @@ foreach ($sponsors as $sponsor) {
     $acf_fields = get_fields($sponsor->ID);
     $tier_id = $acf_fields['sponsor_tier'] ?? null;
     $tier_name = $tier_id ? get_term($tier_id)->name ?? 'Sponsor' : 'Sponsor';
-    $type_name = $acf_fields['sponsor_type'] ?? 'General';
+    $type_name = $acf_fields['sponsor_type'] ?? 'Exhibitor';
 
     $sponsor_groups[$tier_name][] = $sponsor;
 }
@@ -83,6 +83,7 @@ uksort($sponsor_groups, function ($a, $b) use ($tier_priorities) {
                         $resources_data = $acf_fields['sponsor_resources'] ?? [];
                         $post_content = get_post_field('post_content', $sponsor->ID);
                         $formatted_content = wp_kses_post(apply_filters('the_content', $post_content));
+
                     ?>
                     <div class="sponsor-item" 
                          data-sponsor-id="<?php echo esc_attr($sponsor->ID); ?>" 
@@ -90,6 +91,8 @@ uksort($sponsor_groups, function ($a, $b) use ($tier_priorities) {
                          data-sponsor-description="<?php echo esc_attr(apply_filters('the_content', get_post_field('post_content', $sponsor->ID))); ?>"
                          data-sponsor-logo="<?php echo esc_url($acf_fields['logo']); ?>"
                          data-sponsor-url="<?php echo esc_url($acf_fields['company_url']); ?>"
+                         data-sponsor-tier="<?php echo esc_attr($tier_name)?>"
+                         data-sponsor-type="<?php echo esc_attr($type_name)?>"
                          data-sponsor-product="<?php echo esc_attr($acf_fields['sponsor_product']); ?>"
                          data-sponsor-video="<?php echo esc_url($acf_fields['sponsor_video']); ?>"
                          data-sponsor-resources='<?php echo json_encode($resources_data); ?>'
@@ -97,6 +100,7 @@ uksort($sponsor_groups, function ($a, $b) use ($tier_priorities) {
                         <div class="sponsor-item-inner">
                             <div class="sponsor-item-front">
                                 <img src="<?php echo esc_url($acf_fields['logo']); ?>" alt="<?php echo esc_attr($sponsor->post_title); ?>">
+                                <?php if ($type_name === 'Demo'): ?><div class="demo-callout">DEMO PRESENTER</div><?php endif; ?>
                             </div>
                             <div class="sponsor-item-back">
                                 <div class="sponsor-item-back-content-wrapper">
