@@ -226,7 +226,7 @@ if ( $query && $query->have_posts() ) {
                 'duration'    => $duration,
                 'location'    => get_field('location', $post_id),
                 'is_sponsored' => $is_sponsored,
-                'sponsor'     => $sponsor_data,
+                'sponsors'     => $sponsors,
                 'description' => apply_filters('the_content', get_post_field('post_content', $post_id)),
                 'virtual_link'=> get_field( 'virtual_session_link', $post_id),
                 'featured'    => get_field( 'featured_session', $post_id ),
@@ -379,10 +379,8 @@ wp_reset_postdata();
                                                     data-description="<?php echo esc_attr( $session['description'] ); ?>"
                                                     data-session-virtual-link="<?php echo esc_attr( $session['virtual_link'] ); ?>"  
                                                     data-speakers="<?php echo esc_attr( $session['speakers'] ); ?>"
-                                                    <?php if (!empty($session['sponsor']['logo'])) : ?>
-                                                        data-sponsor-logo="<?php echo esc_attr($session['sponsor']['logo']); ?>"
-                                                        data-sponsor-name="<?php echo esc_attr($session['sponsor']['name']); ?>"
-                                                        data-sponsor-url="<?php echo esc_attr($session['sponsor']['url']); ?>"
+                                                    <?php if (!empty($session['sponsors'])) : ?>
+                                                        data-sponsors="<?php echo esc_attr(json_encode($session['sponsors'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)); ?>"
                                                     <?php endif; ?>
                                                     data-tags="<?php echo esc_attr( implode( ',', $session['tags'] ) ); ?>" 
                                                     data-location="<?php echo esc_attr( $session['location'] ); ?>" 
@@ -423,12 +421,14 @@ wp_reset_postdata();
                                                         <?php endif; ?>
                                                     </div>
                                                     <!-- Sponsorship feature -->
-                                                    <?php if (!empty($session['sponsor']['logo'])) : ?>
-                                                        <div class="session-sponsor">
-                                                            <div class="session-sponsor-text">Sponsored by</div>
-                                                            <a href="<?php echo esc_url($session['sponsor']['url']); ?>" target="_blank">
-                                                                <img src="<?php echo esc_url($session['sponsor']['logo']); ?>" alt="<?php echo esc_attr($session['sponsor']['name']); ?>" />
-                                                            </a>
+                                                    <?php if (!empty($session['sponsors'])) : ?>
+                                                        <div class="session-sponsors">
+                                                            <div class="session-sponsor-text">Sponsored by:</div>
+                                                            <?php foreach ($session['sponsors'] as $sponsor) : ?>
+                                                                <a href="<?php echo esc_url($sponsor['url']); ?>" target="_blank">
+                                                                    <img src="<?php echo esc_url($sponsor['logo']); ?>" alt="<?php echo esc_attr($sponsor['name']); ?>" />
+                                                                </a>
+                                                            <?php endforeach; ?>
                                                         </div>
                                                     <?php endif; ?>
                                                     <?php if (!empty($session['speakers'])) : ?>
