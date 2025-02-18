@@ -221,6 +221,7 @@ if ( $query && $query->have_posts() ) {
                 'end_time'    => $end_time,
                 'duration'    => $duration,
                 'location'    => get_field('location', $post_id),
+                'is_sponsored' => $is_sponsored,
                 'sponsor'     => $sponsor,
                 'description' => apply_filters('the_content', get_post_field('post_content', $post_id)),
                 'virtual_link'=> get_field( 'virtual_session_link', $post_id),
@@ -374,7 +375,7 @@ wp_reset_postdata();
                                                     data-description="<?php echo esc_attr( $session['description'] ); ?>"
                                                     data-session-virtual-link="<?php echo esc_attr( $session['virtual_link'] ); ?>"  
                                                     data-speakers="<?php echo esc_attr( $session['speakers'] ); ?>"
-                                                    <?php if (get_field('sponsored_session', $post_id) && !empty($sponsor['logo'])) : ?>
+                                                    <?php if ((isset($session['is_sponsored']) && $session['is_sponsored'] == 1) && !empty($sponsor['logo'])) : ?>
                                                         data-sponsor-logo="<?php echo esc_attr($sponsor['logo']); ?>"
                                                         data-sponsor-name="<?php echo esc_attr($sponsor['name']); ?>"
                                                         data-sponsor-url="<?php echo esc_attr($sponsor['url']); ?>"
