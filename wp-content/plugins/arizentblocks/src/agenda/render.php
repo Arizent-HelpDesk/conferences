@@ -182,7 +182,7 @@ if ( $query && $query->have_posts() ) {
 
             // sponsorship variable declarations
             // Sponsor logic for each session
-            $sponsor = [
+            $sponsor_data = [
                 'logo' => '',
                 'name' => '',
                 'url'  => '',
@@ -226,7 +226,7 @@ if ( $query && $query->have_posts() ) {
                 'duration'    => $duration,
                 'location'    => get_field('location', $post_id),
                 'is_sponsored' => $is_sponsored,
-                'sponsor'     => $sponsor,
+                'sponsor'     => $sponsor_data,
                 'description' => apply_filters('the_content', get_post_field('post_content', $post_id)),
                 'virtual_link'=> get_field( 'virtual_session_link', $post_id),
                 'featured'    => get_field( 'featured_session', $post_id ),
