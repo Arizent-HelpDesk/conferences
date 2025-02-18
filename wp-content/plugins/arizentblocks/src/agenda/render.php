@@ -189,7 +189,7 @@ if ( $query && $query->have_posts() ) {
             ];
 
             // Get sponsor population method
-            $is_sponsored = get_field('is_sponsored_session', $post_id);
+            $is_sponsored = get_field('sponsored_session', $post_id);
             error_log($is_sponsored);
 
             if ($is_sponsored) {
