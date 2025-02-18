@@ -58,6 +58,10 @@ body {
     margin-block-start: 42px !important;
 }
 
+.gfield_required {
+    display: none;
+}
+
 /* FONT STYLE DECLARATIONS */
 /* 36px */
 h1 {
