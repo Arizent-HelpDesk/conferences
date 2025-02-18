@@ -59,9 +59,6 @@ foreach ($sponsors as $sponsor) {
     $acf_fields = get_fields($sponsor->ID);
     $tier_id = $acf_fields['sponsor_tier'] ?? null;
     $tier_name = $tier_id ? get_term($tier_id)->name ?? 'Sponsor' : 'Sponsor';
-    $type_id = $acf_fields['sponsor_type'] ?? null;
-    $type_name = $type_id ? get_term($type_id)->name ?? 'General' : 'General';
-
 
     $sponsor_groups[$tier_name][] = $sponsor;
 }
@@ -85,7 +82,10 @@ uksort($sponsor_groups, function ($a, $b) use ($tier_priorities) {
                         $resources_data = $acf_fields['sponsor_resources'] ?? [];
                         $post_content = get_post_field('post_content', $sponsor->ID);
                         $formatted_content = wp_kses_post(apply_filters('the_content', $post_content));
-
+                        $tier_id = $acf_fields['sponsor_tier'] ?? null;
+                        $tier_name = $tier_id ? get_term($tier_id)->name ?? 'Sponsor' : 'Sponsor';
+                        $type_id = $acf_fields['sponsor_type'] ?? null;
+                        $type_name = $type_id ? get_term($type_id)->name ?? 'General' : 'General';
                     ?>
                     <div class="sponsor-item" 
                          data-sponsor-id="<?php echo esc_attr($sponsor->ID); ?>" 
