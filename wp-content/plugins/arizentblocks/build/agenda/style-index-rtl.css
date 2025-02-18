@@ -455,7 +455,19 @@
   padding-bottom: 8px;
 }
 
-.session-sponsors a img {
+.session-sponsors-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+}
+
+.session-sponsors-wrapper a {
+  text-decoration: none;
+}
+
+.session-sponsors-wrapper a img {
   height: 64px;
   width: auto;
 }

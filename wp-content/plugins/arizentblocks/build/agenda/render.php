@@ -427,11 +427,13 @@ wp_reset_postdata();
                                                     <?php if (!empty($session['sponsors'])) : ?>
                                                         <div class="session-sponsors">
                                                             <div class="session-sponsor-text"><?php echo esc_html( $session['sponsor_lead'] ); ?></div>
+                                                            <div class="session-sponsors-wrapper">
                                                             <?php foreach ($session['sponsors'] as $sponsor) : ?>
                                                                 <a href="<?php echo esc_url($sponsor['url']); ?>" target="_blank">
                                                                     <img src="<?php echo esc_url($sponsor['logo']); ?>" alt="<?php echo esc_attr($sponsor['name']); ?>" />
                                                                 </a>
                                                             <?php endforeach; ?>
+                                                            </div>
                                                         </div>
                                                     <?php endif; ?>
                                                     <?php if (!empty($session['speakers'])) : ?>
