@@ -29,7 +29,10 @@
 }
 
 .site-footer .footer-content-wrapper .top-container .logo-social-wrapper .footer-social-wrapper {
-    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
 }
 
 .site-footer .footer-content-wrapper .middle-container {
