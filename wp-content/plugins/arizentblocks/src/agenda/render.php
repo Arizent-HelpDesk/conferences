@@ -196,20 +196,24 @@ if ( $query && $query->have_posts() ) {
 
                 if ($sponsor_population_method === 'post') {
                     $sponsor_post_id = get_field('sponsor_post', $post_id);
-
+                    
                     if ($sponsor_post_id) {
-                        $sponsor_post = get_post($sponsor_post_id);
-
+                        $sponsor_post = get_post($sponsor_post_id); // Fetch post object
+                        
                         if ($sponsor_post) {
-                            $sponsor['name'] = get_the_title($sponsor_post->ID);
-                            $sponsor['logo'] = get_field('logo', $sponsor_post->ID) ?: '';
-                            $sponsor['url']  = get_field('company_url', $sponsor_post->ID) ?: '';
+                            $sponsor_data = [
+                                'name' => get_the_title($sponsor_post_id), // Ensure correct title
+                                'logo' => get_field('logo', $sponsor_post_id) ?: '',
+                                'url'  => get_field('company_url', $sponsor_post_id) ?: '',
+                            ];
                         }
                     }
                 } elseif ($sponsor_population_method === 'manual') {
-                    $sponsor['name'] = get_field('sponsor_name', $post_id) ?: '';
-                    $sponsor['logo'] = get_field('sponsor_logo', $post_id) ?: '';
-                    $sponsor['url']  = get_field('sponsor_url', $post_id) ?: '';
+                    $sponsor_data = [
+                        'name' => get_field('sponsor_name', $post_id) ?: '',
+                        'logo' => get_field('sponsor_logo', $post_id) ?: '',
+                        'url'  => get_field('sponsor_url', $post_id) ?: '',
+                    ];
                 }
             }
 
@@ -375,7 +379,7 @@ wp_reset_postdata();
                                                     data-description="<?php echo esc_attr( $session['description'] ); ?>"
                                                     data-session-virtual-link="<?php echo esc_attr( $session['virtual_link'] ); ?>"  
                                                     data-speakers="<?php echo esc_attr( $session['speakers'] ); ?>"
-                                                    <?php if ((isset($session['is_sponsored']) && $session['is_sponsored'] == 1) && !empty($session['sponsor']['logo'])) : ?>
+                                                    <?php if (!empty($session['sponsor']['logo'])) : ?>
                                                         data-sponsor-logo="<?php echo esc_attr($session['sponsor']['logo']); ?>"
                                                         data-sponsor-name="<?php echo esc_attr($session['sponsor']['name']); ?>"
                                                         data-sponsor-url="<?php echo esc_attr($session['sponsor']['url']); ?>"
