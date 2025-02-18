@@ -130,6 +130,41 @@ if ( $query && $query->have_posts() ) {
                 }
             }
 
+            // Check if the session is marked as sponsored
+            $is_sponsored = get_field('sponsored_session', $post_id);
+
+            // Initialize sponsor array
+            $sponsor_data = [
+                'logo' => '',
+                'name' => '',
+                'url'  => '',
+            ];
+
+            if ($is_sponsored) {
+                $sponsor_population_method = get_field('sponsor_population_method', $post_id);
+
+                if ($sponsor_population_method === 'post') {
+                    $sponsor_post = get_field('sponsor_post', $post_id); // Now returns an object
+
+                    // Ensure $sponsor_post is a valid WP_Post object
+                    if (!empty($sponsor_post) && is_object($sponsor_post)) {
+                        $sponsor_data = [
+                            'name' => get_the_title($sponsor_post->ID),
+                            'logo' => get_field('logo', $sponsor_post->ID) ?: '',
+                            'url'  => get_field('company_url', $sponsor_post->ID) ?: '',
+                        ];
+                    } else {
+                        error_log("🚨 Invalid Sponsor Post Object: " . print_r($sponsor_post, true));
+                    }
+                } elseif ($sponsor_population_method === 'manual') {
+                    $sponsor_data = [
+                        'name' => get_field('sponsor_name', $post_id) ?: '',
+                        'logo' => get_field('sponsor_logo', $post_id) ?: '',
+                        'url'  => get_field('sponsor_url', $post_id) ?: '',
+                    ];
+                }
+            }
+
             // Encode the data safely as JSON
             $speaker_json = !empty($speaker_data) 
             ? json_encode($speaker_data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)
@@ -177,43 +212,6 @@ if ( $query && $query->have_posts() ) {
                     $duration = $hours . ' hr' . ( $minutes > 0 ? ' ' . $minutes . ' min' : '' );
                 } elseif ( $duration_minutes > 0 ) {
                     $duration = $duration_minutes . ' min';
-                }
-            }
-
-            // sponsorship variable declarations
-            // Sponsor logic for each session
-            $sponsor_data = [
-                'logo' => '',
-                'name' => '',
-                'url'  => '',
-            ];
-
-            // Check if the session is marked as sponsored
-            $is_sponsored = get_field('sponsored_session', $post_id);
-
-            if ($is_sponsored) {
-                $sponsor_population_method = get_field('sponsor_population_method', $post_id);
-
-                if ($sponsor_population_method === 'post') {
-                    $sponsor_post_id = get_field('sponsor_post', $post_id);
-                    
-                    if ($sponsor_post_id) {
-                        $sponsor_post = get_post($sponsor_post_id); // Fetch post object
-                        
-                        if ($sponsor_post) {
-                            $sponsor_data = [
-                                'name' => get_the_title($sponsor_post_id), // Ensure correct title
-                                'logo' => get_field('logo', $sponsor_post_id) ?: '',
-                                'url'  => get_field('company_url', $sponsor_post_id) ?: '',
-                            ];
-                        }
-                    }
-                } elseif ($sponsor_population_method === 'manual') {
-                    $sponsor_data = [
-                        'name' => get_field('sponsor_name', $post_id) ?: '',
-                        'logo' => get_field('sponsor_logo', $post_id) ?: '',
-                        'url'  => get_field('sponsor_url', $post_id) ?: '',
-                    ];
                 }
             }
 
