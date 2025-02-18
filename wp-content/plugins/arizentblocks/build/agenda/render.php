@@ -138,7 +138,7 @@ if ( $query && $query->have_posts() ) {
 
             if ($is_sponsored) {
                 $sponsor_population_method = get_field('sponsor_population_method', $post_id);
-                $sponsor_lead_copy = get_field('sponsor_lead_copy', $post_id) ?: 'Sponsored by'
+                $sponsor_lead_copy = get_field('sponsor_lead_copy', $post_id) ?: 'Sponsored by';
 
                 if ($sponsor_population_method === 'post') {
                     $sponsor_posts = get_field('sponsor_post', $post_id); // Now returns an array of objects
@@ -155,7 +155,7 @@ if ( $query && $query->have_posts() ) {
                             }
                         }
                     } else {
-                        error_log("🚨 Invalid Sponsor Post Array: " . print_r($sponsor_posts, true));
+                        error_log("Invalid Sponsor Post Array: " . print_r($sponsor_posts, true));
                     }
                 } elseif ($sponsor_population_method === 'manual') {
                     // Manually entered sponsor
