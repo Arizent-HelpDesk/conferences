@@ -199,9 +199,12 @@ if ( $query && $query->have_posts() ) {
                 if ($sponsor_population_method === 'post') {
                     $sponsor_post_id = get_field('sponsor_post', $post_id);
                     if ($sponsor_post_id) {
-                        $sponsor['logo'] = get_field('logo', $sponsor_post_id) ?: ''; // Sponsor logo from post
-                        $sponsor['name'] = get_the_title($sponsor_post_id);
-                        $sponsor['url']  = get_field('company_url', $sponsor_post_id) ?: '';
+                        $sponsor_post = get_post($sponsor_post_id); // Retrieve the actual post object
+                        if ($sponsor_post) { // Ensure the post exists
+                            $sponsor['name'] = get_the_title($sponsor_post->ID);
+                            $sponsor['logo'] = get_field('logo', $sponsor_post->ID) ?: ''; // Fetch logo from sponsor post
+                            $sponsor['url']  = get_field('company_url', $sponsor_post->ID) ?: ''; // Fetch company URL
+                        }
                     }
                 } elseif ($sponsor_population_method === 'manual') {
                     $sponsor['logo'] = get_field('sponsor_logo', $post_id) ?: ''; // Manual logo upload
