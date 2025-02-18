@@ -19,11 +19,10 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
     
-    if (typeof getYoutubeVideoId !== 'function') {
-      function getYoutubeVideoId(url) {
-          const match = url.match(/(?:https?:\/\/(?:www\.)?youtube\.com\/(?:embed\/|.*[?&]v=)|https?:\/\/(?:www\.)?youtu\.be\/)([^&#]+)/);
-          return match ? match[1] : null;
-      }
+    function getYoutubeVideoId(url) {
+        const match = url.match(/(?:https?:\/\/(?:www\.)?youtube\.com\/(?:embed\/|.*[?&]v=)|https?:\/\/(?:www\.)?youtu\.be\/)([^&#]+)/);
+        return match ? match[1] : null;
     }
+    
   });
   
