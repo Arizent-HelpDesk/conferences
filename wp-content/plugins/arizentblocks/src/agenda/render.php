@@ -189,20 +189,27 @@ if ( $query && $query->have_posts() ) {
             ];
 
             // Get sponsor population method
-            $sponsor_population_method = get_field('sponsor_population_method', $post_id);
+            $is_sponsored = get_field('is_sponsored_session', $post_id);
+            error_log($is_sponsored);
 
-            if ($sponsor_population_method === 'post') {
-                $sponsor_post = get_field('sponsor_post', $post_id);
-                if ($sponsor_post) {
-                    $sponsor['logo'] = get_field('logo', $sponsor_post->ID) ?: ''; // Sponsor logo from post
-                    $sponsor['name'] = get_the_title($sponsor_post->ID);
-                    $sponsor['url']  = get_field('company_url', $sponsor_post->ID) ?: '';
+            if ($is_sponsored) {
+                $sponsor_population_method = get_field('sponsor_population_method', $post_id);
+                error_log('Sponsor Population Method: ' . var_export($sponsor_population_method, true));
+
+                if ($sponsor_population_method === 'post') {
+                    $sponsor_post = get_field('sponsor_post', $post_id);
+                    if ($sponsor_post) {
+                        $sponsor['logo'] = get_field('logo', $sponsor_post->ID) ?: ''; // Sponsor logo from post
+                        $sponsor['name'] = get_the_title($sponsor_post->ID);
+                        $sponsor['url']  = get_field('company_url', $sponsor_post->ID) ?: '';
+                    }
+                } elseif ($sponsor_population_method === 'manual') {
+                    $sponsor['logo'] = get_field('sponsor_logo', $post_id) ?: ''; // Manual logo upload
+                    $sponsor['name'] = get_field('sponsor_name', $post_id) ?: '';
+                    $sponsor['url']  = get_field('sponsor_url', $post_id) ?: '';
                 }
-            } elseif ($sponsor_population_method === 'manual') {
-                $sponsor['logo'] = get_field('sponsor_logo', $post_id) ?: ''; // Manual logo upload
-                $sponsor['name'] = get_field('sponsor_name', $post_id) ?: '';
-                $sponsor['url']  = get_field('sponsor_url', $post_id) ?: '';
             }
+            error_log('Sponsor Data: ' . print_r($sponsor, true));
 
             // Add session to the date group
             $sessions_by_date[ $formatted_date ][] = array(
@@ -365,9 +372,11 @@ wp_reset_postdata();
                                                     data-description="<?php echo esc_attr( $session['description'] ); ?>"
                                                     data-session-virtual-link="<?php echo esc_attr( $session['virtual_link'] ); ?>"  
                                                     data-speakers="<?php echo esc_attr( $session['speakers'] ); ?>"
-                                                    data-sponsor-logo="<?php echo esc_attr($session['sponsor']['logo']); ?>"
-                                                    data-sponsor-name="<?php echo esc_attr($session['sponsor']['name']); ?>"
-                                                    data-sponsor-url="<?php echo esc_attr($session['sponsor']['url']); ?>"
+                                                    <?php if ($is_sponsored && !empty($sponsor['logo'])) : ?>
+                                                        data-sponsor-logo="<?php echo esc_attr($sponsor['logo']); ?>"
+                                                        data-sponsor-name="<?php echo esc_attr($sponsor['name']); ?>"
+                                                        data-sponsor-url="<?php echo esc_attr($sponsor['url']); ?>"
+                                                    <?php endif; ?>
                                                     data-tags="<?php echo esc_attr( implode( ',', $session['tags'] ) ); ?>" 
                                                     data-location="<?php echo esc_attr( $session['location'] ); ?>" 
                                                     data-duration="<?php echo esc_attr( $session['duration'] ); ?>" 
