@@ -59,7 +59,9 @@ foreach ($sponsors as $sponsor) {
     $acf_fields = get_fields($sponsor->ID);
     $tier_id = $acf_fields['sponsor_tier'] ?? null;
     $tier_name = $tier_id ? get_term($tier_id)->name ?? 'Sponsor' : 'Sponsor';
-    $type_name = $acf_fields['sponsor_type'] ?? 'Exhibitor';
+    $type_id = $acf_fields['sponsor_type'] ?? null;
+    $type_name = $type_id ? get_term($type_id)->name ?? 'General' : 'General';
+
 
     $sponsor_groups[$tier_name][] = $sponsor;
 }
