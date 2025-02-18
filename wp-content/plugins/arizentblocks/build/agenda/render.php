@@ -134,36 +134,38 @@ if ( $query && $query->have_posts() ) {
             $is_sponsored = get_field('sponsored_session', $post_id);
 
             // Initialize sponsor array
-            $sponsor_data = [
-                'logo' => '',
-                'name' => '',
-                'url'  => '',
-            ];
+            $sponsors = [];
 
             if ($is_sponsored) {
                 $sponsor_population_method = get_field('sponsor_population_method', $post_id);
 
                 if ($sponsor_population_method === 'post') {
-                    $sponsor_post = get_field('sponsor_post', $post_id); // Now returns an object
+                    $sponsor_posts = get_field('sponsor_post', $post_id); // Now returns an array of objects
 
-                    // Ensure $sponsor_post is a valid WP_Post object
-                    if (!empty($sponsor_post) && is_object($sponsor_post)) {
-                        $sponsor_data = [
-                            'name' => get_the_title($sponsor_post->ID),
-                            'logo' => get_field('logo', $sponsor_post->ID) ?: '',
-                            'url'  => get_field('company_url', $sponsor_post->ID) ?: '',
-                        ];
+                    // Ensure we have an array of sponsor posts
+                    if (!empty($sponsor_posts) && is_array($sponsor_posts)) {
+                        foreach ($sponsor_posts as $sponsor_post) {
+                            if (is_object($sponsor_post)) {
+                                $sponsors[] = [
+                                    'name' => get_the_title($sponsor_post->ID),
+                                    'logo' => get_field('logo', $sponsor_post->ID) ?: '',
+                                    'url'  => get_field('company_url', $sponsor_post->ID) ?: '',
+                                ];
+                            }
+                        }
                     } else {
-                        error_log("🚨 Invalid Sponsor Post Object: " . print_r($sponsor_post, true));
+                        error_log("🚨 Invalid Sponsor Post Array: " . print_r($sponsor_posts, true));
                     }
                 } elseif ($sponsor_population_method === 'manual') {
-                    $sponsor_data = [
+                    // Manually entered sponsor
+                    $sponsors[] = [
                         'name' => get_field('sponsor_name', $post_id) ?: '',
                         'logo' => get_field('sponsor_logo', $post_id) ?: '',
                         'url'  => get_field('sponsor_url', $post_id) ?: '',
                     ];
                 }
             }
+
 
             // Encode the data safely as JSON
             $speaker_json = !empty($speaker_data) 
