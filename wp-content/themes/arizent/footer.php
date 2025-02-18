@@ -12,7 +12,17 @@
                     ?>
                 </a>
             </div>
-            <div class="footer-social-wrapper">SOCIAL ICONS</div>
+            <div class="footer-social-wrapper">
+                <a href="<?php the_field('facebook_url', 'option'); ?>" target="_blank">
+                    <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/Facebook_Logo_Primary.png" style="width: 40px; height: 40px;">
+                </a>
+                <a href="<?php the_field('x_url', 'option'); ?>" target="_blank">
+                    <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/logo-black.png" style="width: 40px; height: 40px;">
+                </a>
+                <a href="<?php the_field('linkedin_url', 'option'); ?>" target="_blank">
+                    <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/LI-In-Bug.png" style="width: 40px; height: 40px;">
+                </a>
+            </div>
         </div>
         <div class="middle-container">
             <div class="footer-description-wrapper">
