@@ -132,6 +132,7 @@ uksort($sponsor_groups, function ($a, $b) use ($tier_priorities) {
                     <img class="modal-sponsor-logo" src="" alt="Sponsor Logo">
                 </div>
                 <div class="modal-sponsor-info-wrapper">
+                    <div class="modal-sponsor-demo-callout">Demo Presenter</div>
                     <div class="modal-sponsor-name"></div>
                     <div class="modal-sponsor-product" ></div>
                     <a class="modal-sponsor-link" href="" target="_blank"></a>

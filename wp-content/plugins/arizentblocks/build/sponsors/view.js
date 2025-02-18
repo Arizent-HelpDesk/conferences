@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Elements inside modal to update dynamically
   const modalLogoEl = document.querySelector(".modal-sponsor-logo");
+  const modalDemoEl = document.querySelector(".modal-sponsor-demo-callout");
   const modalNameEl = document.querySelector(".modal-sponsor-name");
   const modalDescriptionEl = document.querySelector(".modal-sponsor-description");
   const modalLinkEl = document.querySelector(".modal-sponsor-link");
@@ -21,6 +22,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const sponsorName = sponsorItem.getAttribute("data-sponsor-name");
     const sponsorProduct = sponsorItem.getAttribute("data-sponsor-product");
     const sponsorDescription = sponsorItem.getAttribute("data-sponsor-description");
+    // const sponsorTier = sponsorItem.getAttribute("data-sponsor-tier");
+    const sponsorType = sponsorItem.getAttribute("data-sponsor-type");
     const sponsorLogo = sponsorItem.getAttribute("data-sponsor-logo");
     const sponsorUrl = sponsorItem.getAttribute("data-sponsor-url");
     const sponsorVideo = sponsorItem.getAttribute("data-sponsor-video");
@@ -29,6 +32,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Update modal content
     modalLogoEl.src = sponsorLogo || "";
+    if (sponsorType === 'Demo') {
+      modalDemoEl.style.display = "block";
+    } else {
+      modalDemoEl.style.display = "none";
+    }
     modalNameEl.textContent = sponsorName;
     modalSponsorProductEl.textContent = sponsorProduct ? /* "Product: " + */sponsorProduct : "";
     modalDescriptionEl.innerHTML = sponsorDescription;
