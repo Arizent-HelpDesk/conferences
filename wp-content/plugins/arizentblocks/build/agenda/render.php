@@ -375,10 +375,10 @@ wp_reset_postdata();
                                                     data-description="<?php echo esc_attr( $session['description'] ); ?>"
                                                     data-session-virtual-link="<?php echo esc_attr( $session['virtual_link'] ); ?>"  
                                                     data-speakers="<?php echo esc_attr( $session['speakers'] ); ?>"
-                                                    <?php if ((isset($session['is_sponsored']) && $session['is_sponsored'] == 1) && !empty($sponsor['logo'])) : ?>
-                                                        data-sponsor-logo="<?php echo esc_attr($sponsor['logo']); ?>"
-                                                        data-sponsor-name="<?php echo esc_attr($sponsor['name']); ?>"
-                                                        data-sponsor-url="<?php echo esc_attr($sponsor['url']); ?>"
+                                                    <?php if ((isset($session['is_sponsored']) && $session['is_sponsored'] == 1) && !empty($session['sponsor']['logo'])) : ?>
+                                                        data-sponsor-logo="<?php echo esc_attr($session['sponsor']['logo']); ?>"
+                                                        data-sponsor-name="<?php echo esc_attr($session['sponsor']['name']); ?>"
+                                                        data-sponsor-url="<?php echo esc_attr($session['sponsor']['url']); ?>"
                                                     <?php endif; ?>
                                                     data-tags="<?php echo esc_attr( implode( ',', $session['tags'] ) ); ?>" 
                                                     data-location="<?php echo esc_attr( $session['location'] ); ?>" 
