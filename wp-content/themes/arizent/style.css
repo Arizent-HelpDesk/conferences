@@ -58,7 +58,7 @@ body {
     margin-block-start: 42px !important;
 }
 
-.gfield_required {
+span.gfield_required.gfield_required_text {
     display: none;
 }
 
