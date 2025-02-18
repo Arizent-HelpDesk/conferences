@@ -138,6 +138,7 @@ if ( $query && $query->have_posts() ) {
 
             if ($is_sponsored) {
                 $sponsor_population_method = get_field('sponsor_population_method', $post_id);
+                $sponsor_lead_copy = get_field('sponsor_lead_copy', $post_id) ?: 'Sponsored by'
 
                 if ($sponsor_population_method === 'post') {
                     $sponsor_posts = get_field('sponsor_post', $post_id); // Now returns an array of objects
@@ -226,6 +227,7 @@ if ( $query && $query->have_posts() ) {
                 'duration'    => $duration,
                 'location'    => get_field('location', $post_id),
                 'is_sponsored' => $is_sponsored,
+                'sponsor_lead' => $sponsor_lead_copy,
                 'sponsors'     => $sponsors,
                 'description' => apply_filters('the_content', get_post_field('post_content', $post_id)),
                 'virtual_link'=> get_field( 'virtual_session_link', $post_id),
@@ -380,6 +382,7 @@ wp_reset_postdata();
                                                     data-session-virtual-link="<?php echo esc_attr( $session['virtual_link'] ); ?>"  
                                                     data-speakers="<?php echo esc_attr( $session['speakers'] ); ?>"
                                                     <?php if (!empty($session['sponsors'])) : ?>
+                                                        data-sponsor-lead="<?php echo esc_attr( $session['sponsor_lead'] ); ?>"
                                                         data-sponsors="<?php echo esc_attr(json_encode($session['sponsors'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)); ?>"
                                                     <?php endif; ?>
                                                     data-tags="<?php echo esc_attr( implode( ',', $session['tags'] ) ); ?>" 
@@ -423,7 +426,7 @@ wp_reset_postdata();
                                                     <!-- Sponsorship feature -->
                                                     <?php if (!empty($session['sponsors'])) : ?>
                                                         <div class="session-sponsors">
-                                                            <div class="session-sponsor-text">Sponsored by:</div>
+                                                            <div class="session-sponsor-text"><?php echo esc_html( $session['sponsor_lead'] ); ?></div>
                                                             <?php foreach ($session['sponsors'] as $sponsor) : ?>
                                                                 <a href="<?php echo esc_url($sponsor['url']); ?>" target="_blank">
                                                                     <img src="<?php echo esc_url($sponsor['logo']); ?>" alt="<?php echo esc_attr($sponsor['name']); ?>" />
