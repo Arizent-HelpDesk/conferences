@@ -2,80 +2,121 @@
 /*!*****************************************!*\
   !*** ./src/splash-testimonials/view.js ***!
   \*****************************************/
-document.addEventListener("DOMContentLoaded", function () {
-  const carouselWrapper = document.querySelector(".splash-testimonial-items-wrapper");
-  const slides = document.querySelectorAll(".splash-testimonial-item");
-  const prevButton = document.querySelector(".testimonial-arrow-svg-wrapper.back");
-  const nextButton = document.querySelector(".testimonial-arrow-svg-wrapper.forward");
-  const dots = document.querySelectorAll(".splash-dot");
+document.addEventListener('DOMContentLoaded', () => {
+  const announcementsWrapper = document.querySelector('.splash-testimonial-content-wrapper');
+  const dots = document.querySelectorAll('.splash-dot');
+  const items = document.querySelectorAll('.splash-testimonial-item');
+  const backArrow = document.querySelector('.testimonial-arrow-svg-wrapper.back');
+  const forwardArrow = document.querySelector('.testimonial-arrow-svg-wrapper.forward');
+  const progressCircle = document.querySelector('.testimonial-progress');
+  const pausePlayButton = document.querySelector('.testimonial-pause-play-button');
+  const circleWrapper = document.querySelector('.testimonial-circular-timer .testimonial-progress-circle .testimonial-progress'); // For flipping
+
   let currentIndex = 0;
-  let autoPlayInterval;
-  const slideCount = slides.length;
-  const slideWidth = slides[0].offsetWidth; // Get width of one slide
+  let isPaused = false;
+  let autoScrollStartTime;
+  let autoScrollElapsedTime = 0;
+  const autoScrollDuration = 8000; // 8 seconds
+  let animationFrameId;
+  let autoPlayCycle = 0; // Tracks the even/odd cycles
 
-  // Function to update carousel position
-  const updateCarousel = () => {
-    const offset = -currentIndex * slideWidth;
-    carouselWrapper.style.transform = `translateX(${offset}px)`;
-    updateDots();
+  // Circle settings
+  const circleCircumference = 2 * Math.PI * 18; // Radius is 22
+  progressCircle.style.strokeDasharray = circleCircumference;
+  const updateWrapperTransform = () => {
+    const wrapperWidth = announcementsWrapper.offsetWidth;
+    const offset = -currentIndex * wrapperWidth;
+    announcementsWrapper.style.transform = `translateX(${offset}px)`;
   };
-
-  // Function to update active dot
-  const updateDots = () => {
+  const updateActiveItem = index => {
+    items.forEach((item, idx) => {
+      item.classList.toggle('active', idx === index);
+    });
     dots.forEach((dot, idx) => {
-      dot.classList.toggle("active", idx === currentIndex);
+      dot.classList.toggle('active', idx === index);
     });
+    updateWrapperTransform();
   };
-
-  // Function to go to next slide
   const goToNext = () => {
-    currentIndex = (currentIndex + 1) % slideCount;
-    updateCarousel();
-    resetAutoPlay();
+    currentIndex = (currentIndex + 1) % items.length;
+    updateActiveItem(currentIndex);
+    resetAutoScroll(false); // False: auto-play triggered
   };
-
-  // Function to go to previous slide
   const goToPrevious = () => {
-    currentIndex = (currentIndex - 1 + slideCount) % slideCount;
-    updateCarousel();
-    resetAutoPlay();
+    currentIndex = (currentIndex - 1 + items.length) % items.length;
+    updateActiveItem(currentIndex);
+    resetAutoScroll(true); // True: user interaction triggered
   };
+  const startAutoScroll = () => {
+    isPaused = false;
+    pausePlayButton.classList.add('pause');
+    pausePlayButton.classList.remove('play');
+    autoScrollStartTime = performance.now() - autoScrollElapsedTime;
+    const step = currentTime => {
+      if (isPaused) return;
+      autoScrollElapsedTime = currentTime - autoScrollStartTime;
 
-  // Click event for next button
-  nextButton.addEventListener("click", goToNext);
+      // Calculate progress for the circle
+      const progress = Math.min(autoScrollElapsedTime / autoScrollDuration, 1);
+      const dashOffset = autoPlayCycle % 2 === 0 ? circleCircumference * (1 - progress) // Even: count down
+      : circleCircumference * progress; // Odd: count up
 
-  // Click event for previous button
-  prevButton.addEventListener("click", goToPrevious);
+      progressCircle.style.strokeDashoffset = dashOffset;
+      if (progress < 1) {
+        animationFrameId = requestAnimationFrame(step);
+      } else {
+        // Flip the circle on odd cycles
+        if (autoPlayCycle % 2 === 0) {
+          progressCircle.style.transform = 'scale(-1, 1) rotate(180deg)';
+          progressCircle.style.transformOrigin = 'center';
+        } else {
+          progressCircle.style.transform = 'scale(1, 1)';
+        }
+        autoPlayCycle++;
+        goToNext();
+      }
+    };
+    animationFrameId = requestAnimationFrame(step);
+  };
+  const stopAutoScroll = () => {
+    isPaused = true;
+    pausePlayButton.classList.add('play');
+    pausePlayButton.classList.remove('pause');
+    cancelAnimationFrame(animationFrameId);
+  };
+  const resetAutoScroll = (isUserInteraction = true) => {
+    stopAutoScroll();
 
-  // Click event for dots
+    // Reset for user interaction
+    if (isUserInteraction) {
+      autoPlayCycle = 0;
+      progressCircle.style.transform = 'scale(1, 1)'; // Reset orientation
+    }
+    autoScrollElapsedTime = 0;
+    progressCircle.style.strokeDashoffset = circleCircumference;
+    startAutoScroll();
+  };
   dots.forEach((dot, index) => {
-    dot.addEventListener("click", () => {
+    dot.addEventListener('click', () => {
       currentIndex = index;
-      updateCarousel();
-      resetAutoPlay();
+      updateActiveItem(currentIndex);
+      resetAutoScroll(true);
     });
   });
-
-  // Auto-play function
-  const startAutoPlay = () => {
-    autoPlayInterval = setInterval(goToNext, 5000);
-  };
-
-  // Reset auto-play on user interaction
-  const resetAutoPlay = () => {
-    clearInterval(autoPlayInterval);
-    startAutoPlay();
-  };
-
-  // Initialize the carousel
-  updateCarousel();
-  startAutoPlay();
-
-  // Update slide width on window resize
-  window.addEventListener("resize", () => {
-    const newWidth = slides[0].offsetWidth;
-    carouselWrapper.style.transform = `translateX(${-currentIndex * newWidth}px)`;
+  forwardArrow.addEventListener('click', goToNext);
+  backArrow.addEventListener('click', goToPrevious);
+  pausePlayButton.addEventListener('click', () => {
+    if (isPaused) {
+      startAutoScroll();
+    } else {
+      stopAutoScroll();
+    }
   });
+  window.addEventListener('resize', updateWrapperTransform);
+
+  // Initialize
+  updateWrapperTransform();
+  startAutoScroll();
 });
 /******/ })()
 ;

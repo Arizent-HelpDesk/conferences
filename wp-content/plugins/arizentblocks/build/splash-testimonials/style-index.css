@@ -1,6 +1,7 @@
 /*!***********************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/splash-testimonials/style.scss ***!
   \***********************************************************************************************************************************************************************************************************************************************************/
+@charset "UTF-8";
 /* Wrapper Styling */
 .splash-testimonial-module-wrapper {
   margin: 0 auto;
@@ -149,11 +150,78 @@
 }
 
 /* CONTROLS */
+.testimonial-controls-wrapper {
+  max-width: 1240px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 24px;
+}
+
+/* Timer Wrapper */
+.testimonial-timer-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33.33%;
+}
+
+.testimonial-circular-timer {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  transform-origin: center;
+}
+
+.testimonial-progress-circle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-90deg);
+}
+
+.testimonial-progress-circle circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.testimonial-progress {
+  stroke: var(--module-text-color);
+  stroke-dasharray: 113.1; /* Based on circle circumference */
+  stroke-dashoffset: 113.1; /* Starts fully hidden */
+  /* transition: stroke-dashoffset 0.3s linear; */
+}
+
+/* Pause/Play Button */
+.testimonial-pause-play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.testimonial-pause-play-button.pause::before {
+  content: "❚❚";
+  font-size: 16px;
+  color: var(--module-text-color);
+}
+
+.testimonial-pause-play-button.play::before {
+  content: "▶";
+  font-size: 16px;
+  color: var(--module-text-color);
+}
+
 /* Arrows */
 .testimonial-arrows-wrapper {
   display: flex;
   justify-content: flex-end;
   gap: 16px;
+  width: 33.33%;
 }
 
 .testimonial-arrow-svg-wrapper {
@@ -169,6 +237,33 @@
 
 .testimonial-arrow-svg-wrapper:hover {
   transform: scale(1.2);
+}
+
+@media only screen and (max-width: 1020px) {
+  .splash-testimonial-item {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .splash-testimonial-content-wrapper {
+    width: 650px;
+  }
+  .splash-testimonial-dots {
+    margin-top: 4px;
+  }
+  .testimonial-controls-wrapper {
+    max-width: 650px;
+    width: 80%;
+    padding-top: 18px;
+  }
+}
+@media only screen and (max-width: 687px) {
+  .splash-testimonial-content-wrapper {
+    width: 90%;
+    align-items: flex-start;
+  }
+  .testimonial-controls-wrapper {
+    width: 90%;
+  }
 }
 
 /*# sourceMappingURL=style-index.css.map*/
