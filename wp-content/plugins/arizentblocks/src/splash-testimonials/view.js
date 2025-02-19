@@ -1,8 +1,8 @@
 document.addEventListener("DOMContentLoaded", function () {
     const carouselWrapper = document.querySelector(".splash-testimonial-items-wrapper");
     const slides = document.querySelectorAll(".splash-testimonial-item");
-    const prevButton = document.querySelector(".splash-carousel-prev");
-    const nextButton = document.querySelector(".splash-carousel-next");
+    const prevButton = document.querySelector(".testimonial-arrow-svg-wrapper.back");
+    const nextButton = document.querySelector(".testimonial-arrow-svg-wrapper.forward");
     const dots = document.querySelectorAll(".splash-dot");
 
     let currentIndex = 0;

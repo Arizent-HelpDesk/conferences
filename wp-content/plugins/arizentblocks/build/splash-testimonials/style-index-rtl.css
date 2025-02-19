@@ -49,7 +49,7 @@
 .splash-testimonial-item {
   flex: 0 0 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   flex-direction: column;
   box-sizing: border-box;
@@ -58,6 +58,10 @@
 }
 
 /* Text Quote Styling */
+.splash-testimonial-quote {
+  text-align: right;
+}
+
 .splash-testimonial-quote p {
   font-size: 22px;
   line-height: 36px;
@@ -142,4 +146,28 @@
 
 .splash-dot.active {
   background: var(--module-accent-color);
+}
+
+/* CONTROLS */
+/* Arrows */
+.testimonial-arrows-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  width: 33.33%;
+}
+
+.testimonial-arrow-svg-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.testimonial-arrow-svg-wrapper:hover {
+  transform: scale(1.2);
 }
