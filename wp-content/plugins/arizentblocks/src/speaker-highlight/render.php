@@ -50,7 +50,7 @@ if ($population_method === 'manual') {
         <div class="speaker-highlight-speaker-content-wrapper">
             <div class="speaker-highlight-content-personal-info-wrapper">
                 <?php if ($speaker_name): ?>
-                    <h2 class="speaker-highlight-name"><?php echo esc_html($speaker_name); ?></h2>
+                    <div class="speaker-highlight-name"><?php echo esc_html($speaker_name); ?></div>
                 <?php endif; ?>
 
                 <?php if ($speaker_job_title): ?>

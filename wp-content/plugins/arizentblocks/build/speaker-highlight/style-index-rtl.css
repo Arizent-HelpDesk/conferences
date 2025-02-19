@@ -46,7 +46,7 @@
 
 .speaker-highlight-name {
   color: var(--module-accent-color);
-  font-size: 28px;
+  font-size: 30px;
 }
 
 .speaker-highlight-job {
@@ -86,6 +86,11 @@
   height: auto;
 }
 
+@media only screen and (max-width: 1080px) {
+  .speaker-highlight-name {
+    font-size: 26px;
+  }
+}
 @media only screen and (max-width: 1020px) {
   .speaker-highlight-speaker-content-wrapper {
     flex-direction: column-reverse;
