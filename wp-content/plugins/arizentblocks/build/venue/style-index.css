@@ -41,18 +41,18 @@
 .venue-cta-wrapper {
   box-sizing: border-box;
   display: flex;
+  padding-left: 28px;
 }
 
 .venue-cta {
   color: #FFF;
   text-decoration: none;
   text-transform: uppercase;
-  background-color: #121212;
+  background-color: #ED1D74;
   padding: 16px 38px;
   border-radius: 5px;
   box-sizing: border-box;
   font-weight: bold;
-  margin-left: 28px;
 }
 
 /*# sourceMappingURL=style-index.css.map*/
