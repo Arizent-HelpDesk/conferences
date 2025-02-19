@@ -38,7 +38,7 @@ if (!empty($announcements)) :
                         // Handling ACF Link Field Properly
                         if (!empty($announcement['cta_text']) && !empty($announcement['cta_link'])) : 
                             $cta_link = $announcement['cta_link']; // Assuming this is already fetched via the repeater
-
+                            error_log($cta_link);
                             // If ACF returns an array (it will when configured to return an array)
                             if (is_array($cta_link)) {
                                 $cta_url = $cta_link['url'] ?? ''; 
