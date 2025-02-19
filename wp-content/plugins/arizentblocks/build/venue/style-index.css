@@ -1,4 +1,58 @@
 /*!*********************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/venue/style.scss ***!
   \*********************************************************************************************************************************************************************************************************************************************/
+.venue-module-wrapper {
+  background-size: contain; /* Ensures the whole image is visible */
+  background-position: center center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repetition */
+  width: 100%;
+  height: auto; /* Ensures the wrapper resizes dynamically */
+  min-height: 400px; /* Optional: Adjust minimum height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
 
+.venue-module-content-wrapper {
+  max-width: 1280px;
+  width: 100%;
+  color: #FFF;
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+}
+
+.venue-copy-block {
+  width: 100%;
+  max-width: 520px;
+  background-color: rgba(18, 18, 18, 0.6);
+  padding: 28px;
+}
+
+.venue-location-wrapper p {
+  font-weight: 200;
+}
+
+.venue-brief-wrapper p {
+  font-weight: 200;
+}
+
+.venue-cta-wrapper {
+  box-sizing: border-box;
+  display: flex;
+}
+
+.venue-cta {
+  color: #FFF;
+  text-decoration: none;
+  text-transform: uppercase;
+  background-color: #121212;
+  padding: 16px 38px;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-weight: bold;
+  margin-left: 28px;
+}
+
+/*# sourceMappingURL=style-index.css.map*/
