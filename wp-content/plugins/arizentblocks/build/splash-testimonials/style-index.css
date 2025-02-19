@@ -22,7 +22,6 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 42px;
 }
 
 .splash-testimonial-title {
@@ -48,7 +47,30 @@
   flex: 0 0 100%;
   padding: 20px;
   box-sizing: border-box;
-  text-align: center;
+  text-align: left;
+}
+
+/* Item parts */
+.splash-testimonial-quote p {
+  font-size: 22px;
+  line-height: 32px;
+  margin: 0;
+}
+
+.splash-testimonial-quote p strong {
+  font-size: 24px;
+}
+
+.splash-testimonial-quote-source-name {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 700;
+  padding-bottom: 8px;
+}
+
+.splash-testimonial-quote-source-pro-wrapper {
+  font-size: 16px;
+  line-height: 24px;
 }
 
 /* Arrows */
@@ -78,6 +100,7 @@
 .splash-testimonial-dots {
   text-align: center;
   margin-top: 15px;
+  display: flex;
 }
 
 .splash-dot {
