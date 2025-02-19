@@ -50,6 +50,10 @@ body {
     width: 100%;
 }
 
+label.gfield_label.gform-field-label {
+    margin-top: 12px;
+}
+
 .gform-body .gform_fields {
     display: inline-block !important;
 }

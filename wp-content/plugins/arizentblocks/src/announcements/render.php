@@ -34,11 +34,26 @@ if (!empty($announcements)) :
                             </p>
                         <?php endif; ?>
 
-                        <?php if (!empty($announcement['cta_text']) && !empty($announcement['cta_link'])) : ?>
-                            <a class="announcements-link" href="<?php echo esc_url($announcement['cta_link']); ?>">
+                        <?php 
+                        // Handling ACF Link Field Properly
+                        if (!empty($announcement['cta_text']) && !empty($announcement['cta_link'])) : 
+                            $cta_link = $announcement['cta_link']; // Assuming this is already fetched via the repeater
+
+                            // If ACF returns an array (it will when configured to return an array)
+                            if (is_array($cta_link)) {
+                                $cta_url = $cta_link['url'] ?? ''; 
+                                $cta_target = !empty($cta_link['target']) ? ' target="' . esc_attr($cta_link['target']) . '"' : '';
+                            } else {
+                                // If only the URL is returned
+                                $cta_url = $cta_link;
+                                $cta_target = ' target="_blank"'; // Default to opening in a new tab
+                            }
+                        ?>
+                            <a class="announcements-link" href="<?php echo esc_url($cta_url); ?>" <?php echo $cta_target; ?>>
                                 <?php echo esc_html($announcement['cta_text']); ?>
                             </a>
                         <?php endif; ?>
+
                     </div>
                 </div>
             <?php endforeach; ?>
