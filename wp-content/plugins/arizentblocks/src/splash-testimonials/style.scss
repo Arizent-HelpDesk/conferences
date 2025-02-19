@@ -1,6 +1,5 @@
-/* Wrapper Styling */
+/* Wrapper */
 .splash-testimonial-module-wrapper {
-    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -8,7 +7,8 @@
     padding: 48px 20px;
     background-color: var(--module-background-color);
     color: var(--module-text-color);
-    position: relative; /* Allows positioning of arrows */
+    position: relative;
+    overflow: hidden;
 }
 
 /* Content Wrapper */
@@ -25,120 +25,64 @@
     color: var(--module-text-color);
 }
 
-/* Carousel Wrapper */
+/* Carousel */
 .splash-testimonial-carousel {
     position: relative;
     width: 100%;
     max-width: 1020px;
-    overflow: hidden; /* Prevents extra testimonials from being seen */
+    overflow: hidden;
 }
 
-/* Testimonial Items - Horizontal scrolling */
 .splash-testimonial-items-wrapper {
     display: flex;
-    flex-wrap: nowrap; /* Ensures testimonials are in a row */
-    transition: transform 0.4s ease-in-out;
+    transition: transform 0.5s ease-in-out;
     will-change: transform;
-    gap: 0; /* Remove unnecessary gaps since slides should align perfectly */
 }
 
-/* Each Testimonial Slide */
+/* Individual Testimonial */
 .splash-testimonial-item {
-    flex: 0 0 100%; /* Ensure each slide takes full width */
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    flex-direction: column;
+    flex: 0 0 100%;
+    padding: 20px;
     box-sizing: border-box;
     text-align: center;
-    padding: 20px;
 }
 
-/* Quote Styling */
-.splash-testimonial-quote {
-    text-align: left;
-}
-
-.splash-testimonial-quote p {
-    font-size: 22px;
-    line-height: 36px;
-    padding-top: 8px;
-    margin: 0;
-}
-
-.splash-testimonial-quote p strong {
-    font-size: 24px;
-}
-
-/* Source Details */
-.splash-testimonial-quote-source-name {
-    font-size: 18px;
-    line-height: 32px;
-    font-weight: 700;
-    padding-top: 16px;
-}
-
-.splash-testimonial-quote-source-pro-wrapper {
-    font-size: 18px;
-    line-height: 32px;
-}
-
-/* Company Logo */
-.splash-testimonial-quote-source-company-logo-wrapper {
-    max-width: 325px;
-    padding-top: 24px;
-}
-
-.splash-testimonial-quote-source-company-logo-wrapper img {
-    width: 100%;
-    height: auto;
-}
-
-/* Navigation Arrows */
+/* Arrows */
 .testimonial-arrows-wrapper {
     display: flex;
-    justify-content: space-between;
-    width: 100%;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    left: 0;
-    padding: 0 20px;
-    z-index: 10;
+    justify-content: flex-end;
+    gap: 16px;
+    width: 33.33%;
 }
 
 .testimonial-arrow-svg-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 40px;
     height: 40px;
     border-radius: 50%;
     cursor: pointer;
     transition: transform 0.3s ease;
-    background: rgba(0, 0, 0, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .testimonial-arrow-svg-wrapper:hover {
     transform: scale(1.2);
-    background: rgba(0, 0, 0, 0.8);
 }
 
-/* Pagination Dots */
+/* Dots */
 .splash-testimonial-dots {
     text-align: center;
     margin-top: 15px;
 }
 
 .splash-dot {
-    display: inline-block;
     width: 10px;
     height: 10px;
     margin: 0 5px;
     background: #bbb;
     border-radius: 50%;
     cursor: pointer;
-    transition: background 0.3s;
 }
 
 .splash-dot.active {
@@ -184,8 +128,8 @@
 
 .testimonial-progress {
     stroke: var(--module-text-color);
-    stroke-dasharray: 113.1; /* Based on circle circumference */
-    stroke-dashoffset: 113.1; /* Starts fully hidden */
+    stroke-dasharray: 113.1;
+    stroke-dashoffset: 113.1;
 }
 
 /* Pause/Play Button */
