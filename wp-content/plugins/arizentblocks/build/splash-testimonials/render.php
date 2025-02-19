@@ -1,13 +1,21 @@
 <?php
 // Fetch ACF fields
-
+// Fetch ACF fields
+$title = get_field('block_title') ?: 'Testimonials';
+$testimonials = get_field('testimonials') ?: [];
+$background_color = get_field('background_color') ?: '#FFFFFF';
+$text_color = get_field('text_color') ?: '#121212';
+$accent_color = get_field('accent_color') ?: "#121212";
 ?>
 
-<div class="splash-testimonial-module-wrapper">
+<div class="splash-testimonial-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>">
     <div class="splash-tesstimonial-content-wrapper">
-        <h1 class="splash-testimonial-title"></h1>
+        <h1 class="splash-testimonial-title"><?php echo esc_html($title) ?></h1>
         <div class="splash-testimonial-items-wrapper">
             <!-- Loop through testimonials -->
+            <?php foreach ($testimonials as $index => $testimonial) : 
+                $featured_image = !empty($testimonial['attendee_image']) ? esc_url($testimonial['attendee_image']) : '';
+                ?>
             <div class="splash-testimonial-item quote">
                 <div class="splash-testimonial-quote-svg">
                     <svg xmlns="http://www.w3.org/2000/svg" width="83" height="61" viewBox="0 0 83 61" fill="none">
@@ -21,13 +29,14 @@
                         </defs>
                     </svg>
                 </div>
-                <div class="splash-testimonial-quote"><?php echo esc_html($sponsor_quote) ?></div>
-                <div class="splash-testimonial-quote-source-name"><?php echo esc_html($sponsor_quote_name) ?></div>
-                <div class="splash-testimonial-quote-source-pro-wrapper"><?php echo esc_html($sponsor_quote_job) ?>, <?php echo esc_html($sponsor_quote_company) ?></div>
+                <div class="splash-testimonial-quote"><?php echo wp_kses_post($testimonial['testimonial_quote']); ?></div>
+                <div class="splash-testimonial-quote-source-name"><?php echo esc_html($testimonial['attendee_name']) ?></div>
+                <div class="splash-testimonial-quote-source-pro-wrapper"><?php echo esc_html($testimonial['attendee_jobtitle']) ?>,&nbsp;<?php echo esc_html($testimonial['attendee_company']) ?></div>
                 <div class="splash-testimonial-quote-source-company-logo-wrapper">
-                    <img src="<?php echo esc_url($sponsor_quote_company_logo) ?>" >
+                    <img src="<?php echo esc_url($featured_image)?>" >
                 </div>
             </div>
+            <?php endforeach; ?>
         </div>
     </div>
 </div>
