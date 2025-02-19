@@ -3,7 +3,7 @@
   \*********************************************************************************************************************************************************************************************************************************************************/
 .speaker-highlight-module-wrapper {
   margin: 0 auto;
-  padding: 24px 20px;
+  padding: 48px 20px;
   box-sizing: border-box;
   width: 100%;
   background-color: var(--module-background-color);
@@ -24,6 +24,7 @@
 
 .speaker-highlight-module-title {
   color: var(--module-text-color);
+  text-align: center;
 }
 
 .speaker-highlight-speaker-content-wrapper {
@@ -45,6 +46,7 @@
 
 .speaker-highlight-name {
   color: var(--module-accent-color);
+  font-size: 28px;
 }
 
 .speaker-highlight-job {
