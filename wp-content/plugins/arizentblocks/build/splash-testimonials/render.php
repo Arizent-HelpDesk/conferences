@@ -34,9 +34,7 @@ $accent_color = get_field('accent_color') ?: "#121212";
                     <div class="splash-testimonial-quote-source-name"><?php echo esc_html($testimonial['attendee_name']) ?></div>
                     <div class="splash-testimonial-quote-source-pro-wrapper">
                         <?php if (!empty($testimonial['attendee_jobtitle'])): ?>
-                            <?php echo esc_html($testimonial['attendee_jobtitle']) ?>,&nbsp;
-                        <?php endif; ?>
-                        <?php echo esc_html($testimonial['attendee_company']) ?>
+                            <?php echo esc_html($testimonial['attendee_jobtitle']) ?>,&nbsp;<?php endif; ?><?php echo esc_html($testimonial['attendee_company']) ?>
                     </div>
                     <?php if (!empty($featured_image)) :?>
                     <div class="splash-testimonial-quote-logo-wrapper">
