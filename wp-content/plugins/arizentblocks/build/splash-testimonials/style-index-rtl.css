@@ -26,6 +26,8 @@
 
 .splash-testimonial-title {
   color: var(--module-text-color);
+  padding-bottom: 42px;
+  text-align: center;
 }
 
 /* Carousel */
@@ -45,7 +47,6 @@
 /* Individual Testimonial */
 .splash-testimonial-item {
   flex: 0 0 100%;
-  padding: 20px;
   box-sizing: border-box;
   text-align: right;
 }
@@ -105,6 +106,9 @@
   text-align: center;
   margin-top: 15px;
   display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
 .splash-dot {
@@ -208,8 +212,5 @@
   .splash-testimonial-content-wrapper {
     width: 90%;
     align-items: flex-start;
-  }
-  .testimonial-controls-wrapper {
-    width: 90%;
   }
 }
