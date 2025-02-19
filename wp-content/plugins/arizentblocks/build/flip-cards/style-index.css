@@ -123,15 +123,16 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  align-items: center;
+  gap: 18px;
 }
 
 .flip-card-back-title {
-  color: var(--module-accent-color);
+  color: var(--module-text-color);
   text-align: center;
   font-weight: 700;
   font-size: 18px;
-  line-height: 32px;
+  line-height: 28px;
   text-transform: uppercase;
 }
 
@@ -139,7 +140,7 @@
   font-size: 18px;
   line-height: 32px;
   font-weight: 400px;
-  text-transform: capitalize;
+  text-align: center;
   color: var(--module-text-color);
 }
 
