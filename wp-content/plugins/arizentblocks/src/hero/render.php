@@ -39,7 +39,7 @@ if ($background_asset_type) {
 }
 ?>
 
-<section class="hero-block" style="<?php echo esc_attr($inline_styles); ?>">
+<section class="hero-block" style="<?php if (!empty($inline_styles)) echo esc_attr($inline_styles); ?>">
     <?php if ($background_asset_type === 'video_file' && $background_video) : ?>
         <video class="hero-background-video" autoplay muted loop playsinline>
             <source src="<?php echo esc_url($background_video); ?>" type="video/mp4">
