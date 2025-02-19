@@ -1,5 +1,5 @@
 .venue-module-wrapper {
-    background-size: contain;  /* Ensures the whole image is visible */
+    background-size: cover;  /* Ensures the whole image is visible */
     background-position: center center; /* Centers the image */
     background-repeat: no-repeat; /* Prevents repetition */
     width: 100%;
@@ -9,6 +9,7 @@
     align-items: center;
     justify-content: center;
     padding: 40px 20px;
+    box-sizing: border-box;
 }
 
 .venue-module-content-wrapper {
@@ -18,6 +19,7 @@
     display: flex;
     gap: 12px;
     flex-direction: column;
+    box-sizing: border-box;
 }
 
 .venue-copy-block {
@@ -25,6 +27,7 @@
     max-width: 520px;
     background-color: rgba(18, 18, 18, 0.60);
     padding: 28px;
+    box-sizing: border-box;
 }
 
 .venue-title {

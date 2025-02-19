@@ -13,7 +13,7 @@ $cta_target = !empty($cta_link_arr['target']) ? 'target="' . esc_attr($cta_link_
 
 ?>
 
-<div class="venue-module-wrapper" style="background-image: url('<?php echo esc_url($background_image) ?>')">
+<section class="venue-module-wrapper" style="background-image: url('<?php echo esc_url($background_image) ?>')">
     <div class="venue-module-content-wrapper">
         <div class="venue-copy-block">
             <h2 class="venue-title"><?php echo esc_html($venue_title); ?></h2>
@@ -28,4 +28,4 @@ $cta_target = !empty($cta_link_arr['target']) ? 'target="' . esc_attr($cta_link_
             </div>
         <?php endif; ?>
     </div>
-</div>
+</section>
