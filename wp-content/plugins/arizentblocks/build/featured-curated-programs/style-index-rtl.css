@@ -90,6 +90,7 @@
 .featured-program-item-benefits {
   font-weight: 400;
   text-align: right;
+  width: 100%;
 }
 
 .featured-program-item-benefits ul {
