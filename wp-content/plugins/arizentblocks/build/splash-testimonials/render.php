@@ -38,9 +38,11 @@ $accent_color = get_field('accent_color') ?: "#121212";
                         <?php endif; ?>
                         <?php echo esc_html($testimonial['attendee_company']) ?>
                     </div>
+                    <?php if (!empty($featured_image)) :?>
                     <div class="splash-testimonial-quote-logo-wrapper">
                         <img src="<?php echo esc_url($featured_image)?>" >
                     </div>
+                    <?php endif; ?>
                 </div>
                 <?php endforeach; ?>
             </div>            

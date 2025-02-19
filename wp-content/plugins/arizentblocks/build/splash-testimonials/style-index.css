@@ -51,6 +51,10 @@
 }
 
 /* Item parts */
+.splash-testimonial-quote {
+  padding: 8px 0 18px;
+}
+
 .splash-testimonial-quote p {
   font-size: 22px;
   line-height: 32px;
