@@ -205,6 +205,17 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'splash', 'testimonial', 'attendee', 'quote', 'arizent' ),
         ) );
 
+        // VENUE
+        acf_register_block_type( array(
+            'name'            => 'venue',
+            'title'           => __( 'Venue Block', 'arizentblocks' ),
+            'description'     => __( 'Venue block.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/venue/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'venue', 'arizent' ),
+        ) );
+
         // AGENDA
         acf_register_block_type( array(
             'name'            => 'agenda',
@@ -565,6 +576,24 @@ function arizentblocks_enqueue_block_assets() {
         wp_enqueue_style(
             'arizentblocks-splashtestimonial-style',
             plugin_dir_url( __FILE__ ) . 'build/splash-testimonials/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // VENUE
+    if (has_block('acf/venue')) {
+        wp_enqueue_script(
+            'arizentblocks-venue-view',
+            plugin_dir_url( __FILE__ ) . 'build/venue/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-venue-style',
+            plugin_dir_url( __FILE__ ) . 'build/venue/style-index.css',
             array(),
             null
         );
