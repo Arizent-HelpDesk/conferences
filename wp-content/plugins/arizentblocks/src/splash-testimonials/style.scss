@@ -24,7 +24,7 @@
 
 .splash-testimonial-items-wrapper {
     display: flex;
-    align-items: stretch;
+    align-items: flex-start;
     justify-content: center;
     gap: 32px;
 }
@@ -46,10 +46,11 @@
 
 .splash-testimonial-quote-svg {}
 
-.splash-testimonial-quote {
+.splash-testimonial-quote p {
     font-size: 22px;
     line-height: 36px;
     padding-top: 8px;
+    margin: 0;
 }
 
 .splash-testimonial-quote-source-name {
