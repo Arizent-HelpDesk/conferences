@@ -29,7 +29,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
                     <div class="featured-program-item-content-wrapper">
                         <div class="featured-program-item-title"><?php echo esc_html($program_name) ?></div>
                         <div class="featured-program-item-benefits-wrapper">
-                            <div class="featured-program-item-benefits-lead">Program benefits</div>
+                            <!-- <div class="featured-program-item-benefits-lead">Program benefits</div> -->
                             <div class="featured-program-item-benefits"><?php echo wp_kses_post($program['program_benefits']) ?></div>
                         </div>
                         <a class="featured-program-item-cta" href="<?php echo esc_url($program_link) ?>">Learn more</a>
