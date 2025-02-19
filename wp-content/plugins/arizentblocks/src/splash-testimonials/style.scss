@@ -9,7 +9,6 @@
     background-color: var(--module-background-color);
     color: var(--module-text-color);
     position: relative; /* Allows positioning of arrows */
-    overflow: hidden; /* Hides overflow for smooth scrolling */
 }
 
 /* Content Wrapper */
@@ -37,14 +36,15 @@
 /* Testimonial Items - Horizontal scrolling */
 .splash-testimonial-items-wrapper {
     display: flex;
+    flex-wrap: nowrap; /* Ensures testimonials are in a row */
     transition: transform 0.4s ease-in-out;
     will-change: transform;
-    gap: 32px;
+    gap: 0; /* Remove unnecessary gaps since slides should align perfectly */
 }
 
 /* Each Testimonial Slide */
 .splash-testimonial-item {
-    flex: 0 0 100%;
+    flex: 0 0 100%; /* Ensure each slide takes full width */
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -54,7 +54,7 @@
     padding: 20px;
 }
 
-/* Text Quote Styling */
+/* Quote Styling */
 .splash-testimonial-quote {
     text-align: left;
 }
@@ -95,27 +95,32 @@
 }
 
 /* Navigation Arrows */
-.splash-carousel-prev,
-.splash-carousel-next {
+.testimonial-arrows-wrapper {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.3);
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    cursor: pointer;
+    left: 0;
+    padding: 0 20px;
     z-index: 10;
-    font-size: 24px;
-    border-radius: 50%;
-    transition: background 0.3s ease-in-out;
 }
 
-.splash-carousel-prev { left: 10px; }
-.splash-carousel-next { right: 10px; }
+.testimonial-arrow-svg-wrapper {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-.splash-carousel-prev:hover,
-.splash-carousel-next:hover {
+.testimonial-arrow-svg-wrapper:hover {
+    transform: scale(1.2);
     background: rgba(0, 0, 0, 0.8);
 }
 
@@ -140,7 +145,7 @@
     background: var(--module-accent-color);
 }
 
-/* CONTROLS */
+/* Controls */
 .testimonial-controls-wrapper {
     max-width: 1240px;
     width: 100%;
@@ -181,7 +186,6 @@
     stroke: var(--module-text-color);
     stroke-dasharray: 113.1; /* Based on circle circumference */
     stroke-dashoffset: 113.1; /* Starts fully hidden */
-    /* transition: stroke-dashoffset 0.3s linear; */
 }
 
 /* Pause/Play Button */
@@ -207,29 +211,7 @@
     color: var(--module-text-color);
 }
 
-/* Arrows */
-.testimonial-arrows-wrapper {
-    display: flex;
-    justify-content: flex-end;
-    gap: 16px;
-    width: 33.33%;
-}
-
-.testimonial-arrow-svg-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-}
-
-.testimonial-arrow-svg-wrapper:hover {
-    transform: scale(1.2);
-}
-
+/* Responsive Adjustments */
 @media only screen and (max-width: 1020px) {
     .splash-testimonial-item { 
         flex-direction: column;
