@@ -3,7 +3,7 @@
 $block_title = get_field('block_title') ?: '';
 $population_method = get_field('population_method') ?: 'manual';
 $cta_text = get_field('cta_text') ?: '';
-$cta_link = get_field('cta_link') ?: '#';
+$cta_link = get_field('cta_link') ?: '';
 
 // Color settings
 $background_color = get_field('background_color') ?: '#FFFFFF';
