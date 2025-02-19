@@ -19,9 +19,11 @@ $accent_color = get_field('accent_color') ?: '#121212';
         <div class="sidebyside-flex-item sidebyside-content">
             <h1 class="sidebyside-item-title"><?php echo esc_html($block_title) ?></h1>
             <p class="sidebyside-item-description"><?php echo esc_html($block_description) ?></p>
+            <?php if ($cta_url && $cta_text): ?>
             <div class="sidebyside-item-button-wrapper">
                 <a class="sidebyside-item-button" src="<?php echo esc_url($cta_url) ?>"><?php echo esc_html($cta_text) ?></a>
             </div>
+            <?php endif; ?>
         </div>
     </div>
 </section>
