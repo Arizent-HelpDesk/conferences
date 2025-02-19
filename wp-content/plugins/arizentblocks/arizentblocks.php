@@ -194,6 +194,17 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'hero', 'header', 'micro', 'mini', 'title', 'arizent' ),
         ) );
 
+        // SPLASH TESTIMONIAL
+        acf_register_block_type( array(
+            'name'            => 'splashtestimonial',
+            'title'           => __( 'Splash Testimonial Block', 'arizentblocks' ),
+            'description'     => __( 'Splash Testimonial block.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/splash-testimonials/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'splash', 'testimonial', 'attendee', 'quote', 'arizent' ),
+        ) );
+
         // AGENDA
         acf_register_block_type( array(
             'name'            => 'agenda',
@@ -536,6 +547,24 @@ function arizentblocks_enqueue_block_assets() {
         wp_enqueue_style(
             'arizentblocks-minihero-style',
             plugin_dir_url( __FILE__ ) . 'build/mini-hero/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // SPLASH TESTIMONIAL
+    if (has_block('acf/splashtestimonial')) {
+        wp_enqueue_script(
+            'arizentblocks-splashtestimonial-view',
+            plugin_dir_url( __FILE__ ) . 'build/splash-testimonials/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-splashtestimonial-style',
+            plugin_dir_url( __FILE__ ) . 'build/splash-testimonials/style-index.css',
             array(),
             null
         );

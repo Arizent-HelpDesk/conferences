@@ -1,0 +1,74 @@
+/*!***********************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/splash-testimonials/style.scss ***!
+  \***********************************************************************************************************************************************************************************************************************************************************/
+.splash-testimonial-module-wrapper {
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 48px 20px;
+  background-color: var(--module-background-color);
+  color: var(--module-text-color);
+}
+
+.splash-testimonial-content-wrapper {
+  max-width: 1240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 42px;
+}
+
+.splash-testimonial-title {
+  color: var(--module-text-color);
+}
+
+.splash-testimonial-items-wrapper {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 32px;
+}
+
+.splash-testimonial-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.splash-testimonial-item.quote {
+  align-items: flex-start;
+}
+
+.splash-testimonial-quote {
+  font-size: 22px;
+  line-height: 36px;
+  padding-top: 8px;
+}
+
+.splash-testimonial-quote-source-name {
+  font-size: 18px;
+  line-height: 32px;
+  font-weight: 700;
+  padding-top: 16px;
+}
+
+.splash-testimonial-quote-source-pro-wrapper {
+  font-size: 18px;
+  line-height: 32px;
+}
+
+.splash-testimonial-quote-source-company-logo-wrapper {
+  max-width: 325px;
+  padding-top: 24px;
+}
+
+.splash-testimonial-quote-source-company-logo-wrapper img {
+  width: 100%;
+  height: auto;
+}
