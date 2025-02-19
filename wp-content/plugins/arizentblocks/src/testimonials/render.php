@@ -32,17 +32,17 @@ $accent_color = get_field('accent_color') ?: "#121212";
                     <div class="testimonial-quote"><?php echo wp_kses_post($testimonial['testimonial_quote']); ?></div>
                     <div class="testimonial-bottom-wrapper">
                         
+                        <?php if ($star_count > 0): ?>
                         <div class="star-wrapper">
                         <!-- Star forloop -->
-                        <?php if ($star_count > 0): ?>
                         <?php for ($i = 0; $i < $star_count; $i++) : ?>
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                                 <path d="M6.0749 20.3999L7.6499 13.7499L2.3999 9.2749L9.2999 8.6749L11.9999 2.3999L14.6999 8.6999L21.5999 9.2749L16.3499 13.7499L17.9249 20.3999L11.9999 16.8749L6.0749 20.3999Z" fill="#333333"/>
                             </svg>
                         <?php endfor; ?>
-                        <?php endif; ?>
                         <!-- end forloop -->
                         </div>
+                        <?php endif; ?>
                         <!-- if video -->
                         <?php if (!empty($testimonial_video)) : ?>
                         <div class="testimonial-video-btn">
