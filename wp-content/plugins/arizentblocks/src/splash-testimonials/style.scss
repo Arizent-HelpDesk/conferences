@@ -122,7 +122,7 @@
 
 /* Controls */
 .testimonial-controls-wrapper {
-    max-width: 1240px;
+    max-width: 1020px;
     width: 100%;
     display: flex;
     align-items: center;
@@ -197,13 +197,8 @@
         width: 650px;
     }
 
-    .splash-testimonial-dots {
-        margin-top: 4px;
-    }
-
     .testimonial-controls-wrapper {
         max-width: 650px;
-        width: 80%;
         padding-top: 18px;
     }
 }
