@@ -110,7 +110,7 @@ if (!empty($sponsor_query_args)) {
 
 <div class="logo-carousel-module-wrapper">
     <?php if ($block_title): ?>
-        <div class="carousel-title"><?php echo esc_html($block_title); ?></div>
+        <h1 class="carousel-title"><?php echo esc_html($block_title); ?></h1>
     <?php endif; ?>
 
     <?php if ($block_subtitle): ?>
