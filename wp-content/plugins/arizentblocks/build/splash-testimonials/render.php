@@ -49,7 +49,7 @@ $accent_color = get_field('accent_color') ?: "#121212";
          
         <div class="splash-testimonial-dots">
             <?php foreach ($testimonials as $index => $testimonial) : ?>
-                <span class="splash-dot" data-index="<?php echo $index; ?>"></span>
+                <span class="splash-dot <?php echo $index === 0 ? 'active' : ''; ?>" data-index="<?php echo $index; ?>"></span>
             <?php endforeach; ?>
         </div>
         <!-- Carousel Controls -->
