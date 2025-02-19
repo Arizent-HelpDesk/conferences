@@ -47,6 +47,7 @@
 .speaker-highlight-name {
   color: var(--module-accent-color);
   font-size: 30px;
+  font-weight: 700;
 }
 
 .speaker-highlight-job {
