@@ -6,15 +6,15 @@
   align-items: center;
   justify-content: center;
   margin: 0;
-  background-color: #121212;
+  background-color: var(--module-background-color);
   padding: 48px 20px;
 }
 
 .stats-module-content-wrapper {
-  background-color: #121212;
+  background-color: var(--module-background-color);
   max-width: 1240px;
   width: 100%;
-  color: #FFFFFF;
+  color: var(--module-text-color);
 }
 
 .stats-module-header {
@@ -50,11 +50,11 @@
 }
 
 .stats-module-data-item:not(:last-child) {
-  border-left: 1px solid #ffffff;
+  border-left: 1px solid var(--module-text-color);
 }
 
 .stats-module-data-item-num {
-  color: #ED1D74;
+  color: var(--module-accent-color);
   font-size: 54px;
   font-weight: 700;
   display: flex;
