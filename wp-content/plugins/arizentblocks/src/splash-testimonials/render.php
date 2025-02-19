@@ -9,7 +9,7 @@ $accent_color = get_field('accent_color') ?: "#121212";
 ?>
 
 <div class="splash-testimonial-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>">
-    <div class="splash-tesstimonial-content-wrapper">
+    <div class="splash-testimonial-content-wrapper">
         <h1 class="splash-testimonial-title"><?php echo esc_html($title) ?></h1>
         <div class="splash-testimonial-items-wrapper">
             <!-- Loop through testimonials -->
