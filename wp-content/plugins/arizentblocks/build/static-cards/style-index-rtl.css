@@ -34,7 +34,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
-  justify-content: center;
+  justify-content: stretch;
+  align-items: flex-start;
   max-width: 1240px;
   width: 100%;
 }
@@ -43,7 +44,7 @@
 .static-card-item {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-direction: column;
   flex: 1;
   color: var(--module-text-color);
@@ -58,15 +59,17 @@
   box-sizing: border-box;
 }
 
-.static-card-title {
-  text-align: center;
+.static-card-item-content-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
 }
 
 .static-card-subtitle-wrapper {
   font-size: 18px;
   line-height: 32px;
   font-weight: 400px;
-  text-align: center;
   color: var(--module-text-color);
 }
 
