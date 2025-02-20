@@ -227,6 +227,17 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'venue', 'arizent' ),
         ) );
 
+        // DYNAMIC PROMO
+        acf_register_block_type( array(
+            'name'            => 'dynamicpromo',
+            'title'           => __( 'Dynamic Promo Block', 'arizentblocks' ),
+            'description'     => __( 'Dynamic Promo block.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/dynamic-promo/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'promo', 'side-by-side', 'dynamic', 'arizent' ),
+        ) );
+
         // AGENDA
         acf_register_block_type( array(
             'name'            => 'agenda',
@@ -623,6 +634,24 @@ function arizentblocks_enqueue_block_assets() {
         wp_enqueue_style(
             'arizentblocks-venue-style',
             plugin_dir_url( __FILE__ ) . 'build/venue/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // DYNAMIC PROMO
+    if (has_block('acf/dynamicpromo')) {
+        wp_enqueue_script(
+            'arizentblocks-dynamicpromo-view',
+            plugin_dir_url( __FILE__ ) . 'build/dynamic-promo/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-dynamicpromo-style',
+            plugin_dir_url( __FILE__ ) . 'build/dynamic-promo/style-index.css',
             array(),
             null
         );
