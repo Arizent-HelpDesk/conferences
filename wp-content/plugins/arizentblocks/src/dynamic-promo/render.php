@@ -14,6 +14,7 @@ $image_asset_url = get_field('image_asset') ?: '';
 $video_file = get_field('video_file') ?: ''; 
 $video_link = get_field('video_link') ?: '';
 $youtube_link = get_field('youtube_link') ?: '';
+$autoplay_enabled = get_field('autoplay_enabled');
 
 // Get layout options
 $layout_style = get_field('layout_style') ?: 'left-content'; // Default to text left, image right
@@ -75,7 +76,7 @@ if (!function_exists('get_youtube_thumbnail')) {
 
                 <!-- MP4 Video Facade -->
                 <?php if ($video_file) : ?>
-                    <video controls>
+                    <video controls <?php echo $autoplay_enabled ? 'autoplay' : ''; ?>>
                         <source src="<?php echo esc_url($video_file); ?>" type="video/mp4">
                         <p>Your browser does not support this video. You can <a href="<?php echo esc_url($video_file); ?>">download it here</a>.</p>
                     </video>
