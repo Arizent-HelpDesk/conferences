@@ -48,6 +48,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-direction: column;
   flex: 1;
   color: var(--module-text-color);
   background-size: cover;
