@@ -107,10 +107,10 @@
 }
 
 .session-chip {
-    background-color: #FFF;
-    border: 1px solid #121212;
+    background-color: var(--track-secondary-color);
+    border: 1px solid var(--track-color);
     border-radius: 5px;
-    color: #121212;
+    color: var(--track-color);
     font-size: 14px;
     padding: 4px 16px;
 }

@@ -211,7 +211,12 @@ wp_reset_postdata();
                                 <div class="glance-session-item-content-wrapper">
                                     <div class="glance-session-time"><?php echo esc_html($session['start_time']); ?></div>
                                     <div class="glance-session-info-wrapper">
-                                        <?php if ($experiences && count($experiences) > 1) : ?>
+                                        <?php
+                                        if (
+                                            ($population_method === 'experience' && !empty($experiences) && count($experiences) > 1) ||
+                                            ($population_method === 'type' && !empty($session_types) && count($session_types) > 1) ||
+                                            in_array($population_method, ['tags', 'featured', 'manual'])
+                                        ) : ?>
                                             <div class="glance-session-meta">
                                                 <?php if (!empty($session['track']['name'])) : ?>
                                                     <div class="session-chip experience-chip"><?php echo esc_html($session['track']['name'])?></div>
