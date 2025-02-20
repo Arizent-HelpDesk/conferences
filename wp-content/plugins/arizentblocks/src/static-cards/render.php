@@ -19,7 +19,7 @@ if (!empty($cards)) :
             <?php foreach ($cards as $index => $card) : 
                 $card_image = !empty($card['card_image']) ? esc_url($card['card_image']) : '';
                 // Extract CTA link details
-                $card_link_arr = get_field('card_link');
+                $card_link_arr = $card['card_link'] ?? null;
                 $card_link = $card_link_arr['url'] ?? '';
                 $card_link_target = !empty($card_link_arr['target']) ? 'target="' . esc_attr($card_link_arr['target']) . '"' : '';
             ?>
