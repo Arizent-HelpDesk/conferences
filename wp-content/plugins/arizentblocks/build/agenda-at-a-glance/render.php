@@ -35,7 +35,10 @@ if ($population_method === 'manual') {
     if (!empty($manual_sessions)) {
         $session_ids = wp_list_pluck($manual_sessions, 'ID');
         $args['post__in'] = $session_ids;
-        $args['orderby'] = ['post__in' => 'ASC'];
+        $args['orderby'] = [
+            'date_clause' => 'ASC',
+            'time_clause' => 'ASC',
+        ];
     } else {
         $args = null;
     }
