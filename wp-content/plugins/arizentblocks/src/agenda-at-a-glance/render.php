@@ -173,7 +173,7 @@ wp_reset_postdata();
         <div class="glance-agenda-header">
             <h1 class="glance-agenda-header-title"><?php echo esc_html($block_title); ?></h1>
             <?php if ($block_subtitle) : ?>
-                <div class="glance-agenda-header-subtitle"><?php echo esc_html($block_subtitle); ?></div>
+                <div class="glance-agenda-header-subtitle"><?php echo wp_kses_post($block_subtitle); ?></div>
             <?php endif; ?>
         </div>
 
