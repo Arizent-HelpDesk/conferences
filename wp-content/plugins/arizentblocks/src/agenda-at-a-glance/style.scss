@@ -24,8 +24,11 @@
 
 .glance-agenda-header-subtitle {
     text-align: center;
-    font-size: 20px;
-    line-height: 32px;
+}
+
+.glance-agenda-header-subtitle p {
+    font-size: 20px !important;
+    line-height: 32px !important;
 }
 
 /* Tabs Section */
