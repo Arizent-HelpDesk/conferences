@@ -23,16 +23,18 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 24px;
+    gap: 12px;
     max-width: 980px;
-}
-
-.promo-title-span {
     text-align: center;
 }
 
-.dynamic-promo-subtitle {
+
+.dynamic-promo-title {
     
+}
+
+.dynamic-promo-subtitle {
+
 }
 
 .dynamic-promo-column-wrapper {
@@ -58,11 +60,6 @@
     flex: 1 1 50%; /* Flex basis to 50% and allow shrinking/growing */
     max-width: 50%;
     box-sizing: border-box;
-}
-
-/* Reverse layout: Asset on left, text on right */
-.promo-layout-reverse .dynamic-promo-content-wrapper {
-    flex-direction: row-reverse;
 }
 
 /* Single-column override */
@@ -141,13 +138,16 @@
 }
 
 @media only screen and (max-width: 1020px) {
-    .dynamic-promo-wrapper {
-        margin-top: 24px;
-    }
 
-    .dynamic-promo-content-wrapper {
+    .dynamic-promo-column-wrapper {
         flex-direction: column;
         align-items: center;
+    }
+
+    .promo-title-span-wrapper {
+        align-items: flex-start;
+        text-align: unset;
+        max-width: 650px;
     }
 
     .dynamic-promo-copy-wrapper,
@@ -160,11 +160,11 @@
 
 @media only screen and (max-width: 678px) {
     .dynamic-promo-wrapper {
-        margin-top: 0;
+        padding: 42px 20px;
     }
 
     .dynamic-promo-content-wrapper {
-        gap: 24px;
+        gap: 12px;
     }
 
     .dynamic-promo-copy-wrapper {

@@ -48,7 +48,7 @@ if (!function_exists('get_youtube_thumbnail')) {
 
         <div class="dynamic-promo-column-wrapper <?php echo esc_attr($layout_class); ?>">
             <!-- Text Content -->
-            <div class="dynamic-promo-copy-wrapper<?php echo empty($asset_type) ? ' promo-single-col' : ''; ?>">
+            <div class="dynamic-promo-copy-wrapper<?php echo (empty($asset_type) || (empty($image_asset_url) && empty($video_file) && empty($video_link) && empty($youtube_link))) ? ' promo-single-col' : ''; ?>">
                 <?php if (!$title_span) : ?>
                     <h1 class="dynamic-promo-title"><?php echo esc_html($title); ?></h1>
                 <?php endif; ?>
