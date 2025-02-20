@@ -4,7 +4,7 @@
 /* Wrapper for the entire promo block */
 .dynamic-promo-wrapper {
   display: flex;
-  align-content: center;
+  align-items: center;
   justify-content: center;
   padding: 72px 20px;
 }
@@ -48,7 +48,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  align-content: flex-start;
+  align-items: flex-start;
   gap: 24px;
   text-align: left;
   flex: 1 1 50%; /* Flex basis to 50% and allow shrinking/growing */
@@ -69,6 +69,8 @@
 
 .promo-single-col .dynamic-promo-column-wrapper .dynamic-promo-copy-wrapper {
   max-width: 100%;
+  text-align: center;
+  align-items: center;
 }
 
 /* CTA Button */
