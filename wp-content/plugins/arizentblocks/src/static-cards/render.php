@@ -19,7 +19,8 @@ if (!empty($cards)) :
             <?php foreach ($cards as $index => $card) : 
                 $card_image = !empty($card['card_image']) ? esc_url($card['card_image']) : '';
             ?>
-                <div class="static-card-item" style="background: url('<?php echo $card_image; ?>') <?php echo esc_attr($image_tint_overlay) ?> 50% / cover no-repeat;">
+                <div class="static-card-item">
+                    <img class="static-card-image" src="<?php echo $card_image; ?>">
                     <h2 class="static-card-title"><?php echo esc_html($card['title']); ?></h2>
                     <div class="static-card-subtitle-wrapper"><?php echo wp_kses_post($card['backside_content']); ?></div>
                 </div>
