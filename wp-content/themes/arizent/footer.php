@@ -26,8 +26,9 @@
         </div>
         <div class="middle-container">
             <div class="footer-description-wrapper">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas tempor, magna vel vulputate vulputate, sem sapien viverra dolor.</p>
-                <p>#DigitalBanking2025</p>
+                <p>Upgrade your digital transformation playbook</p>
+                <p>DIGITAL BANKING has not authorized the use or sale of its list by any outside organization. Anyone claiming to have our list is not legitimate.</p>
+                <p>#DigBanking</p>
             </div>
             <div class="footer-navigation-wrapper">
                 <nav class="footer-nav">
@@ -44,7 +45,7 @@
                 </nav>
             </div>
         </div>
-        <div class="footer-copyrights-wrapper">&copy; <?php echo date( 'Y' ); ?> <?php bloginfo( 'name' ); ?>. All rights reserved.</div>
+        <div class="footer-copyrights-wrapper">&copy;<?php echo date( 'Y' ); ?> SourceMedia LLC d/b/a Arizent. All rights reserved.</div>
     </div>
 </footer>
 <?php wp_footer(); ?>
