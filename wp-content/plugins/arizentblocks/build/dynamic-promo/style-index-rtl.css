@@ -1,6 +1,7 @@
 /*!*****************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/dynamic-promo/style.scss ***!
   \*****************************************************************************************************************************************************************************************************************************************************/
+/* Wrapper for the entire promo block */
 .dynamic-promo-wrapper {
   display: flex;
   align-content: center;
@@ -8,6 +9,7 @@
   padding: 72px 20px;
 }
 
+/* Content wrapper - controls layout */
 .dynamic-promo-content-wrapper {
   display: flex;
   justify-content: center;
@@ -17,14 +19,17 @@
   box-sizing: border-box;
 }
 
-/* Reverse Layout */
-.promo-layout-reverse .dynamic-promo-content-wrapper {
-  flex-direction: row-reverse;
-}
-
-/* Stacked Layout */
-.promo-layout-stacked .dynamic-promo-content-wrapper {
+/* Default two-column layout: text left, asset right */
+.dynamic-promo-copy-wrapper {
+  display: flex;
   flex-direction: column;
+  justify-content: flex-start;
+  align-content: flex-start;
+  gap: 24px;
+  text-align: right;
+  flex: 1 1 50%; /* Flex basis to 50% and allow shrinking/growing */
+  max-width: 50%;
+  box-sizing: border-box;
 }
 
 /* Title spanning both columns */
@@ -35,7 +40,61 @@
   font-size: 2rem;
 }
 
-/* YouTube & MP4 Facade */
+/* Reverse layout: Asset on left, text on right */
+.promo-layout-reverse .dynamic-promo-content-wrapper {
+  flex-direction: row-reverse;
+}
+
+/* Stacked layout: Text on top, asset below */
+.promo-layout-stacked .dynamic-promo-content-wrapper {
+  flex-direction: column;
+}
+
+/* Single-column override */
+.promo-single-col {
+  text-align: center;
+  max-width: 1000px !important;
+}
+
+/* CTA Button */
+.dynamic-promo-button {
+  color: #fff;
+  background-color: #121212;
+  border: 1px solid #121212;
+  border-radius: 5px;
+  text-transform: uppercase;
+  padding: 15px 55px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  width: -moz-fit-content;
+  width: fit-content;
+  text-decoration: none;
+}
+
+.dynamic-promo-button:hover {
+  text-decoration: none;
+  color: #FFF;
+}
+
+/* Asset container */
+.dynamic-promo-asset-wrapper {
+  flex: 1 1 50%;
+  max-width: 50%;
+  aspect-ratio: 16/9;
+  box-sizing: border-box;
+}
+
+.dynamic-promo-asset-wrapper img,
+.dynamic-promo-asset-wrapper video,
+.dynamic-promo-asset-wrapper iframe,
+.dynamic-promo-asset-wrapper .promo-youtube-facade,
+.dynamic-promo-asset-wrapper .promo-mp4-facade {
+  width: 100%;
+  height: 100%;
+}
+
+/* YouTube & MP4 Facades */
 .promo-youtube-facade,
 .promo-mp4-facade {
   position: relative;
@@ -44,7 +103,7 @@
   cursor: pointer;
 }
 
-/* Play Button */
+/* Play button styles for video facades */
 .promo-youtube-play-button,
 .promo-mp4-play-button {
   position: absolute;
@@ -58,4 +117,42 @@
   border: none;
   cursor: pointer;
   outline: none;
+}
+
+/* Responsive Adjustments */
+@media only screen and (max-width: 1080px) {
+  .dynamic-promo-copy-wrapper {
+    gap: 18px;
+  }
+}
+@media only screen and (max-width: 1020px) {
+  .dynamic-promo-wrapper {
+    margin-top: 24px;
+  }
+  .dynamic-promo-content-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+  .dynamic-promo-copy-wrapper,
+  .dynamic-promo-asset-wrapper {
+    flex: 1 1 100%;
+    max-width: 650px;
+    width: 100%;
+  }
+}
+@media only screen and (max-width: 678px) {
+  .dynamic-promo-wrapper {
+    margin-top: 0;
+  }
+  .dynamic-promo-content-wrapper {
+    gap: 24px;
+  }
+  .dynamic-promo-copy-wrapper {
+    text-align: right;
+    align-items: flex-start;
+    max-width: unset;
+  }
+  .dynamic-promo-asset-wrapper {
+    max-width: 100%;
+  }
 }
