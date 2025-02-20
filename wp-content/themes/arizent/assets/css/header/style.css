@@ -222,6 +222,10 @@
     .primary-menu li a {
         font-size: 16px;
     }
+
+    .secondary-navigation {
+        top: 101px;
+    }
 }
 
 /* Mobile Menu Styles */
