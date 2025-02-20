@@ -1,0 +1,108 @@
+/* static Cards Module Wrapper */
+.static-cards-module-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 20px 60px;
+    width: 100%;
+    background-color: var(--module-background-color);
+    box-sizing: border-box;
+}
+
+.static-cards-module-content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    max-width: 1240px;
+    width: 100%;
+    gap: 42px;
+}
+
+/* Title */
+.static-cards-title {
+    text-align: center;
+    color: var(--module-accent-color);
+}
+
+/* static Cards Wrapper */
+.static-cards-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    justify-content: center;
+    max-width: 1240px;
+    width: 100%;
+}
+
+/* static Card Item */
+.static-card-item {
+    perspective: 1000px; /* Enable 3D perspective */
+    min-width: 286px;
+    max-width: calc(25% - 96px);
+    width: 100%;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+/* static Card Inner */
+.static-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* static Card Front and Back */
+.static-card-front,
+.static-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 24px 16px;
+    box-sizing: border-box;
+}
+
+/* Front Side */
+.static-card-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center; /* Align the title to the bottom */
+    justify-content: center;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    background-size: cover; /* Ensure the background image covers the card */
+    background-position: center; /* Center the image */
+    background-repeat: no-repeat; /* Avoid repeating the image */
+    color: var(--module-text-color); /* Ensure text is visible */
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.static-card-front-subtitle-wrapper {
+    font-size: 18px;
+    line-height: 32px;
+    font-weight: 400px;
+    text-align: center;
+    color: var(--module-text-color);
+}       
+
+.static-card-front-subtitle-wrapper ul {
+    margin: 0;
+}

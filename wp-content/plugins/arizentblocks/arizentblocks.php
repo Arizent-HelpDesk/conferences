@@ -84,6 +84,17 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'flip', 'cards', 'benefits', 'topics', 'arizent' ),
         ) );
 
+        // STATIC CARDS
+        acf_register_block_type( array(
+            'name'            => 'staticcards',
+            'title'           => __( 'Static Cards Block', 'arizentblocks' ),
+            'description'     => __( 'Static Cards Block.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/static-cards/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'cards', 'experiences', 'arizent' ),
+        ) );
+
         // TESTIMONIALS
         acf_register_block_type( array(
             'name'            => 'testimonials',
@@ -198,7 +209,7 @@ function arizentblocks_register_acf_blocks() {
         acf_register_block_type( array(
             'name'            => 'splashtestimonial',
             'title'           => __( 'Splash Testimonial Block', 'arizentblocks' ),
-            'description'     => __( 'Splash Testimonial block.', 'arizentblocks' ),
+            'description'     => __( 'Splash Testimonial Block.', 'arizentblocks' ),
             'render_template' => plugin_dir_path( __FILE__ ) . '/build/splash-testimonials/render.php',
             'category'        => 'layout',
             'icon'            => 'format-image',
@@ -377,6 +388,24 @@ function arizentblocks_enqueue_block_assets() {
         wp_enqueue_style(
             'arizentblocks-flipcards-style',
             plugin_dir_url( __FILE__ ) . 'build/flip-cards/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // STATIC CARDS
+    if (has_block('acf/staticcards')) {
+        wp_enqueue_script(
+            'arizentblocks-staticcards-view',
+            plugin_dir_url( __FILE__ ) . 'build/static-cards/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-staticcards-style',
+            plugin_dir_url( __FILE__ ) . 'build/static-cards/style-index.css',
             array(),
             null
         );
