@@ -16,6 +16,17 @@
     box-sizing: border-box;
 }
 
+.dynamic-promo-column-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Reverse layout: Asset on left, text on right */
+.promo-layout-reverse {
+    flex-direction: row-reverse;
+}
+
 /* Default two-column layout: text left, asset right */
 .dynamic-promo-copy-wrapper {
     display: flex;
@@ -35,16 +46,12 @@
     text-align: center;
     margin-bottom: 16px;
     font-size: 2rem;
+    max-width: 980px;
 }
 
 /* Reverse layout: Asset on left, text on right */
 .promo-layout-reverse .dynamic-promo-content-wrapper {
     flex-direction: row-reverse;
-}
-
-/* Stacked layout: Text on top, asset below */
-.promo-layout-stacked .dynamic-promo-content-wrapper {
-    flex-direction: column;
 }
 
 /* Single-column override */

@@ -19,7 +19,7 @@ $layout_style = get_field('layout_style') ?: 'left-content'; // Default to text 
 $title_span = get_field('title_span'); // Boolean, true if title should span both columns
 
 // Determine layout class
-$layout_class = $layout_style === 'right-content' ? 'promo-layout-reverse' : ($layout_style === 'stacked' ? 'promo-layout-stacked' : '');
+$layout_class = $layout_style === 'right-content' ? 'promo-layout-reverse' : '';
 
 // Function to get YouTube Thumbnail
 if (!function_exists('get_youtube_thumbnail')) {
@@ -34,52 +34,54 @@ if (!function_exists('get_youtube_thumbnail')) {
 
 ?>
 
-<section class="dynamic-promo-wrapper <?php echo esc_attr($layout_class); ?>"> 
+<section class="dynamic-promo-wrapper"> 
     <div class="dynamic-promo-content-wrapper">
         
         <!-- Title spanning both columns -->
         <?php if ($title_span) : ?>
             <h1 class="dynamic-promo-title promo-title-span"><?php echo esc_html($title); ?></h1>
         <?php endif; ?>
-        
-        <!-- Text Content -->
-        <div class="dynamic-promo-copy-wrapper<?php echo empty($asset_type) ? ' promo-single-col' : ''; ?>">
-            <?php if (!$title_span) : ?>
-                <h1 class="dynamic-promo-title"><?php echo esc_html($title); ?></h1>
-            <?php endif; ?>
-            <div class="dynamic-promo-description"><?php echo wp_kses_post($description); ?></div>
-            <?php if (!empty($cta_link)) : ?>
-            <a class="dynamic-promo-button" href="<?php echo esc_url($cta_link); ?>">
-                <?php echo esc_html($cta_copy ?: 'Learn More'); ?>
-            </a>
+
+        <div class="dynamic-promo-column-wrapper <?php echo esc_attr($layout_class); ?>">
+            <!-- Text Content -->
+            <div class="dynamic-promo-copy-wrapper<?php echo empty($asset_type) ? ' promo-single-col' : ''; ?>">
+                <?php if (!$title_span) : ?>
+                    <h1 class="dynamic-promo-title"><?php echo esc_html($title); ?></h1>
+                <?php endif; ?>
+                <div class="dynamic-promo-description"><?php echo wp_kses_post($description); ?></div>
+                <?php if (!empty($cta_link)) : ?>
+                <a class="dynamic-promo-button" href="<?php echo esc_url($cta_link); ?>">
+                    <?php echo esc_html($cta_copy ?: 'Learn More'); ?>
+                </a>
+                <?php endif; ?>
+            </div>
+
+            <!-- Asset Content -->
+            <?php if (!empty($asset_type)) : ?>
+            <div class="dynamic-promo-asset-wrapper">
+                <?php if ($image_asset_url) : ?>
+                    <img src="<?php echo esc_url($image_asset_url); ?>" alt="Promo Image">
+                <?php endif; ?>
+
+                <!-- MP4 Video Facade -->
+                <?php if ($video_file) : ?>
+                    <video controls>
+                        <source src="<?php echo esc_url($video_file); ?>" type="video/mp4">
+                        <p>Your browser does not support this video. You can <a href="<?php echo esc_url($video_file); ?>">download it here</a>.</p>
+                    </video>
+                <?php endif; ?>
+
+                <!-- YouTube Facade -->
+                <?php if ($youtube_link) : 
+                    $youtube_thumbnail = get_youtube_thumbnail($youtube_link);
+                ?>
+                    <div class="promo-youtube-facade" data-youtube-url="<?php echo esc_url($youtube_link); ?>" 
+                        style="background: url('<?php echo esc_url($youtube_thumbnail); ?>') center no-repeat; background-size: cover;">
+                        <button class="promo-youtube-play-button" aria-label="Play video"></button>
+                    </div>
+                <?php endif; ?>
+            </div>
             <?php endif; ?>
         </div>
-
-        <!-- Asset Content -->
-        <?php if (!empty($asset_type)) : ?>
-        <div class="dynamic-promo-asset-wrapper">
-            <?php if ($image_asset_url) : ?>
-                <img src="<?php echo esc_url($image_asset_url); ?>" alt="Promo Image">
-            <?php endif; ?>
-
-            <!-- MP4 Video Facade -->
-            <?php if ($video_file) : ?>
-                <video controls>
-                    <source src="<?php echo esc_url($video_file); ?>" type="video/mp4">
-                    <p>Your browser does not support this video. You can <a href="<?php echo esc_url($video_file); ?>">download it here</a>.</p>
-                </video>
-            <?php endif; ?>
-
-            <!-- YouTube Facade -->
-            <?php if ($youtube_link) : 
-                $youtube_thumbnail = get_youtube_thumbnail($youtube_link);
-            ?>
-                <div class="promo-youtube-facade" data-youtube-url="<?php echo esc_url($youtube_link); ?>" 
-                    style="background: url('<?php echo esc_url($youtube_thumbnail); ?>') center no-repeat; background-size: cover;">
-                    <button class="promo-youtube-play-button" aria-label="Play video"></button>
-                </div>
-            <?php endif; ?>
-        </div>
-        <?php endif; ?>
     </div>
 </section>
