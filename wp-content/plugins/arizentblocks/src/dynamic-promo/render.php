@@ -5,6 +5,7 @@
 
 // Fetch ACF fields
 $title = get_field('title') ?: __('Dynamic Promo', 'arizentblocks');
+$subtitle = get_field('subtitle') ?: __('Subtitle', 'arizentblocks');
 $description = get_field('description') ?: __('Description', 'arizentblocks');
 $cta_copy = get_field('cta_copy') ?: '';
 $cta_link = get_field('cta_link') ?: '';
@@ -39,7 +40,10 @@ if (!function_exists('get_youtube_thumbnail')) {
         
         <!-- Title spanning both columns -->
         <?php if ($title_span) : ?>
-            <h1 class="dynamic-promo-title promo-title-span"><?php echo esc_html($title); ?></h1>
+            <div class="promo-title-span-wrapper">
+                <h1 class="dynamic-promo-title"><?php echo esc_html($title); ?></h1>
+                <h3 class="dynamic-promo-subtitle"><?php echo esc_html($subtitle); ?></h3>
+            </div>
         <?php endif; ?>
 
         <div class="dynamic-promo-column-wrapper <?php echo esc_attr($layout_class); ?>">
