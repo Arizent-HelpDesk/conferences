@@ -9,11 +9,6 @@ $accent_color = get_field('accent_color') ?: "#121212";
 
 $image_tint_overlay = get_field('image_tint_color')?: 'rgba(0,0,0,0)';
 
-$card_link_arr = get_field('card_link');
-// Extract CTA link details
-$card_link = $card_link_arr['url'] ?? '';
-$card_link_target = !empty($card_link_arr['target']) ? 'target="' . esc_attr($card_link_arr['target']) . '"' : '';
-
 if (!empty($cards)) :
 ?>
 <section class="static-cards-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
@@ -23,6 +18,10 @@ if (!empty($cards)) :
             <!-- loop through number of rows added to the block editor -->
             <?php foreach ($cards as $index => $card) : 
                 $card_image = !empty($card['card_image']) ? esc_url($card['card_image']) : '';
+                // Extract CTA link details
+                $card_link_arr = get_field('card_link');
+                $card_link = $card_link_arr['url'] ?? '';
+                $card_link_target = !empty($card_link_arr['target']) ? 'target="' . esc_attr($card_link_arr['target']) . '"' : '';
             ?>
                 <div class="static-card-item">
                     <?php if ($card_link) : ?>
