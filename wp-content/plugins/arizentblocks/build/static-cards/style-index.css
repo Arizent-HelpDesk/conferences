@@ -20,6 +20,7 @@
   max-width: 1240px;
   width: 100%;
   gap: 42px;
+  box-sizing: border-box;
 }
 
 /* Title */
@@ -40,7 +41,6 @@
 
 /* static Card Item */
 .static-card-item {
-  perspective: 1000px; /* Enable 3D perspective */
   min-width: 286px;
   max-width: calc(25% - 96px);
   width: 100%;
@@ -49,55 +49,12 @@
   align-items: center;
   justify-content: center;
   flex: 1;
+  color: var(--module-text-color);
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
-/* static Card Inner */
-.static-card-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-/* static Card Front and Back */
-.static-card-front,
-.static-card-back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  padding: 24px 16px;
-  box-sizing: border-box;
-}
-
-/* Front Side */
-.static-card-front {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center; /* Align the title to the bottom */
-  justify-content: center;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  box-sizing: border-box;
-  background-size: cover; /* Ensure the background image covers the card */
-  background-position: center; /* Center the image */
-  background-repeat: no-repeat; /* Avoid repeating the image */
-  color: var(--module-text-color); /* Ensure text is visible */
-  font-size: 24px;
-  line-height: 32px;
-  font-weight: 700;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.static-card-front-subtitle-wrapper {
+.static-card-subtitle-wrapper {
   font-size: 18px;
   line-height: 32px;
   font-weight: 400px;
