@@ -32,12 +32,6 @@ if (!function_exists('get_youtube_thumbnail')) {
     }
 }
 
-// Function to get MP4 Thumbnail (Uses a placeholder since PHP cannot extract actual thumbnails)
-if (!function_exists('get_mp4_thumbnail')) {
-    function get_mp4_thumbnail($video_file) {
-        return 'https://via.placeholder.com/640x360/000/fff?text=Play+Video';
-    }
-}
 ?>
 
 <section class="dynamic-promo-wrapper <?php echo esc_attr($layout_class); ?>"> 
@@ -69,13 +63,11 @@ if (!function_exists('get_mp4_thumbnail')) {
             <?php endif; ?>
 
             <!-- MP4 Video Facade -->
-            <?php if ($video_file) : 
-                $mp4_thumbnail = get_mp4_thumbnail($video_file);
-            ?>
-                <div class="promo-mp4-facade" data-mp4-url="<?php echo esc_url($video_file); ?>" 
-                    style="background: url('<?php echo esc_url($mp4_thumbnail); ?>') center no-repeat; background-size: cover;">
-                    <button class="promo-mp4-play-button" aria-label="Play video"></button>
-                </div>
+            <?php if ($video_file) : ?>
+                <video controls>
+                    <source src="<?php echo esc_url($video_file); ?>" type="video/mp4">
+                    <p>Your browser does not support this video. You can <a href="<?php echo esc_url($video_file); ?>">download it here</a>.</p>
+                </video>
             <?php endif; ?>
 
             <!-- YouTube Facade -->
