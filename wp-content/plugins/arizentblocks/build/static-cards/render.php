@@ -25,18 +25,18 @@ if (!empty($cards)) :
                 $card_image = !empty($card['card_image']) ? esc_url($card['card_image']) : '';
             ?>
                 <div class="static-card-item">
-                    <?php if $card_link : ?>
+                    <?php if ($card_link) : ?>
                     <a href="<?php echo esc_url($card_link)?>" <?php echo $card_link_target ?>>
                     <?php endif; ?>
-                    <div class="static-card-item-image-wrapper">
-                        <img class="static-card-image" src="<?php echo $card_image; ?>">
-                    </div>
-                    <div class="static-card-item-content-wrapper">
-                        <div class="static-card-title"><?php echo esc_html($card['title']); ?></div>
-                        <div class="static-card-subtitle-wrapper"><?php echo wp_kses_post($card['backside_content']); ?></div>
-                    </div>
-                    <?php if $card_link : ?>
-                    <a>
+                        <div class="static-card-item-image-wrapper">
+                            <img class="static-card-image" src="<?php echo $card_image; ?>">
+                        </div>
+                        <div class="static-card-item-content-wrapper">
+                            <div class="static-card-title"><?php echo esc_html($card['title']); ?></div>
+                            <div class="static-card-subtitle-wrapper"><?php echo wp_kses_post($card['backside_content']); ?></div>
+                        </div>
+                    <?php if ($card_link) : ?>
+                    </a>
                     <?php endif; ?>
                 </div>
             <!-- end loop -->
