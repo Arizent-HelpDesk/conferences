@@ -56,7 +56,7 @@ if ($background_asset_type) {
             <?php if ($subtitle) : ?>
             <div class="hero-subtitle"><?php echo esc_html($subtitle); ?></div>
             <?php endif; ?>
-            <div class="hero-subtitle"><?php echo esc_html($event_dates); ?></div>
+            <div class="hero-date"><?php echo esc_html($event_dates); ?></div>
             <div class="hero-button-wrapper">
                 <a href="<?php echo esc_html($cta_link); ?>"><?php echo esc_html($cta_text); ?></a>
             </div>
