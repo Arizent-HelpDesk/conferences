@@ -7,6 +7,8 @@
   align-items: center;
   justify-content: center;
   padding: 72px 20px;
+  background-color: var(--module-background-color);
+  color: var(--module-text-color);
 }
 
 /* Content wrapper - controls layout */
@@ -75,9 +77,9 @@
 
 /* CTA Button */
 .dynamic-promo-button {
-  color: #fff;
-  background-color: #121212;
-  border: 1px solid #121212;
+  color: var(--module-accent-overlay-color);
+  background-color: var(--module-accent-color);
+  border: 1px solid var(--module-accent-color);
   border-radius: 5px;
   text-transform: uppercase;
   padding: 15px 55px;
@@ -91,7 +93,7 @@
 
 .dynamic-promo-button:hover {
   text-decoration: none;
-  color: #FFF;
+  color: var(--module-accent-overlay-color);
 }
 
 /* Asset container */
