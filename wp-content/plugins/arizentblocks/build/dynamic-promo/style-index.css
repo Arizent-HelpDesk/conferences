@@ -17,12 +17,14 @@
   gap: 32px;
   max-width: 1240px;
   box-sizing: border-box;
+  flex-direction: column;
 }
 
 .dynamic-promo-column-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 32px;
 }
 
 /* Reverse layout: Asset on left, text on right */
