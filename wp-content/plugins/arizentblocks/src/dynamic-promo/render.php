@@ -76,7 +76,7 @@ if (!function_exists('get_youtube_thumbnail')) {
 
                 <!-- MP4 Video Facade -->
                 <?php if ($video_file) : ?>
-                    <video controls <?php echo $autoplay_enabled ? 'autoplay' : ''; ?>>
+                    <video controls <?php echo $autoplay_enabled ? 'autoplay muted' : ''; ?>>
                         <source src="<?php echo esc_url($video_file); ?>" type="video/mp4">
                         <p>Your browser does not support this video. You can <a href="<?php echo esc_url($video_file); ?>">download it here</a>.</p>
                     </video>
