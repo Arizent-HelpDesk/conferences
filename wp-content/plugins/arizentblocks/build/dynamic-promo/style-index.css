@@ -161,6 +161,19 @@
     max-width: 650px;
     width: 100%;
   }
+  .promo-single-col {
+    text-align: left;
+    max-width: 650px !important;
+  }
+  .promo-single-col .promo-title-span-wrapper,
+  .promo-single-col .dynamic-promo-column-wrapper {
+    align-items: flex-start;
+  }
+  .promo-single-col .dynamic-promo-column-wrapper .dynamic-promo-copy-wrapper {
+    max-width: 650px;
+    align-items: flex-start;
+    text-align: left;
+  }
 }
 @media only screen and (max-width: 678px) {
   .dynamic-promo-wrapper {
