@@ -25,7 +25,7 @@ if (!empty($cards)) :
             ?>
                 <div class="static-card-item">
                     <?php if ($card_link) : ?>
-                    <a href="<?php echo esc_url($card_link)?>" <?php echo $card_link_target ?>>
+                    <a href="<?php echo esc_url($card_link)?>" <?php echo $card_link_target ?> style="text-decoration: none;">
                     <?php endif; ?>
                         <div class="static-card-item-image-wrapper">
                             <img class="static-card-image" src="<?php echo $card_image; ?>">
