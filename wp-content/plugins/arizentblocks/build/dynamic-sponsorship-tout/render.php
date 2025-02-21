@@ -28,6 +28,7 @@ $opportunity_flex = $total_items > 0 ? $opportunity_count : 1;
                 // loop through repeating sponsor options? 
                 foreach ($quotes as $index => $quote) :
                     $sponsor_quote = $quote['sponsor_testimonial_quote'] ?: '';
+                    $sponsor_quote_headshot = $quote['headshot_image'] ?: '';
                     $sponsor_quote_name = $quote['quote_source_name'] ?: '';
                     $sponsor_quote_job = $quote['quote_source_job'] ?: '';
                     $sponsor_quote_company = $quote['quote_source_company'] ?: '';
@@ -47,8 +48,13 @@ $opportunity_flex = $total_items > 0 ? $opportunity_count : 1;
                         </svg>
                     </div>
                     <div class="sponsor-tout-quote"><?php echo esc_html($sponsor_quote) ?></div>
-                    <div class="sponsor-tout-quote-source-name"><?php echo esc_html($sponsor_quote_name) ?></div>
-                    <div class="sponsor-tout-quote-source-pro-wrapper"><?php echo esc_html($sponsor_quote_job) ?>, <?php echo esc_html($sponsor_quote_company) ?></div>
+                    <div class="sponsor-tout-quote-source-wrapper">
+                        <?php if ($sponsor_quote_headshot): ?><img src="<?php echo esc_url($sponsor_quote_headshot) ?>" /><?php endif; ?>
+                        <div class="sponsor-tout-quote-source-info-wrapper">
+                            <div class="sponsor-tout-quote-source-name"><?php echo esc_html($sponsor_quote_name) ?></div>
+                            <div class="sponsor-tout-quote-source-pro-wrapper"><?php echo esc_html($sponsor_quote_job) ?>, <?php echo esc_html($sponsor_quote_company) ?></div>
+                        </div>
+                    </div>
                     <div class="sponsor-tout-quote-source-company-logo-wrapper">
                         <img src="<?php echo esc_url($sponsor_quote_company_logo) ?>" >
                     </div>

@@ -57,6 +57,26 @@
     padding-top: 8px;
 }
 
+.sponsor-tout-quote-source-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.sponsor-tout-quote-source-wrapper img {
+    width: 65px;
+    height: auto;
+}
+
+.sponsor-tout-quote-source-info-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 8px;
+}
+
 .sponsor-tout-quote-source-name {
     font-size: 18px;
     line-height: 32px;
