@@ -5,7 +5,7 @@
 
 // Fetch ACF fields
 $title = get_field('title') ?: __('Dynamic Promo', 'arizentblocks');
-$subtitle = get_field('subtitle') ?: __('Subtitle', 'arizentblocks');
+$subtitle = get_field('subtitle') ?: '';
 $description = get_field('description') ?: __('Description', 'arizentblocks');
 $cta_copy = get_field('cta_copy') ?: '';
 $cta_link = get_field('cta_link') ?: '';
