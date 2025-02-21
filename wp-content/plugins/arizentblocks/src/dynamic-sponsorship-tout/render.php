@@ -44,7 +44,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
                         <img src="<?php echo esc_url($sponsor_quote_company_logo) ?>" >
                     </div>
                 </div>
-                <?php endif; ?>
+                <?php endforeach; ?>
                 <!-- end loop -->
             <div>
             <div class="sponsor-tout-item-options-wrapper">
