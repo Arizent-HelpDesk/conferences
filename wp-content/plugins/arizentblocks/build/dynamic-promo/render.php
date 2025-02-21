@@ -8,13 +8,15 @@ $title = get_field('title') ?: __('Dynamic Promo', 'arizentblocks');
 $subtitle = get_field('subtitle') ?: '';
 $description = get_field('description') ?: __('Description', 'arizentblocks');
 $cta_copy = get_field('cta_copy') ?: '';
-$cta_link = get_field('cta_link') ?: '';
+$cta_link = get_acf_link(get_field('cta_link'));
 $asset_type = get_field('asset_type') ?: '';
 $image_asset_url = get_field('image_asset') ?: ''; 
 $video_file = get_field('video_file') ?: ''; 
 $video_link = get_field('video_link') ?: '';
 $youtube_link = get_field('youtube_link') ?: '';
 $autoplay_enabled = get_field('autoplay_enabled');
+
+
 
 // Get layout options
 $layout_style = get_field('layout_style') ?: 'left-content'; // Default to text left, image right
@@ -62,8 +64,8 @@ if (!function_exists('get_youtube_thumbnail')) {
                     <h1 class="dynamic-promo-title"><?php echo esc_html($title); ?></h1>
                 <?php endif; ?>
                 <div class="dynamic-promo-description"><?php echo wp_kses_post($description); ?></div>
-                <?php if (!empty($cta_link)) : ?>
-                <a class="dynamic-promo-button" href="<?php echo esc_url($cta_link); ?>">
+                <?php if ($cta_link): ?>
+                <a class="dynamic-promo-button" href="<?php echo $cta_link['url']; ?>" target="<?php echo $cta_link['target']; ?>">
                     <?php echo esc_html($cta_copy ?: 'Learn More'); ?>
                 </a>
                 <?php endif; ?>
