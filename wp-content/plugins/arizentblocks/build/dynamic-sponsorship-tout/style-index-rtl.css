@@ -1,0 +1,146 @@
+/*!****************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/dynamic-sponsorship-tout/style.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************************/
+.sponsor-tout-module-wrapper {
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 72px 20px;
+  background-color: var(--module-background-color);
+  color: var(--module-text-color);
+}
+
+.sponsor-tout-content-wrapper {
+  max-width: 1240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 42px;
+}
+
+.sponsor-tout-title {
+  color: var(--module-text-color);
+}
+
+.sponsor-tout-items-wrapper {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 32px;
+}
+
+.sponsor-tout-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.sponsor-tout-item.quote {
+  align-items: flex-start;
+}
+
+.sponsor-tout-quote {
+  font-size: 22px;
+  line-height: 36px;
+  padding-top: 8px;
+}
+
+.sponsor-tout-quote-source-name {
+  font-size: 18px;
+  line-height: 32px;
+  font-weight: 700;
+  padding-top: 16px;
+}
+
+.sponsor-tout-quote-source-pro-wrapper {
+  font-size: 18px;
+  line-height: 32px;
+}
+
+.sponsor-tout-quote-source-company-logo-wrapper {
+  max-width: 325px;
+  padding-top: 24px;
+}
+
+.sponsor-tout-quote-source-company-logo-wrapper img {
+  width: 100%;
+  height: auto;
+}
+
+.sponsor-tout-item-options-wrapper,
+.sponsor-tout-item-quotes-wrapper {
+  display: flex;
+  align-items: row;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: 32px;
+}
+
+.sponsor-tout-item.option {
+  padding: 0 20px;
+  background-size: cover !important;
+  border-radius: 5px;
+}
+
+.sponsor-tout-item-title {
+  text-transform: uppercase;
+  text-align: center;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  padding-bottom: 30px;
+}
+
+.sponsor-tout-item-subtitle {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 500;
+  padding-bottom: 48px;
+}
+
+.sponsor-tout-item-cta-wrapper a {
+  background-color: #ED1D74;
+  color: #FFFFFF;
+  border-radius: 5px;
+  font-size: 16px;
+  line-height: 48px;
+  font-weight: 700;
+  text-align: center;
+  padding: 15px 42px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+@media only screen and (max-width: 1080px) {
+  .sponsor-tout-items-wrapper {
+    align-items: center;
+    flex-direction: column;
+  }
+  .sponsor-tout-item.quote {
+    max-width: 650px;
+  }
+  .sponsor-tout-item-options-wrapper {
+    max-width: 650px;
+  }
+  .sponsor-tout-item.option {
+    padding: 60px 20px;
+  }
+}
+@media only screen and (max-width: 687px) {
+  .sponsor-tout-item.quote {
+    width: 100%;
+  }
+  .sponsor-tout-quote {
+    font-size: 20px;
+    line-height: 32px;
+  }
+  .sponsor-tout-item-options-wrapper {
+    flex-direction: column;
+  }
+}

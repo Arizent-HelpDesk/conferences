@@ -238,6 +238,17 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'promo', 'side-by-side', 'dynamic', 'arizent' ),
         ) );
 
+        // DYNAMIC SPONSORSHIP TOUT
+        acf_register_block_type( array(
+            'name'            => 'dynamicsponsorshiptout',
+            'title'           => __( 'Dynamic Sponsorship Tout Block', 'arizentblocks' ),
+            'description'     => __( 'Dynamic Sponsorship Tout block.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/dynamic-sponsorship-tout/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'tout', 'sponsorship', 'quote', 'dynamic', 'arizent' ),
+        ) );
+
         // AGENDA
         acf_register_block_type( array(
             'name'            => 'agenda',
@@ -652,6 +663,24 @@ function arizentblocks_enqueue_block_assets() {
         wp_enqueue_style(
             'arizentblocks-dynamicpromo-style',
             plugin_dir_url( __FILE__ ) . 'build/dynamic-promo/style-index.css',
+            array(),
+            null
+        );
+    }
+
+    // DYNAMIC SPONSORSHIP TOUT
+    if (has_block('acf/dynamicsponsorshiptout')) {
+        wp_enqueue_script(
+            'arizentblocks-dynamicsponsorshiptout-view',
+            plugin_dir_url( __FILE__ ) . 'build/dynamic-sponsorship-tout/view.js',
+            array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
+            null,
+            true
+        );
+
+        wp_enqueue_style(
+            'arizentblocks-dynamicsponsorshiptout-style',
+            plugin_dir_url( __FILE__ ) . 'build/dynamic-sponsorship-tout/style-index.css',
             array(),
             null
         );
