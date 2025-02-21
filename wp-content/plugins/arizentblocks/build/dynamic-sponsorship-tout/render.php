@@ -7,13 +7,22 @@ $quotes = get_field('quotes') ?: [];
 $background_color = get_field('background_color') ?: '#FFFFFF';
 $text_color = get_field('text_color') ?: '#121212';
 $accent_color = get_field('accent_color') ?: '#121212';
+
+// Count the number of items in each array
+$quote_count = count($quotes);
+$opportunity_count = count($opportunities);
+
+// Calculate flex values
+$total_items = $quote_count + $opportunity_count;
+$quote_flex = $total_items > 0 ? $quote_count : 1; // Prevent division by zero
+$opportunity_flex = $total_items > 0 ? $opportunity_count : 1;
 ?>
 
 <section class="sponsor-tout-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
     <div class="sponsor-tout-content-wrapper">
         <h1 class="sponsor-tout-title"><?php echo esc_html($block_title) ?></h1>
         <div class="sponsor-tout-items-wrapper">
-            <div class="sponsor-tout-item-quotes-wrapper">
+            <div class="sponsor-tout-item-quotes-wrapper" style="flex: <?php echo esc_attr($quote_flex); ?>;">
                 <!-- loop through quotes -->
                 <?php 
                 // loop through repeating sponsor options? 
@@ -47,7 +56,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
                 <?php endforeach; ?>
                 <!-- end loop -->
             </div>
-            <div class="sponsor-tout-item-options-wrapper">
+            <div class="sponsor-tout-item-options-wrapper" style="flex: <?php echo esc_attr($opportunity_flex); ?>;">
                 <?php 
                 // loop through repeating sponsor options? 
                 foreach ($opportunities as $index => $opportunity) :
