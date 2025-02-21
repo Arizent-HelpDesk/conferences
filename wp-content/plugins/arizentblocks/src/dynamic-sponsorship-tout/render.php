@@ -65,13 +65,18 @@ $opportunity_flex = $total_items > 0 ? $opportunity_count : 1;
                     $sponsor_prompt_subtitle = $opportunity['subtitle'] ?: '';
                     $sponsor_prompt_cta_text = $opportunity['cta_text'] ?: '';
                     $sponsor_prompt_cta_url = $opportunity['cta_link'] ?: '';
+
+                    $cta_link = get_acf_link($opportunity['cta_link']);
+
                 ?>
                 <div class="sponsor-tout-item option" style="background: url(<?php echo esc_url($sponsor_prompt_background_image) ?>) center no-repeat;">
                     <div class="sponsor-tout-item-title"><?php echo esc_html($sponsor_prompt_text) ?></div>
                     <div class="sponsor-tout-item-subtitle"><?php echo esc_html($sponsor_prompt_subtitle) ?></div>
+                    <?php if ($cta_link): ?>
                     <div class="sponsor-tout-item-cta-wrapper">
-                        <a href="<?php echo esc_url($sponsor_prompt_cta_url) ?>"><?php echo esc_html($sponsor_prompt_cta_text) ?></a>
+                        <a href="<?php echo $cta_link['url']; ?>" target="<?php echo $cta_link['target']; ?>"><?php echo esc_html($sponsor_prompt_cta_text) ?></a>
                     </div>
+                    <?php endif; ?>
                 </div>
                 <?php endforeach; ?>
             </div>
