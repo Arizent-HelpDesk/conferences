@@ -112,7 +112,7 @@
     padding: 0 20px;
     background-size: cover !important;
     border-radius: 5px;
-    max-height: 415px;
+    height: 415px;
     margin-top: 73px;
 }
 
@@ -164,6 +164,8 @@
 
     .sponsor-tout-item.option {
         padding: 60px 20px;
+        margin-top: unset;
+        height: unset;
     }
 }
 

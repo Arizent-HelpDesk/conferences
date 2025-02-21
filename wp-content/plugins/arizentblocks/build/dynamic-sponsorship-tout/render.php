@@ -55,9 +55,11 @@ $opportunity_flex = $total_items > 0 ? $opportunity_count : 1;
                             <div class="sponsor-tout-quote-source-pro-wrapper"><?php echo esc_html($sponsor_quote_job) ?>, <?php echo esc_html($sponsor_quote_company) ?></div>
                         </div>
                     </div>
+                    <?php if ($sponsor_quote_company_logo): ?>
                     <div class="sponsor-tout-quote-source-company-logo-wrapper">
                         <img src="<?php echo esc_url($sponsor_quote_company_logo) ?>" >
                     </div>
+                    <?php endif; ?>
                 </div>
                 <?php endforeach; ?>
                 <!-- end loop -->
