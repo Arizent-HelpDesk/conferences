@@ -66,11 +66,30 @@
   font-size: 24px;
 }
 
+.splash-testimonial-source-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.splash-testimonial-source-wrapper img {
+  width: 65px;
+  height: auto;
+}
+
+.splash-testimonial-source-info-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .splash-testimonial-quote-source-name {
   font-size: 20px;
   line-height: 32px;
   font-weight: 700;
-  padding-bottom: 8px;
 }
 
 .splash-testimonial-quote-source-pro-wrapper {

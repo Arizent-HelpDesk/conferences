@@ -15,7 +15,8 @@ $accent_color = get_field('accent_color') ?: "#121212";
         <div class="splash-testimonial-carousel">
             <div class="splash-testimonial-items-wrapper">
                 <?php foreach ($testimonials as $index => $testimonial) : 
-                    $featured_image = !empty($testimonial['attendee_image']) ? esc_url($testimonial['attendee_image']) : '';
+                    $headshot_image = !empty($testimonial['headshot_image']) ? esc_url($testimonial['headshot_image']) : '';
+                    $company_logo_image = !empty($testimonial['company_logo_image']) ? esc_url($testimonial['company_logo_image']) : '';
                 ?>
                 <div class="splash-testimonial-item quote">
                     <div class="splash-testimonial-quote-svg">
@@ -31,14 +32,19 @@ $accent_color = get_field('accent_color') ?: "#121212";
                         </svg>
                     </div>
                     <div class="splash-testimonial-quote"><?php echo wp_kses_post($testimonial['testimonial_quote']); ?></div>
-                    <div class="splash-testimonial-quote-source-name"><?php echo esc_html($testimonial['attendee_name']) ?></div>
-                    <div class="splash-testimonial-quote-source-pro-wrapper">
-                        <?php if (!empty($testimonial['attendee_jobtitle'])): ?>
-                            <?php echo esc_html($testimonial['attendee_jobtitle']) ?>,&nbsp;<?php endif; ?><?php echo esc_html($testimonial['attendee_company']) ?>
+                    <div class="splash-testimonial-source-wrapper">
+                        <?php if ($headshot_image): ?><img src="<?php echo esc_url($headshot_image) ?>" /><?php endif; ?>
+                        <div class="splash-testimonial-source-info-wrapper">
+                            <div class="splash-testimonial-quote-source-name"><?php echo esc_html($testimonial['attendee_name']) ?></div>
+                            <div class="splash-testimonial-quote-source-pro-wrapper">
+                                <?php if (!empty($testimonial['attendee_jobtitle'])): ?>
+                                    <?php echo esc_html($testimonial['attendee_jobtitle']) ?>,&nbsp;<?php endif; ?><?php echo esc_html($testimonial['attendee_company']) ?>
+                            </div>
+                        </div>
                     </div>
-                    <?php if (!empty($featured_image)) :?>
+                    <?php if (!empty($company_logo_image)) :?>
                     <div class="splash-testimonial-quote-logo-wrapper">
-                        <img src="<?php echo esc_url($featured_image)?>" >
+                        <img src="<?php echo esc_url($company_logo_image)?>" >
                     </div>
                     <?php endif; ?>
                 </div>
