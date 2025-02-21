@@ -9,7 +9,7 @@ $background_image = get_field('hero_background_image') ?: ''; // Background imag
 $background_gif = get_field('asset_src_link') ?: '';
 $background_video = get_field('video_file') ?: '';
 $cta_text = get_field('hero_cta_text') ?: 'Register Now';
-$cta_link = get_field('hero_cta_link')?: '#';
+$cta_link = get_acf_link(get_field('hero_cta_link'));
 $background_color = get_field('background_color') ?: '';
 
 // Get alignment from block attributes (supports: align)
@@ -57,9 +57,11 @@ if ($background_asset_type) {
             <div class="hero-subtitle"><?php echo esc_html($subtitle); ?></div>
             <?php endif; ?>
             <div class="hero-date"><?php echo esc_html($event_dates); ?></div>
+            <?php if ($cta_link): ?>
             <div class="hero-button-wrapper">
-                <a href="<?php echo esc_html($cta_link); ?>"><?php echo esc_html($cta_text); ?></a>
+                <a href="<?php echo $cta_link['url']; ?>" target="<?php echo $cta_link['target']; ?>"><?php echo esc_html($cta_text); ?></a>
             </div>
+            <?php endif; ?>
         </div>
     </div>
     </div>
