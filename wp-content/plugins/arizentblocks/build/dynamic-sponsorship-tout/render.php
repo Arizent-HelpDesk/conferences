@@ -18,11 +18,11 @@ $accent_color = get_field('accent_color') ?: '#121212';
                 <?php 
                 // loop through repeating sponsor options? 
                 foreach ($quotes as $index => $quote) :
-                    $sponsor_quote = $option['sponsor_testimonial_quote'] ?: '';
-                    $sponsor_quote_name = $option['quote_source_name'] ?: '';
-                    $sponsor_quote_job = $option['quote_source_job'] ?: '';
-                    $sponsor_quote_company = $option['quote_source_company'] ?: '';
-                    $sponsor_quote_company_logo = $option['quote_source_company_logo'] ?: '';
+                    $sponsor_quote = $quote['sponsor_testimonial_quote'] ?: '';
+                    $sponsor_quote_name = $quote['quote_source_name'] ?: '';
+                    $sponsor_quote_job = $quote['quote_source_job'] ?: '';
+                    $sponsor_quote_company = $quote['quote_source_company'] ?: '';
+                    $sponsor_quote_company_logo = $quote['quote_source_company_logo'] ?: '';
                 ?>
                 <div class="sponsor-tout-item quote">
                     <div class="sponsor-tout-quote-svg">
