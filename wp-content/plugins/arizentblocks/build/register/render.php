@@ -34,7 +34,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
                     $ticket_price = $ticket['ticket_price'] ?: 'TBA';
                     $ticket_rack = $ticket['rack_rate'] ?: '';
                     $ticket_checkout_url = $ticket['checkout_url'] ?: '';
-
+                    $cta_link = get_acf_link($ticket['checkout_url']);
                 ?>
                 <div class="register-box-item<?php echo !empty($ticket_savings) ? ' w-bug' : ''; ?>">
                     <?php if (!empty($ticket_savings)) : ?>
@@ -45,9 +45,11 @@ $accent_color = get_field('accent_color') ?: '#121212';
                         <div class="register-box-item-price"><?php echo esc_html($ticket_price) ?></div>
                         <div class="register-box-item-rack"><?php echo esc_html($ticket_rack) ?></div>
                     </div>
+                    <?php if ($cta_link): ?>
                     <div class="register-box-item-cta-wrapper">
-                        <a href="<?php echo esc_url($ticket_checkout_url) ?>">Register now</a>
+                        <a href="<?php echo $cta_link['url']; ?>" target="<?php echo $cta_link['target']; ?>">Register now</a>
                     </div>
+                    <?php endif; ?>
                 </div>
             <?php endforeach; ?>
         </div>
