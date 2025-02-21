@@ -43,6 +43,7 @@
 
 .sponsor-tout-item.quote {
   align-items: flex-start;
+  justify-content: flex-start;
 }
 
 .sponsor-tout-quote {
@@ -86,6 +87,8 @@
   padding: 0 20px;
   background-size: cover !important;
   border-radius: 5px;
+  max-height: 415px;
+  margin-top: 85px;
 }
 
 .sponsor-tout-item-title {
