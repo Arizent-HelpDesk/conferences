@@ -1,4 +1,13 @@
 <?php 
+// Prevent direct access
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/**
+ * Helper function to safely get an ACF link field
+ * Works for normal and repeater fields
+ */
 
 function get_acf_link($link_field) {
     if (!empty($link_field) && is_array($link_field)) {

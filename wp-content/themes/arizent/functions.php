@@ -138,6 +138,9 @@ function arizent_enqueue_scripts() {
 }
 add_action('wp_enqueue_scripts', 'arizent_enqueue_scripts');
 
+// Load ACF helper functions
+require_once get_template_directory() . '/inc/acf-helpers.php';
+
 // Register Blocks Dynamically
 add_action('init', function () {
     $blocks_dir = get_template_directory() . '/build/blocks/';
