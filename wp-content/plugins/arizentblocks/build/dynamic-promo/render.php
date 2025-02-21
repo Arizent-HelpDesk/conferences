@@ -49,7 +49,9 @@ if (!function_exists('get_youtube_thumbnail')) {
         <?php if ($title_span) : ?>
             <div class="promo-title-span-wrapper">
                 <h1 class="dynamic-promo-title"><?php echo esc_html($title); ?></h1>
+                <?php if (!empty($subtitle)) : ?>
                 <h3 class="dynamic-promo-subtitle"><?php echo esc_html($subtitle); ?></h3>
+                <?php endif; ?>
             </div>
         <?php endif; ?>
 
