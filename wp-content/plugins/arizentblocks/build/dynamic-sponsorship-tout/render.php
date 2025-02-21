@@ -46,7 +46,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
                 </div>
                 <?php endforeach; ?>
                 <!-- end loop -->
-            <div>
+            </div>
             <div class="sponsor-tout-item-options-wrapper">
                 <?php 
                 // loop through repeating sponsor options? 
