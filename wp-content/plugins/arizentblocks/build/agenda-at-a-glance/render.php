@@ -1,4 +1,5 @@
 <?php
+$block_id = 'block-' . (!empty($block['id']) ? $block['id'] : uniqid());
 // Get block settings
 $block_title = get_field('block_title') ?: 'Agenda';
 $block_subtitle = get_field('block_subtitle') ?: '';
@@ -169,7 +170,7 @@ if ($query && $query->have_posts()) {
 wp_reset_postdata();
 ?>
 
-<section class="glance-agenda-block">
+<section id="<?php echo esc_attr($block_id); ?>" class="glance-agenda-block">
     <div class="glance-agenda-block-content">
         <div class="glance-agenda-header">
             <h1 class="glance-agenda-header-title"><?php echo esc_html($block_title); ?></h1>
