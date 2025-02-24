@@ -437,7 +437,7 @@ wp_reset_postdata();
                                                         </div>
                                                     <?php endif; ?>
                                                     <?php if ($session['description']): ?>
-                                                    <div><?php echo esc_attr( $session['description'] ); ?></div>
+                                                    <div><?php echo wp_kses_post( $session['description'] ); ?></div>
                                                     <?php endif; ?>
                                                     <?php if (!empty($session['speakers'])) : ?>
                                                     <?php 
