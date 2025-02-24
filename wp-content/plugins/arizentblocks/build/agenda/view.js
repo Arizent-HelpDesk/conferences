@@ -286,9 +286,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="agenda-modal-speaker">
                         ${speaker.headshot ? `<img src="${speaker.headshot}" alt="${speaker.name}" class="agenda-modal-speaker-headshot" />` : ''}
                         <div class="agenda-modal-speaker-details">
-                            ${speaker.firstName && speaker.lastName ? `<p class="agenda-modal-speaker-name">${speaker.firstName}&nbsp;${speaker.lastName}</p>` : `<p class="agenda-modal-speaker-name">${speaker.name}</p>`}
-                            ${speaker.jobTitle ? `<p class="agenda-modal-speaker-job-title">${speaker.jobTitle}</p>` : ''}
-                            ${speaker.company ? `<p class="agenda-modal-speaker-company">${speaker.company}</p>` : ''}
+                            ${speaker.firstName && speaker.lastName ? `<div class="agenda-modal-speaker-name">${speaker.firstName}&nbsp;${speaker.lastName}</div>` : `<div class="agenda-modal-speaker-name">${speaker.name}</div>`}
+                            ${speaker.jobTitle ? `<div class="agenda-modal-speaker-job-title">${speaker.jobTitle}</div>` : ''}
+                            ${speaker.company ? `<div class="agenda-modal-speaker-company">${speaker.company}</div>` : ''}
                         </div>
                     </div>
                 </a>
