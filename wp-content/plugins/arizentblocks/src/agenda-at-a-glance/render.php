@@ -1,7 +1,7 @@
 <?php
 $block_id = 'block-' . (!empty($block['id']) ? $block['id'] : uniqid());
 // Get block settings
-$block_title = get_field('block_title') ?: 'Agenda';
+$block_title = get_field('block_title');
 $block_subtitle = get_field('block_subtitle') ?: '';
 $population_method = get_field('population_method') ?: 'manual';
 $agenda_year = get_field('agenda_year') ?: date('Y');
@@ -173,7 +173,9 @@ wp_reset_postdata();
 <section id="<?php echo esc_attr($block_id); ?>" class="glance-agenda-block">
     <div class="glance-agenda-block-content">
         <div class="glance-agenda-header">
+            <?php if ($block_title): ?>
             <h1 class="glance-agenda-header-title"><?php echo esc_html($block_title); ?></h1>
+            <?php endif; ?>
             <?php if ($block_subtitle) : ?>
                 <div class="glance-agenda-header-subtitle"><?php echo wp_kses_post($block_subtitle); ?></div>
             <?php endif; ?>
