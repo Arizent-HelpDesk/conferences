@@ -237,6 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const getSessionData = sessionItem => {
     const speakers = sessionItem.getAttribute('data-speakers') || '[]';
+    const sponsors = sessionItem.getAttribute('data-sponsors') || '[]';
     return {
       title: sessionItem.getAttribute('data-title') || 'No title available',
       description: sessionItem.getAttribute('data-description') || '',
@@ -252,7 +253,9 @@ document.addEventListener('DOMContentLoaded', () => {
       sessionType: sessionItem.getAttribute('data-session-type') || '',
       sessionType: sessionItem.getAttribute('data-session-type') || '',
       startTime: sessionItem.getAttribute('data-start-time') || '',
-      endTime: sessionItem.getAttribute('data-end-time') || ''
+      endTime: sessionItem.getAttribute('data-end-time') || '',
+      sponsorLeadCopy: sessionItem.getAttribute('data-sponsor-lead') || '',
+      sponsorInfo: JSON.parse(sponsors)
     };
   };
   const formatSessionDate = dateString => {
@@ -273,6 +276,8 @@ document.addEventListener('DOMContentLoaded', () => {
       title,
       description,
       speakers,
+      sponsors,
+      sponsorLeadCopy,
       location,
       date,
       startTime,
@@ -290,6 +295,13 @@ document.addEventListener('DOMContentLoaded', () => {
                             ${speaker.jobTitle ? `<div class="agenda-modal-speaker-job-title">${speaker.jobTitle}</div>` : ''}
                             ${speaker.company ? `<div class="agenda-modal-speaker-company">${speaker.company}</div>` : ''}
                         </div>
+                    </div>
+                </a>
+            `).join('') : '';
+    const sponsorsHTML = sponsors.length ? sponsors.map(sponsor => `
+                <a class="agenda-modal-sponsor-link-wrapper" href="${sponsor.url}" target="_blank">
+                    <div class="agenda-modal-sponsor">
+                        ${sponsor.logo ? `<img src="${sponsor.logo}" alt="${sponsor.name}" class="agenda-modal-sponsor-logo" />` : ''}
                     </div>
                 </a>
             `).join('') : '';
@@ -326,6 +338,13 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
     modalBodyWrapper.innerHTML = `
+            ${sponsors.length ? `
+            <div class="agenda-modal-sponsors">
+                <h3>${sponsorLeadCopy}</h3>
+                <div class="agenda-modal-sponsor-list">
+                ${sponsorsHTML}
+                </div>
+            </div>` : ''}
             ${description ? `
             <div class="agenda-modal-description">${description}</div>` : ''}
             ${speakers.length ? `
