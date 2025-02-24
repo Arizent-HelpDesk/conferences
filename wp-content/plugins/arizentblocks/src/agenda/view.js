@@ -306,9 +306,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const sponsorsHTML = sponsors.length
             ? sponsors.map(sponsor => `
-                <a class="agenda-modal-sponsor-link-wrapper" href="${sponsor.url}" target="_blank">
+                <a href="${sponsor.url}" target="_blank">
                     <div class="agenda-modal-sponsor">
-                        ${sponsor.logo ? `<img src="${sponsor.logo}" alt="${sponsor.name}" class="agenda-modal-sponsor-logo" />` : ''}
+                        ${sponsor.logo ? `<img src="${sponsor.logo}" alt="${sponsor.name}" />` : ''}
                     </div>
                 </a>
             `).join('')
@@ -353,9 +353,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         modalBodyWrapper.innerHTML = `
             ${sponsors.length ? `
-            <div class="agenda-modal-sponsors">
-                <h3>${sponsorLeadCopy}</h3>
-                <div class="agenda-modal-sponsor-list">
+            <div class="session-sponsors">
+                <div class="session-sponsor-text">${sponsorLeadCopy}</div>
+                <div class="session-sponsors-wrapper">
                 ${sponsorsHTML}
                 </div>
             </div>` : ''}
