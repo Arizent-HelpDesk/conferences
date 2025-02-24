@@ -426,11 +426,13 @@ wp_reset_postdata();
                                                         <?php endif; ?>
                                                     </div>
                                                     <!-- Sponsorship feature -->
-                                                    <?php if (!empty($session['sponsors'])) : ?>
+                                                    <?php 
+                                                    $decoded_sponsors = json_decode($session['sponsors'], true); 
+                                                    if (!empty($decoded_sponsors)) : ?>
                                                         <div class="session-sponsors">
                                                             <div class="session-sponsor-text"><?php echo esc_html( $session['sponsor_lead'] ); ?></div>
                                                             <div class="session-sponsors-wrapper">
-                                                            <?php foreach ($session['sponsors'] as $sponsor) : ?>
+                                                            <?php foreach ($decoded_sponsors as $sponsor) : ?>
                                                                 <a href="<?php echo esc_url($sponsor['url']); ?>" target="_blank">
                                                                     <img src="<?php echo esc_url($sponsor['logo']); ?>" alt="<?php echo esc_attr($sponsor['name']); ?>" />
                                                                 </a>
