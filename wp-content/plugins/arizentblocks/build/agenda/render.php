@@ -436,6 +436,9 @@ wp_reset_postdata();
                                                             </div>
                                                         </div>
                                                     <?php endif; ?>
+                                                    <?php if ($session['description']): ?>
+                                                    <div><?php echo esc_attr( $session['description'] ); ?></div>
+                                                    <?php endif; ?>
                                                     <?php if (!empty($session['speakers'])) : ?>
                                                     <?php 
                                                     $decoded_speakers = json_decode($session['speakers'], true); 
