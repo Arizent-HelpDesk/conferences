@@ -130,11 +130,17 @@ if ( $query && $query->have_posts() ) {
                 }
             }
 
+
+            // Encode the data safely as JSON
+            $speaker_json = !empty($speaker_data) 
+            ? json_encode($speaker_data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)
+            : '[]';
+
             // Check if the session is marked as sponsored
             $is_sponsored = get_field('sponsored_session', $post_id);
 
             // Initialize sponsor array
-            $sponsors = [];
+            $sponsor_data = [];
 
             if ($is_sponsored) {
                 $sponsor_population_method = get_field('sponsor_population_method', $post_id);
@@ -147,7 +153,7 @@ if ( $query && $query->have_posts() ) {
                     if (!empty($sponsor_posts) && is_array($sponsor_posts)) {
                         foreach ($sponsor_posts as $sponsor_post) {
                             if (is_object($sponsor_post)) {
-                                $sponsors[] = [
+                                $sponsor_data[] = [
                                     'name' => get_the_title($sponsor_post->ID),
                                     'logo' => get_field('logo', $sponsor_post->ID) ?: '',
                                     'url'  => get_field('company_url', $sponsor_post->ID) ?: '',
@@ -159,7 +165,7 @@ if ( $query && $query->have_posts() ) {
                     }
                 } elseif ($sponsor_population_method === 'manual') {
                     // Manually entered sponsor
-                    $sponsors[] = [
+                    $sponsor_data[] = [
                         'name' => get_field('sponsor_name', $post_id) ?: '',
                         'logo' => get_field('sponsor_logo', $post_id) ?: '',
                         'url'  => get_field('sponsor_url', $post_id) ?: '',
@@ -167,10 +173,8 @@ if ( $query && $query->have_posts() ) {
                 }
             }
 
-
-            // Encode the data safely as JSON
-            $speaker_json = !empty($speaker_data) 
-            ? json_encode($speaker_data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)
+            $sponsor_json = !empty($sponsor_data) 
+            ? json_encode($sponsor_data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)
             : '[]';
 
             // Need to convert tags to lower case to get filter select working
@@ -228,7 +232,7 @@ if ( $query && $query->have_posts() ) {
                 'location'    => get_field('location', $post_id),
                 'is_sponsored' => $is_sponsored,
                 'sponsor_lead' => $sponsor_lead_copy,
-                'sponsors'     => $sponsors,
+                'sponsors'     => $sponsor_json,
                 'description' => apply_filters('the_content', get_post_field('post_content', $post_id)),
                 'virtual_link'=> get_field( 'virtual_session_link', $post_id),
                 'featured'    => get_field( 'featured_session', $post_id ),
@@ -381,10 +385,8 @@ wp_reset_postdata();
                                                     data-description="<?php echo esc_attr( $session['description'] ); ?>"
                                                     data-session-virtual-link="<?php echo esc_attr( $session['virtual_link'] ); ?>"  
                                                     data-speakers="<?php echo esc_attr( $session['speakers'] ); ?>"
-                                                    <?php if (!empty($session['sponsors'])) : ?>
-                                                        data-sponsor-lead="<?php echo esc_attr( $session['sponsor_lead'] ); ?>"
-                                                        data-sponsors="<?php echo esc_attr(json_encode($session['sponsors'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)); ?>"
-                                                    <?php endif; ?>
+                                                    data-sponsor-lead="<?php echo esc_attr( $session['sponsor_lead'] ); ?>"
+                                                    data-sponsors="<?php echo esc_attr($session['sponsors']); ?>"
                                                     data-tags="<?php echo esc_attr( implode( ',', $session['tags'] ) ); ?>" 
                                                     data-location="<?php echo esc_attr( $session['location'] ); ?>" 
                                                     data-duration="<?php echo esc_attr( $session['duration'] ); ?>" 
