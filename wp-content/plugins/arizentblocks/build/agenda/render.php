@@ -452,15 +452,15 @@ wp_reset_postdata();
                                                                         <?php endif; ?>
                                                                         <div class="agenda-speaker-details">
                                                                             <?php if (!empty($speaker['firstName']) && !empty($speaker['lastName'])) : ?>
-                                                                                <p class="agenda-speaker-name"><?php echo esc_html($speaker['firstName'] . ' ' . $speaker['lastName'] )  ?></p>
+                                                                                <div class="agenda-speaker-name"><?php echo esc_html($speaker['firstName'] . ' ' . $speaker['lastName'] )  ?></div>
                                                                             <?php else : ?>
-                                                                                <p class="agenda-speaker-name"><?php echo esc_html($speaker['name']) ?></p>
+                                                                                <div class="agenda-speaker-name"><?php echo esc_html($speaker['name']) ?></div>
                                                                             <?php endif; ?>
                                                                             <?php if (!empty($speaker['jobTitle'])) : ?>
-                                                                                <p class="agenda-speaker-jobtitle"><?php echo esc_html($speaker['jobTitle']); ?></p>
+                                                                                <div class="agenda-speaker-jobtitle"><?php echo esc_html($speaker['jobTitle']); ?></div>
                                                                             <?php endif; ?>
                                                                             <?php if (!empty($speaker['company'])) : ?>
-                                                                                <p class="agenda-speaker-company"><?php echo esc_html($speaker['company']); ?></p>
+                                                                                <div class="agenda-speaker-company"><?php echo esc_html($speaker['company']); ?></div>
                                                                             <?php endif; ?>
                                                                         </div>
                                                                     </div>
