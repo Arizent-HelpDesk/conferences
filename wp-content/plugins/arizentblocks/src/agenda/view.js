@@ -274,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
             startTime: sessionItem.getAttribute('data-start-time') || '',
             endTime: sessionItem.getAttribute('data-end-time') || '',
             sponsorLeadCopy: sessionItem.getAttribute('data-sponsor-lead') || '',
-            sponsorInfo: JSON.parse(sponsors),
+            sponsors: JSON.parse(sponsors),
         };
     };
 
