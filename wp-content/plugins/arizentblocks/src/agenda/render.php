@@ -404,7 +404,7 @@ wp_reset_postdata();
                                                         <div class="track-chip"><?php echo esc_html($session['track']['name']) ?></div>
                                                     </div>
                                                     <?php endif; ?>
-                                                    <div class="agenda-session-title"><?php if (! empty($session['session_type'])) : */?><span style="color: #999999;"><?php echo esc_html( $session['session_type'] ); ?>:&nbsp;</span><?php endif; ?><?php echo esc_html( $session['title'] ); ?></div>
+                                                    <div class="agenda-session-title"><?php if (! empty($session['session_type'])) :?><span style="color: #999999;"><?php echo esc_html( $session['session_type'] ); ?>:&nbsp;</span><?php endif; ?><?php echo esc_html( $session['title'] ); ?></div>
                                                     <div class="agenda-session-details-wrapper">
                                                         <?php if ( ! empty( $session['duration'] ) ) : ?>
                                                         <div class="agenda-session-detail-item">
