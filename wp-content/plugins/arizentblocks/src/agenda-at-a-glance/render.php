@@ -4,6 +4,7 @@ $block_title = get_field('block_title') ?: 'Agenda';
 $block_subtitle = get_field('block_subtitle') ?: '';
 $population_method = get_field('population_method') ?: 'manual';
 $agenda_year = get_field('agenda_year') ?: date('Y');
+$show_description = get_field('display_description');
 
 // Initialize query arguments
 $args = [
@@ -243,6 +244,9 @@ wp_reset_postdata();
                                                 <div><?php echo esc_html( $session['location'] ); ?></div>
                                             </div>
                                             <?php endif; ?>
+                                            <?php if ($show_description && $session['description']): ?>
+                                                <div class="glance-session-description"><?php echo esc_html($session['description']); ?></div>
+                                            <? endif; ?>
                                         </div>
                                         <?php endif; ?>
                                     </div>
