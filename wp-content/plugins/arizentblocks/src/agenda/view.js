@@ -148,7 +148,11 @@ document.addEventListener('DOMContentLoaded', () => {
         activeTrackButtons.forEach(button => {
             button.addEventListener('click', () => {
                 const track = button.getAttribute('data-track-name');
-    
+                const trackFilterData = {
+                    trackName: track,
+                    filterType: 'Track',
+                };
+                
                 // Remove the tag from the active tags array
                 activeTracks = activeTracks.filter(t => t !== track);
     
@@ -169,6 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Apply filters and update the UI
                 applyFilters();
                 updateActiveFiltersDisplay();
+                dataLayerPush('searchFilter', trackFilterData);
             });
         });
     };
