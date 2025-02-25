@@ -9,6 +9,7 @@
     })(window,document,'script','dataLayer','GTM-5DXTZXR');</script>
     <!-- End Google Tag Manager -->
     <meta charset="<?php bloginfo( 'charset' ); ?>">
+    <title><?php echo get_the_title(); ?> | <?php bloginfo('name'); ?></title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
