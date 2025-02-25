@@ -451,6 +451,10 @@ document.addEventListener('DOMContentLoaded', () => {
   dateButtons.forEach(button => {
     button.addEventListener('click', () => {
       const selectedDate = button.getAttribute('data-date');
+      const dateFilterData = {
+        filterInfo: selectedDate,
+        filterType: 'Date'
+      };
       if (activeDate === selectedDate && selectedDate !== 'all') {
         // If the clicked date is already selected and not "all", reset to "all"
         activeDate = 'all';
@@ -461,6 +465,7 @@ document.addEventListener('DOMContentLoaded', () => {
         activeDate = selectedDate;
         dateButtons.forEach(btn => btn.classList.remove('selected'));
         button.classList.add('selected');
+        dataLayerPush('searchFilter', dateFilterData);
       }
       applyFilters();
     });
@@ -471,7 +476,7 @@ document.addEventListener('DOMContentLoaded', () => {
       searchBar.value = '';
       const tag = button.getAttribute('data-tag');
       const tagFilterData = {
-        trackName: tag,
+        filterInfo: tag,
         filterType: 'Tag'
       };
       if (tag === 'all') {
@@ -497,7 +502,7 @@ document.addEventListener('DOMContentLoaded', () => {
       searchBar.value = '';
       const track = button.getAttribute('data-track-name');
       const trackFilterData = {
-        trackName: track,
+        filterInfo: track,
         filterType: 'Track'
       };
       if (track === 'all') {
