@@ -248,7 +248,6 @@
 
     .primary-menu.show {
         display: flex;
-        z-in
     }
 
     .primary-menu li {
@@ -267,6 +266,31 @@
         display: flex;
         align-items: center;
         justify-content: center;
+    }
+
+    .secondary-navigation {
+        overflow-x: auto;  /* Enables horizontal scrolling */
+        white-space: nowrap;  /* Prevents items from wrapping */
+        -webkit-overflow-scrolling: touch;  /* Smooth scrolling for iOS */
+    }
+
+    .secondary-menu {
+        display: inline-flex; /* Keeps list items in one row */
+        gap: 24px; /* Adjust spacing */
+        padding: 0 10px; /* Prevents items from sticking to the edge */
+    }
+
+    .secondary-menu::-webkit-scrollbar {
+        height: 4px; /* Reduce scrollbar height */
+    }
+
+    .secondary-menu::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.3); /* Subtle scrollbar color */
+        border-radius: 2px;
+    }
+
+    .secondary-menu::-webkit-scrollbar-track {
+        background: transparent;
     }
 
 }
