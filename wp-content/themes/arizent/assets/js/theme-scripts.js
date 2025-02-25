@@ -45,8 +45,10 @@ document.addEventListener("DOMContentLoaded", function() {
     // Handle anchor links when coming from another page
     if (window.location.hash) {
         setTimeout(() => {
-            scrollToTarget(window.location.hash);
-        }, 200); // Small delay to ensure layout has loaded
+            if (document.querySelector(window.location.hash)) {
+                scrollToTarget(window.location.hash);
+            }
+        }, 400);
     }
 });
 
