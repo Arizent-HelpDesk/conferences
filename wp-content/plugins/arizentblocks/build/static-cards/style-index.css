@@ -97,6 +97,8 @@
 }
 
 .static-card-front-subtitle-wrapper ul {
+  padding-inline-start: 30px;
+  line-height: 32px;
   margin: 0;
 }
 
