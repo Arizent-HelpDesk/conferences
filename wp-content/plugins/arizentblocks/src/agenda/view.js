@@ -276,6 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
             sponsorLeadCopy: sessionItem.getAttribute('data-sponsor-lead') || '',
             sponsors: JSON.parse(sponsors),
             modalType: 'Session',
+            sessionId: sessionItem.getAttribute('data-id') || '',
         };
     };
 
@@ -288,7 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Render the modal content using innerHTML
     const renderModalContent = (sessionData) => {
-        const { title, description, speakers, sponsors, sponsorLeadCopy, location, date, startTime, endTime, duration, tags, virtualSessionLink, modalType } = sessionData;
+        const { title, description, speakers, sponsors, sponsorLeadCopy, location, date, startTime, endTime, duration, tags, virtualSessionLink, modalType, sessionId } = sessionData;
 
         const speakersHTML = speakers.length
             ? speakers.map(speaker => `

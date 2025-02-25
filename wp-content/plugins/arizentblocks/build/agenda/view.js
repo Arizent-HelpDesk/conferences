@@ -256,7 +256,8 @@ document.addEventListener('DOMContentLoaded', () => {
       endTime: sessionItem.getAttribute('data-end-time') || '',
       sponsorLeadCopy: sessionItem.getAttribute('data-sponsor-lead') || '',
       sponsors: JSON.parse(sponsors),
-      modalType: 'Session'
+      modalType: 'Session',
+      sessionId: sessionItem.getAttribute('data-id') || ''
     };
   };
   const formatSessionDate = dateString => {
@@ -286,7 +287,8 @@ document.addEventListener('DOMContentLoaded', () => {
       duration,
       tags,
       virtualSessionLink,
-      modalType
+      modalType,
+      sessionId
     } = sessionData;
     const speakersHTML = speakers.length ? speakers.map(speaker => `
                 <a class="agenda-modal-speaker-link-wrapper" href="/speakers/?speaker_id=${speaker.id}" target="_blank">
