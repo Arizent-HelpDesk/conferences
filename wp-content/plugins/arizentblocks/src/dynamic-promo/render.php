@@ -54,7 +54,7 @@ if (!function_exists('get_youtube_thumbnail')) {
 
 <section id="<?php echo esc_attr($anchor); ?>" class="dynamic-promo-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>; --module-accent-overlay-color: <?php echo esc_attr($accent_overlay_color) ?>;"> 
     <div class="dynamic-promo-content-wrapper<?php echo (empty($asset_type) || (empty($image_asset_url) && empty($video_file) && empty($video_link) && empty($youtube_link))) ? ' promo-single-col' : ''; ?>">
-        
+        <pre><?php print_r($block); ?></pre>
         <!-- Title spanning both columns -->
         <?php if ($title_span) : ?>
             <div class="promo-title-span-wrapper">
