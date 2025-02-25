@@ -168,7 +168,6 @@
     justify-content: center;
     position: sticky;
     top: 116px;
-    z-index: 99;
 }
 
 .secondary-menu {
@@ -249,6 +248,7 @@
 
     .primary-menu.show {
         display: flex;
+        z-in
     }
 
     .primary-menu li {
@@ -261,6 +261,12 @@
 
     .primary-menu li.nav-button a {
         display: inline-block;
+    }
+
+    .nav-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
 }
