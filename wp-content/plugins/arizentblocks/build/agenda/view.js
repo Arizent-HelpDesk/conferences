@@ -505,11 +505,11 @@ document.addEventListener('DOMContentLoaded', () => {
           activeTracks.push(track);
         } else {
           activeTracks = activeTracks.filter(t => t !== track);
+          dataLayerPush('searchFilter', trackFilterData);
         }
         document.querySelector('.agenda-track-button[data-track-name="all"]').classList.remove('selected');
       }
       applyFilters();
-      dataLayerPush('searchFilter', trackFilterData);
     });
   });
   searchBar.addEventListener('input', e => {
