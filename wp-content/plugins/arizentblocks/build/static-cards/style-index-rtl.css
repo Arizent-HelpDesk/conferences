@@ -96,7 +96,7 @@
   color: var(--module-text-color);
 }
 
-.static-card-front-subtitle-wrapper ul {
+.static-card-subtitle-wrapper ul {
   padding-inline-start: 30px;
   line-height: 32px;
   margin: 0;
