@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
             image: speakerItem.getAttribute('data-image') || '',
             description: speakerItem.getAttribute('data-description') || '',
             sessions: JSON.parse(sessions),
+            speakerId: speakerItem.getAttribute('data-id') || '',
         }
     }
 
@@ -33,8 +34,8 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     const renderModalContent = (speakerData) => {
-        const {name, firstName, lastName, job, company, image, description, sessions} = speakerData;
-        console.log(image);
+        const {name, firstName, lastName, job, company, image, description, sessions, speakerId} = speakerData;
+        
         const sessionsHTML = sessions.length
             ? sessions.map(session => `
                 <div class="speaker-modal-session-wrapper">
@@ -90,6 +91,7 @@ document.addEventListener('DOMContentLoaded', function () {
             modalBodyWrapper.addEventListener('scroll', checkScrollPosition);
         }
         checkScrollPosition();
+        dataLayerPush('conferenceVirtualPageView', speakerData);
     }
 
     // Close modal
