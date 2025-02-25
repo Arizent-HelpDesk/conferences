@@ -127,6 +127,15 @@ add_action('wp_enqueue_scripts', 'arizent_enqueue_styles');
 
 // Enqueue Scripts
 function arizent_enqueue_scripts() {
+    // Theme JS
+    wp_enqueue_script(
+        'theme-scripts', 
+        get_template_directory_uri() . '/assets/js/theme-scripts.js', 
+        [], 
+        filemtime(get_template_directory() . '/assets/js/theme-scripts.js'), 
+        true 
+    );
+
     // Header-specific JavaScript
     wp_enqueue_script(
         'header-script',
