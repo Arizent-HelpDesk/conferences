@@ -527,9 +527,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 button.classList.toggle('selected');
                 if (button.classList.contains('selected')) {
                     activeTracks.push(track);
+                    dataLayerPush('searchFilter', trackFilterData);
                 } else {
                     activeTracks = activeTracks.filter((t) => t !== track);
-                    dataLayerPush('searchFilter', trackFilterData);
                 }
                 document.querySelector('.agenda-track-button[data-track-name="all"]').classList.remove('selected');
             }
