@@ -18,23 +18,36 @@ const getNavHeight = () => {
     return (primaryNav?.offsetHeight || 0) + (secondaryNav?.offsetHeight || 0);
 };
 
+const scrollToTarget = (targetId) => {
+    const target = document.querySelector(targetId);
+    if (target) {
+        const offset = getNavHeight();
+        const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
+
+        window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+        });
+    }
+};
+
 document.addEventListener("DOMContentLoaded", function() {
+    // Handle smooth scrolling for all anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            
-            if (target) {
-                const offset = getNavHeight(); // Dynamically get nav height
-                const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
-
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
+            const targetId = this.getAttribute('href');
+            history.pushState(null, null, targetId); // Update URL without reloading
+            scrollToTarget(targetId);
         });
     });
+
+    // Handle anchor links when coming from another page
+    if (window.location.hash) {
+        setTimeout(() => {
+            scrollToTarget(window.location.hash);
+        }, 200); // Small delay to ensure layout has loaded
+    }
 });
 
 // helpers 
