@@ -29,7 +29,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const sponsorVideo = sponsorItem.getAttribute("data-sponsor-video");
     const sponsorResources = JSON.parse(sponsorItem.getAttribute("data-sponsor-resources") || "[]");
     // const sessions = JSON.parse(sponsorItem.getAttribute("data-sessions") || "[]");
-
+    const modalType = 'Sponsor';
+    const sponsorData = {
+      sponsorId,
+      sponsorName,
+      sponsorType,
+      modalType
+    };
     // Update modal content
     modalLogoEl.src = sponsorLogo || "";
     if (sponsorType === 'Demo') {
@@ -99,6 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Show modal
     modal.classList.remove("hidden");
+    dataLayerPush('conferenceVirtualPageView', sponsorData);
   }
 
   // Open Modal when clicking "Learn More"
