@@ -76,8 +76,8 @@ h1 {
 }
 
 /* h1 elements that are outside of blocks */
-.container h1 {
-    padding-top: 48px;
+.container > h1 {
+    padding-top: 72px;
 }
 
 /* 26px */
