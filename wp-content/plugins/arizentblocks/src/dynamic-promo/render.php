@@ -16,6 +16,14 @@ $video_link = get_field('video_link') ?: '';
 $youtube_link = get_field('youtube_link') ?: '';
 $autoplay_enabled = get_field('autoplay_enabled');
 
+// Get the block anchor ID (if set)
+$anchor = !empty($block['anchor']) ? esc_attr($block['anchor']) : '';
+
+// Add a default ID if no anchor is provided
+if (!$anchor) {
+    $anchor = 'block-' . $block['id'];
+}
+
 
 
 // Get layout options
@@ -44,7 +52,7 @@ if (!function_exists('get_youtube_thumbnail')) {
 
 ?>
 
-<section class="dynamic-promo-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>; --module-accent-overlay-color: <?php echo esc_attr($accent_overlay_color) ?>;"> 
+<section id="<?php echo $anchor; ?>" class="dynamic-promo-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>; --module-accent-overlay-color: <?php echo esc_attr($accent_overlay_color) ?>;"> 
     <div class="dynamic-promo-content-wrapper<?php echo (empty($asset_type) || (empty($image_asset_url) && empty($video_file) && empty($video_link) && empty($youtube_link))) ? ' promo-single-col' : ''; ?>">
         
         <!-- Title spanning both columns -->
