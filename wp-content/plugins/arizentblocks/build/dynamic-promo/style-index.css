@@ -33,6 +33,11 @@
   text-align: center;
 }
 
+.dynamic-promo-subtitle {
+  font-size: 26px;
+  line-height: 32px;
+}
+
 .dynamic-promo-column-wrapper {
   display: flex;
   justify-content: center;
@@ -140,6 +145,10 @@
 
 /* Responsive Adjustments */
 @media only screen and (max-width: 1080px) {
+  .dynamic-promo-subtitle {
+    font-size: 20px;
+    line-height: 28px;
+  }
   .dynamic-promo-copy-wrapper {
     gap: 18px;
   }
