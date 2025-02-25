@@ -295,3 +295,8 @@
 
 }
 
+@media (max-width: 687px) {
+    .secondary-navigation {
+        justify-content: flex-start;
+    }
+}
