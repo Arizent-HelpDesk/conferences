@@ -8,4 +8,21 @@ document.addEventListener("DOMContentLoaded", function() {
             }
         });
     });
+
+
 });
+
+// helpers 
+function getPushableData(event, trackingData) {
+    if(!event && trackingData) return;
+    return {
+        'event': event, 
+        [event+"Data"]: trackingData
+    };
+};
+
+function dataLayerPush(event, eventData){
+    if(!event && !eventData) return;
+    var dataLayer = window.dataLayer || [];
+    dataLayer.push(getPushableData(event, eventData));
+};

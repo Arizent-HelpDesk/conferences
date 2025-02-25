@@ -275,6 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
             endTime: sessionItem.getAttribute('data-end-time') || '',
             sponsorLeadCopy: sessionItem.getAttribute('data-sponsor-lead') || '',
             sponsors: JSON.parse(sponsors),
+            modalType: 'Session',
         };
     };
 
@@ -287,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Render the modal content using innerHTML
     const renderModalContent = (sessionData) => {
-        const { title, description, speakers, sponsors, sponsorLeadCopy, location, date, startTime, endTime, duration, tags, virtualSessionLink } = sessionData;
+        const { title, description, speakers, sponsors, sponsorLeadCopy, location, date, startTime, endTime, duration, tags, virtualSessionLink, modalType } = sessionData;
 
         const speakersHTML = speakers.length
             ? speakers.map(speaker => `
@@ -397,6 +398,8 @@ document.addEventListener('DOMContentLoaded', () => {
             modalBodyWrapper.addEventListener('scroll', checkScrollPosition);
         }
         checkScrollPosition();
+        
+        dataLayerPush('conferenceVirtualPageView', sessionData);
     };
 
     const closeModal = () => {

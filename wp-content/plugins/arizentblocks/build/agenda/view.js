@@ -255,7 +255,8 @@ document.addEventListener('DOMContentLoaded', () => {
       startTime: sessionItem.getAttribute('data-start-time') || '',
       endTime: sessionItem.getAttribute('data-end-time') || '',
       sponsorLeadCopy: sessionItem.getAttribute('data-sponsor-lead') || '',
-      sponsors: JSON.parse(sponsors)
+      sponsors: JSON.parse(sponsors),
+      modalType: 'Session'
     };
   };
   const formatSessionDate = dateString => {
@@ -284,7 +285,8 @@ document.addEventListener('DOMContentLoaded', () => {
       endTime,
       duration,
       tags,
-      virtualSessionLink
+      virtualSessionLink,
+      modalType
     } = sessionData;
     const speakersHTML = speakers.length ? speakers.map(speaker => `
                 <a class="agenda-modal-speaker-link-wrapper" href="/speakers/?speaker_id=${speaker.id}" target="_blank">
@@ -381,6 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modalBodyWrapper.addEventListener('scroll', checkScrollPosition);
     }
     checkScrollPosition();
+    dataLayerPush('conferenceVirtualPageView', sessionData);
   };
   const closeModal = () => {
     if (modalBodyWrapper) {
