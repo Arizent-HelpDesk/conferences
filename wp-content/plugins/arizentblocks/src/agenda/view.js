@@ -493,6 +493,10 @@ document.addEventListener('DOMContentLoaded', () => {
             searchQuery = '';
             searchBar.value = '';
             const tag = button.getAttribute('data-tag');
+            const tagFilterData = {
+                trackName: tag,
+                filterType: 'Tag',
+            };
             if (tag === 'all') {
                 activeTags = [];
                 tagButtons.forEach((btn) => btn.classList.remove('selected'));
@@ -501,6 +505,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 button.classList.toggle('selected');
                 if (button.classList.contains('selected')) {
                     activeTags.push(tag);
+                    dataLayerPush('searchFilter', tagFilterData);
                 } else {
                     activeTags = activeTags.filter((t) => t !== tag);
                 }
