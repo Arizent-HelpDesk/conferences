@@ -23,6 +23,7 @@
   line-height: 32px;
   padding-right: 20px;
   padding-left: 20px;
+  text-align: center;
 }
 
 @keyframes slide {
