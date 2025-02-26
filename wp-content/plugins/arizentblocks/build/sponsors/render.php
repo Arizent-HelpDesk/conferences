@@ -1,88 +1,111 @@
 <?php
 // Fetch ACF fields
-$block_title = get_field('block_title') ?: '';
-$population_method = get_field('population_method') ?: '';
+$population_method = get_field('population_method') ?: 'all'; // Default method
 $manual_sponsors = get_field('manual_sponsors') ?: [];
-$number_sponsors = get_field('number_of_sponsors') ?: 8;
 $selected_tiers = get_field('sponsor_tier') ?: [];
-$group_by_tier = get_field('group_by_tier') ?: false;
-$show_search_bar = get_field('show_search_bar') ?: false;
+$selected_types = get_field('sponsor_type') ?: [];
+$excluded_types = get_field('exclude_sponsor_types') ?: [];
 $targeted_event_years = get_field('event_year') ?: [];
 
-// Convert selected tier IDs to names & order
-$tier_priorities = [];
-$selected_tier_names = [];
-if (!empty($selected_tiers)) {
-    foreach ($selected_tiers as $index => $tier_id) {
-        $tier = get_term($tier_id);
-        if ($tier && !is_wp_error($tier)) {
-            $selected_tier_names[] = $tier->name;
-            $tier_priorities[$tier->name] = $index + 1; // Maintain tier order from field
-        }
-    }
-}
+// Ensure arrays
+$selected_tiers = is_array($selected_tiers) ? $selected_tiers : [$selected_tiers];
+$selected_types = is_array($selected_types) ? $selected_types : [$selected_types];
+$excluded_types = is_array($excluded_types) ? $excluded_types : [$excluded_types];
+$targeted_event_years = is_array($targeted_event_years) ? $targeted_event_years : [$targeted_event_years];
 
-// Default tier order if none selected
-if (empty($tier_priorities)) {
-    $tier_priorities = [
-        'Platinum' => 1,
-        'Gold' => 2,
-        'Silver' => 3,
-    ];
-}
-
-// Ensure it's an array
-if (!is_array($targeted_event_years)) {
-    $targeted_event_years = [$targeted_event_years];
-}
-
-// Retrieve sponsors based on the population method
-$sponsors_query_args = [
-    'post_type' => 'sponsor',
-    'post_status' => 'publish',
-    'numberposts' => -1,
-];
-
-if (!empty($targeted_event_years)) {
-    $sponsors_query_args['tax_query'][] = [
-        'taxonomy' => 'event-year',
-        'field'    => 'term_id',  // We're using term IDs here
-        'terms'    => $targeted_event_years,
-        'operator' => 'IN',
-    ];
-}
-
-if ($population_method === 'featured') {
-    $sponsors_query_args['meta_query'] = [
-        [
-            'key' => 'featured_sponsor',
-            'value' => 'true',
-            'compare' => 'LIKE',
-        ],
-    ];
-    $sponsors_query_args['posts_per_page'] = $number_sponsors;
-} elseif ($population_method === 'random') {
-    $sponsors_query_args['orderby'] = 'rand';
-    $sponsors_query_args['posts_per_page'] = $number_sponsors;
-}
-
-$sponsors = ($population_method === 'manual') ? $manual_sponsors : get_posts($sponsors_query_args);
-
+// Initialize sponsor grouping array
 $sponsor_groups = [];
 
+// **Manual Population Method - Keep Post Field Order**
+if ($population_method === 'manual' && !empty($manual_sponsors)) {
+    $sponsors = $manual_sponsors;
+} else {
+    // **Standard Query-based Population**
+    $sponsors_query_args = [
+        'post_type'      => 'sponsor',
+        'post_status'    => 'publish',
+        'posts_per_page' => -1,
+        'orderby'        => 'title', // Alphabetical sorting
+        'order'          => 'ASC',
+        'tax_query'      => [],
+    ];
+
+    // **Event-Year Filtering (applies to all methods)**
+    if (!empty($targeted_event_years)) {
+        $sponsors_query_args['tax_query'][] = [
+            'taxonomy' => 'event-year',
+            'field'    => 'term_id',
+            'terms'    => $targeted_event_years,
+            'operator' => 'IN',
+        ];
+    }
+
+    // **Tier-Based Filtering (with Type Exclusions)**
+    if ($population_method === 'tier' && !empty($selected_tiers)) {
+        $sponsors_query_args['tax_query'][] = [
+            'taxonomy' => 'sponsor-tier',
+            'field'    => 'term_id',
+            'terms'    => $selected_tiers,
+            'operator' => 'IN',
+        ];
+
+        if (!empty($excluded_types)) {
+            $sponsors_query_args['tax_query'][] = [
+                'taxonomy' => 'sponsor-type',
+                'field'    => 'term_id',
+                'terms'    => $excluded_types,
+                'operator' => 'NOT IN',
+            ];
+        }
+    }
+    // **Type-Based Filtering**
+    elseif ($population_method === 'type' && !empty($selected_types)) {
+        $sponsors_query_args['tax_query'][] = [
+            'taxonomy' => 'sponsor-type',
+            'field'    => 'term_id',
+            'terms'    => $selected_types,
+            'operator' => 'IN',
+        ];
+    }
+
+    // Fetch Sponsors
+    $sponsors = get_posts($sponsors_query_args);
+}
+
+// **Grouping & Sorting Sponsors Alphabetically**
 foreach ($sponsors as $sponsor) {
     $acf_fields = get_fields($sponsor->ID);
     $tier_id = $acf_fields['sponsor_tier'] ?? null;
-    $tier_name = $tier_id ? get_term($tier_id)->name ?? 'Sponsor' : 'Sponsor';
+    $type_id = $acf_fields['sponsor_type'] ?? null;
+    $sponsor_title = get_the_title($sponsor->ID);
 
-    $sponsor_groups[$tier_name][] = $sponsor;
+    $tier_name = $tier_id ? get_term($tier_id)->name ?? null : null;
+    $type_name = $type_id ? get_term($type_id)->name ?? null : null;
+
+    if ($population_method === 'tier' && $tier_name) {
+        $sponsor_groups[$tier_name][$sponsor_title] = $sponsor;
+    } elseif ($population_method === 'type' && $type_name) {
+        $sponsor_groups[$type_name][$sponsor_title] = $sponsor;
+    } elseif ($population_method === 'all') {
+        // Flat list, maintain alphabetical order
+        $sponsor_groups['All Sponsors'][$sponsor_title] = $sponsor;
+    } elseif ($population_method === 'manual') {
+        // Manual keeps the custom order from ACF
+        $sponsor_groups['All Sponsors'][] = $sponsor;
+    }
 }
 
-uksort($sponsor_groups, function ($a, $b) use ($tier_priorities) {
-    $priority_a = $tier_priorities[$a] ?? PHP_INT_MAX;
-    $priority_b = $tier_priorities[$b] ?? PHP_INT_MAX;
-    return $priority_a <=> $priority_b;
-});
+// **Sort Sponsors Alphabetically Within Each Group**
+if ($population_method !== 'manual') {
+    foreach ($sponsor_groups as &$group) {
+        ksort($group); // Sort sponsors alphabetically within each group
+    }
+}
+
+// **Sort "All Sponsors" alphabetically as a flat list**
+if ($population_method === 'all') {
+    ksort($sponsor_groups['All Sponsors']);
+}
 ?>
 
 <div class="sponsor-module-wrapper">
