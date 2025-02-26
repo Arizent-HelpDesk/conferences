@@ -16,6 +16,27 @@ $targeted_event_years = is_array($targeted_event_years) ? $targeted_event_years 
 // Initialize sponsor grouping array
 $sponsor_groups = [];
 
+// **Preserve ACF Order for Tiers & Types**
+$tier_priorities = [];
+if (!empty($selected_tiers)) {
+    foreach ($selected_tiers as $index => $tier_id) {
+        $tier = get_term($tier_id);
+        if ($tier && !is_wp_error($tier)) {
+            $tier_priorities[$tier->name] = $index + 1; // Maintain ACF order
+        }
+    }
+}
+
+$type_priorities = [];
+if (!empty($selected_types)) {
+    foreach ($selected_types as $index => $type_id) {
+        $type = get_term($type_id);
+        if ($type && !is_wp_error($type)) {
+            $type_priorities[$type->name] = $index + 1;
+        }
+    }
+}
+
 // **Manual Population Method - Keep Post Field Order**
 if ($population_method === 'manual' && !empty($manual_sponsors)) {
     $sponsors = $manual_sponsors;
@@ -25,7 +46,7 @@ if ($population_method === 'manual' && !empty($manual_sponsors)) {
         'post_type'      => 'sponsor',
         'post_status'    => 'publish',
         'posts_per_page' => -1,
-        'orderby'        => 'title', // Alphabetical sorting
+        'orderby'        => 'title', // Alphabetical sorting within groups
         'order'          => 'ASC',
         'tax_query'      => [],
     ];
@@ -72,7 +93,7 @@ if ($population_method === 'manual' && !empty($manual_sponsors)) {
     $sponsors = get_posts($sponsors_query_args);
 }
 
-// **Grouping & Sorting Sponsors Alphabetically**
+// **Grouping & Sorting Sponsors**
 foreach ($sponsors as $sponsor) {
     $acf_fields = get_fields($sponsor->ID);
     $tier_id = $acf_fields['sponsor_tier'] ?? null;
@@ -100,6 +121,17 @@ if ($population_method !== 'manual') {
     foreach ($sponsor_groups as &$group) {
         ksort($group); // Sort sponsors alphabetically within each group
     }
+}
+
+// **Sort Groups Based on ACF Selection Order**
+if ($population_method === 'tier') {
+    uksort($sponsor_groups, function ($a, $b) use ($tier_priorities) {
+        return ($tier_priorities[$a] ?? PHP_INT_MAX) <=> ($tier_priorities[$b] ?? PHP_INT_MAX);
+    });
+} elseif ($population_method === 'type') {
+    uksort($sponsor_groups, function ($a, $b) use ($type_priorities) {
+        return ($type_priorities[$a] ?? PHP_INT_MAX) <=> ($type_priorities[$b] ?? PHP_INT_MAX);
+    });
 }
 
 // **Sort "All Sponsors" alphabetically as a flat list**
