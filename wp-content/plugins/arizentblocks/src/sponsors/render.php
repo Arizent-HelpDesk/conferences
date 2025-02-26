@@ -7,6 +7,7 @@ $number_sponsors = get_field('number_of_sponsors') ?: 8;
 $selected_tiers = get_field('sponsor_tier') ?: [];
 $group_by_tier = get_field('group_by_tier') ?: false;
 $show_search_bar = get_field('show_search_bar') ?: false;
+$targeted_event_years = get_field('event_year') ?: [];
 
 // Convert selected tier IDs to names & order
 $tier_priorities = [];
@@ -30,12 +31,26 @@ if (empty($tier_priorities)) {
     ];
 }
 
+// Ensure it's an array
+if (!is_array($targeted_event_years)) {
+    $targeted_event_years = [$targeted_event_years];
+}
+
 // Retrieve sponsors based on the population method
 $sponsors_query_args = [
     'post_type' => 'sponsor',
     'post_status' => 'publish',
     'numberposts' => -1,
 ];
+
+if (!empty($targeted_event_years)) {
+    $sponsors_query_args['tax_query'][] = [
+        'taxonomy' => 'event-year',
+        'field'    => 'term_id',  // We're using term IDs here
+        'terms'    => $targeted_event_years,
+        'operator' => 'IN',
+    ];
+}
 
 if ($population_method === 'featured') {
     $sponsors_query_args['meta_query'] = [
