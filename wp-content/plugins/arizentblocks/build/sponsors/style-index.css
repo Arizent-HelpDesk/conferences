@@ -140,8 +140,8 @@
   border-radius: 5px 5px 0 0;
   max-width: 284px; /* Ensure the image doesn't exceed the desired width */
   max-height: 284px; /* Set the maximum height */
-  -o-object-fit: cover;
-     object-fit: cover;
+  -o-object-fit: contain;
+     object-fit: contain;
   overflow: hidden;
 }
 
