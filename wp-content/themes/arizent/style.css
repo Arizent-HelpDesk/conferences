@@ -78,6 +78,13 @@ h1 {
 /* h1 elements that are outside of blocks */
 .container > h1 {
     padding-top: 72px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.container > p {
+    padding-left: 20px;
+    padding-right: 20px;
 }
 
 /* 26px */

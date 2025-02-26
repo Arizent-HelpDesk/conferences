@@ -121,6 +121,11 @@
     width: 40%;
   }
 }
+@media only screen and (max-width: 687px) {
+  .arizent-speaker-module-wrapper {
+    padding: 42px 20px;
+  }
+}
 @media only screen and (max-width: 576px) {
   .speaker-item {
     width: 100%;

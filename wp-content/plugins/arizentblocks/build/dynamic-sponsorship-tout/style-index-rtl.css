@@ -158,6 +158,9 @@
   }
 }
 @media only screen and (max-width: 687px) {
+  .sponsor-tout-module-wrapper {
+    padding: 42px 20px;
+  }
   .sponsor-tout-item.quote {
     width: 100%;
   }

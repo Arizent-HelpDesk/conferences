@@ -186,7 +186,7 @@
     text-align: right;
   }
 }
-@media only screen and (max-width: 678px) {
+@media only screen and (max-width: 687px) {
   .dynamic-promo-wrapper {
     padding: 42px 20px;
   }

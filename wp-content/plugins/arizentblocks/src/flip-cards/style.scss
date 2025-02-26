@@ -144,3 +144,9 @@
 .flip-card-back-subtitle-wrapper ul {
     margin: 0;
 }
+
+@media only screen and (max-width: 687px) {
+    .flip-cards-module-wrapper {
+        padding: 42px 20px;
+    }
+}

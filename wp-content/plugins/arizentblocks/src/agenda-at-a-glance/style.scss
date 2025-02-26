@@ -37,6 +37,7 @@
     display: flex;
     border-bottom: 2px solid #121212;
     gap: 2px;
+    overflow: hidden;
 }
 
 .glance-agenda-tab {
@@ -48,6 +49,9 @@
     border: none;
     background-color: #F5F5F5;
     cursor: pointer;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    display: inline-block;
 }
 
 .glance-agenda-tab.active {
@@ -161,6 +165,10 @@
 }
 
 @media only screen and (max-width: 687px) {
+    .glance-agenda-block {
+        padding: 42px 20px;
+    }
+
     .glance-session-item-content-wrapper {
         flex-direction: column;
     }

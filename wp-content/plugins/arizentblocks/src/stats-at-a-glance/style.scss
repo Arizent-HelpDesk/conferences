@@ -98,11 +98,13 @@
     }
 }
 
-@media only screen and (max-width: 576px) {
-    .stats-module-body-wrapper {
-        grid-template-columns: repeat(1, 100%);
+@media only screen and (max-width: 678px) {
+    .stats-module-wrapper {
+        padding: 42px 20px;
     }
+}
 
+@media only screen and (max-width: 576px) {
     .number {
         font-size: 54px;
     }

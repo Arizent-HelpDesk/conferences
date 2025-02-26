@@ -228,6 +228,9 @@
   }
 }
 @media only screen and (max-width: 687px) {
+  .splash-testimonial-module-wrapper {
+    padding: 42px 20px;
+  }
   .splash-testimonial-content-wrapper {
     width: 90%;
     align-items: flex-start;
