@@ -287,8 +287,8 @@
 }
 
 .modal-sponsor-logo {
-  height: 100%;
-  width: auto;
+  height: auto;
+  width: 100%;
   -o-object-fit: cover;
      object-fit: cover;
 }
