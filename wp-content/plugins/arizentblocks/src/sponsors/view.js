@@ -63,7 +63,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         // Populate Demo details
-        modalSponsorDemoEl.innerHTML = demoDetails.length > 0
+        if (type === 'Demo'){
+            modalSponsorDemoEl.innerHTML = demoDetails.length > 0
             ?   `<h3 class="modal-sponsor-resource-section-title">Demo Information</h3>` +
                 demoDetails.map(demo => `
                 <div class="modal-sponsor-demo-item">
@@ -72,6 +73,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
             `).join("")
             : "";
+        } else {
+            modalSponsorDemoEl.style.display = "none";
+        }
+        
 
         // Populate Resources
         modalSponsorResourceWrapper.innerHTML = resources.length > 0

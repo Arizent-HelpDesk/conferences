@@ -137,7 +137,6 @@
 /* sponsor Image */
 .sponsor-item-front img {
   width: 100%;
-  border-radius: 5px 5px 0 0;
   max-width: 260px; /* Ensure the image doesn't exceed the desired width */
   max-height: 260px; /* Set the maximum height */
   -o-object-fit: contain;

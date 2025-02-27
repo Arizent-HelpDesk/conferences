@@ -77,12 +77,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Populate Demo details
-    modalSponsorDemoEl.innerHTML = demoDetails.length > 0 ? `<h3 class="modal-sponsor-resource-section-title">Demo Information</h3>` + demoDetails.map(demo => `
+    if (type === 'Demo') {
+      modalSponsorDemoEl.innerHTML = demoDetails.length > 0 ? `<h3 class="modal-sponsor-resource-section-title">Demo Information</h3>` + demoDetails.map(demo => `
                 <div class="modal-sponsor-demo-item">
                     <div class="modal-sponsor-demo-title">${demo.demo_product}</div>
                     <div class="modal-sponsor-demo-description">${demo.demo_description}</div>
                 </div>
             `).join("") : "";
+    } else {
+      modalSponsorDemoEl.style.display = "none";
+    }
 
     // Populate Resources
     modalSponsorResourceWrapper.innerHTML = resources.length > 0 ? `<h3 class="modal-sponsor-resource-section-title">Sponsor Resources</h3>` + resources.map(resource => `
