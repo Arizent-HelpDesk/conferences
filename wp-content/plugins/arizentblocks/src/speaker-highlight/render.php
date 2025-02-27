@@ -42,12 +42,12 @@ if ($population_method === 'manual') {
 ?>
 
 <section class="speaker-highlight-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color); ?>; --module-text-color:<?php echo esc_attr($text_color); ?>; --module-accent-color:<?php echo esc_attr($accent_color); ?>;">
-    <div class="speaker-highlight-module-content-wrapper" style="background-image: url('<?php echo esc_url($background_image) ?>');">
+    <div class="speaker-highlight-module-content-wrapper">
         <?php if ($block_title): ?>
             <h1 class="speaker-highlight-module-title"><?php echo esc_html($block_title); ?></h1>
         <?php endif; ?>
         
-        <div class="speaker-highlight-speaker-content-wrapper">
+        <div class="speaker-highlight-speaker-content-wrapper" style="background-image: url('<?php echo esc_url($background_image) ?>');">
             <div class="speaker-highlight-content-personal-info-wrapper">
                 <?php if ($speaker_name): ?>
                     <div class="speaker-highlight-name"><?php echo esc_html($speaker_name); ?></div>
