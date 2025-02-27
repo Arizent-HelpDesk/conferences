@@ -100,6 +100,13 @@
   border-radius: 5px;
   cursor: pointer;
   transition: transform 0.3s ease-in-out;
+  background-image: url("https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png");
+  background-size: contain;
+  background-position: center;
+}
+
+.keynote-speaker {
+  background-image: url("https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-2.png") !important;
 }
 
 .no-results-speaker-item {

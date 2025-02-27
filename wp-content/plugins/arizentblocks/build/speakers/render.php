@@ -236,7 +236,7 @@ if ($group_by_role && !empty($role_priorities)) {
                                 error_log('No sessions found for Speaker: ' . $speaker->post_title);
                             }
                             ?>
-                        <div class="speaker-item"
+                        <div class="speaker-item <?php echo ($primary_role_name === 'Keynote') ? 'keynote-speaker' : ''; ?>" 
                              data-id="<?php echo esc_attr($speaker->ID); ?>"
                              data-name="<?php echo esc_attr($speaker->post_title); ?>"
                              data-first-name="<?php echo esc_attr($acf_fields['first_name']); ?>"
