@@ -101,13 +101,22 @@
 }
 @media only screen and (max-width: 1020px) {
   .speaker-highlight-speaker-content-wrapper {
-    flex-direction: column-reverse;
+    flex-direction: column;
     max-width: 650px;
     gap: 12px;
   }
-  .speaker-highlight-image-wrapper {
-    max-width: unset;
-    width: 100%;
+}
+@media only screen and (max-width: 867px) {
+  .speaker-highlight-speaker-content-wrapper {
+    align-items: center;
+  }
+}
+@media only screen and (max-width: 687px) {
+  .speaker-highlight-speaker-content-wrapper {
+    padding: 20px 20px 0;
+  }
+  .speaker-highlight-content-personal-info-wrapper {
+    padding: 10px;
   }
 }
 
