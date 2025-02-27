@@ -79,12 +79,13 @@
 
 .speaker-highlight-image-wrapper {
     flex: 1;
-    max-width: 560px;
+    max-width: 450px;
 }
 
 .speaker-highlight-image-wrapper img {
-    width: 100%;
+    width: 70%;
     height: auto;
+    display: block;
 }
 
 @media only screen and (max-width: 1080px) {
