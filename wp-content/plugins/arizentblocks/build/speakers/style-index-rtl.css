@@ -261,6 +261,8 @@
      object-fit: cover;
   border: 1px solid #E6E6E6;
   z-index: 202;
+  background-size: contain;
+  background-position: center;
 }
 
 .speaker-modal-info-wrapper {

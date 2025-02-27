@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', function () {
             company: speakerItem.getAttribute('data-company') || '',
             image: speakerItem.getAttribute('data-image') || '',
             description: speakerItem.getAttribute('data-description') || '',
+            type: speakerItem.getAttribute('data-speaker-type') || '',
             sessions: JSON.parse(sessions),
             speakerId: speakerItem.getAttribute('data-id') || '',
         }
@@ -34,8 +35,12 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     const renderModalContent = (speakerData) => {
-        const {name, firstName, lastName, job, company, image, description, sessions, speakerId} = speakerData;
+        const {name, firstName, lastName, job, company, image, type, description, sessions, speakerId} = speakerData;
         
+        const backgroundImage = type === 'Keynote' 
+        ? 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-2.png' 
+        : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png';
+
         const sessionsHTML = sessions.length
             ? sessions.map(session => `
                 <div class="speaker-modal-session-wrapper">
@@ -57,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         modalHeaderWrapper.innerHTML = `
             <div class="speaker-modal-header-content-wrapper">
-                <img class="speaker-modal-image" src="${image}" alt="${firstName} ${lastName}">
+                <img class="speaker-modal-image" ${backgroundImage ? `style="background-image: url(${backgroundImage});"` : ''} src="${image}" alt="${firstName} ${lastName}">
                 <div class="speaker-modal-info-wrapper">
                     ${firstName && lastName ? `<div class="speaker-modal-name">${firstName}&nbsp;${lastName}</div>` : `<div class="speaker-modal-name">${name}</div>`}
                     ${job ? `<div class="speaker-modal-job">${job}</div>` : ''}
