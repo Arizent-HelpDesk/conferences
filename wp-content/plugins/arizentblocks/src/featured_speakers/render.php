@@ -51,14 +51,13 @@ $query = $args ? new WP_Query($args) : null;
                     $company = get_field('company', $speaker_id) ?: '';
                     $job_title = get_field('job_title', $speaker_id) ?: '';
                     $speaker_image = get_field('speaker_image', $speaker_id) ?: '';
-                    $roles = get_the_terms($speaker_id, 'speaker_role');
-                    $role_names = $roles && !is_wp_error($roles) ? wp_list_pluck($roles, 'name') : [];
+                    $primary_role_name = !empty($acf_fields['primary_speaker_role']) ? get_term($acf_fields['primary_speaker_role'])->name : null;
                     ?>
                     <div class="speaker-item" 
                         data-name="<?php echo esc_attr(strtolower($name)); ?>" 
                         data-company="<?php echo esc_attr(strtolower($company)); ?>"
                         data-job-title="<?php echo esc_attr(strtolower($job_title)); ?>">
-                        <div class="speaker-image">
+                        <div class="speaker-image <?php echo ($primary_role_name === 'Keynote') ? 'keynote-speaker' : ''; ?>">
                             <?php if ($speaker_image) : ?>
                                 <img src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($name); ?>">
                             <?php endif; ?>
@@ -71,11 +70,6 @@ $query = $args ? new WP_Query($args) : null;
                             <?php if ($company) : ?>
                                 <div class="speaker-company"><?php echo esc_html($company); ?></div>
                             <?php endif; ?>
-                            <!--
-                            <?php if (!empty($role_names)) : ?>
-                                <p class="speaker-roles">Roles: <?php echo esc_html(implode(', ', $role_names)); ?></p>
-                            <?php endif; ?>
-                            -->
                         </div>
                     </div>
                 <?php endwhile; ?>
