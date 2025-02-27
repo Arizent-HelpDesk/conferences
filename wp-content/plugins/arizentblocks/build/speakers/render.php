@@ -248,6 +248,7 @@ if ($group_by_role && !empty($role_priorities)) {
                              data-company-logo="<?php echo esc_url($company_logo); ?>"
                              data-image="<?php echo $speaker_image; ?>"
                              data-description="<?php echo esc_attr(apply_filters('the_content', get_post_field('post_content', $speaker->ID))); ?>"
+                             data-speaker-type="<?php echo esc_attr($primary_role_name); ?>"
                              data-sessions="<?php echo esc_attr(json_encode($sessions_data)); ?>">
                              <div class="speaker-image-wrapper <?php echo ($primary_role_name === 'Keynote') ? 'keynote-speaker' : ''; ?>">
                                 <img src="<?php echo $speaker_image; ?>" alt="<?php echo esc_attr($speaker->post_title); ?>" class="speaker-image">
