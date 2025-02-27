@@ -168,8 +168,21 @@ if ($population_method === 'all') {
                          data-sponsor-type="<?php echo esc_attr($type_name)?>"
                          data-sponsor-product="<?php echo esc_attr($acf_fields['sponsor_product']); ?>"
                          data-sponsor-video="<?php echo esc_url($acf_fields['sponsor_video']); ?>"
-                         data-sponsor-resources='<?php echo json_encode($resources_data, JSON_HEX_QUOT | JSON_HEX_TAG); ?>'
-                         data-sponsor-demos='<?php echo json_encode($demo_data, JSON_HEX_QUOT | JSON_HEX_TAG); ?>'
+                         data-sponsor-resources='<?php echo json_encode(array_map(function($resource) {
+                            return [
+                                'sponsor_resource_title' => esc_html($resource['sponsor_resource_title']),
+                                'sponsor_resource_description' => htmlspecialchars(apply_filters('the_content', $resource['sponsor_resource_description']), ENT_QUOTES, 'UTF-8'),
+                                'sponsor_resource_promo_image' => esc_url($resource['sponsor_resource_promo_image']),
+                                'sponsor_resource_cta_text' => esc_html($resource['sponsor_resource_cta_text']),
+                                'sponsor_resource_downloadable_link' => esc_url($resource['sponsor_resource_downloadable_link']),       
+                            ];
+                        }, $resources_data), JSON_HEX_QUOT | JSON_HEX_TAG); ?>'
+                        data-sponsor-demos='<?php echo json_encode(array_map(function($demo) {
+                            return [
+                                'demo_product' => esc_html($demo['demo_product']),
+                                'demo_description' => htmlspecialchars(apply_filters('the_content', $demo['demo_description']), ENT_QUOTES, 'UTF-8'),
+                            ];
+                        }, $demo_data), JSON_HEX_QUOT | JSON_HEX_TAG); ?>'
                          data-sessions='<?php echo json_encode($sessions_data, JSON_HEX_QUOT | JSON_HEX_TAG); ?>'>
                         <div class="sponsor-item-inner">
                             <div class="sponsor-item-front">
