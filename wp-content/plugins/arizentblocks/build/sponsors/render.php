@@ -168,9 +168,9 @@ if ($population_method === 'all') {
                          data-sponsor-type="<?php echo esc_attr($type_name)?>"
                          data-sponsor-product="<?php echo esc_attr($acf_fields['sponsor_product']); ?>"
                          data-sponsor-video="<?php echo esc_url($acf_fields['sponsor_video']); ?>"
-                         data-sponsor-resources='<?php echo json_encode($resources_data); ?>'
-                         data-sponsor-demos='<?php echo json_encode($demo_data); ?>'
-                         data-sessions='<?php echo json_encode($sessions_data); ?>'>
+                         data-sponsor-resources='<?php echo json_encode($resources_data, JSON_HEX_QUOT | JSON_HEX_TAG); ?>'
+                         data-sponsor-demos='<?php echo json_encode($demo_data, JSON_HEX_QUOT | JSON_HEX_TAG); ?>'
+                         data-sessions='<?php echo json_encode($sessions_data, JSON_HEX_QUOT | JSON_HEX_TAG); ?>'>
                         <div class="sponsor-item-inner">
                             <div class="sponsor-item-front">
                                 <img src="<?php echo esc_url($acf_fields['logo']); ?>" alt="<?php echo esc_attr($sponsor->post_title); ?>">

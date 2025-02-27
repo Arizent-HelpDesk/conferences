@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const modalSponsorResourceWrapper = modal.querySelector(".modal-sponsor-resource-wrapper");
 
   /** 
-   * 🔹 Extracts sponsor data from the clicked item.
+   * Extracts sponsor data from the clicked item.
    */
   const getSponsorData = sponsorItem => {
     return {
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   /** 
-   * 🔹 Renders the modal content dynamically based on the selected sponsor.
+   * Renders the modal content dynamically based on the selected sponsor.
    */
   const renderModalContent = sponsorData => {
     const {
@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Populate Demo details
-    modalSponsorDemoEl.innerHTML = demoDetails.length > 0 ? demoDetails.map(demo => `
+    modalSponsorDemoEl.innerHTML = demoDetails.length > 0 ? `<h3 class="modal-sponsor-resource-section-title">Demo Information</h3>` + demoDetails.map(demo => `
                 <div class="modal-sponsor-demo-item">
                     <div class="modal-sponsor-demo-title">${demo.demo_product}</div>
                     <div class="modal-sponsor-demo-description">${demo.demo_description}</div>
@@ -105,7 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   /** 
-   * 🔹 Opens the modal with sponsor data.
+   * Opens the modal with sponsor data.
    */
   const openModal = sponsorItem => {
     const sponsorData = getSponsorData(sponsorItem);
@@ -124,7 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   /** 
-   * 🔹 Closes the modal and resets the URL.
+   * Closes the modal and resets the URL.
    */
   const closeModal = () => {
     modal.classList.add("hidden");
@@ -136,7 +136,7 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   /** 
-   * 🔹 Opens the modal if sponsor_id exists in the URL.
+   * Opens the modal if sponsor_id exists in the URL.
    */
   const triggerModalFromURL = () => {
     const urlParams = new URLSearchParams(window.location.search);
@@ -152,7 +152,7 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   /** 
-   * 🔹 Event Listeners 
+   * Event Listeners 
    */
   learnMoreButtons.forEach(button => {
     button.addEventListener("click", function () {
