@@ -151,6 +151,8 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.2px;
+  position: absolute;
+  bottom: 12px;
 }
 
 .sponsor-item-back {
@@ -205,6 +207,9 @@
   text-decoration: none;
   border-radius: 5px;
   cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: bold;
 }
 
 /* Modal Wrapper */

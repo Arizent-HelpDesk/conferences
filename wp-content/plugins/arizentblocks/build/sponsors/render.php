@@ -141,6 +141,7 @@ if ($population_method === 'all') {
 ?>
 
 <div class="sponsor-module-wrapper">
+    <div class="sponsor-module-content-wrapper">
     <?php foreach ($sponsor_groups as $group_name => $sponsors): ?>
         <div class="sponsor-group">
             <div class="sponsor-group-title"><?php echo esc_html($group_name); ?></div>
@@ -150,7 +151,7 @@ if ($population_method === 'all') {
                         $acf_fields = get_fields($sponsor->ID);
                         $sessions_data = [];
                         $resources_data = is_array($acf_fields['sponsor_resources'] ?? null) ? $acf_fields['sponsor_resources'] : [];
-$demo_data = is_array($acf_fields['demo_details'] ?? null) ? $acf_fields['demo_details'] : [];
+                        $demo_data = is_array($acf_fields['demo_details'] ?? null) ? $acf_fields['demo_details'] : [];
                         $post_content = get_post_field('post_content', $sponsor->ID);
                         $formatted_content = wp_kses_post(apply_filters('the_content', $post_content));
                         $tier_id = $acf_fields['sponsor_tier'] ?? null;
@@ -207,6 +208,7 @@ $demo_data = is_array($acf_fields['demo_details'] ?? null) ? $acf_fields['demo_d
             </div>
         </div>
     <?php endforeach; ?>
+    </div>
 </div>
 
 <div class="sponsor-modal hidden" id="sponsor-modal">
