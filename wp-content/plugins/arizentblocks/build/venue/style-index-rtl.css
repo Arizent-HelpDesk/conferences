@@ -28,17 +28,8 @@
 .venue-copy-block {
   width: 100%;
   max-width: 520px;
-  background-color: rgba(18, 18, 18, 0.6);
   padding: 28px;
   box-sizing: border-box;
-}
-
-.venue-location-wrapper p {
-  font-weight: 200;
-}
-
-.venue-brief-wrapper p {
-  font-weight: 200;
 }
 
 .venue-cta-wrapper {
