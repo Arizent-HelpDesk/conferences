@@ -63,6 +63,11 @@
   box-sizing: border-box;
 }
 
+.dynamic-promo-description ul {
+  font-size: 18px;
+  line-height: 32px;
+}
+
 /* Single-column override */
 .promo-single-col {
   text-align: center;

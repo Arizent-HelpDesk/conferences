@@ -6,7 +6,7 @@
 // Fetch ACF fields
 $title = get_field('title') ?: __('Dynamic Promo', 'arizentblocks');
 $subtitle = get_field('subtitle') ?: '';
-$description = get_field('description') ?: __('Description', 'arizentblocks');
+$description = get_field('description') ?: '';
 $cta_copy = get_field('cta_copy') ?: '';
 $cta_link = get_acf_link(get_field('cta_link'));
 $asset_type = get_field('asset_type') ?: '';
@@ -70,7 +70,9 @@ if (!function_exists('get_youtube_thumbnail')) {
                 <?php if (!$title_span) : ?>
                     <h1 class="dynamic-promo-title"><?php echo esc_html($title); ?></h1>
                 <?php endif; ?>
+                <?php if ($description): ?>
                 <div class="dynamic-promo-description"><?php echo wp_kses_post($description); ?></div>
+                <? endif; ?>
                 <?php if ($cta_link): ?>
                 <a class="dynamic-promo-button" href="<?php echo $cta_link['url']; ?>" target="<?php echo $cta_link['target']; ?>">
                     <?php echo esc_html($cta_copy ?: 'Learn More'); ?>
