@@ -27,9 +27,11 @@ if (!empty($cards)) :
                     <?php if ($card_link) : ?>
                     <a href="<?php echo esc_url($card_link)?>" <?php echo $card_link_target ?>>
                     <?php endif; ?>
+                        <?php if ($card_image): ?>
                         <div class="static-card-item-image-wrapper">
                             <img class="static-card-image" src="<?php echo $card_image; ?>">
                         </div>
+                        <?php endif; ?>
                         <div class="static-card-item-content-wrapper">
                             <div class="static-card-title"><?php echo esc_html($card['title']); ?></div>
                             <div class="static-card-subtitle-wrapper"><?php echo wp_kses_post($card['backside_content']); ?></div>
