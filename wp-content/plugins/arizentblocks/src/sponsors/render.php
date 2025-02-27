@@ -149,8 +149,8 @@ if ($population_method === 'all') {
                     <?php 
                         $acf_fields = get_fields($sponsor->ID);
                         $sessions_data = [];
-                        $resources_data = $acf_fields['sponsor_resources'] ?? [];
-                        $demo_data = $acf_fields['demo_details'] ?? [];
+                        $resources_data = is_array($acf_fields['sponsor_resources'] ?? null) ? $acf_fields['sponsor_resources'] : [];
+$demo_data = is_array($acf_fields['demo_details'] ?? null) ? $acf_fields['demo_details'] : [];
                         $post_content = get_post_field('post_content', $sponsor->ID);
                         $formatted_content = wp_kses_post(apply_filters('the_content', $post_content));
                         $tier_id = $acf_fields['sponsor_tier'] ?? null;
@@ -182,8 +182,7 @@ if ($population_method === 'all') {
                                 'demo_product' => esc_html($demo['demo_product']),
                                 'demo_description' => htmlspecialchars(apply_filters('the_content', $demo['demo_description']), ENT_QUOTES, 'UTF-8'),
                             ];
-                        }, $demo_data), JSON_HEX_QUOT | JSON_HEX_TAG); ?>'
-                         data-sessions='<?php echo json_encode($sessions_data, JSON_HEX_QUOT | JSON_HEX_TAG); ?>'>
+                        }, $demo_data), JSON_HEX_QUOT | JSON_HEX_TAG); ?>'>
                         <div class="sponsor-item-inner">
                             <div class="sponsor-item-front">
                                 <img src="<?php echo esc_url($acf_fields['logo']); ?>" alt="<?php echo esc_attr($sponsor->post_title); ?>">
