@@ -4,7 +4,7 @@ $block_title = get_field('block_title') ?: '';
 $population_method = get_field('population_method') ?: 'manual';
 $cta_text = get_field('cta_text') ?: '';
 $cta_link = get_field('cta_link') ?: '';
-
+$background_image = get_field('background_image') ?: '';
 // Color settings
 $background_color = get_field('background_color') ?: '#FFFFFF';
 $text_color = get_field('text_color') ?: '#121212';
@@ -47,7 +47,7 @@ if ($population_method === 'manual') {
             <h1 class="speaker-highlight-module-title"><?php echo esc_html($block_title); ?></h1>
         <?php endif; ?>
         
-        <div class="speaker-highlight-speaker-content-wrapper">
+        <div class="speaker-highlight-speaker-content-wrapper" style="background-image: url('<?php echo esc_url($background_image) ?>');">
             <div class="speaker-highlight-content-personal-info-wrapper">
                 <?php if ($speaker_name): ?>
                     <div class="speaker-highlight-name"><?php echo esc_html($speaker_name); ?></div>
