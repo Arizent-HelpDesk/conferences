@@ -150,6 +150,7 @@ if ($population_method === 'all') {
                         $acf_fields = get_fields($sponsor->ID);
                         $sessions_data = [];
                         $resources_data = $acf_fields['sponsor_resources'] ?? [];
+                        $demo_data = $acf_fields['demo_details'] ?? [];
                         $post_content = get_post_field('post_content', $sponsor->ID);
                         $formatted_content = wp_kses_post(apply_filters('the_content', $post_content));
                         $tier_id = $acf_fields['sponsor_tier'] ?? null;
@@ -167,8 +168,9 @@ if ($population_method === 'all') {
                          data-sponsor-type="<?php echo esc_attr($type_name)?>"
                          data-sponsor-product="<?php echo esc_attr($acf_fields['sponsor_product']); ?>"
                          data-sponsor-video="<?php echo esc_url($acf_fields['sponsor_video']); ?>"
-                         data-sponsor-resources='<?php echo json_encode($resources_data); ?>'
-                         data-sessions='<?php echo json_encode($sessions_data); ?>'>
+                         data-sponsor-resources="<?php echo json_encode($resources_data); ?>"
+                         data-sponsor-demos="<?php echo json_encode($demo_data); ?>"
+                         data-sessions="<?php echo json_encode($sessions_data); ?>">
                         <div class="sponsor-item-inner">
                             <div class="sponsor-item-front">
                                 <img src="<?php echo esc_url($acf_fields['logo']); ?>" alt="<?php echo esc_attr($sponsor->post_title); ?>">
@@ -214,6 +216,7 @@ if ($population_method === 'all') {
             <div class="modal-sponsor-video-wrapper">
                 <video class="modal-sponsor-video" controls></video>
             </div>
+            <div class="modal-sponsor-demo-wrapper"></div>
             <div class="modal-sponsor-resource-wrapper"></div>
         </div>
     </div>

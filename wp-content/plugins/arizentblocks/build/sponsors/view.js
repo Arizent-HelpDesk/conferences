@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // const modalSessionsEl = document.querySelector(".modal-sponsor-sessions");
   const modalSponsorProductEl = document.querySelector(".modal-sponsor-product");
   const modalSponsorVideoEl = document.querySelector(".modal-sponsor-video");
+  const modalSponsorDemoEl = document.querySelector(".modal-sponsor-demo-wrapper");
   const modalSponsorResourceWrapper = document.querySelector(".modal-sponsor-resource-wrapper");
   function openModal(sponsorItem) {
     const sponsorId = sponsorItem.getAttribute("data-sponsor-id");
@@ -28,6 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const sponsorUrl = sponsorItem.getAttribute("data-sponsor-url");
     const sponsorVideo = sponsorItem.getAttribute("data-sponsor-video");
     const sponsorResources = JSON.parse(sponsorItem.getAttribute("data-sponsor-resources") || "[]");
+    const sponsorDemoDetails = JSON.parse(sponsorItem.getAttribute("data-sponsor-demos") || "[]");
     // const sessions = JSON.parse(sponsorItem.getAttribute("data-sessions") || "[]");
     const modalType = 'Sponsor';
     const sponsorData = {
@@ -58,6 +60,17 @@ document.addEventListener("DOMContentLoaded", function () {
       modalSponsorVideoEl.style.display = "block";
     } else {
       modalSponsorVideoEl.style.display = "none";
+    }
+    modalSponsorDemoEl.innerHTML = "";
+    if (sponsorDemoDetails.length > 0) {
+      sponsorDemoDetails.forEach(demo => {
+        modalSponsorDemoEl.innerHTML += `
+                <div class="modal-sponsor-demo-item">
+                    <div class="modal-sponsor-demo-title">${demo.demo_product}</div>
+                    <div class="modal-sponsor-demo-description">${demo.demo_description}</div>
+                </div>
+                `;
+      });
     }
     modalSponsorResourceWrapper.innerHTML = "";
     if (sponsorResources.length > 0) {
