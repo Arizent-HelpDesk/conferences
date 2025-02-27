@@ -236,7 +236,7 @@ if ($group_by_role && !empty($role_priorities)) {
                                 error_log('No sessions found for Speaker: ' . $speaker->post_title);
                             }
                             ?>
-                        <div class="speaker-item <?php echo ($primary_role_name === 'Keynote') ? 'keynote-speaker' : ''; ?>" 
+                        <div class="speaker-item" 
                              data-id="<?php echo esc_attr($speaker->ID); ?>"
                              data-name="<?php echo esc_attr($speaker->post_title); ?>"
                              data-first-name="<?php echo esc_attr($acf_fields['first_name']); ?>"
@@ -247,7 +247,7 @@ if ($group_by_role && !empty($role_priorities)) {
                              data-image="<?php echo $speaker_image; ?>"
                              data-description="<?php echo esc_attr(apply_filters('the_content', get_post_field('post_content', $speaker->ID))); ?>"
                              data-sessions="<?php echo esc_attr(json_encode($sessions_data)); ?>">
-                             <div class="speaker-image-wrapper">
+                             <div class="speaker-image-wrapper <?php echo ($primary_role_name === 'Keynote') ? 'keynote-speaker' : ''; ?>">
                                 <img src="<?php echo $speaker_image; ?>" alt="<?php echo esc_attr($speaker->post_title); ?>" class="speaker-image">
                                 <?php if ($company_logo) : ?>
                                     <div class="company-logo-overlay">
