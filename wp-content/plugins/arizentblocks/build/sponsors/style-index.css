@@ -491,6 +491,9 @@
   }
 }
 @media only screen and (max-width: 769px) {
+  .sponsor-group:not(:first-child) {
+    padding-top: 72px; /* Add top padding only to elements after the first */
+  }
   /* sponsor Card */
   .sponsor-item {
     flex: 0 0 40%;
