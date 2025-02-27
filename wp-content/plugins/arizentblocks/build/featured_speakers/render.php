@@ -3,6 +3,9 @@
 $population_method = get_field('population_method') ?: 'manual'; // Default to 'all'
 $manual_speakers = get_field('manual_speakers') ?: [];
 $title = get_field('block_title') ?: 'Speakers';
+$cta_copy = get_field('cta_copy') ?: '';
+$cta_link = get_acf_link(get_field('cta_link'));
+
 $background_color = get_field('background_color') ?: '#FFFFFF';
 $text_color = get_field('text_color') ?: '#121212';
 $accent_color = get_field('accent_color') ?: '#121212';
@@ -75,9 +78,11 @@ $query = $args ? new WP_Query($args) : null;
                     </div>
                 <?php endwhile; ?>
             </div>
+            <?php if ($cta_link): ?>
             <div class="featured-speakers-footer">
-                <a href="/speakers" class="featured-speakers-cta">View all speakers</a>
+                <a class="featured-speakers-cta" href="<?php echo $cta_link['url']; ?>" target="<?php echo $cta_link['target']; ?>"><?php echo esc_html($cta_copy); ?></a>
             </div>
+            <?php endif; ?>
         <?php else : ?>
             <p><?php esc_html_e('No speakers found.', 'arizentblocks'); ?></p>
         <?php endif; ?>
