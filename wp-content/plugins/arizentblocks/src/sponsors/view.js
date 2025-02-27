@@ -79,7 +79,8 @@ document.addEventListener("DOMContentLoaded", function () {
         
 
         // Populate Resources
-        modalSponsorResourceWrapper.innerHTML = resources.length > 0
+        if (resources.length > 0){
+            modalSponsorResourceWrapper.innerHTML = resources.length > 0
             ? `<h3 class="modal-sponsor-resource-section-title">Sponsor Resources</h3>` +
               resources.map(resource => `
                 <div class="modal-sponsor-resource-item">
@@ -100,6 +101,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
               `).join("")
             : "";
+        } else {
+            modalSponsorResourceWrapper.style.display = "none";
+        }
+        
     };
 
     /** 

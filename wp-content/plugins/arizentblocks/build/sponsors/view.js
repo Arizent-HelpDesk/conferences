@@ -89,7 +89,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Populate Resources
-    modalSponsorResourceWrapper.innerHTML = resources.length > 0 ? `<h3 class="modal-sponsor-resource-section-title">Sponsor Resources</h3>` + resources.map(resource => `
+    if (resources.length > 0) {
+      modalSponsorResourceWrapper.innerHTML = resources.length > 0 ? `<h3 class="modal-sponsor-resource-section-title">Sponsor Resources</h3>` + resources.map(resource => `
                 <div class="modal-sponsor-resource-item">
                     <div class="modal-sponsor-resource-title">${resource.sponsor_resource_title}</div>
                     <div class="modal-sponsor-resource-content-wrapper">
@@ -106,6 +107,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     </div>
                 </div>
               `).join("") : "";
+    } else {
+      modalSponsorResourceWrapper.style.display = "none";
+    }
   };
 
   /** 
