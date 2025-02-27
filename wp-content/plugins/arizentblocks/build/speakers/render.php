@@ -182,6 +182,8 @@ if ($group_by_role && !empty($role_priorities)) {
                             ? esc_url($acf_fields['speaker_image']) 
                             : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/generic_avatar_@2x.png';
                             $company_logo = !empty($acf_fields['company_logo']) ? esc_url($acf_fields['company_logo']) : null;
+                            $primary_role_name = !empty($acf_fields['primary_speaker_role']) ? get_term($acf_fields['primary_speaker_role'])->name : null;
+
                             // Query sessions linked to this speaker
                             $linked_sessions_query_args = [
                                 'post_type' => 'session',
