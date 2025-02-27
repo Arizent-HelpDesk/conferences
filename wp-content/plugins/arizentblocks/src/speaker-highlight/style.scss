@@ -100,6 +100,7 @@
 @media only screen and (max-width: 1020px) {
     .speaker-highlight-speaker-content-wrapper {
         flex-direction: column;
+        align-items: center;
         max-width: 650px;
         gap: 12px;
     }
