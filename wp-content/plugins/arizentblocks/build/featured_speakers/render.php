@@ -47,6 +47,7 @@ $query = $args ? new WP_Query($args) : null;
                 <?php while ($query->have_posts()) : $query->the_post(); ?>
                     <?php
                     $speaker_id = get_the_ID();
+                    $acf_fields = get_fields($speaker_id);
                     $name = get_the_title();
                     $company = get_field('company', $speaker_id) ?: '';
                     $job_title = get_field('job_title', $speaker_id) ?: '';
