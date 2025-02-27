@@ -74,6 +74,10 @@
   justify-content: flex-start;
 }
 
+.speaker-group:not(:first-child) {
+  padding-top: 100px; /* Add top padding only to elements after the first */
+}
+
 /* Speaker Group Title */
 .speaker-group-title {
   text-align: center;
@@ -402,6 +406,9 @@
 }
 
 @media only screen and (max-width: 1080px) {
+  .speaker-group:not(:first-child) {
+    padding-top: 72px; /* Add top padding only to elements after the first */
+  }
   /* Speaker Card */
   .speaker-item, .no-results-speaker-item {
     flex: 0 0 calc(30% - 26px);
