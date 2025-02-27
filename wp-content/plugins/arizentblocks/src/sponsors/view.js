@@ -1,77 +1,81 @@
 document.addEventListener("DOMContentLoaded", function () {
     const modal = document.querySelector("#sponsor-modal");
-    const modalClose = document.querySelector(".sponsor-modal-close");
+    const modalClose = modal.querySelector(".sponsor-modal-close");
     const learnMoreButtons = document.querySelectorAll(".sponsor-learn-more");
 
-    // Elements inside modal to update dynamically
-    const modalLogoEl = document.querySelector(".modal-sponsor-logo");
-    const modalDemoEl = document.querySelector(".modal-sponsor-demo-callout");
-    const modalNameEl = document.querySelector(".modal-sponsor-name");
-    const modalDescriptionEl = document.querySelector(".modal-sponsor-description");
-    const modalLinkEl = document.querySelector(".modal-sponsor-link");
-    // const modalSessionsEl = document.querySelector(".modal-sponsor-sessions");
-    const modalSponsorProductEl = document.querySelector(".modal-sponsor-product");
-    const modalSponsorVideoEl = document.querySelector(".modal-sponsor-video");
-    const modalSponsorDemoEl = document.querySelector(".modal-sponsor-demo-wrapper");
-    const modalSponsorResourceWrapper = document.querySelector(".modal-sponsor-resource-wrapper");
+    // Modal elements
+    const modalLogoEl = modal.querySelector(".modal-sponsor-logo");
+    const modalDemoEl = modal.querySelector(".modal-sponsor-demo-callout");
+    const modalNameEl = modal.querySelector(".modal-sponsor-name");
+    const modalDescriptionEl = modal.querySelector(".modal-sponsor-description");
+    const modalLinkEl = modal.querySelector(".modal-sponsor-link");
+    const modalSponsorProductEl = modal.querySelector(".modal-sponsor-product");
+    const modalSponsorVideoEl = modal.querySelector(".modal-sponsor-video");
+    const modalSponsorDemoEl = modal.querySelector(".modal-sponsor-demo-wrapper");
+    const modalSponsorResourceWrapper = modal.querySelector(".modal-sponsor-resource-wrapper");
 
-    function openModal(sponsorItem) {
-        const sponsorId = sponsorItem.getAttribute("data-sponsor-id");
-        const sponsorName = sponsorItem.getAttribute("data-sponsor-name");
-        const sponsorProduct = sponsorItem.getAttribute("data-sponsor-product");
-        const sponsorDescription = sponsorItem.getAttribute("data-sponsor-description");
-        // const sponsorTier = sponsorItem.getAttribute("data-sponsor-tier");
-        const sponsorType = sponsorItem.getAttribute("data-sponsor-type");
-        const sponsorLogo = sponsorItem.getAttribute("data-sponsor-logo");
-        const sponsorUrl = sponsorItem.getAttribute("data-sponsor-url");
-        const sponsorVideo = sponsorItem.getAttribute("data-sponsor-video");
-        const sponsorResources = JSON.parse(sponsorItem.getAttribute("data-sponsor-resources") || "[]");
-        const sponsorDemoDetails = JSON.parse(sponsorItem.getAttribute("data-sponsor-demos") || "[]");
-        // const sessions = JSON.parse(sponsorItem.getAttribute("data-sessions") || "[]");
-        const modalType = 'Sponsor';
-        const sponsorData = {sponsorId, sponsorName, sponsorType, modalType};
-        // Update modal content
-        modalLogoEl.src = sponsorLogo || "";
-        if (sponsorType === 'Demo') {
-            modalDemoEl.style.display = "block";
-        } else {
-            modalDemoEl.style.display = "none";
-        }
-        modalNameEl.textContent = sponsorName;
-        modalSponsorProductEl.textContent = sponsorProduct ? /* "Product: " + */ sponsorProduct : "";
-        modalDescriptionEl.innerHTML = sponsorDescription;
+    /** 
+     * 🔹 Extracts sponsor data from the clicked item.
+     */
+    const getSponsorData = (sponsorItem) => {
+        return {
+            id: sponsorItem.getAttribute("data-sponsor-id"),
+            name: sponsorItem.getAttribute("data-sponsor-name"),
+            product: sponsorItem.getAttribute("data-sponsor-product"),
+            description: sponsorItem.getAttribute("data-sponsor-description"),
+            type: sponsorItem.getAttribute("data-sponsor-type"),
+            logo: sponsorItem.getAttribute("data-sponsor-logo"),
+            url: sponsorItem.getAttribute("data-sponsor-url"),
+            video: sponsorItem.getAttribute("data-sponsor-video"),
+            resources: JSON.parse(sponsorItem.getAttribute("data-sponsor-resources") || "[]"),
+            demoDetails: JSON.parse(sponsorItem.getAttribute("data-sponsor-demos") || "[]"),
+            modalType: 'Sponsor'
+        };
+    };
 
-        if (sponsorUrl) {
-            modalLinkEl.href = sponsorUrl;
-            modalLinkEl.textContent = sponsorUrl;
+    /** 
+     * 🔹 Renders the modal content dynamically based on the selected sponsor.
+     */
+    const renderModalContent = (sponsorData) => {
+        const { id, name, product, description, type, logo, url, video, resources, demoDetails } = sponsorData;
+
+        modalLogoEl.src = logo || "";
+        modalDemoEl.style.display = (type === "Demo") ? "block" : "none";
+        modalNameEl.textContent = name;
+        modalSponsorProductEl.textContent = product || "";
+        modalDescriptionEl.innerHTML = description;
+
+        // Set sponsor link
+        if (url) {
+            modalLinkEl.href = url;
+            modalLinkEl.textContent = url;
             modalLinkEl.style.display = "block";
         } else {
             modalLinkEl.style.display = "none";
         }
 
-        if (sponsorVideo) {
-            modalSponsorVideoEl.src = sponsorVideo;
+        // Set video
+        if (video) {
+            modalSponsorVideoEl.src = video;
             modalSponsorVideoEl.style.display = "block";
         } else {
             modalSponsorVideoEl.style.display = "none";
         }
 
-        modalSponsorDemoEl.innerHTML = "";
-        if (sponsorDemoDetails.length > 0) {
-            sponsorDemoDetails.forEach(demo => {
-                modalSponsorDemoEl.innerHTML += `
+        // Populate Demo details
+        modalSponsorDemoEl.innerHTML = demoDetails.length > 0
+            ? demoDetails.map(demo => `
                 <div class="modal-sponsor-demo-item">
                     <div class="modal-sponsor-demo-title">${demo.demo_product}</div>
                     <div class="modal-sponsor-demo-description">${demo.demo_description}</div>
                 </div>
-                `;
-            });
-        }
+            `).join("")
+            : "";
 
-        modalSponsorResourceWrapper.innerHTML = "";
-        if (sponsorResources.length > 0) {
-            sponsorResources.forEach(resource => {
-                modalSponsorResourceWrapper.innerHTML += `
+        // Populate Resources
+        modalSponsorResourceWrapper.innerHTML = resources.length > 0
+            ? `<h3 class="modal-sponsor-resource-section-title">Sponsor Resources</h3>` +
+              resources.map(resource => `
                 <div class="modal-sponsor-resource-item">
                     <div class="modal-sponsor-resource-title">${resource.sponsor_resource_title}</div>
                     <div class="modal-sponsor-resource-content-wrapper">
@@ -83,58 +87,72 @@ document.addEventListener("DOMContentLoaded", function () {
                             </div>` : ''}
                         </div>
                         ${resource.sponsor_resource_promo_image ?
-                        `<div class="modal-sponsor-resource-image-wrapper">
-                             <img src="${resource.sponsor_resource_promo_image}" alt="${resource.sponsor_resource_title}">
-                        </div>` : ''}
+                            `<div class="modal-sponsor-resource-image-wrapper">
+                                <img src="${resource.sponsor_resource_promo_image}" alt="${resource.sponsor_resource_title}">
+                            </div>` : ''}
                     </div>
                 </div>
-                `;
-            });
-        }
+              `).join("")
+            : "";
+    };
 
-        /* 
-        modalSessionsEl.innerHTML = "";
-        if (sessions.length > 0) {
-            modalSessionsEl.innerHTML = "<h3>Sessions</h3>";
-            sessions.forEach(session => {
-                modalSessionsEl.innerHTML += `
-                    <div class="modal-sponsor-session-item">
-                        <strong>${session.title}</strong> <br>
-                        ${session.date} - ${session.startTime} to ${session.endTime} <br>
-                        <a href="${session.link}" target="_blank">View Session</a>
-                    </div>
-                `;
-            });
-        }
-        */
+    /** 
+     * 🔹 Opens the modal with sponsor data.
+     */
+    const openModal = (sponsorItem) => {
+        const sponsorData = getSponsorData(sponsorItem);
+        renderModalContent(sponsorData);
 
         // Update the URL with sponsor ID
         const url = new URL(window.location);
-        url.searchParams.set("sponsor_id", sponsorId);
+        url.searchParams.set("sponsor_id", sponsorData.id);
         window.history.pushState({}, "", url);
 
         // Show modal
         modal.classList.remove("hidden");
-        dataLayerPush('conferenceVirtualPageView', sponsorData);
-    }
 
-    // Open Modal when clicking "Learn More"
+        // Track event in analytics
+        dataLayerPush('conferenceVirtualPageView', sponsorData);
+    };
+
+    /** 
+     * 🔹 Closes the modal and resets the URL.
+     */
+    const closeModal = () => {
+        modal.classList.add("hidden");
+
+        // Remove sponsor ID from URL
+        const url = new URL(window.location);
+        url.searchParams.delete("sponsor_id");
+        window.history.replaceState({}, "", url);
+    };
+
+    /** 
+     * 🔹 Opens the modal if sponsor_id exists in the URL.
+     */
+    const triggerModalFromURL = () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const sponsorId = urlParams.get("sponsor_id");
+
+        if (sponsorId) {
+            const sponsorItem = document.querySelector(`.sponsor-item[data-sponsor-id="${sponsorId}"]`);
+            if (sponsorItem) {
+                openModal(sponsorItem);
+            } else {
+                console.warn(`Sponsor with ID "${sponsorId}" not found.`);
+            }
+        }
+    };
+
+    /** 
+     * 🔹 Event Listeners 
+     */
     learnMoreButtons.forEach(button => {
         button.addEventListener("click", function () {
             const sponsorItem = this.closest(".sponsor-item");
             openModal(sponsorItem);
         });
     });
-
-    // Close Modal
-    function closeModal() {
-        modal.classList.add("hidden");
-
-        // Remove sponsor ID from URL
-        const url = new URL(window.location);
-        url.searchParams.delete("sponsor_id");
-        window.history.pushState({}, "", url);
-    }
 
     modalClose.addEventListener("click", closeModal);
 
@@ -145,13 +163,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Open modal if sponsor_id exists in URL
-    const urlParams = new URLSearchParams(window.location.search);
-    const sponsorIdFromURL = urlParams.get("sponsor_id");
-    if (sponsorIdFromURL) {
-        const sponsorItem = document.querySelector(`.sponsor-item[data-sponsor-id="${sponsorIdFromURL}"]`);
-        if (sponsorItem) {
-            openModal(sponsorItem);
-        }
-    }
+    // Initialize the modal from URL if applicable
+    triggerModalFromURL();
 });
