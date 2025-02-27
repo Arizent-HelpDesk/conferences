@@ -60,6 +60,10 @@
   padding: 1.6rem;
 }
 
+.sponsor-group:not(:first-child) {
+  padding-top: 100px; /* Add top padding only to elements after the first */
+}
+
 /* sponsor Group Title */
 .sponsor-group-title {
   text-align: center;
