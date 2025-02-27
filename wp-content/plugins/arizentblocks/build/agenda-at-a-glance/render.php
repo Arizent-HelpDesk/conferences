@@ -6,6 +6,8 @@ $block_subtitle = get_field('block_subtitle') ?: '';
 $population_method = get_field('population_method') ?: 'manual';
 $agenda_year = get_field('agenda_year') ?: date('Y');
 $show_description = get_field('display_description');
+$cta_copy = get_field('cta_copy') ?: '';
+$cta_link = get_acf_link(get_field('cta_link'));
 
 // Initialize query arguments
 $args = [
@@ -263,8 +265,10 @@ wp_reset_postdata();
         <?php else : ?>
             <p>No sessions found.</p>
         <?php endif; ?>
+        <?php if ($cta_link): ?>
         <div class="glance-agenda-footer">
-            <a href="/agenda">View full agenda</a>
+            <a  href="<?php echo $cta_link['url']; ?>" target="<?php echo $cta_link['target']; ?>"><?php echo esc_html($cta_copy); ?></a>
         </div>
+        <?php endif; ?>
     </div>
 </section>
