@@ -205,6 +205,19 @@ if ($group_by_role && !empty($role_priorities)) {
                                         'compare' => 'EXISTS',
                                         'type'    => 'TIME',
                                     ),
+                                    'exclusion_clause' => array(
+                                        'relation' => 'OR', // Ensure both conditions are checked
+                                        array(
+                                            'key'     => 'hide_from_dynamic_results',
+                                            'compare' => 'NOT EXISTS', // Include posts where the field is missing
+                                        ),
+                                        array(
+                                            'key'     => 'hide_from_dynamic_results',
+                                            'value'   => 0,
+                                            'compare' => '=', // Exclude posts where the value is '1'
+                                            'type'    => 'NUMERIC',
+                                        ),
+                                    ),
                                 ),
                                 'orderby'        => array(
                                     'date_clause' => 'ASC',
