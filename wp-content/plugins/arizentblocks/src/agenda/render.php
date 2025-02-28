@@ -29,7 +29,7 @@ if ( $population_method === 'all' ) {
             'exclusion_clause' => array(
                 'key'     => 'hide_from_dynamic_results',
                 'value'   => '1',
-                'compare' => '!=',  // Exclude sessions where hide_from_dynamic_results is true (1)
+                'compare' => '=',  // Exclude sessions where hide_from_dynamic_results is true (1)
             ),
         ),
         'orderby'        => array(
@@ -58,7 +58,7 @@ if ( $population_method === 'all' ) {
             'exclusion_clause' => array(
                 'key'     => 'hide_from_dynamic_results',
                 'value'   => '1',
-                'compare' => '!=',  // Exclude sessions where hide_from_dynamic_results is true (1)
+                'compare' => '=',  // Exclude sessions where hide_from_dynamic_results is true (1)
             ),
             'featured_clause' => array(
                 'key'     => 'featured_session',

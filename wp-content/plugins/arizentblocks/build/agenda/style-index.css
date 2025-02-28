@@ -504,6 +504,9 @@
      object-fit: cover;
   border-radius: 4px;
   border: 1px solid #E6E6E6;
+  background-image: url(https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png);
+  background-size: contain;
+  background-position: center;
 }
 
 /* Session Item Speaker Details Wrapper */
