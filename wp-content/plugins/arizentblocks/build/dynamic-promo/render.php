@@ -4,7 +4,7 @@
  */
 
 // Fetch ACF fields
-$title = get_field('title') ?: __('Dynamic Promo', 'arizentblocks');
+$title = get_field('title') ?: '';
 $subtitle = get_field('subtitle') ?: '';
 $description = get_field('description') ?: '';
 $cta_copy = get_field('cta_copy') ?: '';
@@ -55,9 +55,11 @@ if (!function_exists('get_youtube_thumbnail')) {
 <section id="<?php echo esc_attr($anchor); ?>" class="dynamic-promo-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>; --module-accent-overlay-color: <?php echo esc_attr($accent_overlay_color) ?>;"> 
     <div class="dynamic-promo-content-wrapper<?php echo (empty($asset_type) || (empty($image_asset_url) && empty($video_file) && empty($video_link) && empty($youtube_link))) ? ' promo-single-col' : ''; ?>">
         <!-- Title spanning both columns -->
-        <?php if ($title_span) : ?>
+        <?php if ($title_span && ($title || $subtitle)) : ?>
             <div class="promo-title-span-wrapper">
+                <?php if (!empty($title)): ?>
                 <h1 class="dynamic-promo-title"><?php echo esc_html($title); ?></h1>
+                <?php endif; ?>
                 <?php if (!empty($subtitle)) : ?>
                 <div class="dynamic-promo-subtitle"><?php echo esc_html($subtitle); ?></div>
                 <?php endif; ?>
@@ -67,7 +69,7 @@ if (!function_exists('get_youtube_thumbnail')) {
         <div class="dynamic-promo-column-wrapper <?php echo esc_attr($layout_class); ?>">
             <!-- Text Content -->
             <div class="dynamic-promo-copy-wrapper">
-                <?php if (!$title_span) : ?>
+                <?php if (!$title_span && $title) : ?>
                     <h1 class="dynamic-promo-title"><?php echo esc_html($title); ?></h1>
                 <?php endif; ?>
                 <?php if ($description): ?>
