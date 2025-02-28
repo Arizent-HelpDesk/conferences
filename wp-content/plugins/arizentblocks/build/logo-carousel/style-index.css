@@ -16,6 +16,7 @@
   line-height: 40px;
   font-weight: 700;
   padding: 0 20px 16px;
+  text-align: center;
 }
 
 .carousel-subtitle {
@@ -59,13 +60,13 @@
 
 .logos-slide a img {
   height: auto;
-  width: 200px;
+  width: 250px;
   margin: 0 30px;
 }
 
 @media only screen and (max-width: 768px) {
   .logos-slide a img {
-    height: 150px;
+    width: 200px;
     margin: 0 20px;
   }
 }
