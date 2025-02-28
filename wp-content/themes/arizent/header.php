@@ -38,7 +38,7 @@
 
             <!-- Navigation Menu -->
             <nav class="primary-navigation">
-                <button class="menu-toggle" aria-expanded="false" aria-controls="menu-mobile-menu-items">
+                <button class="menu-toggle" aria-expanded="false" aria-controls="menu-primary-menu">
                     <span class="menu-icon"></span>
                     <span class="screen-reader-text"><?php _e( 'Toggle Navigation', 'arizent' ); ?></span>
                 </button>
@@ -55,24 +55,6 @@
                         echo '<p>Please assign a menu to the Primary Menu location.</p>';
                     }
                     ?>
-            </nav>
-
-            <!-- MOBILE NAV -->
-            <nav class="mobile-navigation">
-                <button class="menu-close">✕</button> <!-- Close button inside menu -->
-                <?php
-                if (has_nav_menu('primary')) {
-                    wp_nav_menu([
-                        'theme_location' => 'primary',
-                        'menu_class'     => 'mobile-menu-items',
-                        'container'      => false,
-                        'fallback_cb'    => false,
-                        'walker'         => new TopLevelWalker(),
-                    ]);
-                } else {
-                    echo '<p>Please assign a menu to the Primary Menu location.</p>';
-                }
-                ?>
             </nav>
 
             <!-- Register Button -->
