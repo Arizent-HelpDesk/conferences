@@ -64,10 +64,17 @@ if ( $population_method === 'all' ) {
                 'type'    => 'TIME',
             ),
             'exclusion_clause' => array(
-                'key'     => 'hide_from_dynamic_results',
-                'value'   => 1,
-                'type'    => 'NUMERIC',
-                'compare' => '!=',  // Exclude sessions where hide_from_dynamic_results is true (1)
+                'relation' => 'OR', // Ensure both conditions are checked
+                array(
+                    'key'     => 'hide_from_dynamic_results',
+                    'compare' => 'NOT EXISTS', // Include posts where the field is missing
+                ),
+                array(
+                    'key'     => 'hide_from_dynamic_results',
+                    'value'   => 0,
+                    'compare' => '=', // Exclude posts where the value is '1'
+                    'type'    => 'NUMERIC',
+                ),
             ),
             'featured_clause' => array(
                 'key'     => 'featured_session',
