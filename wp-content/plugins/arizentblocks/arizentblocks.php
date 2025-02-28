@@ -398,4 +398,4 @@ function arizentblocks_register_block_assets() {
     }
 }
 
-add_action('wp_enqueue_scripts', 'arizentblocks_register_block_assets');
+add_action('enqueue_block_assets', 'arizentblocks_register_block_assets');
