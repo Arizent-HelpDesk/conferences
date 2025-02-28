@@ -166,16 +166,6 @@
     width: 100%;
 }
 
-.mobile-menu li.nav-button {
-    border-radius: 5px;
-    background: #ED1D74;
-    color: #FFFFFF;
-    padding: 14px 38px;
-    text-transform: uppercase;
-    line-height: 18px;
-    font-size: 16px;
-}
-
 .mobile-menu li.nav-button a {
     color: #FFF;
     background: #ED1D74;
