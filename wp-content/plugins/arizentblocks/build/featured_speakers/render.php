@@ -54,8 +54,14 @@ $query = $args ? new WP_Query($args) : null;
                     $name = get_the_title();
                     $company = get_field('company', $speaker_id) ?: '';
                     $job_title = get_field('job_title', $speaker_id) ?: '';
-                    $speaker_image = get_field('speaker_image', $speaker_id) ?: '';
+                    /* $speaker_image = get_field('speaker_image', $speaker_id) ?: ''; */
                     $primary_role_name = !empty($acf_fields['primary_speaker_role']) ? get_term($acf_fields['primary_speaker_role'])->name : null;
+                    $speaker_image = !empty($acf_fields['speaker_image']) 
+                        ? esc_url($acf_fields['speaker_image']) 
+                        : ($primary_role_name === 'Keynote' 
+                            ? 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-2.png' 
+                            : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png'
+                        );
                     ?>
                     <div class="speaker-item" 
                         data-name="<?php echo esc_attr(strtolower($name)); ?>" 
