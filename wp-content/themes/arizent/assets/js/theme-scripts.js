@@ -48,10 +48,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Prevent instant jumping on page load by checking for a hash
     if (window.location.hash) {
-        e.preventDefault();
+        const hash = window.location.hash;
+
+        history.replaceState(null, null, window.location.pathname);
+
         setTimeout(() => {
-            scrollToTarget(window.location.hash);
-        }, 200); // Delay to ensure the DOM is fully loaded
+            scrollToTarget(hash);
+            history.pushState(null, null, hash);
+        }, 100); // Delay to ensure the DOM is fully loaded
     }
 });
 
