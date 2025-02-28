@@ -178,12 +178,14 @@ if ($group_by_role && !empty($role_priorities)) {
                     <?php foreach ($speakers as $speaker): ?>
                         <?php 
                             $acf_fields = get_fields($speaker->ID);
-                            $speaker_image = !empty($acf_fields['speaker_image']) 
-                            ? esc_url($acf_fields['speaker_image']) 
-                            : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/generic_avatar_@2x.png';
                             $company_logo = !empty($acf_fields['company_logo']) ? esc_url($acf_fields['company_logo']) : null;
                             $primary_role_name = !empty($acf_fields['primary_speaker_role']) ? get_term($acf_fields['primary_speaker_role'])->name : null;
-
+                            $speaker_image = !empty($acf_fields['speaker_image']) 
+                                ? esc_url($acf_fields['speaker_image']) 
+                                : ($primary_role_name === 'Keynote' 
+                                    ? 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-2.png' 
+                                    : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png'
+                                );
                             // Query sessions linked to this speaker
                             $linked_sessions_query_args = [
                                 'post_type' => 'session',
