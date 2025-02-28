@@ -62,6 +62,24 @@
             </nav>
         </div>
     </header>
+    <!-- Mobile Navigation (Full-Width) -->
+    <div id="mobile-navigation" class="mobile-nav-wrapper">
+        <nav class="mobile-navigation" >
+            <?php
+                if ( has_nav_menu( 'primary' ) ) {
+                    wp_nav_menu([
+                        'theme_location' => 'primary',
+                        'menu_class'     => 'mobile-menu',
+                        'container'      => false,
+                        'fallback_cb'    => false,
+                        'walker'         => new TopLevelWalker(),
+                    ]);
+                } else {
+                    echo '<p>Please assign a menu to the Primary Menu location.</p>';
+                }
+                ?>
+        </nav>
+    </div>
     <!-- SECONDARY NAV -->
     <?php
     $menu_locations = get_nav_menu_locations();
@@ -106,21 +124,3 @@
             </ul>
         </div>
     <?php endif; ?>
-    <!-- Mobile Navigation (Full-Width) -->
-    <div id="mobile-navigation" class="mobile-nav-wrapper">
-        <nav class="mobile-navigation" >
-            <?php
-                if ( has_nav_menu( 'primary' ) ) {
-                    wp_nav_menu([
-                        'theme_location' => 'primary',
-                        'menu_class'     => 'mobile-menu',
-                        'container'      => false,
-                        'fallback_cb'    => false,
-                        'walker'         => new TopLevelWalker(),
-                    ]);
-                } else {
-                    echo '<p>Please assign a menu to the Primary Menu location.</p>';
-                }
-                ?>
-        </nav>
-    </div>
