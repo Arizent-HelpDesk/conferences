@@ -1,12 +1,21 @@
 document.addEventListener('DOMContentLoaded', function () {
     const menuToggle = document.querySelector('.menu-toggle');
-    const primaryMenu = document.querySelector('.primary-menu');
+    const mobileMenu = document.querySelector('.mobile-navigation');
 
-    if (menuToggle && primaryMenu) {
+    // Mobile Menu Toggle
+    if (menuToggle && mobileMenu) {
         menuToggle.addEventListener('click', function () {
             const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
             menuToggle.setAttribute('aria-expanded', !isExpanded);
-            primaryMenu.classList.toggle('show');
+            mobileMenu.classList.toggle('show');
+        });
+
+        // Click outside to close menu
+        document.addEventListener('click', function (event) {
+            if (!mobileMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+                mobileMenu.classList.remove('show');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
         });
     }
 

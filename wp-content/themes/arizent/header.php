@@ -36,12 +36,31 @@
                     ?>
             </div>
 
+            <!-- Mobile Menu Toggle -->
+            <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation">
+                <span class="menu-icon"></span>
+                <span class="screen-reader-text"><?php _e('Toggle Navigation', 'arizent'); ?></span>
+            </button>
+
+            <!-- Mobile Navigation (Full-Width) -->
+            <nav class="mobile-navigation" id="mobile-navigation">
+                <?php
+                    if ( has_nav_menu( 'primary' ) ) {
+                        wp_nav_menu([
+                            'theme_location' => 'primary',
+                            'menu_class'     => 'mobile-menu',
+                            'container'      => false,
+                            'fallback_cb'    => false,
+                            'walker'         => new TopLevelWalker(),
+                        ]);
+                    } else {
+                        echo '<p>Please assign a menu to the Primary Menu location.</p>';
+                    }
+                    ?>
+            </nav>
+
             <!-- Navigation Menu -->
             <nav class="primary-navigation">
-                <button class="menu-toggle" aria-expanded="false" aria-controls="menu-primary-menu">
-                    <span class="menu-icon"></span>
-                    <span class="screen-reader-text"><?php _e( 'Toggle Navigation', 'arizent' ); ?></span>
-                </button>
                 <?php
                     if ( has_nav_menu( 'primary' ) ) {
                         wp_nav_menu([
@@ -56,9 +75,6 @@
                     }
                     ?>
             </nav>
-
-            <!-- Register Button -->
-            <!-- Set up dynamic display -->
         </div>
     </header>
     <!-- SECONDARY NAV -->

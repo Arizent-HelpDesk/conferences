@@ -22,6 +22,20 @@
     font-weight: bold;
 }
 
+/* Restrict logo height */
+.custom-logo {
+    max-height: 55px;
+    height: auto; /* Maintain aspect ratio */
+    width: auto;  /* Ensure width scales proportionally */
+}
+
+/* Center-align the logo if necessary */
+.custom-logo-link {
+    display: inline-block;
+    max-height: 64px;
+    vertical-align: middle;
+}
+
 /* Navigation Menu */
 .primary-navigation {
     position: relative;
@@ -64,20 +78,6 @@
     border-bottom: none;
 }
 
-/* Restrict logo height */
-.custom-logo {
-    max-height: 55px;
-    height: auto; /* Maintain aspect ratio */
-    width: auto;  /* Ensure width scales proportionally */
-}
-
-/* Center-align the logo if necessary */
-.custom-logo-link {
-    display: inline-block;
-    max-height: 64px;
-    vertical-align: middle;
-}
-
 /* Responsive Menu */
 .menu-toggle {
     display: none; /* Hidden by default for desktop */
@@ -113,6 +113,24 @@
 
 .menu-icon::after {
     top: 8px;
+}
+
+/* Mobile Navigation (Full Width) */
+.mobile-navigation {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #E7E7E7;
+    display: none;
+    flex-direction: column;
+    padding: 15px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+}
+
+.mobile-navigation.show {
+    display: flex;
 }
 
 /* Submenu Styling */
