@@ -12,45 +12,48 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 */
 
-const getNavHeight = () => {
-    const primaryNav = document.querySelector('.site-header'); // Change selector as needed
-    const secondaryNav = document.querySelector('.secondary-navigation'); // Change selector if needed
-    return (primaryNav?.offsetHeight || 0) + (secondaryNav?.offsetHeight || 0);
-};
+document.addEventListener("DOMContentLoaded", function () {
+    const getNavHeight = () => {
+        const primaryNav = document.querySelector('.site-header'); 
+        const secondaryNav = document.querySelector('.secondary-navigation');
+        return (primaryNav?.offsetHeight || 0) + (secondaryNav?.offsetHeight || 0);
+    };
 
-const scrollToTarget = (targetId) => {
-    const target = document.querySelector(targetId);
-    if (target) {
+    const scrollToTarget = (targetId, instant = false) => {
+        const target = document.querySelector(targetId);
+        if (!target) return;
+
         const offset = getNavHeight();
         const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
 
         window.scrollTo({
             top: targetPosition,
-            behavior: 'smooth'
+            behavior: instant ? 'auto' : 'smooth'
         });
-    }
-};
+    };
 
-document.addEventListener("DOMContentLoaded", function() {
-    // Handle smooth scrolling for all anchor links
+    // Override anchor clicks to prevent full URL reload
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
+        anchor.addEventListener('click', function (e) {
             e.preventDefault();
             const targetId = this.getAttribute('href');
-            history.pushState(null, null, targetId); // Update URL without reloading
+
+            // Update the URL hash without reloading the page
+            history.pushState(null, null, targetId);
+
+            // Smoothly scroll to the target section
             scrollToTarget(targetId);
         });
     });
 
-    // Handle anchor links when coming from another page
+    // Prevent instant jumping on page load by checking for a hash
     if (window.location.hash) {
         setTimeout(() => {
-            if (document.querySelector(window.location.hash)) {
-                scrollToTarget(window.location.hash);
-            }
-        }, 400);
+            scrollToTarget(window.location.hash);
+        }, 100); // Delay to ensure the DOM is fully loaded
     }
 });
+
 
 // helpers 
 function getPushableData(event, trackingData) {
