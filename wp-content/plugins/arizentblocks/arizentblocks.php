@@ -494,7 +494,7 @@ function arizentblocks_enqueue_block_assets() {
             'arizentblocks-speakerhighlight-view',
             plugin_dir_url( __FILE__ ) . 'build/speaker-highlight/view.js',
             array( 'wp-element', 'wp-blocks', 'wp-block-editor' ), // Use wp-element for React-like functionality
-            null,
+            filemtime(plugin_dir_path(__FILE__) . 'build/speaker-highlight/view.js'),
             true
         );
 
@@ -502,7 +502,7 @@ function arizentblocks_enqueue_block_assets() {
             'arizentblocks-speakerhighlight-style',
             plugin_dir_url( __FILE__ ) . 'build/speaker-highlight/style-index.css',
             array(),
-            null
+            filemtime(plugin_dir_path(__FILE__) . 'build/speaker-highlight/style-index.css')
         );
     }
 
