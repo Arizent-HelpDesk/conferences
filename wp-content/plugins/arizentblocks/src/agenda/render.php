@@ -26,6 +26,11 @@ if ( $population_method === 'all' ) {
                 'compare' => 'EXISTS',
                 'type'    => 'TIME',
             ),
+            'exclusion_clause' => array(
+                'key'     => 'hide_from_dynamic_results',
+                'value'   => '1',
+                'compare' => '!=',  // Exclude sessions where hide_from_dynamic_results is true (1)
+            ),
         ),
         'orderby'        => array(
             'date_clause' => 'ASC',
@@ -49,6 +54,11 @@ if ( $population_method === 'all' ) {
                 'key'     => 'start_time',
                 'compare' => 'EXISTS',
                 'type'    => 'TIME',
+            ),
+            'exclusion_clause' => array(
+                'key'     => 'hide_from_dynamic_results',
+                'value'   => '1',
+                'compare' => '!=',  // Exclude sessions where hide_from_dynamic_results is true (1)
             ),
             'featured_clause' => array(
                 'key'     => 'featured_session',
