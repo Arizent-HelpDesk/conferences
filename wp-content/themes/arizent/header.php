@@ -42,22 +42,7 @@
                 <span class="screen-reader-text"><?php _e('Toggle Navigation', 'arizent'); ?></span>
             </button>
 
-            <!-- Mobile Navigation (Full-Width) -->
-            <nav class="mobile-navigation" id="mobile-navigation">
-                <?php
-                    if ( has_nav_menu( 'primary' ) ) {
-                        wp_nav_menu([
-                            'theme_location' => 'primary',
-                            'menu_class'     => 'mobile-menu',
-                            'container'      => false,
-                            'fallback_cb'    => false,
-                            'walker'         => new TopLevelWalker(),
-                        ]);
-                    } else {
-                        echo '<p>Please assign a menu to the Primary Menu location.</p>';
-                    }
-                    ?>
-            </nav>
+            <!-- LEGACY MOBILE NAV POSITION -->
 
             <!-- Navigation Menu -->
             <nav class="primary-navigation">
@@ -121,3 +106,21 @@
             </ul>
         </div>
     <?php endif; ?>
+    <!-- Mobile Navigation (Full-Width) -->
+    <div id="mobile-navigation" class="mobile-nav-wrapper">
+        <nav class="mobile-navigation" >
+            <?php
+                if ( has_nav_menu( 'primary' ) ) {
+                    wp_nav_menu([
+                        'theme_location' => 'primary',
+                        'menu_class'     => 'mobile-menu',
+                        'container'      => false,
+                        'fallback_cb'    => false,
+                        'walker'         => new TopLevelWalker(),
+                    ]);
+                } else {
+                    echo '<p>Please assign a menu to the Primary Menu location.</p>';
+                }
+                ?>
+        </nav>
+    </div>

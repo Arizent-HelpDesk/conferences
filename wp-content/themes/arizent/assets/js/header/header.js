@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
     const menuToggle = document.querySelector('.menu-toggle');
-    const mobileMenu = document.querySelector('.mobile-navigation');
+    const mobileMenu = document.querySelector('.mobile-nav-wrapper');
 
     // Mobile Menu Toggle
     if (menuToggle && mobileMenu) {

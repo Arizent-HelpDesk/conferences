@@ -116,7 +116,7 @@
 }
 
 /* Mobile Navigation (Full Width) */
-.mobile-navigation {
+.mobile-nav-wrapper {
     position: absolute;
     top: 100%;
     left: 0;
@@ -129,7 +129,7 @@
     z-index: 100;
 }
 
-.mobile-navigation.show {
+.mobile-nav-wrapper.show {
     display: flex;
 }
 
