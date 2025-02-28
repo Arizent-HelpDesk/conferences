@@ -33,6 +33,23 @@ $args = [
     ],
 ];
 
+// Exclude hidden sessions **only if NOT manual**
+if ($population_method !== 'manual') {
+    $args['meta_query'][] = [
+        'relation' => 'OR', // Ensure both conditions are checked
+        [
+            'key'     => 'hide_from_dynamic_results',
+            'compare' => 'NOT EXISTS', // Include sessions where the field is missing
+        ],
+        [
+            'key'     => 'hide_from_dynamic_results',
+            'value'   => 1,
+            'compare' => '!=', // Exclude sessions where the value is '1'
+            'type'    => 'NUMERIC',
+        ],
+    ];
+}
+
 // Handle population methods
 if ($population_method === 'manual') {
     $manual_sessions = get_field('manual_sessions') ?: [];
