@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (window.location.hash) {
         setTimeout(() => {
             scrollToTarget(window.location.hash);
-        }, 100); // Delay to ensure the DOM is fully loaded
+        }, 300); // Delay to ensure the DOM is fully loaded
     }
 });
 
