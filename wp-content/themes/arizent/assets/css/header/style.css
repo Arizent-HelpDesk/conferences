@@ -336,23 +336,26 @@
     }
 
     .mobile-menu li {
-        background-color: #FFF;
         width: 100%;
         text-align: center;
         font-size: 16px;
         line-height: 42px;
-        border-radius: 5px;
         text-decoration: none;
+        border-bottom: 1px solid #FFF;
     }
 
     .mobile-menu li a {
         text-decoration: none;
         font-size: 16px;
         text-transform: uppercase;
-        color: #121212;
+        color: #FFF;
         font-weight: 700;
         display: inline-block;
         width: 100%;
+    }
+
+    .mobile-menu li.nav-button {
+        border-bottom: none;
     }
 
     .mobile-menu li.nav-button a {
@@ -360,6 +363,7 @@
         background: #ED1D74;
         border-radius: 5px;
         padding: 8px 38px;
+        margin-top: 10px;
     }
 
 }
