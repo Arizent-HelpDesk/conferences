@@ -54,9 +54,11 @@ if ($background_asset_type) {
             <?php endif; ?>
             <div class="hero-title"><?php echo esc_html($title); ?></div>
             <?php if ($subtitle) : ?>
-            <div class="hero-subtitle"><?php echo esc_html($subtitle); ?></div>
+            <div class="hero-subtitle"><?php echo wp_kses_post($subtitle); ?></div>
             <?php endif; ?>
+            <?php if ($event_dates): ?>
             <div class="hero-date"><?php echo esc_html($event_dates); ?></div>
+            <?php endif; ?>
             <?php if ($cta_link): ?>
             <div class="hero-button-wrapper">
                 <a href="<?php echo $cta_link['url']; ?>" target="<?php echo $cta_link['target']; ?>"><?php echo esc_html($cta_text); ?></a>
