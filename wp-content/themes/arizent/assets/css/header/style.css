@@ -209,6 +209,24 @@
     border-bottom: 2px solid #C0C0C0;
 }
 
+/* Mobile Nav */
+.mobile-navigation {
+    display: none;
+    position: absolute;
+    top: 100%; /* Appears directly under primary nav */
+    left: 0;
+    width: 100%;
+    background-color: #E7E7E7;
+    z-index: 200;
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Show when active */
+.mobile-navigation.active {
+    display: block;
+}
 
 @media (max-width: 1400px) {
     .custom-logo {
