@@ -36,7 +36,7 @@
     vertical-align: middle;
 }
 
-/* Navigation Menu */
+/* Primary Navigation Menu */
 .primary-navigation {
     position: relative;
 }
@@ -250,6 +250,11 @@
 @media (max-width: 1200px) {
     .menu-toggle {
         display: inline-block;
+    }
+
+    ./* Navigation Menu */
+    .primary-navigation {
+        display: none;
     }
 
     .primary-menu {
