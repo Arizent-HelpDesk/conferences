@@ -139,17 +139,30 @@ if ( $query && $query->have_posts() ) {
             if (!empty($speakers)) {
                 foreach ($speakers as $speaker) {
                     if ($speaker) { // Ensure the speaker object exists
+                        // Get primary speaker role for this speaker
+                        $primary_role_name = !empty(get_field('primary_speaker_role', $speaker->ID)) 
+                            ? get_term(get_field('primary_speaker_role', $speaker->ID))->name 
+                            : null;
+
+                        // Get speaker image, with fallback based on role
+                        $speaker_image = !empty(get_field('speaker_image', $speaker->ID)) 
+                            ? esc_url(get_field('speaker_image', $speaker->ID)) 
+                            : ($primary_role_name === 'Keynote' 
+                                ? 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-2.png' 
+                                : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png'
+                            );
+
                         $speaker_data[] = [
                             'id'       => $speaker->ID,
                             'name'     => $speaker->post_title,
                             'firstName' => get_field('first_name', $speaker->ID) ?: '',
                             'lastName' => get_field('last_name', $speaker->ID) ?: '',
-                            'headshot' => get_field('speaker_image', $speaker->ID) ?: '',
+                            'headshot' => $speaker_image,
                             'company'  => get_field('company', $speaker->ID) ?: '',
                             'jobTitle' => get_field('job_title', $speaker->ID) ?: '',
                             'linkedinURL' => get_field('linkedin_url', $speaker->ID) ?: '',
                             'twitterURL' => get_field('twitter_url', $speaker->ID) ?: '',
-                            'speakerType' => get_field('speaker_type', $speaker->ID) ?: '',
+                            'speakerType' => $primary_role_name,
                             'featured' => get_field('featured', $speaker->ID) ?: '',
                         ];
                     }
