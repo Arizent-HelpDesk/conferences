@@ -443,6 +443,7 @@
     flex: 100%;
     display: flex;
     flex-direction: row;
+    align-items: stretch;
   }
   .speaker-image-wrapper {
     max-width: 175px;
