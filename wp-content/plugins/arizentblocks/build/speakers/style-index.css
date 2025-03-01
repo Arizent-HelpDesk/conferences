@@ -446,6 +446,7 @@
   }
   .speaker-image-wrapper {
     max-width: 175px;
+    border-radius: 5px 0 0 5px;
   }
   .speaker-item img, .no-results-speaker-item img {
     max-width: 175px;
