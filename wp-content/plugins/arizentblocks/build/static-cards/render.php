@@ -1,6 +1,7 @@
 <?php
 // Fetch ACF fields
 $title = get_field('block_title') ?: '';
+$subtitle = get_field('block_subtitle') ?: '';
 $cards = get_field('cards');
 
 $background_color = get_field('background_color') ?: '#FFFFFF';
@@ -15,6 +16,9 @@ if (!empty($cards)) :
     <div class="static-cards-module-content-wrapper">
         <?php if (!empty($title)): ?>
         <h1 class="static-cards-title"><?php echo esc_html($title); ?></h1>
+        <?php endif; ?>
+        <?php if (!empty($subtitle)) : ?>
+        <div class="static-cards-subtitle"><?php echo esc_html($subtitle); ?></div>
         <?php endif; ?>
         <div class="static-cards-wrapper">
             <!-- loop through number of rows added to the block editor -->

@@ -29,6 +29,11 @@
   color: var(--module-accent-color);
 }
 
+.static-cards-subtitle {
+  font-size: 26px;
+  line-height: 32px;
+}
+
 /* static Cards Wrapper */
 .static-cards-wrapper {
   display: flex;
@@ -120,6 +125,12 @@
   }
   .static-card-item-image-wrapper {
     height: 200px;
+  }
+}
+@media only screen and (max-width: 1080px) {
+  .static-cards-subtitle {
+    font-size: 20px;
+    line-height: 28px;
   }
 }
 @media only screen and (max-width: 768px) {
