@@ -60,8 +60,16 @@
   cursor: pointer;
 }
 
+.no-link {
+  cursor: default;
+}
+
 .static-card-item:hover {
   transform: scale(1.04);
+}
+
+.no-link:hover {
+  transform: none;
 }
 
 .static-card-item a {
