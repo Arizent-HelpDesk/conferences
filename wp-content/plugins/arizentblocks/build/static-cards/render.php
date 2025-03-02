@@ -29,7 +29,7 @@ if (!empty($cards)) :
                 $card_link = $card_link_arr['url'] ?? '';
                 $card_link_target = !empty($card_link_arr['target']) ? 'target="' . esc_attr($card_link_arr['target']) . '"' : '';
             ?>
-                <div class="static-card-item">
+                <div class="static-card-item <?php echo empty($card_image) ? 'no-image' : ''; ?>">
                     <?php if ($card_link) : ?>
                     <a href="<?php echo esc_url($card_link)?>" <?php echo $card_link_target ?>>
                     <?php endif; ?>
