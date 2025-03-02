@@ -51,8 +51,12 @@ $opportunity_flex = $total_items > 0 ? $opportunity_count : 1;
                     <div class="sponsor-tout-quote-source-wrapper">
                         <?php if ($sponsor_quote_headshot): ?><img src="<?php echo esc_url($sponsor_quote_headshot) ?>" /><?php endif; ?>
                         <div class="sponsor-tout-quote-source-info-wrapper">
+                            <?php if ($sponsor_quote_name): ?>
                             <div class="sponsor-tout-quote-source-name"><?php echo esc_html($sponsor_quote_name) ?></div>
-                            <div class="sponsor-tout-quote-source-pro-wrapper"><?php echo esc_html($sponsor_quote_job) ?>, <?php echo esc_html($sponsor_quote_company) ?></div>
+                            <?php endif; ?>
+                            <?php if ($sponsor_quote_job || $sponsor_quote_company): ?>
+                            <div class="sponsor-tout-quote-source-pro-wrapper"><?php echo !empty($sponsor_quote_job) ? esc_html($sponsor_quote_job) . ', ' : ''; ?><?php echo !empty($sponsor_quote_company) ? esc_html($sponsor_quote_company) : ''; ?></div>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <?php if ($sponsor_quote_company_logo): ?>
