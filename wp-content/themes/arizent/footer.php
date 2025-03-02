@@ -15,13 +15,13 @@
             <div class="footer-social-wrapper">
                 <div class="footer-social-icon-wrapper">
                     <a href="<?php the_field('facebook_url', 'option'); ?>" target="_blank">
-                       <img src="https://arizent.brightspotcdn.com/56/9a/6d8e122b45b88315783094ccb183/icon-facebook-btn.svg" style="height: 32px; width: auto;">
+                       <img src="<?php the_field('facebook_social_icon', 'option'); ?>" style="height: 32px; width: auto;">
                     </a>
                     <a href="<?php the_field('x_url', 'option'); ?>" target="_blank">
-                        <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/logo-white.png" style="height: 32px; width: auto;">
+                        <img src="<?php the_field('x_social_icon', 'option'); ?>" style="height: 32px; width: auto;">
                     </a>
                     <a href="<?php the_field('linkedin_url', 'option'); ?>" target="_blank">
-                        <img src="https://arizent.brightspotcdn.com/f7/31/bff04280456c94e8063c6ad15a65/icon-linkedin-btn.svg" style="height: 32px; width: auto;">
+                        <img src="<?php the_field('linkedin_social_icon', 'option'); ?>" style="height: 32px; width: auto;">
                     </a>
                 </div>
                 <div class="footer-social-hash">
