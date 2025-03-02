@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Populate Demo details
         if (type === 'Demo' && demoDetails.length > 0) {
             modalSponsorDemoEl.innerHTML = demoDetails.length > 0
-            ?   `<h3 class="modal-sponsor-resource-section-title">Demo Information</h3>` +
+            ?   `<h3 class="modal-sponsor-resource-section-title">Demo Presentation Information</h3>` +
                 demoDetails.map(demo => `
                 <div class="modal-sponsor-demo-item">
                     <div class="modal-sponsor-demo-title">${demo.demo_product}</div>
