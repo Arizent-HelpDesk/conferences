@@ -323,3 +323,70 @@
     text-align: center;
     cursor: pointer;
 }
+
+@media only screen and (max-width: 687px) {
+    /* Modal Speakers */
+    .agenda-modal-speaker-list {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .agenda-modal-speaker-link-wrapper {
+        flex: 1;
+    }
+}
+
+@media only screen and (max-width: 580px) {
+    .agenda-session-button-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Modal */
+    .agenda-session-modal-close svg {
+        height: 24px;
+        width: 24px;
+    }
+
+    .agenda-modal-header {
+        padding: 34px 24px 18px;
+    }
+
+    .agenda-modal-body {
+        padding: 14px 24px;
+        max-height: 300px;
+    }
+}
+
+@media only screen and (max-width: 481px) {
+    /* Filter Section */
+    .filter-section h3 {
+        font-size: 14px;
+    }
+
+    /* Agenda Display */
+    .agenda-time-bucket {
+        flex-direction: column;
+        border-left: 2px solid #121212;
+        padding-left: 20px;
+    }
+
+    .agenda-time {
+        flex: 1;
+        border-right: none;
+        padding-top: 2px;
+    }
+
+    .agenda-sessions {
+        max-width: 100%;
+    }
+
+    /* Modal */
+    .agenda-modal-header {
+        padding: 24px 42px 24px 24px;
+    }
+
+    .agenda-session-details-wrapper, .agenda-session-modal-details-wrapper {
+        gap: 8px;
+    }
+}
