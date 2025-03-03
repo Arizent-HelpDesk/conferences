@@ -182,6 +182,7 @@
     font-size: 14px;
     line-height: 17px;
     border-radius: 5px;
+    margin-bottom: 16px;
 }
 
 /* Session Title */
@@ -200,7 +201,7 @@
 
 /* Session Description */
 .agenda-session-description {
-    padding-top: 18px; 
+    padding-bottom: 18px; 
     font-size: 18px; 
     line-height: 28px;
 }
