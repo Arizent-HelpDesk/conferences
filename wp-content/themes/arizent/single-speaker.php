@@ -99,6 +99,7 @@ if ($sessions_query->have_posts()) {
         $sessions_by_date[$session_date][$start_time][] = [
             'id'          => $session_id,
             'title'       => get_the_title(),
+            'description' => apply_filters('the_content', get_post_field('post_content', $session_id)),
             'end_time'    => $end_time,
             'location'    => $location,
             'virtual_link'=> $virtual_link,
@@ -106,6 +107,7 @@ if ($sessions_query->have_posts()) {
             'session_type'=> $session_type,
             'track'       => $track_name,
             'track_color' => $track_color,
+            'track_secondary_color' => $track_secondary_color,
             'sponsors'    => $sponsor_data
         ];
     }
@@ -151,15 +153,14 @@ wp_reset_postdata();
                                     <div class="agenda-sessions">
                                         <?php foreach ($sessions as $session) : ?>
                                             <div class="agenda-session-item<?php echo $session['is_featured'] ? ' featured' : ''; ?>">
-                                                <div class="agenda-session-title"><a href="<?php echo get_permalink($session['id']); ?>"><?php echo esc_html($session['title']); ?></a></div>
-                                                <p><?php echo esc_html($session['location']); ?> | <?php echo esc_html($session['end_time']); ?></p>
-
                                                 <?php if (!empty($session['track'])) : ?>
-                                                    <div class="track-chip" style="background-color: <?php echo esc_attr($session['track_color']); ?>;">
-                                                        <?php echo esc_html($session['track']); ?>
-                                                    </div>
+                                                <div class="track-chip" style="background-color: <?php echo esc_attr($session['track_color']); ?>; color: <?php echo esc_attr($session['track_secondary_color']); ?>;">
+                                                    <?php echo esc_html($session['track']); ?>
+                                                </div>
                                                 <?php endif; ?>
 
+                                                <div class="agenda-session-title"><a href="<?php echo get_permalink($session['id']); ?>"><?php echo esc_html($session['title']); ?></a></div>
+                                    
                                                 <?php if (!empty($session['sponsors'])) : ?>
                                                     <p><?php echo esc_html($sponsor_lead_copy); ?></p>
                                                     <?php foreach ($session['sponsors'] as $sponsor) : ?>
@@ -168,6 +169,10 @@ wp_reset_postdata();
                                                             <span><?php echo esc_html($sponsor['name']); ?></span>
                                                         </a>
                                                     <?php endforeach; ?>
+                                                <?php endif; ?>
+
+                                                <?php if ($session['description']): ?>
+                                                    <div class="agenda-session-description"><?php echo wp_kses_post( $session['description'] ); ?></div>
                                                 <?php endif; ?>
                                             </div>
                                         <?php endforeach; ?>

@@ -167,8 +167,6 @@
     background: #F5F5F5;
 }
 
-
-
 /* Track Chip */
 .track-chip-wrapper {
     display: flex;
@@ -179,6 +177,7 @@
 .track-chip {
     background-color: var(--track-color);
     color: var(--track-secondary-color);
+    display: inline-block;
     padding: 7px 28px;
     font-size: 14px;
     line-height: 17px;
@@ -194,11 +193,16 @@
     color: #121212;
 }
 
+.agenda-session-title a {
+    text-decoration: none;
+    color: #121212;
+}
+
 /* Session Description */
 .agenda-session-description {
-    font-size: 0.9rem;
-    color: #333;
-    margin: 0;
+    padding-top: 18px; 
+    font-size: 18px; 
+    line-height: 28px;
 }
 
 /* Session Details */
