@@ -8,8 +8,6 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-5DXTZXR');</script>
     <!-- End Google Tag Manager -->
-    <!-- Lucky Orange -->
-    <script async defer src="https://tools.luckyorange.com/core/lo.js?site-id=3cbb20a8"></script>
     <meta charset="<?php bloginfo( 'charset' ); ?>">
     <title><?php echo get_the_title(); ?> | <?php bloginfo('name'); ?></title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
