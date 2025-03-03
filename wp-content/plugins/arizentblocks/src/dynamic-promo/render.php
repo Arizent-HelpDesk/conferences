@@ -24,7 +24,9 @@ if (!$anchor) {
     $anchor = 'block-' . $block['id'];
 }
 
-
+// Get padding values from the block editor
+$padding_top = isset($block['style']['spacing']['padding']['top']) ? esc_attr($block['style']['spacing']['padding']['top']) : '';
+$padding_bottom = isset($block['style']['spacing']['padding']['bottom']) ? esc_attr($block['style']['spacing']['padding']['bottom']) : '';
 
 // Get layout options
 $layout_style = get_field('layout_style') ?: 'left-content'; // Default to text left, image right
@@ -50,9 +52,22 @@ if (!function_exists('get_youtube_thumbnail')) {
     }
 }
 
+$inline_styles = '--module-background-color: ' . esc_attr($background_color) . ';';
+$inline_styles .= '--module-text-color: ' . esc_attr($text_color) . ';';
+$inline_styles .= '--module-accent-color: ' . esc_attr($accent_color) . ';';
+$inline_styles .= '--module-accent-overlay-color: ' . esc_attr($accent_overlay_color) . ';';
+
+// Only add padding if it exists
+if (!empty($padding_top)) {
+    $inline_styles .= ' padding-top: ' . esc_attr($padding_top) . ';';
+}
+if (!empty($padding_bottom)) {
+    $inline_styles .= ' padding-bottom: ' . esc_attr($padding_bottom) . ';';
+}
+
 ?>
 
-<section id="<?php echo esc_attr($anchor); ?>" class="dynamic-promo-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>; --module-accent-overlay-color: <?php echo esc_attr($accent_overlay_color) ?>;"> 
+<section id="<?php echo esc_attr($anchor); ?>" class="dynamic-promo-wrapper" style="<?php echo esc_attr($inline_styles); ?>"> 
     <div class="dynamic-promo-content-wrapper<?php echo (empty($asset_type) || (empty($image_asset_url) && empty($video_file) && empty($video_link) && empty($youtube_link))) ? ' promo-single-col' : ''; ?>">
         <!-- Title spanning both columns -->
         <?php if ($title_span && ($title || $subtitle)) : ?>
@@ -74,9 +89,9 @@ if (!function_exists('get_youtube_thumbnail')) {
                 <?php endif; ?>
                 <?php if ($description): ?>
                 <div class="dynamic-promo-description"><?php echo wp_kses_post($description); ?></div>
-                <? endif; ?>
+                <?php endif; ?>
                 <?php if ($cta_link): ?>
-                <a class="dynamic-promo-button" href="<?php echo $cta_link['url']; ?>" target="<?php echo $cta_link['target']; ?>">
+                <a class="dynamic-promo-button" href="<?php echo esc_url($cta_link['url']); ?>" target="<?php echo $cta_link['target']; ?>">
                     <?php echo esc_html($cta_copy ?: 'Learn More'); ?>
                 </a>
                 <?php endif; ?>

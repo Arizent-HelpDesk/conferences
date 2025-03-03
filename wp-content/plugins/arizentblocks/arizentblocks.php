@@ -236,7 +236,10 @@ function arizentblocks_register_acf_blocks() {
             'category'        => 'layout',
             'icon'            => 'format-image',
             'keywords'        => array( 'promo', 'side-by-side', 'dynamic', 'arizent' ),
-            'supports'        => array('anchor' => true),
+            'supports'        => array(
+                'anchor' => true,
+                'spacing'   => array( 'padding' => ['top', 'bottom']),
+            ),
         ) );
 
         // DYNAMIC SPONSORSHIP TOUT
