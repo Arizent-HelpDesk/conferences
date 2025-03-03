@@ -366,6 +366,12 @@
         margin-top: 10px;
     }
 
+    .mobile-menu .current-menu-item > a,
+    .mobile-menu .current-menu-ancestor > a,
+    .mobile-menu .current-menu-parent > a {
+        color: #ED1D74;
+    }
+
 }
 
 @media (max-width: 687px) {
