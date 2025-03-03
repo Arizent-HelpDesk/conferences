@@ -324,6 +324,84 @@
     cursor: pointer;
 }
 
+@media only screen and (max-width: 1020px) {
+    .agenda-speaker {
+        min-width: 300px;
+    }
+}
+
+@media only screen and (max-width: 769px) {
+    /* content wrapper */
+    .arizent-agenda-content-wrapper {
+        padding: 20px 0;
+    }
+
+    /* Filter Section */
+    .filter-bar-container {
+        flex-direction: column-reverse;
+        gap: 24px;
+    }
+
+    .agenda-filters-wrapper {
+        flex-direction: column;
+        margin-bottom: 24px;
+    }
+
+    .filter-bar-toggle {
+        width: 100%;
+        border-radius: 4px;
+        padding: 7px 12px 7px 10px;
+    }
+
+    .agenda-search input {
+        padding: 11.5px 10px 11.5px 46px;
+        border-radius: 4px;
+        width: calc(100% - 56px);
+    }
+
+    .filter-parameters {
+        padding: 12px 32px;
+    }
+
+    .filter-section {
+        margin-bottom: 8px;
+    }
+
+    /* Date and Filter buttons */
+    .agenda-date-button {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+
+    .filter-buttons button {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+
+    /* Agenda Display */
+    .agenda-container {
+        padding-top: 24px;
+    }
+
+    /* agenda session item details */
+    .agenda-session-details-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    /* Agenda session item speakers */
+    .agenda-session-speakers {
+        flex-direction: column;
+    }
+
+    .agenda-speaker {
+        min-width: unset;
+    }
+
+    /* Modal */
+}
+
 @media only screen and (max-width: 687px) {
     /* Modal Speakers */
     .agenda-modal-speaker-list {
