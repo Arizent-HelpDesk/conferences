@@ -462,8 +462,7 @@
     .speaker-image-wrapper {
         max-width: 175px;
         border-radius: 5px 0 0 5px;
-        overflow: hidden;
-        background-size: cover;
+        overflow: unset;
     }
 
     .speaker-item img, .no-results-speaker-item img {
