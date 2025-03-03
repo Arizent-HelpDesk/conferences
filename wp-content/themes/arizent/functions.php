@@ -6,6 +6,7 @@ function arizent_setup() {
     add_editor_style('assets/css/editor-style.css');
     add_theme_support('wp-block-styles');
     add_theme_support('align-wide');
+    add_theme_support('custom_spacing');
 
     // Custom Logo
     $defaults = array(
