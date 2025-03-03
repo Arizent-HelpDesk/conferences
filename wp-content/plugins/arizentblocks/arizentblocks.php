@@ -250,6 +250,17 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'tout', 'sponsorship', 'quote', 'dynamic', 'arizent' ),
         ) );
 
+        // MULTI-COLUMN
+        acf_register_block_type( array(
+            'name'            => 'multicolumn',
+            'title'           => __( 'Multi-Column Block', 'arizentblocks' ),
+            'description'     => __( 'Multi-Column block.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/multi-column/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'columns', 'content', 'multi', 'dynamic', 'arizent' ),
+        ) );
+
         // AGENDA
         acf_register_block_type( array(
             'name'            => 'agenda',
@@ -388,6 +399,7 @@ function arizentblocks_register_block_assets() {
         'sponsors' => 'build/sponsors/',
         'featuredspeakers' => 'build/featured_speakers/',
         'testfilterablespeakers' => 'build/test-filterable-speakers/',
+        'multicolumn' => 'build/multi-column/',
     ];
 
     // Loop through blocks and enqueue assets only if they exist on the page
