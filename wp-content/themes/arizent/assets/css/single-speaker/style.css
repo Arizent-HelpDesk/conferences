@@ -11,10 +11,16 @@
     margin-bottom: 40px;
 }
 
+.single-speaker-header-content {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
 .single-speaker-image {
     width: 200px;
     height: 200px;
-    border-radius: 8px;
     overflow: hidden;
     background-image: url('https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png');
     background-size: contain;

@@ -27,7 +27,7 @@ $sessions = new WP_Query([
     'post_status'    => 'publish', 
     'meta_query'     => [
         [
-            'key'     => 'session_speakers',  
+            'key'     => 'speakers',  
             'value'   => '"' . get_the_ID() . '"',  
             'compare' => 'LIKE',
         ],
