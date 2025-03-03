@@ -128,6 +128,10 @@
     margin: 0;
 }
 
+.static-card-subtitle-wrapper p a {
+    text-decoration: underline;
+}
+
 @media only screen and (max-width: 1280px) {
     .static-card-item {
         flex: 0 0 40%;
