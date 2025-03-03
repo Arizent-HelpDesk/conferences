@@ -5,7 +5,7 @@
         <!-- Speaker Header -->
         <div class="single-speaker-header">
             <div class="single-speaker-header-content">
-                <?php if (has_post_thumbnail()): ?>
+                <?php if (get_field('speaker_image')): ?>
                     <img class="single-speaker-image" src="<?php the_field('speaker_image'); ?>" alt="<?php the_title(); ?>">
                 <?php endif; ?>
                 <div class="single-speaker-info">
