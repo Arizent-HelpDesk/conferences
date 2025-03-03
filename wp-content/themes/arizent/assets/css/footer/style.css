@@ -133,3 +133,10 @@ ul#menu-footer-menu li a:hover {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+@media only screen and (max-width: 568px) {
+    .site-footer .footer-content-wrapper .top-container {
+        flex-direction: column;
+        gap: 24px;
+    }
+}
