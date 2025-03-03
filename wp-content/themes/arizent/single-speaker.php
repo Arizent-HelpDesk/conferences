@@ -43,7 +43,7 @@ $sessions = new WP_Query([
         <div class="single-speaker-header">
             <div class="single-speaker-header-content">
                 <?php if (!empty($speaker_image)) : ?>
-                    <img class="single-speaker-image" src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($speaker_name); ?>">
+                    <img class="single-speaker-image <?php echo ($primary_role === 'Keynote') ? 'keynote-speaker' : ''; ?>" src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($speaker_name); ?>">
                 <?php endif; ?>
                 <div class="single-speaker-info">
                     <h1 class="single-speaker-name"><?php echo esc_html($speaker_name); ?></h1>
