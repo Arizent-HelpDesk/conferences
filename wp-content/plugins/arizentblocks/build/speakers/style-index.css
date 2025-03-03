@@ -505,6 +505,11 @@
   .speaker-modal-body {
     padding: 24px 24px 56px;
   }
+  .speaker-modal-job, .speaker-modal-company, .speaker-modal-description {
+    font-size: 14px;
+    line-height: 22px;
+    text-align: left;
+  }
 }
 @media only screen and (max-width: 500px) {
   /* Modal */
