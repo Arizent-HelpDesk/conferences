@@ -8,12 +8,14 @@ $primary_role = (!empty($primary_speaker_role_id) && is_object(get_term($primary
     ? get_term($primary_speaker_role_id)->name 
     : null;
 
+// Assign the correct speaker image
 $speaker_image = get_field('speaker_image', $speaker_id) ?: (
     $primary_role === 'Keynote' 
         ? 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-2.png' 
         : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png'
 );
 
+// Assign other speaker details
 $speaker_name = get_the_title();
 $job_title = get_field('job_title', $speaker_id);
 $company = get_field('company', $speaker_id);
@@ -36,7 +38,7 @@ $sessions_query = new WP_Query([
     'order'          => 'ASC'
 ]);
 
-// Organize sessions by date
+// Organize sessions by date & time
 $sessions_by_date = [];
 
 if ($sessions_query->have_posts()) {
@@ -50,9 +52,9 @@ if ($sessions_query->have_posts()) {
         $end_time       = get_field('end_time', $session_id) ?: '';
         $location       = get_field('location', $session_id) ?: '';
         $virtual_link   = get_field('virtual_session_link', $session_id) ?: '';
-        $is_featured    = get_field('featured_session', $session_id);
         $session_type   = get_field('session_type', $session_id);
-        
+        $is_featured    = get_field('featured_session', $session_id);
+
         // Track Data
         $track = get_field('track_name', $session_id);
         $track_name = $track ? $track->name : '';
@@ -63,8 +65,6 @@ if ($sessions_query->have_posts()) {
         $is_sponsored = get_field('sponsored_session', $session_id);
         $sponsor_lead_copy = get_field('sponsor_lead_copy', $session_id) ?: 'Sponsored by';
         $sponsor_population_method = get_field('sponsor_population_method', $session_id);
-
-        // Initialize sponsor array
         $sponsor_data = [];
 
         if ($is_sponsored) {
@@ -88,15 +88,17 @@ if ($sessions_query->have_posts()) {
             }
         }
 
-        // Group sessions by date
+        // Group sessions by date & start time
         if (!isset($sessions_by_date[$session_date])) {
             $sessions_by_date[$session_date] = [];
         }
+        if (!isset($sessions_by_date[$session_date][$start_time])) {
+            $sessions_by_date[$session_date][$start_time] = [];
+        }
 
-        $sessions_by_date[$session_date][] = [
+        $sessions_by_date[$session_date][$start_time][] = [
             'id'          => $session_id,
             'title'       => get_the_title(),
-            'start_time'  => $start_time,
             'end_time'    => $end_time,
             'location'    => $location,
             'virtual_link'=> $virtual_link,
@@ -104,7 +106,6 @@ if ($sessions_query->have_posts()) {
             'session_type'=> $session_type,
             'track'       => $track_name,
             'track_color' => $track_color,
-            'sponsor_lead'=> $sponsor_lead_copy,
             'sponsors'    => $sponsor_data
         ];
     }
@@ -120,76 +121,57 @@ wp_reset_postdata();
         <!-- Speaker Header -->
         <div class="single-speaker-header">
             <div class="single-speaker-header-content">
-                <?php if (!empty($speaker_image)) : ?>
-                    <img class="single-speaker-image <?php echo ($primary_role === 'Keynote') ? 'keynote-speaker' : ''; ?>" src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($speaker_name); ?>">
-                <?php endif; ?>
+                <img class="single-speaker-image <?php echo ($primary_role === 'Keynote') ? 'keynote-speaker' : ''; ?>" src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($speaker_name); ?>">
                 <div class="single-speaker-info">
                     <h1 class="single-speaker-name"><?php echo esc_html($speaker_name); ?></h1>
-                    <?php if (!empty($job_title)) : ?>
-                        <p class="single-speaker-job"><?php echo esc_html($job_title); ?></p>
-                    <?php endif; ?>
-                    <?php if (!empty($company)) : ?>
-                        <p class="single-speaker-company"><?php echo esc_html($company); ?></p>
-                    <?php endif; ?>
+                    <p class="single-speaker-job"><?php echo esc_html($job_title); ?></p>
+                    <p class="single-speaker-company"><?php echo esc_html($company); ?></p>
                 </div>
             </div>
         </div>
 
-        <!-- Speaker Description -->
-        <?php if (!empty($speaker_description)) : ?>
-            <div class="single-speaker-description">
-                <?php echo wp_kses_post($speaker_description); ?>
-            </div>
-        <?php endif; ?>
-
         <!-- Featured Sessions -->
         <?php if (!empty($sessions_by_date)) : ?>
-        <div class="single-speaker-sessions">
-            <h2>Featured Sessions</h2>
-
-            <div class="single-sessions-list">
-                <?php foreach ($sessions_by_date as $date => $sessions) : ?>
-                    <h3><?php echo esc_html(date('l, F j, Y', strtotime($date))); ?></h3>
-
-                    <?php foreach ($sessions as $session) : ?>
-                        <div class="single-session-item">
-                            <h4>
-                                <a href="<?php echo get_permalink($session['id']); ?>">
-                                    <?php echo esc_html($session['title']); ?>
-                                </a>
-                            </h4>
-                            <p>
-                                <?php echo esc_html($session['start_time'] . ' - ' . $session['end_time']); ?>
-                                <?php if (!empty($session['location'])) : ?>
-                                    | <?php echo esc_html($session['location']); ?>
-                                <?php endif; ?>
-                            </p>
-
-                            <!-- Track Display -->
-                            <?php if (!empty($session['track'])) : ?>
-                                <span class="session-track" style="background-color: <?php echo esc_attr($session['track_color']); ?>;">
-                                    <?php echo esc_html($session['track']); ?>
-                                </span>
-                            <?php endif; ?>
-
-                            <!-- Sponsorship Display -->
-                            <?php if (!empty($session['sponsors'])) : ?>
-                                <div class="session-sponsors">
-                                    <p><?php echo esc_html($session['sponsor_lead']); ?></p>
-                                    <ul>
-                                        <?php foreach ($session['sponsors'] as $sponsor) : ?>
-                                            <li>
-                                                <a href="<?php echo esc_url($sponsor['url']); ?>" target="_blank">
-                                                    <img src="<?php echo esc_url($sponsor['logo']); ?>" alt="<?php echo esc_attr($sponsor['name']); ?>">
-                                                    <span><?php echo esc_html($sponsor['name']); ?></span>
-                                                </a>
-                                            </li>
-                                        <?php endforeach; ?>
-                                    </ul>
-                                </div>
-                            <?php endif; ?>
+        <div class="agenda-container">
+            <div class="agenda-list">
+                <?php foreach ($sessions_by_date as $date => $sessions_by_time) : ?>
+                    <div class="agenda-day-group">
+                        <div class="agenda-day-divider">
+                            <span><?php echo date('l, F j, Y', strtotime($date)); ?></span>
                         </div>
-                    <?php endforeach; ?>
+
+                        <div class="agenda-session-day-group">
+                            <?php foreach ($sessions_by_time as $time => $sessions) : ?>
+                                <div class="agenda-time-bucket">
+                                    <div class="agenda-time"><?php echo esc_html($time); ?></div>
+                                    <div class="agenda-sessions">
+                                        <?php foreach ($sessions as $session) : ?>
+                                            <div class="agenda-session-item<?php echo $session['is_featured'] ? ' featured' : ''; ?>">
+                                                <h3><a href="<?php echo get_permalink($session['id']); ?>"><?php echo esc_html($session['title']); ?></a></h3>
+                                                <p><?php echo esc_html($session['location']); ?> | <?php echo esc_html($session['end_time']); ?></p>
+
+                                                <?php if (!empty($session['track'])) : ?>
+                                                    <div class="track-chip" style="background-color: <?php echo esc_attr($session['track_color']); ?>;">
+                                                        <?php echo esc_html($session['track']); ?>
+                                                    </div>
+                                                <?php endif; ?>
+
+                                                <?php if (!empty($session['sponsors'])) : ?>
+                                                    <p><?php echo esc_html($sponsor_lead_copy); ?></p>
+                                                    <?php foreach ($session['sponsors'] as $sponsor) : ?>
+                                                        <a href="<?php echo esc_url($sponsor['url']); ?>" target="_blank">
+                                                            <img src="<?php echo esc_url($sponsor['logo']); ?>" alt="<?php echo esc_attr($sponsor['name']); ?>">
+                                                            <span><?php echo esc_html($sponsor['name']); ?></span>
+                                                        </a>
+                                                    <?php endforeach; ?>
+                                                <?php endif; ?>
+                                            </div>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
                 <?php endforeach; ?>
             </div>
         </div>
