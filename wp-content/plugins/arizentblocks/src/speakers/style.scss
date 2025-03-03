@@ -290,6 +290,14 @@
     font-weight: 700;
 }
 
+.speaker-socials-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 8px;
+    gap: 8px;
+}
+
 /* Modal Body */
 .speaker-modal-body {
     padding: 24px 54px 56px;
