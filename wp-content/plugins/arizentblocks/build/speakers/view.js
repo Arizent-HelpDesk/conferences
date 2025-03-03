@@ -26,7 +26,9 @@ document.addEventListener('DOMContentLoaded', function () {
       description: speakerItem.getAttribute('data-description') || '',
       type: speakerItem.getAttribute('data-speaker-type') || '',
       sessions: JSON.parse(sessions),
-      speakerId: speakerItem.getAttribute('data-id') || ''
+      speakerId: speakerItem.getAttribute('data-id') || '',
+      linkedinLink: speakerItem.getAttribute('data-social-linkedin') || '',
+      xLink: speakerItem.getAttribute('data-social-x') || ''
     };
   };
   const formatSessionDate = dateString => {
@@ -51,6 +53,8 @@ document.addEventListener('DOMContentLoaded', function () {
       type,
       description,
       sessions,
+      linkedinLink,
+      xLink,
       speakerId
     } = speakerData;
     const backgroundImage = type === 'Keynote' ? 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-2.png' : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png';
@@ -77,8 +81,20 @@ document.addEventListener('DOMContentLoaded', function () {
                     ${firstName && lastName ? `<div class="speaker-modal-name">${firstName}&nbsp;${lastName}</div>` : `<div class="speaker-modal-name">${name}</div>`}
                     ${job ? `<div class="speaker-modal-job">${job}</div>` : ''}
                     ${company ? `<div class="speaker-modal-company">${company}</div>` : ''}
+                    ${linkedinLink ? `<div class="speaker-socials-wrapper"></div>` : ''}
+                    ${speakerSocials}
                 </div>
             </div>`;
+    const speakerSocials = linkedinLink || xLink ? `
+                <div class="speaker-socials-wrapper">
+                ${linkedinLink ? `<a href="${linkedinLink}" target="_blank">
+                        <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/03/social_icon_linkedin@3x.png" style="height: 32px; width: auto;">
+                    </a>` : ''}
+                ${xLink ? `<a href="${xLink}" target="_blank">
+                        <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/03/social_icon_xtwitter@3x.png" style="height: 32px; width: auto;">
+                    </a>` : ''}
+                </div>
+        ` : '';
     modalBodyWrapper.innerHTML = `
             ${description ? `<div class="speaker-modal-description">${description}</div>` : ''}
             ${sessions.length ? `
