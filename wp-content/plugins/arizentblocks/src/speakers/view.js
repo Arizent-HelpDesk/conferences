@@ -62,6 +62,17 @@ document.addEventListener('DOMContentLoaded', function () {
             `).join('')
             : '';
 
+        const speakerSocials = linkedinLink || xLink ? `
+            <div class="speaker-socials-wrapper">
+            ${linkedinLink ? `<a href="${linkedinLink}" target="_blank">
+                    <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/03/social_icon_linkedin@3x.png" style="height: 32px; width: auto;">
+                </a>` : ''}
+            ${xLink ? `<a href="${xLink}" target="_blank">
+                    <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/03/social_icon_xtwitter@3x.png" style="height: 32px; width: auto;">
+                </a>` : ''}
+            </div>
+            ` : '';
+
         modalHeaderWrapper.innerHTML = `
             <div class="speaker-modal-header-content-wrapper">
                 <img class="speaker-modal-image" ${backgroundImage ? `style="background-image: url(${backgroundImage});"` : ''} src="${image}" alt="${firstName} ${lastName}">
@@ -74,16 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 </div>
             </div>`;
         
-        const speakerSocials = linkedinLink || xLink ? `
-                <div class="speaker-socials-wrapper">
-                ${linkedinLink ? `<a href="${linkedinLink}" target="_blank">
-                        <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/03/social_icon_linkedin@3x.png" style="height: 32px; width: auto;">
-                    </a>` : ''}
-                ${xLink ? `<a href="${xLink}" target="_blank">
-                        <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/03/social_icon_xtwitter@3x.png" style="height: 32px; width: auto;">
-                    </a>` : ''}
-                </div>
-        ` : '';
+        
 
         modalBodyWrapper.innerHTML = `
             ${description ? `<div class="speaker-modal-description">${description}</div>` : ''}
