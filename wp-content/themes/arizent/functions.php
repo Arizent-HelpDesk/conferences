@@ -115,12 +115,14 @@ function arizent_enqueue_styles() {
     );
 
     // single-speaker-specific styles
-    wp_enqueue_style(
-        'single-speaker-style',
-        get_template_directory_uri() . '/assets/css/single-speaker/style.css',
-        [],
-        filemtime(get_template_directory() . '/assets/css/single-speaker/style.css')
-    );
+    if (is_page_template('single-speaker.php')) {
+        wp_enqueue_style(
+            'single-speaker-style',
+            get_template_directory_uri() . '/assets/css/single-speaker/style.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/single-speaker/style.css')
+        );
+    }
 
 }
 add_action('wp_enqueue_scripts', 'arizent_enqueue_styles');
