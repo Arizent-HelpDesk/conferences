@@ -151,7 +151,7 @@ wp_reset_postdata();
                                     <div class="agenda-sessions">
                                         <?php foreach ($sessions as $session) : ?>
                                             <div class="agenda-session-item<?php echo $session['is_featured'] ? ' featured' : ''; ?>">
-                                                <h3><a href="<?php echo get_permalink($session['id']); ?>"><?php echo esc_html($session['title']); ?></a></h3>
+                                                <div class="agenda-session-title"><a href="<?php echo get_permalink($session['id']); ?>"><?php echo esc_html($session['title']); ?></a></div>
                                                 <p><?php echo esc_html($session['location']); ?> | <?php echo esc_html($session['end_time']); ?></p>
 
                                                 <?php if (!empty($session['track'])) : ?>

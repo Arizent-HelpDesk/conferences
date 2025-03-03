@@ -97,6 +97,10 @@
     padding-top: 32px;
 }
 
+.agenda-list {
+    padding-top: 32px;
+}
+
 .agenda-day-group {
     margin-bottom: 20px;
     padding-bottom: 20px;
@@ -162,6 +166,8 @@
     border-left: 4px solid #999;
     background: #F5F5F5;
 }
+
+
 
 /* Track Chip */
 .track-chip-wrapper {
