@@ -130,6 +130,9 @@ wp_reset_postdata();
             </div>
         </div>
 
+        <!-- Speaker Bio -->
+        <div class="single-speaker-description"><?php echo wp_kses_post($speaker_description); ?></div>
+
         <!-- Featured Sessions -->
         <?php if (!empty($sessions_by_date)) : ?>
         <div class="agenda-container">
