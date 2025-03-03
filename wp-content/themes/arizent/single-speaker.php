@@ -136,6 +136,7 @@ wp_reset_postdata();
         <!-- Featured Sessions -->
         <?php if (!empty($sessions_by_date)) : ?>
         <div class="agenda-container">
+            <h3>Featured Sessions</h3>
             <div class="agenda-list">
                 <?php foreach ($sessions_by_date as $date => $sessions_by_time) : ?>
                     <div class="agenda-day-group">
