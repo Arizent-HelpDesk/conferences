@@ -290,11 +290,15 @@
     font-weight: 700;
 }
 
+.speaker-social-email {
+    color: #121212;
+}
+
 .speaker-socials-wrapper {
     display: flex;
     align-items: flex-start;
     justify-content: flex-start;
-    padding-top: 8px;
+    padding-top: 12px;
     gap: 8px;
 }
 

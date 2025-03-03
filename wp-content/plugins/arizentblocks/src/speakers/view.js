@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
             type: speakerItem.getAttribute('data-speaker-type') || '',
             sessions: JSON.parse(sessions),
             speakerId: speakerItem.getAttribute('data-id') || '',
+            email: speakerItem.getAttribute('data-social-email') || '',
             linkedinLink: speakerItem.getAttribute('data-social-linkedin') || '',
             xLink: speakerItem.getAttribute('data-social-x') || '',
         }
@@ -37,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     const renderModalContent = (speakerData) => {
-        const {name, firstName, lastName, job, company, image, type, description, sessions, linkedinLink, xLink, speakerId} = speakerData;
+        const {name, firstName, lastName, job, company, image, type, description, sessions, email, linkedinLink, xLink, speakerId} = speakerData;
         
         const backgroundImage = type === 'Keynote' 
         ? 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-2.png' 
@@ -80,6 +81,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     ${firstName && lastName ? `<div class="speaker-modal-name">${firstName}&nbsp;${lastName}</div>` : `<div class="speaker-modal-name">${name}</div>`}
                     ${job ? `<div class="speaker-modal-job">${job}</div>` : ''}
                     ${company ? `<div class="speaker-modal-company">${company}</div>` : ''}
+                    ${email ? `<a href="mailto:${email}" class="speaker-social-email">${email}</a>` : ''}
                     ${speakerSocials}
                 </div>
             </div>`;
