@@ -298,13 +298,14 @@
 
 .speaker-social-email {
   color: #121212;
+  font-size: 12px;
 }
 
 .speaker-socials-wrapper {
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
-  padding-top: 12px;
+  padding: 12px 0 8px;
   gap: 8px;
 }
 

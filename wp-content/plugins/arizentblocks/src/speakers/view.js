@@ -81,8 +81,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     ${firstName && lastName ? `<div class="speaker-modal-name">${firstName}&nbsp;${lastName}</div>` : `<div class="speaker-modal-name">${name}</div>`}
                     ${job ? `<div class="speaker-modal-job">${job}</div>` : ''}
                     ${company ? `<div class="speaker-modal-company">${company}</div>` : ''}
-                    ${email ? `<a href="mailto:${email}" class="speaker-social-email">${email}</a>` : ''}
                     ${speakerSocials}
+                    ${email ? `<a href="mailto:${email}" class="speaker-social-email">${email}</a>` : ''}
                 </div>
             </div>`;
         
