@@ -36,6 +36,7 @@
                     ?>
             </div>
 
+            <?php if (!is_page('register')) : ?>
             <!-- Mobile Menu Toggle -->
             <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation">
                 <span class="menu-icon"></span>
@@ -60,13 +61,16 @@
                     }
                     ?>
             </nav>
+            <?php endif; ?>
         </div>
     </header>
+
     <!-- Mobile Navigation (Full-Width) -->
-    <div id="mobile-navigation" class="mobile-nav-wrapper">
-        <nav class="mobile-navigation" >
-            <?php
-                if ( has_nav_menu( 'primary' ) ) {
+    <?php if (!is_page('register')) : ?>
+        <div id="mobile-navigation" class="mobile-nav-wrapper">
+            <nav class="mobile-navigation">
+                <?php
+                if (has_nav_menu('primary')) {
                     wp_nav_menu([
                         'theme_location' => 'primary',
                         'menu_class'     => 'mobile-menu',
@@ -78,8 +82,9 @@
                     echo '<p>Please assign a menu to the Primary Menu location.</p>';
                 }
                 ?>
-        </nav>
-    </div>
+            </nav>
+        </div>
+    <?php endif; ?>
     <!-- SECONDARY NAV -->
     <?php
     $menu_locations = get_nav_menu_locations();
