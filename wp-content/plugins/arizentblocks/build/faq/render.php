@@ -71,7 +71,7 @@
             </div>
         </div>
         <div class="disclaimer-wrapper">
-            <div>View the terms and conditions <a href="https://docs.google.com/document/d/1EPsz0T3dFxtqGSYTzkE2uc6nvK-TnM1lOkKqWOwPudM/edit?tab=t.0#heading=h.kd5l8dvm11z7" target="_blank">here</a>.</div>
+            <div>View the terms and conditions <a style="color: #333333;" href="https://docs.google.com/document/d/1EPsz0T3dFxtqGSYTzkE2uc6nvK-TnM1lOkKqWOwPudM/edit?tab=t.0#heading=h.kd5l8dvm11z7" target="_blank">here</a>.</div>
         </div>
     </div>
 </div>
