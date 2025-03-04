@@ -10,7 +10,7 @@
             <div class="faqs_accordion">
                 <div class="bottom-border">
                     <div id="faqAccordion">
-                        <div class="question-title">What payment methods are accepted?</div>
+                        <div class="question-title">Payments</div>
                         <img id="arrowSvg" class="arrowSvg" src="https://arizent.brightspotcdn.com/0f/97/012f942e41b1b02a75d7c6c826db/icon-arrow-fp-more-subs-options-closed.svg" />
                     </div>
                     <div class="faq-drop-down" id="dropdown">
@@ -25,14 +25,14 @@
                 </div>
                 <div class="bottom-border">
                     <div id="faqAccordion">
-                        <div class="question-title">What is the substitution and cancellation policy?</div>
+                        <div class="question-title">Substitutions and Cancellations</div>
                         <img id="arrowSvg" class="arrowSvg" src="https://arizent.brightspotcdn.com/0f/97/012f942e41b1b02a75d7c6c826db/icon-arrow-fp-more-subs-options-closed.svg" />
                     </div>
                     <div class="faq-drop-down" id="dropdown">
                         <div class="inner">
                             <div class="answer-content-wrapper">
                                 <div class="answer-item-wrapper">
-                                    <div class="answer-title"><em>American Banker</em> accepts all major credit cards, PayPal, Apple Pay or ACH for its subscription plans, which are on automatic renewal for your convenience. You can turn off auto-renewal at any time.</div>
+                                    <div class="answer-title">Substitutions may be sent at any time. All cancellations must be made in writing and submitted at least 30 days prior to the event date. No refunds will be made on registrations received within 30 days of the event.</div>
                                 </div>
                             </div>
                         </div>
@@ -40,14 +40,14 @@
                 </div>
                 <div class="bottom-border">
                     <div id="faqAccordion">
-                        <div class="question-title">How do discounts work?</div>
+                        <div class="question-title">Discounts</div>
                         <img id="arrowSvg" class="arrowSvg" src="https://arizent.brightspotcdn.com/0f/97/012f942e41b1b02a75d7c6c826db/icon-arrow-fp-more-subs-options-closed.svg" />
                     </div>
                     <div class="faq-drop-down" id="dropdown">
                         <div class="inner">
                             <div class="answer-content-wrapper">
                                 <div class="answer-item-wrapper">
-                                    <div class="answer-title">You may discontinue your subscription at any time. Disable auto-renew and your cancellation will become effective at the end of the current billing period, and you'll retain access to your subscriber benefits for the remainder of the billing period.</div>
+                                    <div class="answer-title">All discount offers are for new registrations only and cannot be applied to the registrations submitted prior to receiving the offer. No refunds on current registrations will be issued.</div>
                                 </div>
                             </div>
                         </div>
@@ -55,14 +55,14 @@
                 </div>
                 <div class="">
                     <div id="faqAccordion">
-                        <div class="question-title">How do I contact customer service?</div>
+                        <div class="question-title">Disclaimer</div>
                         <img id="arrowSvg" class="arrowSvg" src="https://arizent.brightspotcdn.com/0f/97/012f942e41b1b02a75d7c6c826db/icon-arrow-fp-more-subs-options-closed.svg" />
                     </div>
                     <div class="faq-drop-down" id="dropdown">
                         <div class="inner">
                             <div class="answer-content-wrapper">
                                 <div class="answer-item-wrapper">
-                                    <div class="answer-title">We are here to help. <a href="https://www.arizent.com/customer-support" target="_blank" class="answer-link">Contact us</a> or call us at 212-803-8500.</div>
+                                    <div class="answer-title">Arizent reserves the right to cancel an event at any time. Arizent reserves the right to replace or cancel speakers or make any other changes to the agenda without notice. All information is subject to change.<br><br>If individuals select an incorrect registration category, at the discretion of the conference team, their registration will be canceled, and any associated fees will be refunded.<br><br>For more information regarding administrative policies such as complaints and refunds, please contact our offices at (212) 803-6075.</div>
                                 </div>
                             </div>
                         </div>
