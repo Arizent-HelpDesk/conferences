@@ -262,6 +262,7 @@ function arizentblocks_register_acf_blocks() {
             'category'        => 'layout',
             'icon'            => 'format-image',
             'keywords'        => array( 'columns', 'content', 'multi', 'dynamic', 'arizent' ),
+            'supports'        => array('anchor' => true),
         ) );
 
         // AGENDA
