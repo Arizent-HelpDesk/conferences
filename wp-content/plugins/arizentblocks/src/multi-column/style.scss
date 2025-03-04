@@ -19,6 +19,7 @@
     width: 100%;
     border-radius: 24px;
     background-color: #FFF;
+    box-sizing: border-box;
 }
 
 .multi-column-title {
@@ -78,4 +79,34 @@
     position: absolute;
     left: 0;
     top: -3px;
+}
+
+
+@media only screen and (max-width: 1020px) {
+
+    .multi-column-wrapper {
+        padding: 48px 20px;
+    }
+
+    .multi-column-content-wrapper {
+        gap: 18px;
+        padding: 32px 20px 48px;
+    }
+
+    .multi-column-title {
+        font-size: 28px;
+    }
+
+    .multi-column-cols-wrapper {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .multi-column-content ul {
+        margin-bottom: 0;
+    }
+
+    .multi-column-content ul li:last-child {
+        margin-bottom: 0;
+    }
 }

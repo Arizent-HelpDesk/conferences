@@ -17,7 +17,7 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 48px;
+    gap: 96px;
 }
 
 .register-header-content-wrapper {
@@ -26,7 +26,7 @@
     justify-content: center;
     flex-direction: column;
     gap: 16px;
-    width:100%;
+    width: 100%;
     box-sizing: border-box;
 }
 
@@ -36,6 +36,7 @@
 
 .register-header-content-subtitle {
     font-weight: 700;
+    text-align: center;
 }
 
 .register-header-content-anchor-included {
@@ -182,6 +183,10 @@
 }
 
 @media only screen and (max-width: 576px) {
+    .register-content-wrapper {
+        gap: 72px;
+    }
+
     .register-box-item {
         max-width: 90%;
     }
