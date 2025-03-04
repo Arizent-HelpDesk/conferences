@@ -21,8 +21,8 @@ $background_color = get_field('background_color') ?: '#FFFFFF';
 $text_color = get_field('text_color') ?: '#121212';
 
 // Generate inline styles dynamically
-$inline_styles = '--multi-column-bg: ' . esc_attr($background_color) . '; ';
-$inline_styles .= '--multi-column-text: ' . esc_attr($text_color) . '; ';
+$inline_styles = '--module-bg-color: ' . esc_attr($background_color) . '; ';
+$inline_styles .= '--module-text-color: ' . esc_attr($text_color) . '; ';
 
 // Add padding if set
 if (!empty($padding_top)) {
@@ -38,7 +38,7 @@ if (!empty($padding_bottom)) {
     <div class="multi-column-content-wrapper">
         
         <?php if (!empty($block_title)): ?>
-            <h1 class="multi-column-title"><?php echo esc_html($block_title); ?></h1>
+            <div class="multi-column-title"><?php echo esc_html($block_title); ?></div>
         <?php endif; ?>
 
         <?php if (!empty($block_subtitle)): ?>
