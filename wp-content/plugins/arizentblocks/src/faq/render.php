@@ -62,7 +62,7 @@
                         <div class="inner">
                             <div class="answer-content-wrapper">
                                 <div class="answer-item-wrapper">
-                                    <div class="answer-title">Arizent reserves the right to cancel an event at any time. Arizent reserves the right to replace or cancel speakers or make any other changes to the agenda without notice. All information is subject to change.<br><br>If individuals select an incorrect registration category, at the discretion of the conference team, their registration will be canceled, and any associated fees will be refunded.<br><br>For more information regarding administrative policies such as complaints and refunds, please contact our offices at (212) 803-6075.</div>
+                                    <div class="answer-title">Arizent reserves the right to cancel an event at any time. Arizent reserves the right to replace or cancel speakers or make any other changes to the agenda without notice. All information is subject to change.<br><br>If individuals select an incorrect registration category, at the discretion of the conference team, their registration will be canceled, and any associated fees will be refunded.<br><br>For more information regarding administrative policies such as complaints and refunds, please contact our offices at (212) 803-8500.</div>
                                 </div>
                             </div>
                         </div>
@@ -71,8 +71,7 @@
             </div>
         </div>
         <div class="disclaimer-wrapper">
-            <div><strong>Disclaimer</strong>: Arizent reserves the right to cancel an event at any time. Arizent reserves the right to replace or cancel speakers or make any other changes to the agenda without notice. All information is subject to change.</div>
-            <div>View the terms and conditions here.</div>
+            <div>View the terms and conditions <a href="https://docs.google.com/document/d/1EPsz0T3dFxtqGSYTzkE2uc6nvK-TnM1lOkKqWOwPudM/edit?tab=t.0#heading=h.kd5l8dvm11z7" target="_blank">here</a>.</div>
         </div>
     </div>
 </div>
