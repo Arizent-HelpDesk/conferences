@@ -108,8 +108,8 @@
 }
 
 .register-box-item-bug {
-    background-color: #D9D9D9;
-    color: #121212;
+    background-color: var(--module-bug-color);
+    color: var(--module-bug-text-color);
     font-size: 14px;
     width: 188px;
     box-sizing: border-box;
