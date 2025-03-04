@@ -31,7 +31,7 @@
         </div>
         <div class="middle-container">
             <div class="footer-description-wrapper">
-                <p>Upgrade your digital transformation playbook</p>
+                <p>Where Leadership and Innovation Drive the Future of Financial Services</p>
                 <p>DIGITAL BANKING has not authorized the use or sale of its list by any outside organization. Anyone claiming to have our list is not legitimate.</p>
             </div>
             <div class="footer-navigation-wrapper">
