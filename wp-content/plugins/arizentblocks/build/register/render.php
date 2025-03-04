@@ -5,6 +5,8 @@ $block_subtitle = get_field('block_subtitle') ?: '';
 $reg_sponsor_copy = get_field('reg_sponsor_copy') ?: '';
 $reg_sponsor_logo = get_field('reg_sponsor_logo') ?: '';
 $tickets = get_field('tickets') ?: [];
+$anchor_link_copy = get_field('anchor_link_copy') ?: '';
+$anchor_link = get_acf_link(get_field('anchor_link'));
 
 $background_color = get_field('background_color') ?: '#FFFFFF';
 $text_color = get_field('text_color') ?: '#121212';
@@ -17,7 +19,7 @@ $accent_color = get_field('accent_color') ?: '#121212';
         <div class="register-header-content-wrapper">
             <h1 class="register-header-content-title"><?php echo esc_html($block_title) ?></h1>
             <h3 class="register-header-content-subtitle"><?php echo esc_html($block_subtitle) ?></h3>
-            <a class="register-header-content-anchor-included">See what's included</a>
+            <a class="register-header-content-anchor-included" href="<?php echo esc_url($anchor_link); ?>"><?php echo esc_html($anchor_link_copy); ?></a>
             <?php if (!empty($reg_sponsor_logo)) : ?>
             <div class="register-header-content-sponsorship-wrapper">
                 <div class="register-header-content-sponsorship-lead"><?php echo esc_html($reg_sponsor_copy) ?></div>
