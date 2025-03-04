@@ -48,11 +48,16 @@ if (!empty($padding_bottom)) {
         <div class="multi-column-cols-wrapper" style="grid-template-columns: repeat(<?php echo esc_attr($column_count); ?>, 1fr);">
             <?php foreach ($columns as $index => $column):
                 $column_header = isset($column['column_header']) ? esc_html($column['column_header']) : '';
-                $column_content = isset($column['column_content']) && is_string($column['column_content']) ? wp_kses_post($column['column_content']) : '';
+                $column_content = isset($column['column_content']) ? $column['column_content'] : '';
+
+                // Ensure the content is displayed correctly
+                if (!empty($column_content)) {
+                    $column_content = apply_filters('the_content', $column_content); // ✅ Fixes formatting for WYSIWYG fields
+                }
             ?>
                 <div class="multi-column-item">
                     <div class="multi-column-header"><?php echo esc_html($column_header); ?></div>
-                    <div class="multi-column-content"><?php echo esc_kses_post($column_content); ?></div>
+                    <div class="multi-column-content"><?php echo $column_content; ?></div> <!-- ✅ WYSIWYG Now Displays Correctly -->
                 </div>
             <?php endforeach; ?>
         </div>
