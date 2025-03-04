@@ -60,6 +60,7 @@ function arizent_register_menus() {
         'primary' => __('Primary Menu', 'arizent'),
         'secondary-menu' => __('Secondary Menu', 'arizent'),
         'footer-menu' => __('Footer Menu', 'arizent'),
+        'registration' => __('Registration Menu', 'arizent'),
     ]);
 }
 add_action('init', 'arizent_register_menus');
@@ -116,7 +117,7 @@ function arizent_enqueue_styles() {
     );
 
     // single-speaker-specific styles
-    if (is_page_template('single-speaker.php')) {
+    if (is_singular('speaker')) {
         wp_enqueue_style(
             'single-speaker-style',
             get_template_directory_uri() . '/assets/css/single-speaker/style.css',
