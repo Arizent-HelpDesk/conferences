@@ -25,7 +25,7 @@
                     </a>
                 </div>
                 <div class="footer-social-hash">
-                    <p>#DigBanking</p>
+                    <p><?php the_field('social_hash', 'option'); ?></p>
                 </div>
             </div>
         </div>
