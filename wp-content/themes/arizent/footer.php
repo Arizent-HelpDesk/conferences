@@ -31,8 +31,8 @@
         </div>
         <div class="middle-container">
             <div class="footer-description-wrapper">
-                <p>Where Leadership and Innovation Drive the Future of Financial Services</p>
-                <p>DIGITAL BANKING has not authorized the use or sale of its list by any outside organization. Anyone claiming to have our list is not legitimate.</p>
+                <p><?php the_field('event_tagline', 'option'); ?></p>
+                <p><span style="text-transform: uppercase;"><?php the_field('event_name', 'option'); ?></span> has not authorized the use or sale of its list by any outside organization. Anyone claiming to have our list is not legitimate.</p>
             </div>
             <div class="footer-navigation-wrapper">
                 <nav class="footer-nav">
