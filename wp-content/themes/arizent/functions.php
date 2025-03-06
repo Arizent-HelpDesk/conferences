@@ -3,6 +3,7 @@
 function arizent_setup() {
     // Editor support
     add_theme_support('editor-styles');
+    add_theme_support('title-tag');
     add_editor_style('assets/css/editor-style.css');
     add_theme_support('wp-block-styles');
     add_theme_support('align-wide');
