@@ -180,6 +180,9 @@ add_filter('gform_field_value_utm_content', 'populate_utm_content');
 add_filter('gform_field_value_utm_term', 'populate_utm_term');
 
 function populate_utm_source($value) {
+    error_log('UTM_SOURCE SCRIPT FIRED');
+    error_log($_COOKIE['sm_utm_source']);
+    error_log(sanitize_text_field($_COOKIE['sm_utm_source']));
     return isset($_COOKIE['sm_utm_source']) ? sanitize_text_field($_COOKIE['sm_utm_source']) : '';
 }
 
