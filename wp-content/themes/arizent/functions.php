@@ -171,3 +171,30 @@ add_action('init', function () {
         }
     }
 });
+
+// ====== GRAVITY FORM UTM ASSIGNMENT ======
+add_filter('gform_field_value_utm_source', 'populate_utm_source');
+add_filter('gform_field_value_utm_medium', 'populate_utm_medium');
+add_filter('gform_field_value_utm_campaign', 'populate_utm_campaign');
+add_filter('gform_field_value_utm_content', 'populate_utm_content');
+add_filter('gform_field_value_utm_term', 'populate_utm_term');
+
+function populate_utm_source($value) {
+    return isset($_COOKIE['sm_utm_source']) ? sanitize_text_field($_COOKIE['sm_utm_source']) : '';
+}
+
+function populate_utm_medium($value) {
+    return isset($_COOKIE['sm_utm_medium']) ? sanitize_text_field($_COOKIE['sm_utm_medium']) : '';
+}
+
+function populate_utm_campaign($value) {
+    return isset($_COOKIE['sm_utm_campaign']) ? sanitize_text_field($_COOKIE['sm_utm_campaign']) : '';
+}
+
+function populate_utm_content($value) {
+    return isset($_COOKIE['sm_utm_content']) ? sanitize_text_field($_COOKIE['sm_utm_content']) : '';
+}
+
+function populate_utm_term($value) {
+    return isset($_COOKIE['sm_utm_term']) ? sanitize_text_field($_COOKIE['sm_utm_term']) : '';
+}
