@@ -108,15 +108,16 @@ var utm_params = {
     utm_source: getCookieValue("sm_utm_source"),
     utm_medium: getCookieValue("sm_utm_medium"),
     utm_campaign: getCookieValue("sm_utm_campaign"),
-    utm_content: getCookieValue("sm_utm_content")
+    utm_content: getCookieValue("sm_utm_content"),
+    utm_term: getCookieValue("sm_utm_term")
 }
 
 const urlParams = new URLSearchParams(location.search);
 //Adjust utmNames if needed
-const utmNames = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+const utmNames = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 utmNames.forEach(utmName => {
 	const utmValue = urlParams.get(utmName);
 	if (utmValue) {
-		setCookie("sm_"+utmName, utmValue); //Add time to live if needed
+		setCookie("sm_"+utmName, utmValue, 1); //Add time to live if needed
 	}
 })
