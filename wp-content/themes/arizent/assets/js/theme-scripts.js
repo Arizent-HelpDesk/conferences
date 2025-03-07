@@ -1,3 +1,49 @@
+// ====== COOKIE HELPERS ====== 
+function setCookie(name, value, expires) {
+    var d = new Date();
+    var exdays = expires || 0;
+    d.setTime(d.getTime() + exdays * 24 * 60 * 60 * 1000);
+    var expires = "expires=" + d.toUTCString();
+    document.cookie = name + "=" + value + ";" + expires + ";path=/";
+}
+
+function getCookieValue(name) {
+    var re = new RegExp(name + "=([^ ;]+)");
+    var val = document.cookie.match(re);
+    return val ? val[1] : null;
+}
+
+// OTHER USEFUL HELPERS
+function getOtherReferrer() {
+    return sessionStorage.getItem('other_referrer');
+}
+
+function setOtherReferrer() {
+    if (!sessionStorage.getItem('other_referrer')) {
+        var referrer = window.parent.document.referrer;
+        sessionStorage.setItem('other_referrer', referrer);
+    }
+}
+
+// USAGE
+var utm_params = {
+    utm_source: getCookieValue("sm_utm_source"),
+    utm_medium: getCookieValue("sm_utm_medium"),
+    utm_campaign: getCookieValue("sm_utm_campaign"),
+    utm_content: getCookieValue("sm_utm_content"),
+    utm_term: getCookieValue("sm_utm_term")
+}
+
+const urlParams = new URLSearchParams(location.search);
+//Adjust utmNames if needed
+const utmNames = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+utmNames.forEach(utmName => {
+    const utmValue = urlParams.get(utmName);
+    if (utmValue) {
+        setCookie("sm_"+utmName, utmValue, 1); //Add time to live if needed
+    }
+})
+
 // helpers 
 function getPushableData(event, trackingData) {
     if(!event && trackingData) return;
