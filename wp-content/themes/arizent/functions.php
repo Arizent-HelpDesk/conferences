@@ -172,6 +172,18 @@ add_action('init', function () {
     }
 });
 
+// ====== UTM VALUE COOKIE SET ======
+function set_utm_cookies() {
+    $utm_params = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+
+    foreach ($utm_params as $utm) {
+        if (isset($_GET[$utm]) && !isset($_COOKIE['sm_' . $utm])) {
+            setcookie('sm_' . $utm, $_GET[$utm], time() + (86400 * 5), "/"); // 5-day expiry
+        }
+    }
+}
+add_action('init', 'set_utm_cookies');
+
 // ====== GRAVITY FORM UTM ASSIGNMENT ======
 add_filter('gform_field_value_utm_source', 'populate_utm_source');
 add_filter('gform_field_value_utm_medium', 'populate_utm_medium');
