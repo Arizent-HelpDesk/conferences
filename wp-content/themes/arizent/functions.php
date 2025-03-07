@@ -193,7 +193,10 @@ add_filter('gform_field_value_utm_content', function($value) { return get_utm_va
 add_filter('gform_field_value_utm_term', function($value) { return get_utm_value('utm_term'); });
 
 add_action('wp_footer', function() {
-    echo '<pre>GET Params: ';
+    echo '<pre>';
+    echo 'Full URL: ' . esc_html($_SERVER['REQUEST_URI']) . "\n\n";
+    echo 'Query String: ' . esc_html($_SERVER['QUERY_STRING']) . "\n\n";
+    echo 'GET Params: ';
     print_r($_GET);
     echo '</pre>';
 });
