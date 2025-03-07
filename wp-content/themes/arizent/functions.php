@@ -185,31 +185,21 @@ function set_utm_cookies() {
 add_action('init', 'set_utm_cookies');
 
 // ====== GRAVITY FORM UTM ASSIGNMENT ======
-add_filter('gform_field_value_utm_source', 'populate_utm_source');
-add_filter('gform_field_value_utm_medium', 'populate_utm_medium');
-add_filter('gform_field_value_utm_campaign', 'populate_utm_campaign');
-add_filter('gform_field_value_utm_content', 'populate_utm_content');
-add_filter('gform_field_value_utm_term', 'populate_utm_term');
-
-function populate_utm_source($value) {
-    error_log('UTM_SOURCE SCRIPT FIRED');
-    error_log($_COOKIE['sm_utm_source']);
-    error_log(sanitize_text_field($_COOKIE['sm_utm_source']));
-    return isset($_COOKIE['sm_utm_source']) ? sanitize_text_field($_COOKIE['sm_utm_source']) : '';
+function get_utm_value($utm) {
+    // Step 1: If the UTM is present in the URL, use it immediately
+    if (isset($_GET[$utm])) {
+        return sanitize_text_field($_GET[$utm]);
+    }
+    // Step 2: If it's not in the URL, check for a stored cookie
+    elseif (isset($_COOKIE['sm_' . $utm])) {
+        return sanitize_text_field($_COOKIE['sm_' . $utm]);
+    }
+    // Step 3: If neither exists, return an empty string
+    return '';
 }
 
-function populate_utm_medium($value) {
-    return isset($_COOKIE['sm_utm_medium']) ? sanitize_text_field($_COOKIE['sm_utm_medium']) : '';
-}
-
-function populate_utm_campaign($value) {
-    return isset($_COOKIE['sm_utm_campaign']) ? sanitize_text_field($_COOKIE['sm_utm_campaign']) : '';
-}
-
-function populate_utm_content($value) {
-    return isset($_COOKIE['sm_utm_content']) ? sanitize_text_field($_COOKIE['sm_utm_content']) : '';
-}
-
-function populate_utm_term($value) {
-    return isset($_COOKIE['sm_utm_term']) ? sanitize_text_field($_COOKIE['sm_utm_term']) : '';
-}
+add_filter('gform_field_value_utm_source', function($value) { return get_utm_value('utm_source'); });
+add_filter('gform_field_value_utm_medium', function($value) { return get_utm_value('utm_medium'); });
+add_filter('gform_field_value_utm_campaign', function($value) { return get_utm_value('utm_campaign'); });
+add_filter('gform_field_value_utm_content', function($value) { return get_utm_value('utm_content'); });
+add_filter('gform_field_value_utm_term', function($value) { return get_utm_value('utm_term'); });
