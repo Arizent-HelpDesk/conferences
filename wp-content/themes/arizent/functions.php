@@ -191,3 +191,9 @@ add_filter('gform_field_value_utm_medium', function($value) { return get_utm_val
 add_filter('gform_field_value_utm_campaign', function($value) { return get_utm_value('utm_campaign'); });
 add_filter('gform_field_value_utm_content', function($value) { return get_utm_value('utm_content'); });
 add_filter('gform_field_value_utm_term', function($value) { return get_utm_value('utm_term'); });
+
+add_action('wp_footer', function() {
+    echo '<pre>GET Params: ';
+    print_r($_GET);
+    echo '</pre>';
+});
