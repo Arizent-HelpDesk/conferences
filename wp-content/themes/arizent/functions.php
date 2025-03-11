@@ -196,6 +196,9 @@ add_filter('gform_field_value_utm_term', function($value) { return get_utm_value
 
 // ====== CUSTOM ADMIN COLUMNS FOR SESSIONS, SPEAKERS, SPONSORS ======
 function customize_admin_columns($columns, $post_type) {
+    global $post_type;
+    error_log("Modifying admin columns for post type: " . $post_type);
+
     $new_columns = array(
         'cb'    => '<input type="checkbox" />', // Keep the checkbox
         'title' => __('Title'),
@@ -223,6 +226,8 @@ function customize_admin_columns($columns, $post_type) {
     $new_columns['last_updated'] = __('Last Updated');
     $new_columns['date'] = __('Date');
 
+    error_log("Columns registered for $post_type: " . print_r(array_keys($new_columns), true));
+
     return $new_columns;
 }
 
@@ -238,6 +243,9 @@ add_filter('manage_sponsors_posts_columns', function($columns) {
 });
 
 function populate_admin_column_data($column, $post_id) {
+    global $post_type;
+    error_log("Populating column: $column for post ID: $post_id (Post Type: $post_type)");
+
     switch ($column) {
         case 'track_name':
             $track_name = get_the_terms($post_id, 'track_name');
@@ -292,6 +300,7 @@ add_action('manage_speakers_posts_custom_column', 'populate_admin_column_data', 
 add_action('manage_sponsors_posts_custom_column', 'populate_admin_column_data', 10, 2);
 
 function make_columns_sortable($sortable_columns) {
+    error_log("Making Last Updated sortable for CPTs.");
     $sortable_columns['last_updated'] = 'modified'; // Sort by last modified date
     return $sortable_columns;
 }
