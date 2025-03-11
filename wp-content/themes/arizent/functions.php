@@ -195,12 +195,12 @@ add_filter('gform_field_value_utm_content', function($value) { return get_utm_va
 add_filter('gform_field_value_utm_term', function($value) { return get_utm_value('utm_term'); });
 
 // ====== CUSTOM ADMIN COLUMNS FOR SESSIONS, SPEAKERS, SPONSORS ======
-function customize_admin_columns($columns, $post_type) {
+function modify_admin_columns($columns) {
     global $post_type;
     error_log("Modifying admin columns for post type: " . $post_type);
 
     $new_columns = array(
-        'cb'    => '<input type="checkbox" />', // Keep the checkbox
+        'cb'    => '<input type="checkbox" />',
         'title' => __('Title'),
     );
 
@@ -232,80 +232,26 @@ function customize_admin_columns($columns, $post_type) {
 }
 
 // Hook for each CPT
-add_filter('manage_sessions_posts_columns', function($columns) {
-    return customize_admin_columns($columns, 'sessions');
-});
-add_filter('manage_speakers_posts_columns', function($columns) {
-    return customize_admin_columns($columns, 'speakers');
-});
-add_filter('manage_sponsors_posts_columns', function($columns) {
-    return customize_admin_columns($columns, 'sponsors');
-});
+add_filter('manage_edit-sessions_columns', 'modify_admin_columns');
+add_filter('manage_edit-speakers_columns', 'modify_admin_columns');
+add_filter('manage_edit-sponsors_columns', 'modify_admin_columns');
 
-function populate_admin_column_data($column, $post_id) {
-    global $post_type;
-    error_log("Populating column: $column for post ID: $post_id (Post Type: $post_type)");
+function register_screen_option_columns($hidden, $screen) {
+    // Ensure this only applies to the correct post type screens
+    if (in_array($screen->post_type, ['sessions', 'speakers', 'sponsors'])) {
+        error_log("Modifying screen options for: " . $screen->post_type);
 
-    switch ($column) {
-        case 'track_name':
-            $track_name = get_the_terms($post_id, 'track_name');
-            echo !empty($track_name) ? implode(', ', wp_list_pluck($track_name, 'name')) : '—';
-            break;
+        $custom_columns = array(
+            'track_name', 'tags', 'speakers', 'hide_from_dynamic_results',
+            'session_date', 'start_time', 'first_name', 'last_name',
+            'primary_speaker_role', 'additional_speaker_roles',
+            'event_years', 'sponsor_type', 'last_updated'
+        );
 
-        case 'tags':
-            $tags = get_the_terms($post_id, 'tags');
-            echo !empty($tags) ? implode(', ', wp_list_pluck($tags, 'name')) : '—';
-            break;
-
-        case 'speakers':
-            $speakers = get_the_terms($post_id, 'speakers');
-            echo !empty($speakers) ? implode(', ', wp_list_pluck($speakers, 'name')) : '—';
-            break;
-
-        case 'hide_from_dynamic_results':
-            $hidden = get_post_meta($post_id, 'hide_from_dynamic_results', true);
-            echo $hidden ? 'Yes' : 'No';
-            break;
-
-        case 'session_date':
-            $session_date = get_post_meta($post_id, 'session_date', true);
-            echo !empty($session_date) ? date('Y-m-d', strtotime($session_date)) : '—';
-            break;
-
-        case 'start_time':
-            $start_time = get_post_meta($post_id, 'start_time', true);
-            echo !empty($start_time) ? date('H:i', strtotime($start_time)) : '—';
-            break;
-
-        case 'first_name':
-        case 'last_name':
-        case 'primary_speaker_role':
-        case 'additional_speaker_roles':
-        case 'event_years':
-        case 'sponsor_type':
-            $meta_value = get_post_meta($post_id, $column, true);
-            echo !empty($meta_value) ? esc_html($meta_value) : '—';
-            break;
-
-        case 'last_updated':
-            $post = get_post($post_id);
-            echo date('Y-m-d H:i', strtotime($post->post_modified));
-            break;
+        // Merge custom columns into the default hidden columns array
+        $hidden = array_merge($hidden, $custom_columns);
     }
+
+    return $hidden;
 }
-
-// Hook for each CPT
-add_action('manage_sessions_posts_custom_column', 'populate_admin_column_data', 10, 2);
-add_action('manage_speakers_posts_custom_column', 'populate_admin_column_data', 10, 2);
-add_action('manage_sponsors_posts_custom_column', 'populate_admin_column_data', 10, 2);
-
-function make_columns_sortable($sortable_columns) {
-    error_log("Making Last Updated sortable for CPTs.");
-    $sortable_columns['last_updated'] = 'modified'; // Sort by last modified date
-    return $sortable_columns;
-}
-
-// Hook for each CPT
-add_filter('manage_edit-sessions_sortable_columns', 'make_columns_sortable');
-add_filter('manage_edit-speakers_sortable_columns', 'make_columns_sortable');
-add_filter('manage_edit-sponsors_sortable_columns', 'make_columns_sortable');
+add_filter('default_hidden_columns', 'register_screen_option_columns', 10, 2);
