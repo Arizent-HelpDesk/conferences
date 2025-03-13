@@ -109,4 +109,77 @@ document.addEventListener("DOMContentLoaded", function () {
     
 });
 
+(function () {
+    var videos = document.querySelectorAll("video");
+
+    //using stalled event for error
+    var videoEvents = [
+        "canplay",
+        "play",
+        "pause",
+        "ended",
+        "stalled",
+        "error",
+    ];
+
+    videos.forEach((video) => {
+        videoEvents.forEach((event) =>
+            addVideoEventsListener(video, event, actionHandler)
+        );
+    });
+
+    function addVideoEventsListener(video, event, eventListener) {
+        video.addEventListener(event, eventListener, false);
+    }
+
+    function actionHandler(e) {
+        var videoEvent = e,
+            videoEl = e.target,
+            action = getVideoAction(videoEvent.type),
+            isInteractionHit = action == "play" || action == "pause",
+            eventName = "videoAction",
+            id,
+            title,
+            obj,
+            dataLayer;
+
+        id = videoEl.id || "unknown-id"; 
+        title = videoEl.getAttribute("title") || "Untitled Video";
+
+        obj = {
+            event: eventName,
+            videoActionData: {
+                id: id,
+                title: title,
+                action: action,
+                nonInteractionHit: !isInteractionHit,
+            },
+        };
+        dataLayer = window.dataLayer || [];
+        dataLayer.push(obj);
+    }
+
+    function getVideoAction(eventType) {
+        var action;
+        switch (eventType) {
+            case "canplay":
+                action = "Video Load";
+                break;
+            case "play":
+                action = "Video Play";
+                break;
+            case "pause":
+                action = "Video Pause";
+                break;
+            case "ended":
+                action = "Video End";
+                break;
+            case "error":
+                action = "Error";
+                break;
+        }
+
+        return action;
+    }
+})();
 
