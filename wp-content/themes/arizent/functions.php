@@ -129,6 +129,26 @@ function arizent_enqueue_styles() {
         );
     }
 
+    // single-speaker-specific styles
+    if (is_singular('session')) {
+        wp_enqueue_style(
+            'single-session-style',
+            get_template_directory_uri() . '/assets/css/single-session/style.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/single-session/style.css')
+        );
+    }
+
+    // single-speaker-specific styles
+    if (is_singular('sponsor')) {
+        wp_enqueue_style(
+            'single-sponsor-style',
+            get_template_directory_uri() . '/assets/css/single-sponsor/style.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/single-sponsor/style.css')
+        );
+    }
+
 }
 add_action('wp_enqueue_scripts', 'arizent_enqueue_styles');
 

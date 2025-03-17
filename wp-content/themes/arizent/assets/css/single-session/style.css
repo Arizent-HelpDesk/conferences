@@ -1,0 +1,91 @@
+/* ============================= */
+/* === Single Speaker Page === */
+/* ============================= */
+.single-session-page-wrapper {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.single-session-header {
+
+}
+
+.single-session-info {
+
+}
+
+.track-chip { 
+
+}
+
+.single-session-title {
+
+}
+
+.single-session-meta-wrapper {
+
+}
+
+.single-session-description {
+
+}
+
+.session-speakers {
+
+}
+
+.speaker-list {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+.speaker-item {
+
+}
+
+.speaker-item a {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    color: #000000;
+    text-decoration: none;
+}
+
+.speaker-item a img {
+    width: 100px;
+    height: auto;
+    border: 1px solid #c0c0c0;
+    border-radius: 5px;
+}
+
+.speaker-item a .speaker-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+.speaker-info .speaker-name {
+
+}
+
+.speaker-info .speaker-job {
+    
+}
+
+.speaker-info .speaker-company {
+    
+}
+
+.session-sponsors {
+
+}
+
+.sponsor-list {
+
+}

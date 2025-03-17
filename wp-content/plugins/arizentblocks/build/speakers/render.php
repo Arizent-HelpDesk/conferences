@@ -260,7 +260,7 @@ if ($group_by_role && !empty($role_priorities)) {
                              data-company="<?php echo esc_attr($acf_fields['company']); ?>"
                              data-company-logo="<?php echo esc_url($company_logo); ?>"
                              data-image="<?php echo $speaker_image; ?>"
-                             data-social-email="<?php echo esc_attr($acf_fields['email']); ?>"
+                             data-social-email="<?php echo esc_attr($acf_fields['email'] ?? ''); ?>"
                              data-social-linkedin="<?php echo esc_attr($acf_fields['linkedin']); ?>"
                              data-social-x="<?php echo esc_attr($acf_fields['twitter']); ?>"
                              data-description="<?php echo esc_attr(apply_filters('the_content', get_post_field('post_content', $speaker->ID))); ?>"

@@ -56,22 +56,20 @@ if ($is_sponsored) {
         <!-- Session Header -->
         <div class="single-session-header">
             <div class="single-session-info">
+                <?php if ($track_name) : ?>
+                    <div class="track-chip" style="background-color: <?php echo esc_attr($track_color); ?>; color: <?php echo esc_attr($track_secondary_color); ?>;">
+                        <?php echo esc_html($track_name); ?>
+                    </div>
+                <?php endif; ?>
                 <h1 class="single-session-title"><?php echo esc_html($session_title); ?></h1>
                 
                 <!-- Session Meta -->
-                <div class="single-session-meta">
-                    <p><strong>Date:</strong> <?php echo esc_html(date('l, F j, Y', strtotime($session_date))); ?></p>
-                    <p><strong>Time:</strong> <?php echo esc_html($start_time); ?> - <?php echo esc_html($end_time); ?></p>
-                    <p><strong>Location:</strong> <?php echo esc_html($location); ?></p>
+                <div class="single-session-meta-wrapper">
+                    <p><?php echo esc_html(date('l, F j, Y', strtotime($session_date))); ?></p>
+                    <p><?php echo esc_html($start_time); ?> - <?php echo esc_html($end_time); ?></p>
+                    <p><?php echo esc_html($location); ?></p>
                     <?php if ($virtual_link) : ?>
-                        <p><strong>Virtual Session:</strong> <a href="<?php echo esc_url($virtual_link); ?>" target="_blank">Join Here</a></p>
-                    <?php endif; ?>
-                    <?php if ($track_name) : ?>
-                        <p><strong>Track:</strong> 
-                            <span class="track-chip" style="background-color: <?php echo esc_attr($track_color); ?>; color: <?php echo esc_attr($track_secondary_color); ?>;">
-                                <?php echo esc_html($track_name); ?>
-                            </span>
-                        </p>
+                        <p><a href="<?php echo esc_url($virtual_link); ?>" target="_blank">Join Here</a></p>
                     <?php endif; ?>
                 </div>
             </div>
