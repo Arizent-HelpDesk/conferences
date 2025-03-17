@@ -167,9 +167,6 @@ add_action('init', function () {
 
         if (file_exists($block_json)) {
             register_block_type_from_metadata($block_json);
-            error_log("Block registered: " . basename($folder)); // Debug log
-        } else {
-            error_log("Block JSON not found in: " . $folder); // Debug log
         }
     }
 });

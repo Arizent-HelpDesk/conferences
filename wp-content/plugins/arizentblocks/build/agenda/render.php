@@ -199,8 +199,6 @@ if ( $query && $query->have_posts() ) {
                                 ];
                             }
                         }
-                    } else {
-                        error_log("Invalid Sponsor Post Array: " . print_r($sponsor_posts, true));
                     }
                 } elseif ($sponsor_population_method === 'manual') {
                     // Manually entered sponsor

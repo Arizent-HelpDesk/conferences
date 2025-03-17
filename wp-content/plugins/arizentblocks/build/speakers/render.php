@@ -249,8 +249,6 @@ if ($group_by_role && !empty($role_priorities)) {
                                     ];
                                 }
                                 wp_reset_postdata();
-                            } else {
-                                error_log('No sessions found for Speaker: ' . $speaker->post_title);
                             }
                             ?>
                         <div class="speaker-item" 
