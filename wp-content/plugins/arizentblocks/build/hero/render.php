@@ -41,7 +41,7 @@ if ($background_asset_type) {
 
 <section class="hero-block" style="<?php if (!empty($inline_styles)) echo esc_attr($inline_styles); ?>">
     <?php if ($background_asset_type === 'video_file' && $background_video) : ?>
-        <video class="hero-background-video" autoplay muted loop playsinline>
+        <video class="hero-background-video" autoplay muted loop playsinline title="Hero Video" id="hero-block-video">
             <source src="<?php echo esc_url($background_video); ?>" type="video/mp4">
             Your browser does not support the video tag.
         </video>
