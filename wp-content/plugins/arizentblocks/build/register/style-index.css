@@ -181,7 +181,6 @@
     align-items: center;
     flex-direction: column;
     gap: 42px;
-    row-gap: unset;
   }
   .register-box-item {
     max-width: 500px;
