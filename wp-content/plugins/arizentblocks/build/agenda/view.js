@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sessionId
     } = sessionData;
     const speakersHTML = speakers.length ? speakers.map(speaker => `
-                <a class="agenda-modal-speaker-link-wrapper" href="/speakers/?speaker_id=${speaker.id}" target="_blank">
+                <a class="agenda-modal-speaker-link-wrapper" href="${speaker.speakerPermalink}" target="_blank">
                     <div class="agenda-modal-speaker">
                         ${speaker.headshot ? `<img src="${speaker.headshot}" alt="${speaker.name}" class="agenda-modal-speaker-headshot" style="background-image: url('${speaker.backgroundTexture}');"/>` : ''}
                         <div class="agenda-modal-speaker-details">

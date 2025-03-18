@@ -162,6 +162,7 @@ if ( $query && $query->have_posts() ) {
                             'backgroundTexture' => $background_texture,
                             'company'  => get_field('company', $speaker->ID) ?: '',
                             'jobTitle' => get_field('job_title', $speaker->ID) ?: '',
+                            'speakerPermalink' => get_permalink($speaker->ID) ?: '',
                             'linkedinURL' => get_field('linkedin_url', $speaker->ID) ?: '',
                             'twitterURL' => get_field('twitter_url', $speaker->ID) ?: '',
                             'speakerType' => $primary_role_name,
@@ -488,7 +489,7 @@ wp_reset_postdata();
                                                     if (!empty($decoded_speakers)) : ?>
                                                         <div class="agenda-session-speakers">
                                                             <?php foreach ($decoded_speakers as $speaker) : ?>
-                                                                <a href="<?php echo esc_url('/speakers/?speaker_id=' . $speaker['id']); ?>" target="_blank">
+                                                                <a href="<?php echo get_permalink($speaker['id']); ?>" target="_blank">
                                                                     <div class="agenda-speaker" data-speaker-id="<?php echo esc_attr($speaker['id']); ?>">
                                                                         <?php if (!empty($speaker['headshot'])) : ?>
                                                                             <img src="<?php echo esc_url($speaker['headshot']); ?>" alt="<?php echo esc_attr($speaker['name']); ?>" class="agenda-speaker-headshot" style="background-image: url('<?php echo esc_url($background_texture); ?>');"/>
