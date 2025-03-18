@@ -185,7 +185,7 @@ if ($group_by_role && !empty($role_priorities)) {
                             $company_logo = !empty($acf_fields['company_logo']) ? esc_url($acf_fields['company_logo']) : null;
                             $primary_role_name = !empty($acf_fields['primary_speaker_role']) ? get_term($acf_fields['primary_speaker_role'])->name : null;
                             $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
-                            $speaker_image = !empty($acf_fields['speaker_image']) ? esc_url($acf_fields['speaker_image']) : '';
+                            $speaker_image = !empty($acf_fields['speaker_image']) ? esc_url($acf_fields['speaker_image']) : $background_texture;
                             // Query sessions linked to this speaker
                             $linked_sessions_query_args = [
                                 'post_type' => 'session',
