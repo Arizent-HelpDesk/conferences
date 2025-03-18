@@ -151,7 +151,7 @@ if ( $query && $query->have_posts() ) {
                         $background_texture = ($primary_role_name === 'Keynote') ? esc_url($highlight_speaker_background_texture) : esc_url($speaker_background_texture);
 
                         // Get speaker image, with fallback based on role
-                        $speaker_image = !empty($acf_fields['speaker_image']) ? esc_url($acf_fields['speaker_image']) : esc_url($background_texture);
+                        $speaker_image = !empty(get_field('speaker_image', $speaker->ID)) ? esc_url(get_field('speaker_image', $speaker->ID)) : esc_url($background_texture);
 
                         $speaker_data[] = [
                             'id'       => $speaker->ID,
