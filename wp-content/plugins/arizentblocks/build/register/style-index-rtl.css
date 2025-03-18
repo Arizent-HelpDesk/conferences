@@ -85,10 +85,12 @@
   align-items: stretch;
   width: 100%;
   box-sizing: border-box;
+  flex-wrap: wrap;
+  row-gap: 80px;
 }
 
 .register-box-item {
-  flex: 1;
+  flex: 0 0 33%;
   max-width: 392px;
   width: 100%;
   box-sizing: border-box;
@@ -128,6 +130,7 @@
   line-height: 32px;
   font-weight: 700;
   padding-bottom: 24px;
+  text-transform: uppercase;
 }
 
 .register-box-item-price-wrapper {
@@ -178,6 +181,7 @@
     align-items: center;
     flex-direction: column;
     gap: 42px;
+    row-gap: unset;
   }
   .register-box-item {
     max-width: 500px;
