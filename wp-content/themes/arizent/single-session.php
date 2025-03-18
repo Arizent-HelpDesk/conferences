@@ -94,9 +94,9 @@ if ($is_sponsored) {
                         <a href="<?php echo get_permalink($speaker_id); ?>">
                             <img src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($speaker_name); ?>">
                             <div class="speaker-info">
-                                <p class="speaker-name"><?php echo esc_html($speaker_name); ?></p>
-                                <p class="speaker-job"><?php echo esc_html($job_title); ?></p>
-                                <p class="speaker-company"><?php echo esc_html($company); ?></p>
+                                <div class="speaker-name"><?php echo esc_html($speaker_name); ?></div>
+                                <div class="speaker-job"><?php echo esc_html($job_title); ?></div>
+                                <div class="speaker-company"><?php echo esc_html($company); ?></div>
                             </div>
                         </a>
                     </div>

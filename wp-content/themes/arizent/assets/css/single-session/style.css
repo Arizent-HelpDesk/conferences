@@ -39,11 +39,13 @@
     display: flex;
     align-items: flex-start;
     justify-content: flex-start;
-    gap: 20px;
+    gap: 40px;
+    flex-wrap: wrap;
 }
 
 .speaker-item {
-
+    flex: 0 0 33%;
+    min-width: 420px;
 }
 
 .speaker-item a {
@@ -71,15 +73,17 @@
 }
 
 .speaker-info .speaker-name {
-
+    font-weight: bold;
+    font-size: 18px;
 }
 
 .speaker-info .speaker-job {
-    
+    font-size: 14px;
 }
 
 .speaker-info .speaker-company {
-    
+    font-size: 14px;
+    font-weight: bold;
 }
 
 .session-sponsors {
