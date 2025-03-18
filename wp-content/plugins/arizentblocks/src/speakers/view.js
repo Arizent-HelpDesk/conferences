@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             <div class="speaker-modal-session-detail-time">${session.startTime} - ${session.endTime}</div>
                         </div>
                     </div>
-                    <div class="speaker-modal-session-title"><a href="/agenda-digital-banking-2025/?session_id=${session.id}" target="_blank">${session.title}</a></div>
+                    <div class="speaker-modal-session-title"><a href="${session.link}" target="_blank">${session.title}</a></div>
                 </div>
             `).join('')
             : '';

@@ -245,7 +245,7 @@ if ($group_by_role && !empty($role_priorities)) {
                                         'startTime' => get_field('start_time', $session_id), // ACF field
                                         'endTime' => get_field('end_time', $session_id), // ACF field
                                         'location' => get_field('location', $session_id), // ACF field
-                                        'link' => get_permalink(),
+                                        'link' => get_permalink($session_id),
                                     ];
                                 }
                                 wp_reset_postdata();
