@@ -11,7 +11,7 @@ $speaker_background_texture = get_field('speaker_background_texture', 'option');
 $highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
 $background_texture = ($primary_role === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
 // Assign the correct speaker image
-$speaker_image = get_field('speaker_image', $speaker_id) ?: '';
+$speaker_image = get_field('speaker_image', $speaker_id) ?: $background_texture;
 
 // Assign other speaker details
 $speaker_name = get_the_title();
