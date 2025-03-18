@@ -15,12 +15,51 @@
 
 }
 
-.track-chip { 
+.track-chip-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    margin-bottom: 20px;
+}
 
+.track-chip { 
+    padding: 7px 28px;
+    font-size: 14px;
+    line-height: 17px;
+    border-radius: 5px;
 }
 
 .single-session-title {
+    margin-bottom: 18px;
+}
 
+.single-session-time-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.single-session-time-wrapper .date-flex-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-direction: row;
+    font-weight: bold;
+}
+
+.single-session-date {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.single-session-time {
+    font-weight: bold;
+    font-size: 16px;
 }
 
 .single-session-meta-wrapper {
