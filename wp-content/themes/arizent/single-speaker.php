@@ -7,13 +7,11 @@ $primary_speaker_role_id = get_field('primary_speaker_role', $speaker_id);
 $primary_role = (!empty($primary_speaker_role_id) && is_object(get_term($primary_speaker_role_id))) 
     ? get_term($primary_speaker_role_id)->name 
     : null;
-
+$speaker_background_texture = get_field('speaker_background_texture', 'option');
+$highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
+$background_texture = ($primary_role === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
 // Assign the correct speaker image
-$speaker_image = get_field('speaker_image', $speaker_id) ?: (
-    $primary_role === 'Keynote' 
-        ? 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-2.png' 
-        : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png'
-);
+$speaker_image = get_field('speaker_image', $speaker_id) ?: '';
 
 // Assign other speaker details
 $speaker_name = get_the_title();
@@ -123,7 +121,7 @@ wp_reset_postdata();
         <!-- Speaker Header -->
         <div class="single-speaker-header">
             <div class="single-speaker-header-content">
-                <img class="single-speaker-image <?php echo ($primary_role === 'Keynote') ? 'keynote-speaker' : ''; ?>" src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($speaker_name); ?>">
+                <img class="single-speaker-image" style="background-image: url('<?php echo esc_url($background_texture); ?>');" src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($speaker_name); ?>">
                 <div class="single-speaker-info">
                     <h1 class="single-speaker-name"><?php echo esc_html($speaker_name); ?></h1>
                     <p class="single-speaker-job"><?php echo esc_html($job_title); ?></p>
