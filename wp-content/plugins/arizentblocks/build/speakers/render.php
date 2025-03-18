@@ -7,6 +7,10 @@ $selected_roles = get_field('speaker_role') ?: [];
 $group_by_role = get_field('group_by_role') ?: false;
 $show_search_bar = get_field('show_search_bar') ?: false;
 $targeted_event_years = get_field('event_year') ?: [];
+
+$speaker_background_texture = get_field('speaker_background_texture', 'option');
+$highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
+
 $registrationOpen = false;
 
 // Convert selected role IDs to names
@@ -180,12 +184,8 @@ if ($group_by_role && !empty($role_priorities)) {
                             $acf_fields = get_fields($speaker->ID);
                             $company_logo = !empty($acf_fields['company_logo']) ? esc_url($acf_fields['company_logo']) : null;
                             $primary_role_name = !empty($acf_fields['primary_speaker_role']) ? get_term($acf_fields['primary_speaker_role'])->name : null;
-                            $speaker_image = !empty($acf_fields['speaker_image']) 
-                                ? esc_url($acf_fields['speaker_image']) 
-                                : ($primary_role_name === 'Keynote' 
-                                    ? 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-2.png' 
-                                    : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png'
-                                );
+                            $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
+                            $speaker_image = !empty($acf_fields['speaker_image']) ? esc_url($acf_fields['speaker_image']) : '';
                             // Query sessions linked to this speaker
                             $linked_sessions_query_args = [
                                 'post_type' => 'session',
@@ -260,13 +260,14 @@ if ($group_by_role && !empty($role_priorities)) {
                              data-company="<?php echo esc_attr($acf_fields['company']); ?>"
                              data-company-logo="<?php echo esc_url($company_logo); ?>"
                              data-image="<?php echo $speaker_image; ?>"
+                             data-background-image="<?php echo esc_url($background_texture); ?>"
                              data-social-email="<?php echo esc_attr($acf_fields['email'] ?? ''); ?>"
                              data-social-linkedin="<?php echo esc_attr($acf_fields['linkedin']); ?>"
                              data-social-x="<?php echo esc_attr($acf_fields['twitter']); ?>"
                              data-description="<?php echo esc_attr(apply_filters('the_content', get_post_field('post_content', $speaker->ID))); ?>"
                              data-speaker-type="<?php echo esc_attr($primary_role_name); ?>"
                              data-sessions="<?php echo esc_attr(json_encode($sessions_data)); ?>">
-                             <div class="speaker-image-wrapper <?php echo ($primary_role_name === 'Keynote') ? 'keynote-speaker' : ''; ?>">
+                             <div class="speaker-image-wrapper" style="background-image: url('<?php echo esc_url($background_texture); ?>');">
                                 <img src="<?php echo $speaker_image; ?>" alt="<?php echo esc_attr($speaker->post_title); ?>" class="speaker-image">
                                 <?php if ($company_logo) : ?>
                                     <div class="company-logo-overlay">

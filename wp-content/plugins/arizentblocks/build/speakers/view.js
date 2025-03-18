@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
       job: speakerItem.getAttribute('data-job') || '',
       company: speakerItem.getAttribute('data-company') || '',
       image: speakerItem.getAttribute('data-image') || '',
+      backgroundImage: speakerItem.getAttribute('data-background-image') || '',
       description: speakerItem.getAttribute('data-description') || '',
       type: speakerItem.getAttribute('data-speaker-type') || '',
       sessions: JSON.parse(sessions),
@@ -51,6 +52,7 @@ document.addEventListener('DOMContentLoaded', function () {
       job,
       company,
       image,
+      backgroundImage,
       type,
       description,
       sessions,
@@ -59,7 +61,6 @@ document.addEventListener('DOMContentLoaded', function () {
       xLink,
       speakerId
     } = speakerData;
-    const backgroundImage = type === 'Keynote' ? 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-2.png' : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png';
     const sessionsHTML = sessions.length ? sessions.map(session => `
                 <div class="speaker-modal-session-wrapper">
                     <div class="speaker-modal-session-details-wrapper">
