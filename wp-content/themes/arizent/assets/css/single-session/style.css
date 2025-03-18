@@ -97,7 +97,7 @@
     text-decoration: none;
 }
 
-.speaker-item a .speaker-image {
+.speaker-item a img {
     width: 100px;
     height: auto;
     border: 1px solid #c0c0c0;
