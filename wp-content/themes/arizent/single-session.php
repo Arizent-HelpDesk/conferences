@@ -96,11 +96,15 @@ if ($is_sponsored) {
                     $speaker_name = get_the_title($speaker_id);
                     $job_title = get_field('job_title', $speaker_id);
                     $company = get_field('company', $speaker_id);
-                    $speaker_image = get_field('speaker_image', $speaker_id) ?: 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png';
+                    $primary_role_name = !empty(get_field('primary_speaker_role', $speaker_id)) ? get_term(get_field('primary_speaker_role', $speaker_id))->name : null;
+                    $speaker_image = get_field('speaker_image', $speaker_id) ?: '';
+                    $speaker_background_texture = get_field('speaker_background_texture', 'option');
+                    $highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
+                    $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
                 ?>
                     <div class="speaker-item">
                         <a href="<?php echo get_permalink($speaker_id); ?>">
-                            <img src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($speaker_name); ?>">
+                            <img src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($speaker_name); ?>" style="background-image: url('<?php echo esc_url($background_texture); ?>');">
                             <div class="speaker-info">
                                 <div class="speaker-name"><?php echo esc_html($speaker_name); ?></div>
                                 <div class="speaker-job"><?php echo esc_html($job_title); ?></div>

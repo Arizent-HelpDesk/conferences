@@ -97,11 +97,13 @@
     text-decoration: none;
 }
 
-.speaker-item a img {
+.speaker-item a .speaker-image {
     width: 100px;
     height: auto;
     border: 1px solid #c0c0c0;
     border-radius: 5px;
+    background-size: contain;
+    background-position: center;
 }
 
 .speaker-item a .speaker-info {
