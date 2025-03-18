@@ -4,6 +4,9 @@ $population_method = get_field( 'population_method' ) ?: 'manual';
 $manual_sessions = get_field( 'manual_sessions' ) ?: [];
 $agenda_year = get_field('agenda_year') ?: date('Y');
 
+$speaker_background_texture = get_field('speaker_background_texture', 'option');
+$highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
+
 $registrationOpen = false;
 // Initialize query
 $query = null;
@@ -144,13 +147,11 @@ if ( $query && $query->have_posts() ) {
                             ? get_term(get_field('primary_speaker_role', $speaker->ID))->name 
                             : null;
 
+                        
+                        $background_texture = ($primary_role_name === 'Keynote') ? esc_url($highlight_speaker_background_texture) : esc_url($speaker_background_texture);
+
                         // Get speaker image, with fallback based on role
-                        $speaker_image = !empty(get_field('speaker_image', $speaker->ID)) 
-                            ? esc_url(get_field('speaker_image', $speaker->ID)) 
-                            : ($primary_role_name === 'Keynote' 
-                                ? 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-2.png' 
-                                : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png'
-                            );
+                        $speaker_image = !empty($acf_fields['speaker_image']) ? esc_url($acf_fields['speaker_image']) : esc_url($background_texture);
 
                         $speaker_data[] = [
                             'id'       => $speaker->ID,
@@ -158,6 +159,7 @@ if ( $query && $query->have_posts() ) {
                             'firstName' => get_field('first_name', $speaker->ID) ?: '',
                             'lastName' => get_field('last_name', $speaker->ID) ?: '',
                             'headshot' => $speaker_image,
+                            'backgroundTexture' => $background_texture,
                             'company'  => get_field('company', $speaker->ID) ?: '',
                             'jobTitle' => get_field('job_title', $speaker->ID) ?: '',
                             'linkedinURL' => get_field('linkedin_url', $speaker->ID) ?: '',
@@ -489,7 +491,7 @@ wp_reset_postdata();
                                                                 <a href="<?php echo esc_url('/speakers/?speaker_id=' . $speaker['id']); ?>" target="_blank">
                                                                     <div class="agenda-speaker" data-speaker-id="<?php echo esc_attr($speaker['id']); ?>">
                                                                         <?php if (!empty($speaker['headshot'])) : ?>
-                                                                            <img src="<?php echo esc_url($speaker['headshot']); ?>" alt="<?php echo esc_attr($speaker['name']); ?>" class="agenda-speaker-headshot" />
+                                                                            <img src="<?php echo esc_url($speaker['headshot']); ?>" alt="<?php echo esc_attr($speaker['name']); ?>" class="agenda-speaker-headshot" style="background-image: url('<?php echo esc_url($background_texture); ?>');"/>
                                                                         <?php endif; ?>
                                                                         <div class="agenda-speaker-details">
                                                                             <?php if (!empty($speaker['firstName']) && !empty($speaker['lastName'])) : ?>

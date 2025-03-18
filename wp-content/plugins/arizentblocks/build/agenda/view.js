@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const speakersHTML = speakers.length ? speakers.map(speaker => `
                 <a class="agenda-modal-speaker-link-wrapper" href="/speakers/?speaker_id=${speaker.id}" target="_blank">
                     <div class="agenda-modal-speaker">
-                        ${speaker.headshot ? `<img src="${speaker.headshot}" alt="${speaker.name}" class="agenda-modal-speaker-headshot" />` : ''}
+                        ${speaker.headshot ? `<img src="${speaker.headshot}" alt="${speaker.name}" class="agenda-modal-speaker-headshot" style="background-image: url('${speaker.backgroundTexture}');"/>` : ''}
                         <div class="agenda-modal-speaker-details">
                             ${speaker.firstName && speaker.lastName ? `<div class="agenda-modal-speaker-name">${speaker.firstName}&nbsp;${speaker.lastName}</div>` : `<div class="agenda-modal-speaker-name">${speaker.name}</div>`}
                             ${speaker.jobTitle ? `<div class="agenda-modal-speaker-job-title">${speaker.jobTitle}</div>` : ''}
