@@ -9,6 +9,9 @@ $cta_link = get_acf_link(get_field('cta_link'));
 $background_color = get_field('background_color') ?: '#FFFFFF';
 $text_color = get_field('text_color') ?: '#121212';
 $accent_color = get_field('accent_color') ?: '#121212';
+
+$speaker_background_texture = get_field('speaker_background_texture', 'option');
+$highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
 // Initialize query arguments
 $args = array(
     'post_type'      => 'speaker',
@@ -56,18 +59,14 @@ $query = $args ? new WP_Query($args) : null;
                     $job_title = get_field('job_title', $speaker_id) ?: '';
                     /* $speaker_image = get_field('speaker_image', $speaker_id) ?: ''; */
                     $primary_role_name = !empty($acf_fields['primary_speaker_role']) ? get_term($acf_fields['primary_speaker_role'])->name : null;
-                    $speaker_image = !empty($acf_fields['speaker_image']) 
-                        ? esc_url($acf_fields['speaker_image']) 
-                        : ($primary_role_name === 'Keynote' 
-                            ? 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-2.png' 
-                            : 'https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/speaker-background-600x600-1.png'
-                        );
+                    $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
+                    $speaker_image = !empty($acf_fields['speaker_image']) ? esc_url($acf_fields['speaker_image']) : esc_url($background_texture);
                     ?>
                     <div class="speaker-item" 
                         data-name="<?php echo esc_attr(strtolower($name)); ?>" 
                         data-company="<?php echo esc_attr(strtolower($company)); ?>"
                         data-job-title="<?php echo esc_attr(strtolower($job_title)); ?>">
-                        <div class="speaker-image <?php echo ($primary_role_name === 'Keynote') ? 'keynote-speaker' : ''; ?>">
+                        <div class="speaker-image" style="background-image: url('<?php echo esc_url($background_texture); ?>');">
                             <?php if ($speaker_image) : ?>
                                 <img src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($name); ?>">
                             <?php endif; ?>
