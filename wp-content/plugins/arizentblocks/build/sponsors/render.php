@@ -160,11 +160,20 @@ if ($population_method === 'all') {
         // Retrieve Tier ID using the taxonomy name
         $tier = get_term_by('name', $group_name, 'sponsor-tier');
         $tier_id = $tier ? $tier->term_id : null;
-
+        echo "<!-- Group Name: " . esc_html($group_name) . " -->";
         echo "<!-- Tier ID: " . esc_html($tier_id) . " -->";
 
-        // Use custom title if available, otherwise fallback to taxonomy name
-        $display_name = $tier_id && isset($tier_title_map[$tier_id]) ? $tier_title_map[$tier_id] : $group_name;
+        // Check if we have a custom title for this tier ID
+        if ($tier_id && isset($tier_title_map[$tier_id])) {
+            $display_name = $tier_title_map[$tier_id];
+        } else {
+            $display_name = $group_name; // Default to taxonomy name if no custom title
+        }
+
+        // Debugging: Output the values
+        echo "<!-- Tier Title Map: ";
+        var_dump($tier_title_map);
+        echo " -->";
 
         echo "<!-- Display Name: " . esc_html($display_name) . " -->";
         ?>
