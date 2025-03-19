@@ -10,10 +10,6 @@ $targeted_event_years = get_field('event_year') ?: [];
 // Fetch custom titles from the block’s ACF settings
 $tier_titles = get_field('sponsor_tier_titles') ?: []; // Stored per block
 
-echo "<!-- ACF Raw Data: ";
-var_dump($tier_titles);
-echo " -->";
-
 // Map tier IDs to their custom titles (for this block only)
 $tier_title_map = [];
 foreach ($tier_titles as $tier_title_entry) {
@@ -164,8 +160,6 @@ if ($population_method === 'all') {
         // Retrieve Tier ID using the taxonomy name
         $tier = get_term_by('name', $group_name, 'sponsor-tier');
         $tier_id = $tier ? $tier->term_id : null;
-        echo "<!-- Group Name: " . esc_html($group_name) . " -->";
-        echo "<!-- Tier ID: " . esc_html($tier_id) . " -->";
 
         // Check if we have a custom title for this tier ID
         if ($tier_id && isset($tier_title_map[$tier_id])) {
@@ -173,13 +167,6 @@ if ($population_method === 'all') {
         } else {
             $display_name = $group_name; // Default to taxonomy name if no custom title
         }
-
-        // Debugging: Output the values
-        echo "<!-- Tier Title Map: ";
-        var_dump($tier_title_map);
-        echo " -->";
-
-        echo "<!-- Display Name: " . esc_html($display_name) . " -->";
         ?>
         <div class="sponsor-group">
             <div class="sponsor-group-title"><?php echo esc_html($display_name); ?></div>
