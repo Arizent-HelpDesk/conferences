@@ -161,8 +161,12 @@ if ($population_method === 'all') {
         $tier = get_term_by('name', $group_name, 'sponsor-tier');
         $tier_id = $tier ? $tier->term_id : null;
 
+        echo "<!-- Tier ID: " . esc_html($tier_id) . " -->";
+
         // Use custom title if available, otherwise fallback to taxonomy name
         $display_name = $tier_id && isset($tier_title_map[$tier_id]) ? $tier_title_map[$tier_id] : $group_name;
+
+        echo "<!-- Display Name: " . esc_html($display_name) . " -->";
         ?>
         <div class="sponsor-group">
             <div class="sponsor-group-title"><?php echo esc_html($display_name); ?></div>
