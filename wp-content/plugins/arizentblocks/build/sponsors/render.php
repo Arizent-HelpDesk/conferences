@@ -10,6 +10,10 @@ $targeted_event_years = get_field('event_year') ?: [];
 // Fetch custom titles from the block’s ACF settings
 $tier_titles = get_field('sponsor_tier_titles') ?: []; // Stored per block
 
+echo "<!-- ACF Raw Data: ";
+var_dump($tier_titles);
+echo " -->";
+
 // Map tier IDs to their custom titles (for this block only)
 $tier_title_map = [];
 foreach ($tier_titles as $tier_title_entry) {
