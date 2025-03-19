@@ -7,6 +7,20 @@ $selected_types = get_field('sponsor_type') ?: [];
 $excluded_types = get_field('exclude_sponsor_types') ?: [];
 $targeted_event_years = get_field('event_year') ?: [];
 
+// Fetch custom titles from the block’s ACF settings
+$tier_titles = get_field('sponsor_tier_titles') ?: []; // Stored per block
+
+// Map tier IDs to their custom titles (for this block only)
+$tier_title_map = [];
+foreach ($tier_titles as $tier_title_entry) {
+    $tier_id = $tier_title_entry['tier_id'] ?? null;
+    $custom_title = $tier_title_entry['custom_tier_title'] ?? null;
+    
+    if ($tier_id && $custom_title) {
+        $tier_title_map[$tier_id] = $custom_title;
+    }
+}
+
 // Ensure arrays
 $selected_tiers = is_array($selected_tiers) ? $selected_tiers : [$selected_tiers];
 $selected_types = is_array($selected_types) ? $selected_types : [$selected_types];
@@ -142,9 +156,16 @@ if ($population_method === 'all') {
 
 <div class="sponsor-module-wrapper">
     <div class="sponsor-module-content-wrapper">
-    <?php foreach ($sponsor_groups as $group_name => $sponsors): ?>
+    <?php foreach ($sponsor_groups as $group_name => $sponsors): 
+        // Retrieve Tier ID using the taxonomy name
+        $tier = get_term_by('name', $group_name, 'sponsor-tier');
+        $tier_id = $tier ? $tier->term_id : null;
+
+        // Use custom title if available, otherwise fallback to taxonomy name
+        $display_name = $tier_id && isset($tier_title_map[$tier_id]) ? $tier_title_map[$tier_id] : $group_name;
+        ?>
         <div class="sponsor-group">
-            <div class="sponsor-group-title"><?php echo esc_html($group_name); ?></div>
+            <div class="sponsor-group-title"><?php echo esc_html($display_name); ?></div>
             <div class="sponsor-list">
                 <?php foreach ($sponsors as $sponsor): ?>
                     <?php 
