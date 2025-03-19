@@ -183,7 +183,7 @@ if ( $query && $query->have_posts() ) {
 
             // Initialize sponsor array
             $sponsor_data = [];
-
+            $sponsor_lead_copy = '';
             if ($is_sponsored) {
                 $sponsor_population_method = get_field('sponsor_population_method', $post_id);
                 $sponsor_lead_copy = get_field('sponsor_lead_copy', $post_id) ?: 'Sponsored by';
