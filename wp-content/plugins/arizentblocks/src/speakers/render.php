@@ -261,10 +261,10 @@ if ($group_by_role && !empty($role_priorities)) {
                              data-company-logo="<?php echo esc_url($company_logo); ?>"
                              data-image="<?php echo $speaker_image; ?>"
                              data-background-image="<?php echo esc_url($background_texture); ?>"
-                             <?php if (!empty($acf_fields['display_email_on_website'])) : ?>
+                             <?php if (!empty($acf_field['display_email_on_website']) && $acf_field['display_email_on_website'] !== '0') : ?>
                              data-social-email="<?php echo esc_attr($acf_fields['email'] ?? ''); ?>"
                              <?php endif; ?>
-                             <?php if (!empty($acf_fields['show_speaker_socials'])) : ?>
+                             <?php if (!empty($acf_fields['show_speaker_socials']) && $acf_fields['show_speaker_socials'] !== '0') : ?>
                              data-social-linkedin="<?php echo esc_attr($acf_fields['linkedin']); ?>"
                              data-social-x="<?php echo esc_attr($acf_fields['twitter']); ?>"
                              <?php endif; ?>
