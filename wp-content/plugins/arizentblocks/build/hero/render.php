@@ -8,6 +8,7 @@ $background_asset_type = get_field('background_asset_type') ?: '';
 $background_image = get_field('hero_background_image') ?: ''; // Background image field
 $background_gif = get_field('asset_src_link') ?: '';
 $background_video = get_field('video_file') ?: '';
+$video_poster = get_field('video_placeholder_image') ?: '';
 $cta_text = get_field('hero_cta_text') ?: 'Register Now';
 $cta_link = get_acf_link(get_field('hero_cta_link'));
 $background_color = get_field('background_color') ?: '';
@@ -41,7 +42,7 @@ if ($background_asset_type) {
 
 <section class="hero-block" style="<?php if (!empty($inline_styles)) echo esc_attr($inline_styles); ?>">
     <?php if ($background_asset_type === 'video_file' && $background_video) : ?>
-        <video class="hero-background-video" autoplay muted loop playsinline title="Hero Video" id="hero-block-video">
+        <video title="Hero Video" id="hero-block-video" class="hero-background-video" autoplay muted loop playsinline <?php echo !empty($video_poster) ? 'poster="' . esc_url($video_poster) . '"' : '';  ?>>
             <source src="<?php echo esc_url($background_video); ?>" type="video/mp4">
             Your browser does not support the video tag.
         </video>
