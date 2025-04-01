@@ -1,6 +1,9 @@
 node_modules/
 wp-config\.php
 _wpeprivate
+.DS_Store
+wp-content/.DS_Store
+wp-content/plugins/.DS_Store
 wp-content\/uploads
 wp-content\/blogs\.dir
 wp-content\/upgrade
