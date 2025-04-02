@@ -14,6 +14,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
     <?php wp_head(); ?>
+    <style>
+        :root {
+            --primary-color: <?php the_field('event_primary_color', 'option'); ?>;
+            --secondary-color: <?php the_field('event_secondary_color', 'option'); ?>;
+            --tertiary-color: <?php the_field('event_tertiary_color', 'option'); ?>;
+        }
+    </style>
 </head>
 <body <?php body_class(); ?>>
     <!-- chilipiper -->
