@@ -55,7 +55,7 @@ if ($btn_style === 'custom') {
     $btn_class = 'btn--custom';
 
     $btn_inline_styles .= 'background-color: ' . esc_attr($custom_bg) . ';';
-    $btn_inline_styles .= 'border-color: ' . esc_attr($custom_border) . ';';
+    $btn_inline_styles .= 'border: 1px solid ' . esc_attr($custom_border) . ';';
     $btn_inline_styles .= 'color: ' . esc_attr($custom_text) . ';';
            
 } elseif ($btn_style) {
