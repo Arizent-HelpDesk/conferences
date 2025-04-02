@@ -38,6 +38,26 @@ if ($background_asset_type) {
 } else {
     $inline_styles =  "background-color:" . esc_attr($background_color) . ";";
 }
+
+//BUTTON CSS
+$btn_style = get_field('button_style') ?: 'default';
+$btn_class = '';
+$btn_inline_styles = '';
+if ($btn_style === 'custom') {
+    
+    $custom_bg     = get_field('button_color') ?: '#121212';
+    $custom_border = get_field('button_border_color') ?: '#121212';
+    $custom_text   = get_field('button_text_color') ?: '#FFFFFF';
+
+    $btn_class = 'btn--custom';
+
+    $btn_inline_styles .= 'background-color: ' . esc_attr($custom_bg) . ';';
+    $btn_inline_styles .= 'border: 1px solid ' . esc_attr($custom_border) . ';';
+    $btn_inline_styles .= 'color: ' . esc_attr($custom_text) . ';';
+           
+} elseif ($btn_style) {
+    $btn_class = 'btn--' . $btn_style;
+}
 ?>
 
 <section class="hero-block" style="<?php if (!empty($inline_styles)) echo esc_attr($inline_styles); ?>">
@@ -62,7 +82,15 @@ if ($background_asset_type) {
             <?php endif; ?>
             <?php if ($cta_link): ?>
             <div class="hero-button-wrapper">
-                <a href="<?php echo $cta_link['url']; ?>" target="<?php echo $cta_link['target']; ?>"><?php echo esc_html($cta_text); ?></a>
+                <a class="<?php echo esc_attr($btn_class); ?>"
+                    href="<?php echo $cta_link['url']; ?>" 
+                    target="<?php echo $cta_link['target']; ?>"
+                    <?php if (!empty($btn_inline_styles)): ?>
+                        style="<?php echo esc_attr($btn_inline_styles); ?>"
+                    <?php endif; ?>>
+                    >
+                    <?php echo esc_html($cta_text); ?>
+                </a>
             </div>
             <?php endif; ?>
         </div>
