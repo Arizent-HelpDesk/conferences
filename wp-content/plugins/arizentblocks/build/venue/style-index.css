@@ -39,10 +39,10 @@
 }
 
 .venue-cta {
-  color: #FFF;
+  color: var(--event-secondary-color);
   text-decoration: none;
   text-transform: uppercase;
-  background-color: #ED1D74;
+  background-color: var(--event-primary-color);
   padding: 16px 38px;
   border-radius: 5px;
   box-sizing: border-box;
