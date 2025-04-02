@@ -164,14 +164,16 @@ function arizent_enqueue_editor_styles() {
     );
 
     // Grab ACF options page values
-    $primary   = get_field('primary_color', 'option') ?: '#0066cc';
-    $secondary = get_field('secondary_color', 'option') ?: '#ffcc00';
+    $event_primary_color = get_field('event_primary_color', 'option');
+    $event_secondary_color = get_field('event_secondary_color', 'option');
+    $event_tertiary_color = get_field('event_tertiary_color', 'option');
 
     // Inject root variables as inline styles scoped to editor iframe
     $editor_css = ":root {
-        --primary-color: {$primary};
-        --secondary-color: {$secondary};
-    }";
+            --event-primary-color: {$event_primary_color};
+            --event-secondary-color: {$event_secondary_color};
+            --event-tertiary-color: {$event_tertiary_color};
+        }";
 
     wp_add_inline_style('arizent-editor-style', $editor_css);
 }
