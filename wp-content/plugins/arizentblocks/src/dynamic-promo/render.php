@@ -39,8 +39,6 @@ $layout_class = $layout_style === 'right-content' ? 'promo-layout-reverse' : '';
 // Colors
 $background_color = get_field('background_color') ?: '#FFFFFF';
 $text_color = get_field('text_color') ?: '#121212';
-$accent_color = get_field('accent_color') ?: '#121212';
-$accent_overlay_color = get_field('accent_overlay_color') ?: '#FFFFFF';
 
 //BUTTON CSS
 $btn_style = get_field('button_style') ?: 'default';
@@ -75,8 +73,6 @@ if (!function_exists('get_youtube_thumbnail')) {
 
 $inline_styles = '--module-background-color: ' . esc_attr($background_color) . ';';
 $inline_styles .= '--module-text-color: ' . esc_attr($text_color) . ';';
-$inline_styles .= '--module-accent-color: ' . esc_attr($accent_color) . ';';
-$inline_styles .= '--module-accent-overlay-color: ' . esc_attr($accent_overlay_color) . ';';
 
 // Only add padding if it exists
 if (!empty($padding_top)) {
