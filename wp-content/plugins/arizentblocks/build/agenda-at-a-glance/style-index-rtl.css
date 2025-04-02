@@ -158,8 +158,8 @@
 
 .glance-agenda-footer a {
   text-transform: uppercase;
-  color: #FFFFFF;
-  background-color: #ED1D74;
+  color: var(--event-secondary-color);
+  background-color: var(--event-primary-color);
   border-radius: 5px;
   padding: 15px 28px;
   text-decoration: none;
