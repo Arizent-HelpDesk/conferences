@@ -152,6 +152,31 @@ function arizent_enqueue_styles() {
 }
 add_action('wp_enqueue_scripts', 'arizent_enqueue_styles');
 
+
+// ENQUEUE CSS FOR EDITOR
+function arizent_enqueue_editor_styles() {
+    // Enqueue the base CSS file so class-based styles still work
+    wp_enqueue_style(
+        'arizent-editor-style',
+        get_stylesheet_uri(),
+        [],
+        filemtime(get_stylesheet_directory() . '/style.css')
+    );
+
+    // Grab ACF options page values
+    $primary   = get_field('primary_color', 'option') ?: '#0066cc';
+    $secondary = get_field('secondary_color', 'option') ?: '#ffcc00';
+
+    // Inject root variables as inline styles scoped to editor iframe
+    $editor_css = ":root {
+        --primary-color: {$primary};
+        --secondary-color: {$secondary};
+    }";
+
+    wp_add_inline_style('arizent-editor-style', $editor_css);
+}
+add_action('enqueue_block_editor_assets', 'arizent_enqueue_editor_styles');
+
 // Enqueue Scripts
 function arizent_enqueue_scripts() {
     // Theme JS
@@ -173,6 +198,8 @@ function arizent_enqueue_scripts() {
     );
 }
 add_action('wp_enqueue_scripts', 'arizent_enqueue_scripts');
+
+
 
 // Load ACF helper functions
 require_once get_template_directory() . '/inc/acf-helpers.php';
