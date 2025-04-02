@@ -87,9 +87,6 @@
 
 /* CTA Button */
 .dynamic-promo-button {
-  color: var(--module-accent-overlay-color);
-  background-color: var(--module-accent-color);
-  border: 1px solid var(--module-accent-color);
   border-radius: 5px;
   text-transform: uppercase;
   padding: 15px 55px;
@@ -101,9 +98,22 @@
   text-decoration: none;
 }
 
-.dynamic-promo-button:hover {
-  text-decoration: none;
-  color: var(--module-accent-overlay-color);
+.btn--default {
+  color: var(--event-secondary-color);
+  background-color: var(--event-primary-color);
+  border: 1px solid var(--event-primary-color);
+}
+
+.btn--secondary {
+  color: var(--event-primary-color);
+  background-color: var(--event-secondary-color);
+  border: 1px solid var(--event-primary-color);
+}
+
+.btn--black {
+  color: #FFFFFF;
+  background-color: #121212;
+  border: 1px solid #121212;
 }
 
 /* Asset container */

@@ -64,7 +64,7 @@
 /* REG BTN */
 .primary-menu li.nav-button a {
     border-radius: 5px;
-    background: var(--primary-color);
+    background: var(--event-primary-color);
     color: #FFFFFF;
     padding: 14px 38px;
     text-transform: uppercase;
@@ -360,7 +360,7 @@
 
     .mobile-menu li.nav-button a {
         color: #FFF;
-        background: var(--primary-color);
+        background: var(--event-primary-color);
         border-radius: 5px;
         padding: 8px 38px;
         margin-top: 10px;
@@ -369,7 +369,7 @@
     .mobile-menu .current-menu-item > a,
     .mobile-menu .current-menu-ancestor > a,
     .mobile-menu .current-menu-parent > a {
-        color: var(--primary-color);
+        color: var(--event-primary-color);
     }
 
 }

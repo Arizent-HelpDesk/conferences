@@ -16,9 +16,9 @@
     <?php wp_head(); ?>
     <style>
         :root {
-            --primary-color: <?php the_field('event_primary_color', 'option'); ?>;
-            --secondary-color: <?php the_field('event_secondary_color', 'option'); ?>;
-            --tertiary-color: <?php the_field('event_tertiary_color', 'option'); ?>;
+            --event-primary-color: <?php the_field('event_primary_color', 'option'); ?>;
+            --event-secondary-color: <?php the_field('event_secondary_color', 'option'); ?>;
+            --event-tertiary-color: <?php the_field('event_tertiary_color', 'option'); ?>;
         }
     </style>
 </head>

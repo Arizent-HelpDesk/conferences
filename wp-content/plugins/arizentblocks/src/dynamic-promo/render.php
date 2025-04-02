@@ -42,6 +42,26 @@ $text_color = get_field('text_color') ?: '#121212';
 $accent_color = get_field('accent_color') ?: '#121212';
 $accent_overlay_color = get_field('accent_overlay_color') ?: '#FFFFFF';
 
+//BUTTON CSS
+$btn_style = get_field('button_style') ?: 'default';
+$btn_class = '';
+$btn_inline_styles = '';
+if ($btn_style === 'custom') {
+    
+    $custom_bg     = get_field('button_color') ?: '#121212';
+    $custom_border = get_field('button_border_color') ?: '#121212';
+    $custom_text   = get_field('button_text_color') ?: '#FFFFFF';
+
+    $btn_class = 'btn--custom';
+
+    $btn_inline_styles .= 'background-color: ' . esc_attr($custom_bg) . ';';
+    $btn_inline_styles .= 'border-color: ' . esc_attr($custom_border) . ';';
+    $btn_inline_styles .= 'color: ' . esc_attr($custom_text) . ';';
+           
+} elseif ($btn_style) {
+    $btn_class = 'btn--' . $btn_style;
+}
+
 // Function to get YouTube Thumbnail
 if (!function_exists('get_youtube_thumbnail')) {
     function get_youtube_thumbnail($youtube_link) {
@@ -92,7 +112,12 @@ if (!empty($padding_bottom)) {
                 <div class="dynamic-promo-description"><?php echo wp_kses_post($description); ?></div>
                 <?php endif; ?>
                 <?php if ($cta_link): ?>
-                <a class="dynamic-promo-button" href="<?php echo esc_url($cta_link['url']); ?>" target="<?php echo $cta_link['target']; ?>">
+                <a class="dynamic-promo-button <?php echo esc_attr($btn_class); ?>" 
+                    href="<?php echo esc_url($cta_link['url']); ?>" 
+                    target="<?php echo $cta_link['target']; ?>" 
+                    <?php if (!empty($btn_inline_styles)): ?>
+                        style="<?php echo esc_attr($btn_inline_styles); ?>"
+                    <?php endif; ?>>
                     <?php echo esc_html($cta_copy ?: 'Learn More'); ?>
                 </a>
                 <?php endif; ?>
