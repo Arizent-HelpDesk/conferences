@@ -199,6 +199,7 @@ if ( $query && $query->have_posts() ) {
                                     'name' => get_the_title($sponsor_post->ID),
                                     'logo' => get_field('logo', $sponsor_post->ID) ?: '',
                                     'url'  => get_field('company_url', $sponsor_post->ID) ?: '',
+                                    'sponsorPermalink' => get_permalink($sponsor_post->ID) ?: '',
                                 ];
                             }
                         }
@@ -472,8 +473,10 @@ wp_reset_postdata();
                                                         <div class="session-sponsors">
                                                             <div class="session-sponsor-text"><?php echo esc_html( $session['sponsor_lead'] ); ?></div>
                                                             <div class="session-sponsors-wrapper">
-                                                            <?php foreach ($decoded_sponsors as $sponsor) : ?>
-                                                                <a href="<?php echo esc_url($sponsor['url']); ?>" target="_blank">
+                                                            <?php foreach ($decoded_sponsors as $sponsor) : 
+                                                                    $sponsorLink = !empty($sponsor['sponsorPermalink']) ? $sponsor['sponsorPermalink'] : $sponsor['url'];
+                                                                ?>
+                                                                <a href="<?php echo esc_url($sponsorLink); ?>" target="_blank">
                                                                     <img src="<?php echo esc_url($sponsor['logo']); ?>" alt="<?php echo esc_attr($sponsor['name']); ?>" />
                                                                 </a>
                                                             <?php endforeach; ?>

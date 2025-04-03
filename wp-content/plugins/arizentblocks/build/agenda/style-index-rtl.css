@@ -460,16 +460,18 @@
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 24px;
 }
 
 .session-sponsors-wrapper a {
   text-decoration: none;
+  max-width: 100px;
 }
 
 .session-sponsors-wrapper a img {
-  height: 40px;
-  width: auto;
+  width: 100%;
+  height: auto;
 }
 
 /* Session Item Speaker Wrapper */

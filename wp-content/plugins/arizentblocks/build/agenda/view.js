@@ -302,13 +302,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </a>
             `).join('') : '';
-    const sponsorsHTML = sponsors.length ? sponsors.map(sponsor => `
-                <a href="${sponsor.url}" target="_blank">
+    const sponsorsHTML = sponsors.length ? sponsors.map(sponsor => {
+      const sponsorLink = sponsor.sponsorPermalink || sponsor.url;
+      return `
+                <a href="${sponsorLink}" target="_blank">
                     <div class="agenda-modal-sponsor">
                         ${sponsor.logo ? `<img src="${sponsor.logo}" alt="${sponsor.name}" />` : ''}
                     </div>
                 </a>
-            `).join('') : '';
+            `;
+    }).join('') : '';
     const tagsHTML = tags ? tags.split(',').map(tag => `
                 <div class="agenda-modal-tag">${tag.trim()}</div>
                 `).join('') : '';
