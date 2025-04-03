@@ -20,10 +20,12 @@
     gap: 24px;
     align-items: flex-start;
     justify-content: flex-start;
+    flex-direction: column;
 }
 
 .single-sponsor-logo {
-    width: 270px;
+    max-width: 270px;
+    width: 100%;
     height: auto;
     overflow: hidden;
     background-size: contain;
@@ -214,6 +216,14 @@
     justify-content: flex-start;
     align-items: center;
     gap: 8px;
+}
+
+.session-sponsors-wrapper a {
+
+}
+
+.session-sponsors-wrapper a img {
+    
 }
 
 /* Speaker Details */
