@@ -291,6 +291,8 @@
     align-items: center;
     justify-content: center;
     background-color: #FFFFFF;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
 .modal-sponsor-logo {
@@ -354,7 +356,11 @@
 }
 
 .modal-sponsor-description p {
-    margin: 0;
+    margin-bottom: 12px;
+}
+
+.modal-sponsor-description p:not(:first-child) {
+    margin-top: 12px;
 }
 
 .modal-sponsor-video-wrapper {
@@ -538,15 +544,22 @@
     }
 
     .sponsor-modal-header-content-wrapper {
-        padding: 24px 24px 10px;
+        padding: 50px 24px 18px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .modal-sponsor-logo-wrapper {
+        max-width: unset;
     }
 
     .modal-sponsor-logo {
-        width: 180px;
+        width: 270px;
     }
 
     .modal-sponsor-info-wrapper {
         padding-top: 8px;
+        width: 100%;
     }
     
     .sponsor-modal-body {
@@ -557,12 +570,7 @@
 @media only screen and (max-width: 500px) {
     /* Modal */
     .sponsor-modal-header-content-wrapper {
-        padding: 34px 24px 18px;
         margin-bottom: unset;
-    }
-
-    .modal-sponsor-logo {
-        width: 120px;
     }
 
     .modal-sponsor-info-wrapper {
