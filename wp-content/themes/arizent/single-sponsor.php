@@ -9,6 +9,9 @@ $sponsor_url  = get_field('company_url', $sponsor_id) ?: '#';
 $sponsor_desc = get_the_content();
 $sponsor_lead_copy = get_field('sponsor_lead_copy', $sponsor_id) ?: 'Proudly Sponsored by';
 
+// Added to hide the sponsor fields until business desision can be made
+$show_sponsors = false;
+
 // Query Sessions Sponsored by this Sponsor
 $sessions_query = new WP_Query([
     'post_type'      => 'session',
@@ -123,12 +126,16 @@ wp_reset_postdata();
         </div>
 
         <!-- Sponsor Description -->
-        <div class="single-sponsor-description"><?php echo wp_kses_post($sponsor_desc); ?></div>
+        <?php if ( !empty($sponsor_desc) ) : ?>
+            <div class="single-sponsor-description">
+                <?php echo wp_kses_post($sponsor_desc); ?>
+            </div>
+        <?php endif; ?>
 
         <!-- Featured Sessions -->
         <?php if (!empty($sessions_by_date)) : ?>
         <div class="agenda-container">
-            <h3>Sessions Sponsored by <?php echo esc_html($sponsor_name); ?></h3>
+            <h3><?php echo esc_html($sponsor_name); ?> Featured Sessions</h3>
             <div class="agenda-list">
                 <?php foreach ($sessions_by_date as $date => $sessions_by_time) : ?>
                     <div class="agenda-day-group">
@@ -151,7 +158,7 @@ wp_reset_postdata();
 
                                                 <div class="agenda-session-title"><a href="<?php echo get_permalink($session['id']); ?>"><?php echo esc_html($session['title']); ?></a></div>
                                     
-                                                <?php if (!empty($session['sponsors'])) : ?>
+                                                <?php if (!empty($session['sponsors']) && $show_sponsors) : ?>
                                                     <p class="session-sponsor-text"><?php echo esc_html($sponsor_lead_copy); ?></p>
                                                     <div class="session-sponsors-wrapper">
                                                     <?php foreach ($session['sponsors'] as $sponsor) : ?>
