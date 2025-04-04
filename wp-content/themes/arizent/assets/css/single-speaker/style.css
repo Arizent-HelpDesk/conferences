@@ -229,7 +229,6 @@
     letter-spacing: 1.2px;
     color: #777;
     font-weight: 600;
-    padding-bottom: 8px;
 }
 
 .session-sponsors-wrapper {
@@ -237,7 +236,17 @@
     flex-direction: row;
     justify-content: flex-start;
     align-items: center;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.session-sponsors-wrapper a {
+    max-width: 100px;
+}
+
+.session-sponsors-wrapper a img {
+    width: 100%;
+    height: auto;
 }
 
 /* Speaker Details */

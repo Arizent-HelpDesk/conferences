@@ -36,6 +36,7 @@ if ($is_sponsored) {
                     'name' => get_the_title($sponsor_post->ID),
                     'logo' => get_field('logo', $sponsor_post->ID) ?: '',
                     'url'  => get_field('company_url', $sponsor_post->ID) ?: '',
+                    'sponsorPermalink' => get_permalink($sponsor_post->ID) ?: '',
                 ];
             }
         }
@@ -84,7 +85,11 @@ if ($is_sponsored) {
         </div>
 
         <!-- Session Description -->
-        <div class="single-session-description"><?php echo wp_kses_post(get_the_content()); ?></div>
+        <?php if ( !empty(get_the_content()) ) : ?>
+            <div class="single-session-description">
+                <?php echo wp_kses_post(get_the_content()); ?>
+            </div>
+        <?php endif; ?>
 
         <!-- Speakers Section -->
         <?php if (!empty($speakers)) : ?>
@@ -122,10 +127,11 @@ if ($is_sponsored) {
         <div class="session-sponsors">
             <h3><?php echo esc_html($sponsor_lead_copy); ?></h3>
             <div class="sponsor-list">
-                <?php foreach ($sponsor_data as $sponsor) : ?>
-                    <a href="<?php echo esc_url($sponsor['url']); ?>" target="_blank">
+                <?php foreach ($sponsor_data as $sponsor) : 
+                    $sponsorLink = !empty($sponsor['sponsorPermalink']) ? $sponsor['sponsorPermalink'] : $sponsor['url'];
+                    ?>
+                    <a href="<?php echo esc_url($sponsorLink); ?>" target="_blank">
                         <img src="<?php echo esc_url($sponsor['logo']); ?>" alt="<?php echo esc_attr($sponsor['name']); ?>">
-                        <span><?php echo esc_html($sponsor['name']); ?></span>
                     </a>
                 <?php endforeach; ?>
             </div>

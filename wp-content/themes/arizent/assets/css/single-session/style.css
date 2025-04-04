@@ -133,5 +133,18 @@
 }
 
 .sponsor-list {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 36px;
+    flex-wrap: wrap;
+}
 
+.sponsor-list a {
+    max-width: 200px;
+}
+
+.sponsor-list a img {
+    width: 100%;
+    height: auto;
 }

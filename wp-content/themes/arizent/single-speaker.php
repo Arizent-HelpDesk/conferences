@@ -131,7 +131,11 @@ wp_reset_postdata();
         </div>
 
         <!-- Speaker Bio -->
-        <div class="single-speaker-description"><?php echo wp_kses_post($speaker_description); ?></div>
+        <?php if ( !empty($speaker_description) ) : ?>
+            <div class="single-speaker-description">
+                <?php echo wp_kses_post($speaker_description); ?>
+            </div>
+        <?php endif; ?>
 
         <!-- Featured Sessions -->
         <?php if (!empty($sessions_by_date)) : ?>
@@ -160,13 +164,14 @@ wp_reset_postdata();
                                                 <div class="agenda-session-title"><a href="<?php echo get_permalink($session['id']); ?>"><?php echo esc_html($session['title']); ?></a></div>
                                     
                                                 <?php if (!empty($session['sponsors'])) : ?>
-                                                    <p><?php echo esc_html($sponsor_lead_copy); ?></p>
+                                                    <p class="session-sponsor-text"><?php echo esc_html($sponsor_lead_copy); ?></p>
+                                                    <div class="session-sponsors-wrapper">
                                                     <?php foreach ($session['sponsors'] as $sponsor) : ?>
                                                         <a href="<?php echo esc_url($sponsor['url']); ?>" target="_blank">
                                                             <img src="<?php echo esc_url($sponsor['logo']); ?>" alt="<?php echo esc_attr($sponsor['name']); ?>">
-                                                            <span><?php echo esc_html($sponsor['name']); ?></span>
                                                         </a>
                                                     <?php endforeach; ?>
+                                                    </div>
                                                 <?php endif; ?>
 
                                                 <?php if ($session['description']): ?>
