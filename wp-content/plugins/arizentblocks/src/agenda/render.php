@@ -227,6 +227,9 @@ if ( $query && $query->have_posts() ) {
                 is_array( $tags ) ? $tags : []
             );
 
+            // Get the first tag as eyebrow but keep the full tags array intact
+            $eyebrow = !empty($tag_names) ? $tag_names[0] : '';
+
             // Track Data
             $track = get_field( 'track_name', $post_id);
             $track_data = '';
@@ -278,6 +281,7 @@ if ( $query && $query->have_posts() ) {
                 'virtual_link'=> get_field( 'virtual_session_link', $post_id),
                 'featured'    => get_field( 'featured_session', $post_id ),
                 'speakers'    => $speaker_json,
+                'eyebrow'     => $eyebrow,
                 'tags'        => $tag_names,
                 'track'       => $track_data,
                 'session_type' => $session_type,
@@ -428,6 +432,7 @@ wp_reset_postdata();
                                                     data-speakers="<?php echo esc_attr( $session['speakers'] ); ?>"
                                                     data-sponsor-lead="<?php echo esc_attr( $session['sponsor_lead'] ); ?>"
                                                     data-sponsors="<?php echo esc_attr($session['sponsors']); ?>"
+                                                    data-eyebrow="<?php echo esc_attr( $session['eyebrow'] ); ?>"
                                                     data-tags="<?php echo esc_attr( implode( ',', $session['tags'] ) ); ?>" 
                                                     data-location="<?php echo esc_attr( $session['location'] ); ?>" 
                                                     data-duration="<?php echo esc_attr( $session['duration'] ); ?>" 
@@ -447,6 +452,12 @@ wp_reset_postdata();
                                                         <div class="track-chip"><?php echo esc_html($session['track']['name']) ?></div>
                                                     </div>
                                                     <?php endif; ?>
+                                                    <!-- REMOVED EYEBROW -->
+                                                    <?php //  if (!empty($session['eyebrow'])) : ?>
+                                                       <!--  <div class="track-eyebrow-wrapper">
+                                                            <div class="track-eyebrow"><?php // echo esc_html($session['eyebrow']); ?></div>
+                                                        </div> -->
+                                                    <?php // endif; ?>
                                                     <div class="agenda-session-title"><?php if (! empty($session['session_type'])) :?><span style="color: #999999;"><?php echo esc_html( $session['session_type'] ); ?>&nbsp;&nbsp;</span><?php endif; ?><?php echo esc_html( $session['title'] ); ?></div>
                                                     <div class="agenda-session-details-wrapper">
                                                         <?php if ( ! empty( $session['duration'] ) ) : ?>

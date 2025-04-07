@@ -378,20 +378,43 @@
 }
 
 /* Session Track chip */
-.track-chip-wrapper {
+.track-chip-wrapper, .agenda-modal-track-chip-wrapper {
     display: flex;
     padding-bottom: 16px;
     align-items: flex-start;
     justify-content: flex-start;
 }
 
-.track-chip {
+.track-chip, .agenda-modal-track-chip {
     background-color: var(--track-color);
     color: var(--track-secondary-color);
-    padding: 7px 28px;
+    padding: 7px 12px;
     font-size: 14px;
     line-height: 17px;
     border-radius: 5px;
+}
+
+/* Session Eyebrow */
+.track-eyebrow-wrapper {
+    padding-bottom: 8px;
+}
+
+
+.track-eyebrow {
+    color: #777;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.agenda-session-modal-eyebrow {
+    color: #777;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding-bottom: 8px;
 }
 
 /* Session Item Time */
@@ -577,7 +600,7 @@
 .agenda-session-item {
     opacity: 1; /* Fully visible */
     visibility: visible; /* Ensures it's visible to screen readers */
-    max-height: 1000px; /* A large enough value to accommodate varying heights */
+    max-height: 2000px; /* A large enough value to accommodate varying heights */
     overflow: hidden; /* Prevent content overflow */
     margin-bottom: 0; /* Reset margin */
 }
@@ -705,6 +728,7 @@
     align-items: center;
     gap: 16px;
     flex-wrap: wrap;
+    padding-bottom:12px;
 }
 
 .agenda-session-modal-detail-item {

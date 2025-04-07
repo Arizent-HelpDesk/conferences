@@ -145,6 +145,7 @@
     justify-content: flex-start;
     gap: 36px;
     flex-wrap: wrap;
+    padding-top: 24px;
 }
 
 .sponsor-list a {

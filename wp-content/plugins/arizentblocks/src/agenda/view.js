@@ -264,12 +264,12 @@ document.addEventListener('DOMContentLoaded', () => {
             location: sessionItem.getAttribute('data-location') || '',
             date: sessionItem.getAttribute('data-date') || '',
             duration: sessionItem.getAttribute('data-duration') || '',
+            eyebrow: sessionItem.getAttribute('data-eyebrow') || '',
             tags: sessionItem.getAttribute('data-tags') || '',
             virtualSessionLink: sessionItem.getAttribute('data-session-virtual-link') || '',
             trackName: sessionItem.getAttribute('data-track-name') || '',
             trackColor: sessionItem.getAttribute('data-track-color') || '',
             trackSecondaryColor: sessionItem.getAttribute('data-track-secondary-color') || '',
-            sessionType: sessionItem.getAttribute('data-session-type') || '',
             sessionType: sessionItem.getAttribute('data-session-type') || '',
             startTime: sessionItem.getAttribute('data-start-time') || '',
             endTime: sessionItem.getAttribute('data-end-time') || '',
@@ -289,7 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Render the modal content using innerHTML
     const renderModalContent = (sessionData) => {
-        const { title, description, speakers, sponsors, sponsorLeadCopy, location, date, startTime, endTime, duration, tags, virtualSessionLink, modalType, sessionId } = sessionData;
+        const { title, description, speakers, sponsors, sponsorLeadCopy, location, date, startTime, endTime, duration, eyebrow, tags, virtualSessionLink, modalType, sessionId, trackName, trackColor, trackSecondaryColor } = sessionData;
 
         const speakersHTML = speakers.length
             ? speakers.map(speaker => `
@@ -318,11 +318,27 @@ document.addEventListener('DOMContentLoaded', () => {
             `}).join('')
             : '';
 
-        const tagsHTML = tags
-            ? tags.split(',').map(tag => `
-                <div class="agenda-modal-tag">${tag.trim()}</div>
+        // Process tags - first separate the tags string into an array
+        const tagsArray = tags ? tags.split(',').map(tag => tag.trim()) : [];    
+
+        // Generate the tags HTML, excluding the first tag (eyebrow)
+        const tagsHTML = tagsArray.length > 0
+            ? tagsArray.filter(tag => tag !== eyebrow).map(tag => `
+                <div class="agenda-modal-tag">${tag}</div>
                 `).join('')
             : '';
+
+        // Check if we have tags excluding the eyebrow
+        const hasRemainingTags = tagsArray.filter(tag => tag !== eyebrow).length > 0;
+        // eyebrow ? `<div class="agenda-session-modal-eyebrow">${eyebrow}</div>` : ''
+
+        // Track chip HTML - similar to how it's implemented in PHP
+        const trackChipHTML = trackName ? 
+        `<div class="agenda-modal-track-chip-wrapper">
+            <div class="agenda-modal-track-chip">
+                ${trackName}
+            </div>
+        </div>` : '';
 
         modalHeaderWrapper.innerHTML = `
             <div class="agenda-session-modal-details-wrapper">
@@ -336,6 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="agenda-session-detail-time">${startTime} - ${endTime} <span class="agenda-session-detail-duration">(${duration})</span></div>
                 </div>
             </div>
+            ${trackChipHTML}
             <h2 class="agenda-modal-title">${title}</h2>
             ${location ? 
             `<div class="agenda-session-modal-detail-item">
@@ -373,15 +390,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${speakersHTML}
                 </div>
             </div>` : ''}
-            ${tags.length ? `
+            ${hasRemainingTags ? `
             <div class="agenda-modal-tags">
                 <h3>Topics Covered</h3>
                 <div class="agenda-modal-tag-list">
                 ${tagsHTML}
                 </div>
             </div>` : ''}
-            
         `;
+
+        // Set track color variables on the modal content wrapper
+        if (trackName && trackColor && trackSecondaryColor) {
+            modalContentWrapper.style.setProperty('--track-color', trackColor);
+            modalContentWrapper.style.setProperty('--track-secondary-color', trackSecondaryColor);
+        } else {
+            // Reset variables if no track
+            modalContentWrapper.style.removeProperty('--track-color');
+            modalContentWrapper.style.removeProperty('--track-secondary-color');
+        }
 
         // Reattach event listener to the close button
         modalContentWrapper.querySelector('.agenda-session-modal-close').addEventListener('click', closeModal);
