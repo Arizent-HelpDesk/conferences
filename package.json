@@ -1,0 +1,18 @@
+{
+  "name": "conferences",
+  "version": "1.0.0",
+  "description": "WP Conferences Site Codebase",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "cd wp-content/plugins/arizentblocks && npm run start",
+    "deploy:dev": "git push -v digbanking-dev && git push -v digmortgage-dev",
+    "deploy:prod": "git push -v digbanking-prod && git push -v digmortgage-prod",
+    "deploy:all": "npm run deploy:dev && npm run deploy:prod",
+    "install:blocks": "cd wp-content/plugins/arizentblocks && npm install",
+    "install:theme": "cd wp-content/themes/arizent && npm install",
+    "install:all": "npm install:blocks && npm install:theme"
+  },
+  "author": "",
+  "license": "ISC"
+}
