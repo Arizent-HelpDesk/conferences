@@ -10,6 +10,30 @@ $accent_color = get_field('accent_color') ?: "#121212";
 
 $image_tint_overlay = get_field('image_tint_color')?: 'rgba(0,0,0,0)';
 
+$cta_copy = get_field('cta_copy') ?: '';
+$cta_link = get_acf_link(get_field('cta_link'));
+
+//BUTTON CSS
+$btn_style = get_field('button_style') ?: 'default';
+$btn_class = '';
+$btn_inline_styles = '';
+if ($btn_style === 'custom') {
+    
+    $custom_bg     = get_field('button_color') ?: '#121212';
+    $custom_border = get_field('button_border_color') ?: '#121212';
+    $custom_text   = get_field('button_text_color') ?: '#FFFFFF';
+
+    $btn_class = 'btn--custom';
+
+    $btn_inline_styles .= 'background-color: ' . esc_attr($custom_bg) . ';';
+    $btn_inline_styles .= 'border: 1px solid ' . esc_attr($custom_border) . ';';
+    $btn_inline_styles .= 'color: ' . esc_attr($custom_text) . ';';
+           
+} elseif ($btn_style) {
+    $btn_class = 'btn--' . $btn_style;
+}
+
+
 if (!empty($cards)) :
 ?>
 <section class="static-cards-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>;">
@@ -49,6 +73,18 @@ if (!empty($cards)) :
             <!-- end loop -->
             <?php endforeach; ?>
         </div>
+        <?php if ($cta_link): ?>
+        <div class="static-cards-button-wrapper">
+            <a class="static-cards-button <?php echo esc_attr($btn_class); ?>" 
+                href="<?php echo esc_url($cta_link['url']); ?>" 
+                target="<?php echo $cta_link['target']; ?>" 
+                <?php if (!empty($btn_inline_styles)): ?>
+                    style="<?php echo esc_attr($btn_inline_styles); ?>"
+                <?php endif; ?>>
+                <?php echo esc_html($cta_copy ?: 'Learn More'); ?>
+            </a>
+        </div>
+        <?php endif; ?>
     </div>
 </section>
 <?php
