@@ -55,6 +55,14 @@ label.gfield_label.gform-field-label {
     margin-top: 12px;
 }
 
+legend.gfield_label.gform-field-label {
+    padding-top: 12px;
+}
+
+.gform-theme--framework:where(:not(.gform_editor)) .gfield--type-section {
+    padding-top: 24px;
+}
+
 .gform-body .gform_fields {
     display: inline-block !important;
 }
