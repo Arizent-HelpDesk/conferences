@@ -287,7 +287,7 @@ function arizentblocks_register_acf_blocks() {
             'render_template' => plugin_dir_path( __FILE__ ) . '/build/agenda-v2/render.php',
             'category'        => 'layout',
             'icon'            => 'schedule',
-            'keywords'        => array( 'agenda', 'v2' 'sessions', 'conference' ),
+            'keywords'        => array( 'agenda', 'v2', 'sessions', 'conference' ),
             'supports'        => array(
                 'align' => array('wide', 'full'), // Enable wide and full alignment options
             ),
