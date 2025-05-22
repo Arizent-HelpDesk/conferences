@@ -354,7 +354,7 @@
     flex-direction: row;
     flex-wrap: wrap;
     flex: 1;
-    gap: 15px;
+    gap: 32px;
     max-width: calc(100% - 110px);
 }
 
@@ -620,9 +620,12 @@
     flex: none;
 }
 
+/* Apply default spacing */
+/*
 .agenda-session-item:not(.hidden) {
-    margin-bottom: 15px; /* Apply default spacing */
+    margin-bottom: 15px; 
 }
+*/
 
 .agenda-session-item:last-of-type:not(.hidden) {
     margin-bottom: 0 !important; /* Remove spacing for the last visible item */
