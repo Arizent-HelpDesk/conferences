@@ -279,6 +279,20 @@ function arizentblocks_register_acf_blocks() {
             ),
         ) );
 
+        // AGENDA V2
+        acf_register_block_type( array(
+            'name'            => 'agendav2',
+            'title'           => __( 'Agenda V2 Block', 'arizentblocks' ),
+            'description'     => __( 'Displays an agenda with sessions and filters side-by-side.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/agenda-v2/render.php',
+            'category'        => 'layout',
+            'icon'            => 'schedule',
+            'keywords'        => array( 'agenda', 'v2' 'sessions', 'conference' ),
+            'supports'        => array(
+                'align' => array('wide', 'full'), // Enable wide and full alignment options
+            ),
+        ) );
+
         // AGENDA AT-A-GLANCE
         acf_register_block_type( array(
             'name'            => 'agendaataglance',
@@ -398,6 +412,7 @@ function arizentblocks_register_block_assets() {
         'dynamicpromo' => 'build/dynamic-promo/',
         'dynamicsponsorshiptout' => 'build/dynamic-sponsorship-tout/',
         'agenda' => 'build/agenda/',
+        'agendav2' => 'build/agenda-v2/',
         'agendaataglance' => 'build/agenda-at-a-glance/',
         'speakers' => 'build/speakers/',
         'sponsors' => 'build/sponsors/',
