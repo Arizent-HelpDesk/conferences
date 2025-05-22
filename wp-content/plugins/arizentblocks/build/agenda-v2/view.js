@@ -232,7 +232,9 @@ document.addEventListener('DOMContentLoaded', () => {
         dayDivider.style.display = 'none';
       }
     });
-    adjustSessionSpacing();
+
+    // Removed to test updated CSS construction
+    // adjustSessionSpacing();
     updateActiveFiltersDisplay();
   };
   const getSessionData = sessionItem => {

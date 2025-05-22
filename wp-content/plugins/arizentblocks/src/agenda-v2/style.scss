@@ -351,8 +351,10 @@
 /* Sessions Container */
 .agenda-sessions {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
     flex: 1;
+    gap: 15px;
     max-width: calc(100% - 110px);
 }
 
@@ -602,6 +604,7 @@
     visibility: visible; /* Ensures it's visible to screen readers */
     max-height: 2000px; /* A large enough value to accommodate varying heights */
     overflow: hidden; /* Prevent content overflow */
+    flex: 1 1 25%;
     margin-bottom: 0; /* Reset margin */
 }
 
@@ -612,6 +615,9 @@
     max-height: 0; /* Collapse height */
     pointer-events: none; /* Disable interaction */
     padding: 0;
+    /* NEW */
+    display: none;
+    flex: none;
 }
 
 .agenda-session-item:not(.hidden) {

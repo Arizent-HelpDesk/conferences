@@ -249,7 +249,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        adjustSessionSpacing();
+        // Removed to test updated CSS construction
+        // adjustSessionSpacing();
         updateActiveFiltersDisplay();
     };
 
