@@ -573,6 +573,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    /*
     trackButtons.forEach((button) => {
         button.addEventListener('click', () => {
             searchQuery = '';
@@ -587,7 +588,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 trackButtons.forEach((btn) => btn.classList.remove('selected'));
                 button.classList.add('selected');
             } else {
-                button.classList.add('selected');
+                button.classList.toggle('selected');
                 if (button.classList.contains('selected')) {
                     activeTracks.push(track);
                     dataLayerPush('searchFilter', trackFilterData);
@@ -600,6 +601,54 @@ document.addEventListener('DOMContentLoaded', () => {
             applyFilters();
         });
     });
+    */
+
+    trackButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const track = button.dataset.trackName;
+          const isAll = track === 'all';
+      
+          // clear search state...
+          searchQuery = '';
+          searchBar.value = '';
+      
+          if (isAll) {
+            // reset
+            activeTracks = [];
+            // deselect every track-button
+            trackButtons.forEach(btn => btn.classList.remove('selected'));
+            // select every "all" button
+            trackButtons
+              .filter(btn => btn.dataset.trackName === 'all')
+              .forEach(btn => btn.classList.add('selected'));
+          } else {
+            // figure out if we're turning ON or OFF
+            const willSelect = !button.classList.contains('selected');
+      
+            // toggle that class on *all* buttons with the same track
+            trackButtons
+              .filter(btn => btn.dataset.trackName === track)
+              .forEach(btn => btn.classList.toggle('selected', willSelect));
+      
+            // update your activeTracks array once
+            if (willSelect) {
+              activeTracks.push(track);
+              dataLayerPush('searchFilter', { filterInfo: track, filterType: 'Track' });
+            } else {
+              activeTracks = activeTracks.filter(t => t !== track);
+            }
+      
+            // make sure "all" is un-selected
+            trackButtons
+              .filter(btn => btn.dataset.trackName === 'all')
+              .forEach(btn => btn.classList.remove('selected'));
+          }
+      
+          applyFilters();
+          updateActiveFiltersDisplay();
+        });
+      });
+
 
     searchBar.addEventListener('input', (e) => {
         searchQuery = e.target.value.toLowerCase();
