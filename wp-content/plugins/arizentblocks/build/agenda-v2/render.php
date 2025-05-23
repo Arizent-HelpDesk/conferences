@@ -374,26 +374,24 @@ $unique_tags = array_unique( $all_tags );
 
         <!-- Sticky Track Select Module -->
         <div class="agenda-sticky-track-bar">
-                <div class="bar-copy">Browse by Track</div>
-                <div class="sticky-track-bar-filter-buttons">
-                    <button class="sticky-track-bar-button selected" data-track-name="all"><?php esc_html_e('All Tracks', 'arizentblocks'); ?></button>
-                    <?php foreach ($unique_tracks as $track) : ?>
-                        <button class="sticky-track-bar-button" data-track-name="<?php echo esc_attr($track['name']); ?>" style="--track-color: <?php echo esc_attr($track['color']); ?>; --track-secondary-color: <?php echo esc_attr($track['secondary_color']); ?>">
-                            <?php echo esc_html($track['name']); ?>
-                        </button>
-                    <?php endforeach; ?>
-                </div>
+            <div class="bar-copy">Browse by Track</div>
+            <div class="sticky-track-bar-filter-buttons">
+                <button class="sticky-track-bar-button selected" data-track-name="all"><?php esc_html_e('All Tracks', 'arizentblocks'); ?></button>
+                <?php foreach ($unique_tracks as $track) : ?>
+                    <button class="sticky-track-bar-button" data-track-name="<?php echo esc_attr($track['name']); ?>" style="--track-color: <?php echo esc_attr($track['color']); ?>; --track-secondary-color: <?php echo esc_attr($track['secondary_color']); ?>">
+                        <?php echo esc_html($track['name']); ?>
+                    </button>
+                <?php endforeach; ?>
             </div>
         </div>
 
         <!-- Sticky Track Select Module -->
         <div class="agenda-sticky-track-bar">
-                <div class="bar-copy">Browse by Track</div>
-                <div class="sticky-track-bar-filter-buttons">
-                    <button class="sticky-track-bar-button selected" data-track-name="all">All tracks</button>
-                    <button class="sticky-track-bar-button" data-track-name="name">Tech</button>
-                    <button class="sticky-track-bar-button" data-track-name="name">Data</button>
-                </div>
+            <div class="bar-copy">Browse by Track</div>
+            <div class="sticky-track-bar-filter-buttons">
+                <button class="sticky-track-bar-button selected" data-track-name="all">All tracks</button>
+                <button class="sticky-track-bar-button" data-track-name="name">Tech</button>
+                <button class="sticky-track-bar-button" data-track-name="name">Data</button>
             </div>
         </div>
 
