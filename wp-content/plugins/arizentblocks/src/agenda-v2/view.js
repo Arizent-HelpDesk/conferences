@@ -2,7 +2,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Filter Variables
     const dateButtons = document.querySelectorAll('.agenda-date-button');
     const tagButtons = document.querySelectorAll('.agenda-tag-button');
-    const trackButtons = document.querySelectorAll('.agenda-track-button');
+    // const trackButtons = document.querySelectorAll('.agenda-track-button');
+    const trackButtons = document.querySelectorAll('.sticky-track-bar-button');
     const searchBar = document.querySelector('.agenda-search-bar');
     const clearFiltersButton = document.querySelector('.clear-filters');
     const filterBarToggle = document.querySelector('.filter-bar-toggle');
