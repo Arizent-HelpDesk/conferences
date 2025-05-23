@@ -265,6 +265,18 @@
     border: 2px solid;
 }
 
+.sticky-track-bar-filter-buttons button.selected {
+    background-color: #121212; /* WordPress primary color */
+    color: #fff;
+    border: 1px solid #121212;
+}
+
+.sticky-track-bar-button.selected:not([data-track-name="all"]){
+    background-color: var(--track-color);
+    color: var(--track-secondary-color);
+    border-color: var(--track-secondary-color);
+}
+
 /* Active Filters */
 .agenda-active-filters {
     display: flex;
