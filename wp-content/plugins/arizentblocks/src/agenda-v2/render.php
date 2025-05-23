@@ -450,7 +450,7 @@ $unique_tags = array_unique( $all_tags );
                                                     >
                                                     <?php if (!empty($session['track']['name'])) : ?>
                                                     <div class="track-chip-wrapper">
-                                                        <div class="track-chip" data-track-name="<?php echo esc_attr($track['name']); ?>"><?php echo esc_html($session['track']['name']) ?></div>
+                                                        <div class="track-chip" data-track-name="<?php echo esc_attr($session['track']['name']); ?>"><?php echo esc_html($session['track']['name']) ?></div>
                                                     </div>
                                                     <?php endif; ?>
                                                     <!-- REMOVED EYEBROW -->
