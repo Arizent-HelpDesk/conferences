@@ -947,6 +947,9 @@
 }
 
 @media only screen and (max-width: 1020px) {
+  .agenda-session-item {
+    flex: 1 1 40%;
+  }
   .agenda-speaker {
     min-width: 300px;
   }
