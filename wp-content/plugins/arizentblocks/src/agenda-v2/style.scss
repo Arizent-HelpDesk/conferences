@@ -389,10 +389,13 @@
 .track-chip, .agenda-modal-track-chip {
     background-color: var(--track-color);
     color: var(--track-secondary-color);
+    box-sizing: border-box;
     padding: 7px 12px;
     font-size: 14px;
     line-height: 17px;
     border-radius: 5px 0 5px 0;
+    max-width: 90%;
+    width: 324px;
 }
 
 /* Session Eyebrow */
@@ -961,11 +964,13 @@
     transform: rotate(90deg);
 }
 
-@media only screen and (max-width: 1020px) {
+@media only screen and (max-width: 1260px) {
     .agenda-session-item {
         flex: 1 1 40%;
     }
+}
 
+@media only screen and (max-width: 1020px) {
     .agenda-speaker {
         min-width: 300px;
     }
@@ -1022,6 +1027,10 @@
     /* Agenda Display */
     .agenda-container {
         padding-top: 24px;
+    }
+
+    .agenda-session-item {
+        flex: 1 1 100%;
     }
 
     /* agenda session item details */
