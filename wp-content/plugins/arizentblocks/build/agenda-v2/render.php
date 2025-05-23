@@ -385,16 +385,6 @@ $unique_tags = array_unique( $all_tags );
             </div>
         </div>
 
-        <!-- Sticky Track Select Module -->
-        <div class="agenda-sticky-track-bar">
-            <div class="bar-copy">Browse by Track</div>
-            <div class="sticky-track-bar-filter-buttons">
-                <button class="sticky-track-bar-button selected" data-track-name="all">All tracks</button>
-                <button class="sticky-track-bar-button" data-track-name="name">Tech</button>
-                <button class="sticky-track-bar-button" data-track-name="name">Data</button>
-            </div>
-        </div>
-
         <!-- Applied Filters Display -->
         <div class="agenda-active-filters">
             <div class="active-filters-wrapper">
