@@ -292,6 +292,29 @@ if ( $query && $query->have_posts() ) {
 }
 wp_reset_postdata();
 
+// Extract unique tracks and session types
+$all_tracks = [];
+$all_tags = [];
+
+foreach ($sessions_by_date as $sessions) {
+    foreach ($sessions as $session) {
+        if ( ! empty( $session['track']['name'] ) ) {
+            $all_tracks[$session['track']['name']] = [
+                'name' => $session['track']['name'],
+                'color' => $session['track']['color'],
+                'secondary_color' => $session['track']['secondary_color'],
+            ];
+        }
+        if ( ! empty( $session['tags'] ) ) {
+            $all_tags = array_merge( $all_tags, $session['tags'] );
+        }
+    }
+}
+
+$unique_tracks = array_values( $all_tracks );
+// $unique_session_types = array_unique($all_session_types);
+$unique_tags = array_unique( $all_tags );
+
 // Render the agenda block
 ?>
 <div class="arizent-agenda-block-wrapper">
@@ -331,42 +354,9 @@ wp_reset_postdata();
             </div>
             <!-- Filter parameters Dropdown Container -->
             <div class="filter-parameters hidden">
-                <?php 
-                    // Extract unique tracks and session types
-                    $all_tracks = [];
-                    $all_tags = [];
-
-                    foreach ($sessions_by_date as $sessions) {
-                        foreach ($sessions as $session) {
-                            if ( ! empty( $session['track']['name'] ) ) {
-                                $all_tracks[$session['track']['name']] = [
-                                    'name' => $session['track']['name'],
-                                    'color' => $session['track']['color'],
-                                    'secondary_color' => $session['track']['secondary_color'],
-                                ];
-                            }
-                            if ( ! empty( $session['tags'] ) ) {
-                                $all_tags = array_merge( $all_tags, $session['tags'] );
-                            }
-                        }
-                    }
-
-                    $unique_tracks = array_values( $all_tracks );
-                    // $unique_session_types = array_unique($all_session_types);
-                    $unique_tags = array_unique( $all_tags );
-
-                ?>
-                <div class="filter-section">
-                    <h3>Tracks</h3>
-                    <div class="filter-buttons">
-                        <button class="agenda-track-button selected" data-track-name="all"><?php esc_html_e('All Tracks', 'arizentblocks'); ?></button>
-                        <?php foreach ($unique_tracks as $track) : ?>
-                            <button class="agenda-track-button" data-track-name="<?php echo esc_attr($track['name']); ?>" style="--track-color: <?php echo esc_attr($track['color']); ?>; --track-secondary-color: <?php echo esc_attr($track['secondary_color']); ?>">
-                                <?php echo esc_html($track['name']); ?>
-                            </button>
-                        <?php endforeach; ?>
-                    </div>
-                </div>
+               <!-- Extract unique tracks and session types -->
+                <!-- REMOVED script & Placed above -->
+                <!-- Removed Track container -->
                 <div class="filter-section">
                     <h3>Topic Tags</h3>
                     <!-- Tag Filters -->
@@ -382,7 +372,30 @@ wp_reset_postdata();
             </div>
         </div>
 
-        
+        <!-- Sticky Track Select Module -->
+        <div class="agenda-sticky-track-bar">
+                <div class="bar-copy">Browse by Track</div>
+                <div class="sticky-track-bar-filter-buttons">
+                    <button class="sticky-track-bar-button selected" data-track-name="all"><?php esc_html_e('All Tracks', 'arizentblocks'); ?></button>
+                    <?php foreach ($unique_tracks as $track) : ?>
+                        <button class="sticky-track-bar-button" data-track-name="<?php echo esc_attr($track['name']); ?>" style="--track-color: <?php echo esc_attr($track['color']); ?>; --track-secondary-color: <?php echo esc_attr($track['secondary_color']); ?>">
+                            <?php echo esc_html($track['name']); ?>
+                        </button>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sticky Track Select Module -->
+        <!-- <div class="agenda-sticky-track-bar">
+                <div class="bar-copy">Browse by Track</div>
+                <div class="sticky-track-bar-filter-buttons">
+                    <button class="sticky-track-bar-button selected" data-track-name="all">All tracks</button>
+                    <button class="sticky-track-bar-button" data-track-name="name">Tech</button>
+                    <button class="sticky-track-bar-button" data-track-name="name">Data</button>
+                </div>
+            </div>
+        </div> -->
 
         <!-- Applied Filters Display -->
         <div class="agenda-active-filters">
