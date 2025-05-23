@@ -53,10 +53,19 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       document.querySelector('.agenda-tag-button[data-tag="all"]').classList.remove('selected');
     }
+
+    /*
     if (activeTracks.length === 0) {
-      document.querySelector('.agenda-track-button[data-track-name="all"]').classList.add('selected');
+        document.querySelector('.agenda-track-button[data-track-name="all"]').classList.add('selected');
     } else {
-      document.querySelector('.agenda-track-button[data-track-name="all"]').classList.remove('selected');
+        document.querySelector('.agenda-track-button[data-track-name="all"]').classList.remove('selected');
+    }
+    */
+
+    if (activeTracks.length === 0) {
+      document.querySelector('.sticky-track-bar-button[data-track-name="all"]').classList.add('selected');
+    } else {
+      document.querySelector('.sticky-track-bar-button[data-track-name="all"]').classList.remove('selected');
     }
 
     // Populate the active date section
@@ -147,14 +156,28 @@ document.addEventListener('DOMContentLoaded', () => {
         activeTracks = activeTracks.filter(t => t !== track);
 
         // Update the dropdown to remove the active state from the corresponding button
+        /*
         const dropdownButton = document.querySelector(`.agenda-track-button[data-track-name="${track}"]`);
+        if (dropdownButton) {
+            dropdownButton.classList.remove('selected');
+        }
+             // If no tracks are left, reset "All Tracks" to selected
+        if (activeTracks.length === 0) {
+            const allTracksButton = document.querySelector('.agenda-track-button[data-track-name="all"]');
+            if (allTracksButton) {
+                allTracksButton.classList.add('selected');
+            }
+        }
+        */
+
+        const dropdownButton = document.querySelector(`.sticky-track-bar-button[data-track-name="${track}"]`);
         if (dropdownButton) {
           dropdownButton.classList.remove('selected');
         }
 
         // If no tracks are left, reset "All Tracks" to selected
         if (activeTracks.length === 0) {
-          const allTracksButton = document.querySelector('.agenda-track-button[data-track-name="all"]');
+          const allTracksButton = document.querySelector('.sticky-track-bar-button[data-track-name="all"]');
           if (allTracksButton) {
             allTracksButton.classList.add('selected');
           }
@@ -553,7 +576,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           activeTracks = activeTracks.filter(t => t !== track);
         }
-        document.querySelector('.agenda-track-button[data-track-name="all"]').classList.remove('selected');
+        // document.querySelector('.agenda-track-button[data-track-name="all"]').classList.remove('selected');
+        document.querySelector('.sticky-track-bar-button[data-track-name="all"]').classList.remove('selected');
       }
       applyFilters();
     });
