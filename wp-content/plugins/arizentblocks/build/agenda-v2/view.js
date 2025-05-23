@@ -170,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         */
 
-        const dropdownButton = document.querySelector(`.sticky-track-bar-button[data-track-name="${track}"]`);
+        const dropdownButton = document.querySelector(`.sticky-track-bar-button[data-track-name="${track}"], .track-chip[data-track-name="${track}"]`);
         if (dropdownButton) {
           dropdownButton.classList.remove('selected');
         }
