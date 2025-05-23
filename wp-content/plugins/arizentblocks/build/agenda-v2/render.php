@@ -458,6 +458,7 @@ wp_reset_postdata();
                                                             <div class="track-eyebrow"><?php // echo esc_html($session['eyebrow']); ?></div>
                                                         </div> -->
                                                     <?php // endif; ?>
+                                                    <div class="agenda-session-content-wrapper">
                                                     <div class="agenda-session-title"><?php if (! empty($session['session_type'])) :?><span class="type-label"><?php echo esc_html( $session['session_type'] ); ?>&nbsp;&nbsp;</span><?php endif; ?><?php echo esc_html( $session['title'] ); ?></div>
                                                     <div class="agenda-session-details-wrapper">
                                                         <?php if ( ! empty( $session['duration'] ) ) : ?>
@@ -537,6 +538,7 @@ wp_reset_postdata();
                                                     <?php endif; ?>
                                                 </div>
                                                 <?php endif; ?>
+                                                    </div>
                                                 </div>
                                             <?php endforeach; ?>
                                         </div>

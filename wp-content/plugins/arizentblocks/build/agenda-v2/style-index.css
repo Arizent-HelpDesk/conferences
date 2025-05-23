@@ -383,7 +383,6 @@
 /* Session Track chip */
 .track-chip-wrapper, .agenda-modal-track-chip-wrapper {
   display: flex;
-  padding-bottom: 16px;
   align-items: flex-start;
   justify-content: flex-start;
 }
@@ -394,7 +393,7 @@
   padding: 7px 12px;
   font-size: 14px;
   line-height: 17px;
-  border-radius: 5px;
+  border-radius: 5px 0 5px 0;
 }
 
 /* Session Eyebrow */
@@ -431,6 +430,11 @@
   text-align: right;
 }
 
+/* Session Item content wrapper */
+.agenda-session-content-wrapper {
+  padding: 24px;
+}
+
 /* Session Item Title */
 .agenda-session-title {
   font-size: 24px;
@@ -442,6 +446,7 @@
 
 .agenda-session-title .type-label {
   color: var(--event-primary-color);
+  display: inline-block;
 }
 
 /* Session Item Description */
@@ -516,7 +521,6 @@
   color: #121212;
   text-decoration: none;
   flex: 1;
-  min-width: 280px;
 }
 
 /* Session Item Indiv Speaker Item Wrapper */
