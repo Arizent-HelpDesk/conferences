@@ -440,6 +440,10 @@
   color: #121212;
 }
 
+.agenda-session-title .type-label {
+  color: var(--event-primary-color);
+}
+
 /* Session Item Description */
 .agenda-session-description {
   font-size: 0.9rem;
@@ -511,7 +515,8 @@
 .agenda-session-speakers a {
   color: #121212;
   text-decoration: none;
-  flex: 0 0 30%;
+  flex: 1;
+  min-width: 280px;
 }
 
 /* Session Item Indiv Speaker Item Wrapper */
