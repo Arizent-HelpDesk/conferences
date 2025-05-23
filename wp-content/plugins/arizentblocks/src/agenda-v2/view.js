@@ -587,7 +587,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 trackButtons.forEach((btn) => btn.classList.remove('selected'));
                 button.classList.add('selected');
             } else {
-                button.classList.toggle('selected');
+                button.classList.add('selected');
                 if (button.classList.contains('selected')) {
                     activeTracks.push(track);
                     dataLayerPush('searchFilter', trackFilterData);
