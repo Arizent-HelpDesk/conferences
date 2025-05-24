@@ -585,30 +585,28 @@ document.addEventListener('DOMContentLoaded', () => {
       });
   });
   */
-
   trackButtons.forEach(button => {
     button.addEventListener('click', () => {
-      const track = button.dataset.trackName;
+      const track = button.getAttribute('data-track-name');
       const isAll = track === 'all';
-
-      // clear search state...
-      searchQuery = '';
-      searchBar.value = '';
       if (isAll) {
-        // reset
+        // reset “all”
         activeTracks = [];
-        // deselect every track-button
         trackButtons.forEach(btn => btn.classList.remove('selected'));
-        // select every "all" button
-        trackButtons.filter(btn => btn.dataset.trackName === 'all').forEach(btn => btn.classList.add('selected'));
+        trackButtons.forEach(btn => {
+          if (btn.getAttribute('data-track-name') === 'all') {
+            btn.classList.add('selected');
+          }
+        });
       } else {
-        // figure out if we're turning ON or OFF
+        // will we select or deselect?
         const willSelect = !button.classList.contains('selected');
 
-        // toggle that class on *all* buttons with the same track
-        trackButtons.filter(btn => btn.dataset.trackName === track).forEach(btn => btn.classList.toggle('selected', willSelect));
+        // grab only the buttons with *this* track name
+        const matching = Array.from(trackButtons).filter(btn => btn.getAttribute('data-track-name') === track);
 
-        // update your activeTracks array once
+        // toggle them all together
+        matching.forEach(btn => btn.classList.toggle('selected', willSelect));
         if (willSelect) {
           activeTracks.push(track);
           dataLayerPush('searchFilter', {
@@ -619,8 +617,12 @@ document.addEventListener('DOMContentLoaded', () => {
           activeTracks = activeTracks.filter(t => t !== track);
         }
 
-        // make sure "all" is un-selected
-        trackButtons.filter(btn => btn.dataset.trackName === 'all').forEach(btn => btn.classList.remove('selected'));
+        // make sure “all” buttons are un-selected
+        trackButtons.forEach(btn => {
+          if (btn.getAttribute('data-track-name') === 'all') {
+            btn.classList.remove('selected');
+          }
+        });
       }
       applyFilters();
       updateActiveFiltersDisplay();
