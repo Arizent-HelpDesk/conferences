@@ -178,6 +178,7 @@ if ($population_method === 'all') {
                         $resources_data = is_array($acf_fields['sponsor_resources'] ?? null) ? $acf_fields['sponsor_resources'] : [];
                         $demo_data = is_array($acf_fields['demo_details'] ?? null) ? $acf_fields['demo_details'] : [];
                         $post_content = get_post_field('post_content', $sponsor->ID);
+                        $flip_card_bug = $acf_fields['flip_card_bug'] ?: '';
                         $formatted_content = wp_kses_post(apply_filters('the_content', $post_content));
                         $tier_id = $acf_fields['sponsor_tier'] ?? null;
                         $tier_name = $tier_id ? get_term($tier_id)->name ?? 'Sponsor' : 'Sponsor';
@@ -215,8 +216,10 @@ if ($population_method === 'all') {
                                 <?php
                                 $only_demo_selected = (count($type_priorities) === 1 && isset($type_priorities['Demo']));
                                 $filtering_by_type = ($population_method === 'type');
-
-                                if (!($filtering_by_type && $only_demo_selected) && $type_name === 'Demo') : ?>
+                                
+                                if (!empty($flip_card_bug)): ?>
+                                    <div class="demo-callout"><?php echo esc_html($flip_card_bug); ?></div>
+                                <?php else if (!($filtering_by_type && $only_demo_selected) && $type_name === 'Demo') : ?>
                                     <div class="demo-callout">DEMO PRESENTER</div>
                                 <?php endif; ?>
                             </div>
