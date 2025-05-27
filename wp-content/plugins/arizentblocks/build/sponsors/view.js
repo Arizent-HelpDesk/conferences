@@ -64,6 +64,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (labelBug) {
       modalDemoEl.textContent = labelBug;
       modalDemoEl.style.display = "block";
+    } else {
+      modalDemoEl.textContent = ""; // clear old text
+      modalDemoEl.style.display = "none"; // hide it
     }
     // Set sponsor link
     if (url) {

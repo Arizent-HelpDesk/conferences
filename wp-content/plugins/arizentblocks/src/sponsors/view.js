@@ -44,11 +44,14 @@ document.addEventListener("DOMContentLoaded", function () {
         modalNameEl.textContent = name;
         modalSponsorProductEl.textContent = product || "";
         modalDescriptionEl.innerHTML = description;
-        
+
         // Set bug
         if (labelBug) {
             modalDemoEl.textContent = labelBug;
             modalDemoEl.style.display = "block";
+        } else {
+            modalDemoEl.textContent = "";        // clear old text
+            modalDemoEl.style.display = "none";  // hide it
         }
         // Set sponsor link
         if (url) {
