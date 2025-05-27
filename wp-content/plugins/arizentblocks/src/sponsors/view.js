@@ -29,7 +29,8 @@ document.addEventListener("DOMContentLoaded", function () {
             video: sponsorItem.getAttribute("data-sponsor-video"),
             resources: JSON.parse(sponsorItem.getAttribute("data-sponsor-resources") || "[]"),
             demoDetails: JSON.parse(sponsorItem.getAttribute("data-sponsor-demos") || "[]"),
-            modalType: 'Sponsor'
+            modalType: 'Sponsor',
+            labelBug: sponsorItem.getAttribute('data-sponsor-label-bug')
         };
     };
 
@@ -37,14 +38,18 @@ document.addEventListener("DOMContentLoaded", function () {
      * Renders the modal content dynamically based on the selected sponsor.
      */
     const renderModalContent = (sponsorData) => {
-        const { id, name, product, description, type, logo, url, video, resources, demoDetails } = sponsorData;
+        const { id, name, product, description, type, logo, url, video, resources, demoDetails, labelBug } = sponsorData;
 
         modalLogoEl.src = logo || "";
-        modalDemoEl.style.display = (type === "Demo") ? "block" : "none";
         modalNameEl.textContent = name;
         modalSponsorProductEl.textContent = product || "";
         modalDescriptionEl.innerHTML = description;
-
+        
+        // Set bug
+        if (labelBug) {
+            modalDemoEl.textContent = labelBug;
+            modalDemoEl.style.display = "block";
+        }
         // Set sponsor link
         if (url) {
             modalLinkEl.href = url;

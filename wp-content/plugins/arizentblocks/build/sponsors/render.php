@@ -178,12 +178,20 @@ if ($population_method === 'all') {
                         $resources_data = is_array($acf_fields['sponsor_resources'] ?? null) ? $acf_fields['sponsor_resources'] : [];
                         $demo_data = is_array($acf_fields['demo_details'] ?? null) ? $acf_fields['demo_details'] : [];
                         $post_content = get_post_field('post_content', $sponsor->ID);
-                        $flip_card_bug = $acf_fields['flip_card_bug'] ?: '';
                         $formatted_content = wp_kses_post(apply_filters('the_content', $post_content));
                         $tier_id = $acf_fields['sponsor_tier'] ?? null;
                         $tier_name = $tier_id ? get_term($tier_id)->name ?? 'Sponsor' : 'Sponsor';
                         $type_id = $acf_fields['sponsor_type'] ?? null;
                         $type_name = $type_id ? get_term($type_id)->name ?? 'General' : 'General';
+
+                        $only_demo_selected = (count($type_priorities) === 1 && isset($type_priorities['Demo']));
+                        $filtering_by_type = ($population_method === 'type');
+                        $sponsor_label_bug = '';
+                        if (!empty($acf_fields['flip_card_bug'])) :
+                            $sponsor_label_bug = $acf_fields['flip_card_bug'];
+                        elseif (!($filtering_by_type && $only_demo_selected) && $type_name === 'Demo') :
+                            $sponsor_label_bug = "Demo Presenter";
+                        endif;
                     ?>
                     <div class="sponsor-item" 
                          data-sponsor-id="<?php echo esc_attr($sponsor->ID); ?>" 
@@ -193,6 +201,7 @@ if ($population_method === 'all') {
                          data-sponsor-url="<?php echo esc_url($acf_fields['company_url']); ?>"
                          data-sponsor-tier="<?php echo esc_attr($tier_name)?>"
                          data-sponsor-type="<?php echo esc_attr($type_name)?>"
+                         data-sponsor-label-bug="<?php echo esc_attr($sponsor_label_bug) ?>"
                          data-sponsor-product="<?php echo esc_attr($acf_fields['sponsor_product']); ?>"
                          data-sponsor-video="<?php echo esc_url($acf_fields['sponsor_video']); ?>"
                          data-sponsor-resources='<?php echo json_encode(array_map(function($resource) {
@@ -213,14 +222,8 @@ if ($population_method === 'all') {
                         <div class="sponsor-item-inner">
                             <div class="sponsor-item-front">
                                 <img src="<?php echo esc_url($acf_fields['logo']); ?>" alt="<?php echo esc_attr($sponsor->post_title); ?>">
-                                <?php
-                                $only_demo_selected = (count($type_priorities) === 1 && isset($type_priorities['Demo']));
-                                $filtering_by_type = ($population_method === 'type');
-
-                                if (!empty($flip_card_bug)) : ?>
-                                    <div class="flip-card-bug"><?php echo esc_html($flip_card_bug); ?></div>
-                                <?php elseif (!($filtering_by_type && $only_demo_selected) && $type_name === 'Demo') : ?>
-                                    <div class="flip-card-bug">DEMO PRESENTER</div>
+                                <?php if (!empty($sponsor_label_bug)) : ?>
+                                    <div class="flip-card-bug"><?php echo esc_html($sponsor_label_bug); ?></div>
                                 <?php endif; ?>
                             </div>
                             <div class="sponsor-item-back">
@@ -252,7 +255,7 @@ if ($population_method === 'all') {
                     <img class="modal-sponsor-logo" src="" alt="Sponsor Logo">
                 </div>
                 <div class="modal-sponsor-info-wrapper">
-                    <div class="modal-sponsor-flip-card-bug">Demo Presenter</div>
+                    <div class="modal-sponsor-flip-card-bug"></div>
                     <div class="modal-sponsor-name"></div>
                     <div class="modal-sponsor-product" ></div>
                     <a class="modal-sponsor-link" href="" target="_blank"></a>
