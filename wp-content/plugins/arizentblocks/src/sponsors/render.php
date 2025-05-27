@@ -216,10 +216,10 @@ if ($population_method === 'all') {
                                 <?php
                                 $only_demo_selected = (count($type_priorities) === 1 && isset($type_priorities['Demo']));
                                 $filtering_by_type = ($population_method === 'type');
-                                
-                                if (!empty($flip_card_bug)): ?>
+
+                                if (!empty($flip_card_bug)) : ?>
                                     <div class="demo-callout"><?php echo esc_html($flip_card_bug); ?></div>
-                                <?php else if (!($filtering_by_type && $only_demo_selected) && $type_name === 'Demo') : ?>
+                                <?php elseif (!($filtering_by_type && $only_demo_selected) && $type_name === 'Demo') : ?>
                                     <div class="demo-callout">DEMO PRESENTER</div>
                                 <?php endif; ?>
                             </div>
