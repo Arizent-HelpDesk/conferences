@@ -218,9 +218,9 @@ if ($population_method === 'all') {
                                 $filtering_by_type = ($population_method === 'type');
 
                                 if (!empty($flip_card_bug)) : ?>
-                                    <div class="demo-callout"><?php echo esc_html($flip_card_bug); ?></div>
+                                    <div class="flip-card-bug"><?php echo esc_html($flip_card_bug); ?></div>
                                 <?php elseif (!($filtering_by_type && $only_demo_selected) && $type_name === 'Demo') : ?>
-                                    <div class="demo-callout">DEMO PRESENTER</div>
+                                    <div class="flip-card-bug">DEMO PRESENTER</div>
                                 <?php endif; ?>
                             </div>
                             <div class="sponsor-item-back">
@@ -252,7 +252,7 @@ if ($population_method === 'all') {
                     <img class="modal-sponsor-logo" src="" alt="Sponsor Logo">
                 </div>
                 <div class="modal-sponsor-info-wrapper">
-                    <div class="modal-sponsor-demo-callout">Demo Presenter</div>
+                    <div class="modal-sponsor-flip-card-bug">Demo Presenter</div>
                     <div class="modal-sponsor-name"></div>
                     <div class="modal-sponsor-product" ></div>
                     <a class="modal-sponsor-link" href="" target="_blank"></a>

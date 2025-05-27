@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Modal elements
     const modalLogoEl = modal.querySelector(".modal-sponsor-logo");
-    const modalDemoEl = modal.querySelector(".modal-sponsor-demo-callout");
+    const modalDemoEl = modal.querySelector(".modal-sponsor-flip-card-bug");
     const modalNameEl = modal.querySelector(".modal-sponsor-name");
     const modalDescriptionEl = modal.querySelector(".modal-sponsor-description");
     const modalLinkEl = modal.querySelector(".modal-sponsor-link");
