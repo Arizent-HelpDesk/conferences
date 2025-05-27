@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Modal elements
     const modalLogoEl = modal.querySelector(".modal-sponsor-logo");
-    const modalDemoEl = modal.querySelector(".modal-sponsor-demo-callout");
+    const modalDemoEl = modal.querySelector(".modal-sponsor-flip-card-bug");
     const modalNameEl = modal.querySelector(".modal-sponsor-name");
     const modalDescriptionEl = modal.querySelector(".modal-sponsor-description");
     const modalLinkEl = modal.querySelector(".modal-sponsor-link");
@@ -29,7 +29,8 @@ document.addEventListener("DOMContentLoaded", function () {
             video: sponsorItem.getAttribute("data-sponsor-video"),
             resources: JSON.parse(sponsorItem.getAttribute("data-sponsor-resources") || "[]"),
             demoDetails: JSON.parse(sponsorItem.getAttribute("data-sponsor-demos") || "[]"),
-            modalType: 'Sponsor'
+            modalType: 'Sponsor',
+            labelBug: sponsorItem.getAttribute('data-sponsor-label-bug')
         };
     };
 
@@ -37,14 +38,21 @@ document.addEventListener("DOMContentLoaded", function () {
      * Renders the modal content dynamically based on the selected sponsor.
      */
     const renderModalContent = (sponsorData) => {
-        const { id, name, product, description, type, logo, url, video, resources, demoDetails } = sponsorData;
+        const { id, name, product, description, type, logo, url, video, resources, demoDetails, labelBug } = sponsorData;
 
         modalLogoEl.src = logo || "";
-        modalDemoEl.style.display = (type === "Demo") ? "block" : "none";
         modalNameEl.textContent = name;
         modalSponsorProductEl.textContent = product || "";
         modalDescriptionEl.innerHTML = description;
 
+        // Set bug
+        if (labelBug) {
+            modalDemoEl.textContent = labelBug;
+            modalDemoEl.style.display = "block";
+        } else {
+            modalDemoEl.textContent = "";        // clear old text
+            modalDemoEl.style.display = "none";  // hide it
+        }
         // Set sponsor link
         if (url) {
             modalLinkEl.href = url;

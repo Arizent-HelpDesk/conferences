@@ -148,13 +148,14 @@
 }
 
 /* Demo presenter Text */
-.demo-callout {
+.flip-card-bug {
     color: #777;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.2px;
     position: absolute;
     bottom: 12px;
+    text-transform: uppercase;
 }
 
 .sponsor-item-back {
@@ -312,7 +313,7 @@
 }
 
 /* Modal Text */
-.modal-sponsor-demo-callout {
+.modal-sponsor-flip-card-bug {
     color: #777;
     font-size: 12px;
     font-weight: 700;
