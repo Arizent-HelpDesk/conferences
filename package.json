@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "cd wp-content/plugins/arizentblocks && npm run start",
-    "deploy:dev": "git checkout dev && git pull && git push -v digbanking-dev && git push -v digmortgage-dev && git push -v mpwib-dev",
+    "deploy:dev": "git checkout dev && git pull && git push -v digbanking-dev && git push -v digmortgage-dev && git push -v mpwib-dev && git push -v benefitwork-dev && git push -v calpub-dev && git push -v dealoftheyear-dev && git push -v firmgrowth-dev && git push -v infrastructure-dev && git push -v natoutlook-dev && git push -v paymentsforum-dev && git push -v pesummit-dev && git push -v smallbizbanking-dev && git push -v sepubfinance-dev && git push -v texaspubfinance-dev",
     "deploy:prod": "git checkout main && git pull && git push -v digbanking-prod && git push -v digmortgage-prod",
     "deploy:all": "npm run deploy:dev && npm run deploy:prod",
     "install:blocks": "cd wp-content/plugins/arizentblocks && npm install",
