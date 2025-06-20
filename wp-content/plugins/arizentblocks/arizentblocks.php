@@ -350,6 +350,8 @@ function arizentblocks_register_acf_blocks() {
             'icon'            => 'groups',
             'keywords'        => array( 'speakers', 'keynote', 'speaker' ),
         ) );
+
+        require_once plugin_dir_path(__FILE__) . 'acf-fields.php';
     }
 }
 add_action( 'acf/init', 'arizentblocks_register_acf_blocks' );
