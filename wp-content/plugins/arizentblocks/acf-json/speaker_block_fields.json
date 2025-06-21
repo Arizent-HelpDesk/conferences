@@ -1,0 +1,444 @@
+{
+  "key": "group_6740f5f41fe35",
+  "title": "Speaker Block Fields",
+  "fields": [
+    {
+      "key": "field_677ff572bbb98",
+      "label": "Block Title",
+      "name": "block_title",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_678a834e5d015",
+            "operator": "!=",
+            "value": "1"
+          }
+        ]
+      ],
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "allow_in_bindings": 0,
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_6740f5f4cd417",
+      "label": "Population Method",
+      "name": "population_method",
+      "aria-label": "",
+      "type": "select",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "choices": {
+        "featured": "Automatically Pull Featured Speakers",
+        "manual": "Manually Select Speakers",
+        "random": "Randomly Select Speakers",
+        "all": "All Speakers"
+      },
+      "default_value": "all",
+      "return_format": "value",
+      "multiple": 0,
+      "allow_null": 0,
+      "allow_in_bindings": 0,
+      "ui": 0,
+      "ajax": 0,
+      "placeholder": "",
+      "create_options": 0,
+      "save_options": 0
+    },
+    {
+      "key": "field_6740f634cd418",
+      "label": "Manual Speakers",
+      "name": "manual_speakers",
+      "aria-label": "",
+      "type": "post_object",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_6740f5f4cd417",
+            "operator": "==",
+            "value": "manual"
+          }
+        ]
+      ],
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "post_type": [
+        "speaker"
+      ],
+      "post_status": "",
+      "taxonomy": "",
+      "return_format": "object",
+      "multiple": 1,
+      "allow_null": 0,
+      "allow_in_bindings": 0,
+      "bidirectional": 0,
+      "ui": 1,
+      "bidirectional_target": []
+    },
+    {
+      "key": "field_6740fa2bcd419",
+      "label": "Number of Speakers",
+      "name": "number_of_speakers",
+      "aria-label": "",
+      "type": "number",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_6740f5f4cd417",
+            "operator": "==",
+            "value": "featured"
+          }
+        ],
+        [
+          {
+            "field": "field_6740f5f4cd417",
+            "operator": "==",
+            "value": "random"
+          }
+        ]
+      ],
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": 8,
+      "min": 1,
+      "max": 8,
+      "allow_in_bindings": 0,
+      "placeholder": "",
+      "step": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_677ee563718e9",
+      "label": "Speaker Role",
+      "name": "speaker_role",
+      "aria-label": "",
+      "type": "taxonomy",
+      "instructions": "Designate what speaker roles should appear",
+      "required": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_6740f5f4cd417",
+            "operator": "==",
+            "value": "all"
+          }
+        ]
+      ],
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "taxonomy": "speaker_role",
+      "add_term": 0,
+      "save_terms": 0,
+      "load_terms": 0,
+      "return_format": "id",
+      "field_type": "multi_select",
+      "allow_null": 1,
+      "allow_in_bindings": 1,
+      "bidirectional": 0,
+      "multiple": 0,
+      "bidirectional_target": []
+    },
+    {
+      "key": "field_678a834e5d015",
+      "label": "Group by Role",
+      "name": "group_by_role",
+      "aria-label": "",
+      "type": "true_false",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_6740f5f4cd417",
+            "operator": "==",
+            "value": "all"
+          }
+        ]
+      ],
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "message": "Group speakers by their primary role?",
+      "default_value": 0,
+      "allow_in_bindings": 0,
+      "ui": 0,
+      "ui_on_text": "",
+      "ui_off_text": ""
+    },
+    {
+      "key": "field_678a7f48bc751",
+      "label": "Keynote Section Header",
+      "name": "keynote_section_header",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_677ee563718e9",
+            "operator": "==contains",
+            "value": "4"
+          },
+          {
+            "field": "field_678a834e5d015",
+            "operator": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "allow_in_bindings": 0,
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_678a7f5fbc752",
+      "label": "Advisory Council Section Header",
+      "name": "advisory_council_section_header",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_677ee563718e9",
+            "operator": "==contains",
+            "value": "31"
+          },
+          {
+            "field": "field_678a834e5d015",
+            "operator": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "allow_in_bindings": 0,
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_678a7f78bc753",
+      "label": "Demo Section Header",
+      "name": "demo_section_header",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_677ee563718e9",
+            "operator": "==contains",
+            "value": "6"
+          },
+          {
+            "field": "field_678a834e5d015",
+            "operator": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "allow_in_bindings": 0,
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_678a7f80bc754",
+      "label": "Moderator Section Header",
+      "name": "moderator_section_header",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_677ee563718e9",
+            "operator": "==contains",
+            "value": "7"
+          },
+          {
+            "field": "field_678a834e5d015",
+            "operator": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "allow_in_bindings": 0,
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_678a7f88bc755",
+      "label": "Speaker Section Header",
+      "name": "speaker_section_header",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_677ee563718e9",
+            "operator": "==contains",
+            "value": "3"
+          },
+          {
+            "field": "field_678a834e5d015",
+            "operator": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "default_value": "",
+      "maxlength": "",
+      "allow_in_bindings": 0,
+      "placeholder": "",
+      "prepend": "",
+      "append": ""
+    },
+    {
+      "key": "field_679566d9b1f8d",
+      "label": "Show Search Bar",
+      "name": "show_search_bar",
+      "aria-label": "",
+      "type": "true_false",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "message": "Would you like to display a search bar?",
+      "default_value": 0,
+      "allow_in_bindings": 0,
+      "ui": 0,
+      "ui_on_text": "",
+      "ui_off_text": ""
+    },
+    {
+      "key": "field_67acfce600fcc",
+      "label": "Event Year",
+      "name": "event_year",
+      "aria-label": "",
+      "type": "taxonomy",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "taxonomy": "event-year",
+      "add_term": 0,
+      "save_terms": 0,
+      "load_terms": 0,
+      "return_format": "id",
+      "field_type": "multi_select",
+      "allow_null": 1,
+      "allow_in_bindings": 1,
+      "bidirectional": 0,
+      "multiple": 0,
+      "bidirectional_target": []
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/testfilterablespeakers"
+      }
+    ],
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/speakers"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0
+}

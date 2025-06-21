@@ -432,18 +432,7 @@ function arizentblocks_register_block_assets() {
 add_action('enqueue_block_assets', 'arizentblocks_register_block_assets');
 
 // ACF Field Group registration
-// Save ACF JSON files in plugin
-add_filter('acf/settings/save_json', function () {
-    return plugin_dir_path(__FILE__) . 'acf-json';
-});
-
-// Load ACF JSON from plugin
 add_filter('acf/settings/load_json', function ($paths) {
     $paths[] = plugin_dir_path(__FILE__) . 'acf-json';
     return $paths;
-});
-
-add_action('acf/init', function () {
-    error_log('ACF JSON save path: ' . acf_get_setting('save_json'));
-    error_log('Real path: ' . plugin_dir_path(__FILE__));
 });
