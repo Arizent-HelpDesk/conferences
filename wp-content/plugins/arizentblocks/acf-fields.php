@@ -9417,3 +9417,11 @@ add_action( 'acf/init', function() {
 ) );
 } );
 
+add_action('acf/init', function () {
+    $groups = acf_get_local_field_groups();
+
+    foreach ($groups as $group) {
+        error_log('🧩 Registered ACF group: ' . $group['title'] . ' (' . $group['key'] . ')');
+        error_log(print_r($group['location'], true));
+    }
+});
