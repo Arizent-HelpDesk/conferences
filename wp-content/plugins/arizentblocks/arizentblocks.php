@@ -445,4 +445,5 @@ add_filter('acf/settings/load_json', function ($paths) {
 
 add_action('acf/init', function () {
     error_log('ACF JSON save path: ' . acf_get_setting('save_json'));
+    error_log('Real path: ' . plugin_dir_path(__FILE__));
 });
