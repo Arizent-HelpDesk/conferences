@@ -1,12 +1,16 @@
 <?php
 
-error_log('📦 acf-fields.php loaded.');
+error_log('acf_register_block_type exists: ' . (function_exists('acf_register_block_type') ? 'YES' : 'NO'));
+error_log('acf_add_local_field_group exists: ' . (function_exists('acf_add_local_field_group') ? 'YES' : 'NO'));
+
+
+error_log('acf-fields.php loaded.');
 
 add_action('acf/init', function () {
-    error_log('🚀 Inside acf/init');
+    error_log('Inside acf/init');
 
     if (!function_exists('acf_add_local_field_group')) {
-        error_log('❌ acf_add_local_field_group not available.');
+        error_log('acf_add_local_field_group not available.');
         return;
     }
 
@@ -32,5 +36,5 @@ add_action('acf/init', function () {
         ],
     ]);
 
-    error_log('✅ Debug Test Group registered.');
+    error_log('Debug Test Group registered.');
 });
