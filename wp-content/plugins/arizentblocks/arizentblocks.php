@@ -432,7 +432,4 @@ function arizentblocks_register_block_assets() {
 add_action('enqueue_block_assets', 'arizentblocks_register_block_assets');
 
 // ACF Field Group registration
-add_action('acf/init', 'arizentblocks_register_acf_fields');
-function arizentblocks_register_acf_fields() {
-    require_once plugin_dir_path(__FILE__) . 'acf-fields.php';
-}
+require_once plugin_dir_path(__FILE__) . 'acf-fields.php';
