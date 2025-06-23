@@ -8940,51 +8940,6 @@ add_action( 'init', function() {
 	'delete_with_user' => false,
 ) );
 
-register_post_type( 'event_site', array(
-	'labels' => array(
-		'name' => 'Event Sites',
-		'singular_name' => 'Event Site',
-		'menu_name' => 'Event Sites',
-		'all_items' => 'All Event Sites',
-		'edit_item' => 'Edit Event Site',
-		'view_item' => 'View Event Site',
-        'view_items' => 'View Event Sites',
-		'add_new_item' => 'Add New Event Site',
-		'add_new' => 'Add New',
-		'new_item' => 'New Event Site',
-		'parent_item_colon' => 'Parent Event Site:',
-		'search_items' => 'Search Event Sites',
-		'not_found' => 'No Event Sites found',
-		'not_found_in_trash' => 'No Event Sites found in Trash',
-		'archives' => 'Event Site Archives',
-		'attributes' => 'Event Site Attributes',
-		'insert_into_item' => 'Insert into Event Site',
-		'uploaded_to_this_item' => 'Uploaded to this Event Site',
-		'filter_items_list' => 'Filter Event Sites list',
-		'filter_by_date' => 'Filter by date',
-		'items_list_navigation' => 'Event Sites list navigation',
-		'items_list' => 'Event Sites list',
-		'item_published' => 'Event Site published.',
-		'item_updated' => 'Event Site updated.',
-		'item_scheduled' => 'Event Site scheduled.',
-		'item_published_privately' => 'Event Site published privately.',
-		'item_reverted_to_draft' => 'Event Site reverted to draft.',
-		'item_link' => 'Event Site Link',
-		'item_link_description' => 'A link to an Event Site.',
-	),
-	'public' => true,
-	'show_in_rest' => true,
-	'menu_icon' => 'dashicons-admin-multisite',
-	'supports' => array(
-		0 => 'title',
-		1 => 'editor',
-		2 => 'thumbnail',
-		3 => 'custom-fields',
-	),
-	'rewrite' => false, // Prevent it from hijacking URLs
-	'delete_with_user' => false,
-) );
-
 } );
 
 
@@ -9243,6 +9198,8 @@ add_action( 'init', function() {
 	'show_in_menu' => true,
 	'show_in_rest' => true,
 ) );
+
+
 } );
 
 // OPTIONS PAGES
