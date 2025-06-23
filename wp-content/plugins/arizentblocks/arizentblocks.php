@@ -434,3 +434,44 @@ add_action('enqueue_block_assets', 'arizentblocks_register_block_assets');
 // ACF Field Group registration
 
 require_once plugin_dir_path(__FILE__) . 'acf-fields.php';
+
+// Set defaults for taxonomy
+
+function arizent_register_default_taxonomy_terms() {
+    // Set default terms for Event Years
+    if (taxonomy_exists('event-year')) {
+        wp_insert_term('2024', 'event-year');
+        wp_insert_term('2025', 'event-year');
+    }
+
+    // Set default terms for Speaker Roles
+    if (taxonomy_exists('speaker_role')) {
+        wp_insert_term('Speaker', 'speaker_role');
+        wp_insert_term('Honoree', 'speaker_role');
+        wp_insert_term('Demo Presenter', 'speaker_role');
+        wp_insert_term('Moderator', 'speaker_role');
+        wp_insert_term('Keynote', 'speaker_role');
+        wp_insert_term('Event Staff', 'speaker_role');
+        wp_insert_term('Advisory Board', 'speaker_role');
+    }
+
+    if (taxonomy_exists('session-types')) {
+        wp_insert_term('Demos', 'session-types');
+        wp_insert_term('Breakfast Briefing', 'session-types');
+        wp_insert_term('Breakout', 'session-types');
+        wp_insert_term('Case Study', 'session-types');
+        wp_insert_term('Freside Chat', 'session-types');
+        wp_insert_term('Innovation Lunch', 'session-types');
+        wp_insert_term('Keynote Address', 'session-types');
+        wp_insert_term('Lightning Talk', 'session-types');
+        wp_insert_term('Roundtable', 'session-types');
+    }
+
+    if (taxonomy_exists('sponsor-type')) {
+        wp_insert_term('Demo', 'sponsor-type');
+        wp_insert_term('Exhibitor', 'sponsor-type');
+    }
+    
+    
+}
+add_action('init', 'arizent_register_default_taxonomy_terms');
