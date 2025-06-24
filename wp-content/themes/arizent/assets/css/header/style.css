@@ -47,7 +47,6 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    gap: 1.5rem;
     padding: 0 32px;
 }
 
@@ -56,15 +55,20 @@
     text-decoration: none;
     font-size: 18px;
     line-height: 52px;
+    padding: 0 16px;
     text-decoration: none;
     text-transform: uppercase;
 }
 
 .multisite-menu li a:hover {
-    border-bottom: 2px solid;
+    background-color: #ededed;
 }
 
 .multisite-menu .current-menu-item {
+    background-color: #FFFFFF;
+}
+
+.multisite-menu .current-menu-item:hover {
     background-color: #FFFFFF;
 }
 
