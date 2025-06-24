@@ -60,6 +60,7 @@ add_action('after_setup_theme', 'arizent_setup');
 // Register navigation menus
 function arizent_register_menus() {
     register_nav_menus([
+        'multisite-menu' => __('Multisite Menu', 'arizent'),
         'primary' => __('Primary Menu', 'arizent'),
         'secondary-menu' => __('Secondary Menu', 'arizent'),
         'footer-menu' => __('Footer Menu', 'arizent'),
