@@ -60,21 +60,26 @@
     text-transform: uppercase;
 }
 
-.multisite-menu li a:hover {
+.multisite-menu li:not(.current-menu-item):hover {
     background-color: #ededed;
+}
+
+.multisite-menu li:not(.current-menu-item):hover a {
+    color: #121212;
 }
 
 .multisite-menu .current-menu-item {
     background-color: #FFFFFF;
 }
 
+.multisite-menu .current-menu-item > a{
+    color: #121212;
+}
+
 .multisite-menu .current-menu-item:hover {
     background-color: #FFFFFF;
 }
 
-.multisite-menu .current-menu-item > a{
-    color: #121212;
-}
 
 /* Primary Navigation Menu */
 .primary-navigation {
