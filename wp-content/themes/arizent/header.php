@@ -71,35 +71,40 @@
             <!-- Navigation Menu -->
             <nav class="primary-navigation">
             <?php
-                $default_menu_name = 'Primary Menu'; // This is your fallback
-                $menu_name = $default_menu_name;
+            $default_menu_name = 'Primary Menu';
+            $menu_name = $default_menu_name;
 
-                $terms = get_the_terms(get_queried_object_id(), 'event-multisite');
+            $terms = get_the_terms(get_queried_object_id(), 'event-multisite');
 
-                if (!empty($terms) && !is_wp_error($terms)) {
-                    $slug = sanitize_title($terms[0]->slug);
-                    $dynamic_menu_name = ucwords(str_replace('-', ' ', $slug)) . ' Primary';
-                    
-                    $maybe_dynamic_menu = wp_get_nav_menu_object($dynamic_menu_name);
-                    if ($maybe_dynamic_menu) {
+            if (!empty($terms) && !is_wp_error($terms)) {
+                $slug = sanitize_title($terms[0]->slug);
+                $dynamic_menu_name = ucwords(str_replace('-', ' ', $slug)) . ' Primary';
+                
+                $maybe_dynamic_menu = wp_get_nav_menu_object($dynamic_menu_name);
+
+                if ($maybe_dynamic_menu) {
+                    $maybe_items = wp_get_nav_menu_items($maybe_dynamic_menu->term_id);
+                    if (!empty($maybe_items)) {
                         $menu_name = $dynamic_menu_name;
                     }
                 }
+            }
 
-                $menu = wp_get_nav_menu_object($menu_name);
+            $menu = wp_get_nav_menu_object($menu_name);
 
-                if ($menu) {
-                    wp_nav_menu([
-                        'menu'        => $menu,
-                        'menu_class'  => 'primary-menu',
-                        'container'   => false,
-                        'fallback_cb' => false,
-                        'walker'      => new TopLevelWalker(),
-                    ]);
-                } else {
-                    echo '<p>No navigation menu found.</p>';
-                }
+            if ($menu) {
+                wp_nav_menu([
+                    'menu'        => $menu,
+                    'menu_class'  => 'primary-menu',
+                    'container'   => false,
+                    'fallback_cb' => false,
+                    'walker'      => new TopLevelWalker(),
+                ]);
+            } else {
+                echo '<p>No navigation menu found.</p>';
+            }
             ?>
+
             </nav>
 
             <?php endif; ?>
@@ -110,36 +115,40 @@
     <?php if (!is_page('register')) : ?>
         <div id="mobile-navigation" class="mobile-nav-wrapper">
             <nav class="mobile-navigation">
-                <?php
-                $default_menu_name = 'Primary Menu'; // This is your fallback
-                $menu_name = $default_menu_name;
+            <?php
+            $default_menu_name = 'Primary Menu';
+            $menu_name = $default_menu_name;
 
-                $terms = get_the_terms(get_queried_object_id(), 'event-multisite');
+            $terms = get_the_terms(get_queried_object_id(), 'event-multisite');
 
-                if (!empty($terms) && !is_wp_error($terms)) {
-                    $slug = sanitize_title($terms[0]->slug);
-                    $dynamic_menu_name = ucwords(str_replace('-', ' ', $slug)) . ' Primary';
-                    
-                    $maybe_dynamic_menu = wp_get_nav_menu_object($dynamic_menu_name);
-                    if ($maybe_dynamic_menu) {
+            if (!empty($terms) && !is_wp_error($terms)) {
+                $slug = sanitize_title($terms[0]->slug);
+                $dynamic_menu_name = ucwords(str_replace('-', ' ', $slug)) . ' Primary';
+                
+                $maybe_dynamic_menu = wp_get_nav_menu_object($dynamic_menu_name);
+
+                if ($maybe_dynamic_menu) {
+                    $maybe_items = wp_get_nav_menu_items($maybe_dynamic_menu->term_id);
+                    if (!empty($maybe_items)) {
                         $menu_name = $dynamic_menu_name;
                     }
                 }
+            }
 
-                $menu = wp_get_nav_menu_object($menu_name);
+            $menu = wp_get_nav_menu_object($menu_name);
 
-                if ($menu) {
-                    wp_nav_menu([
-                        'menu'        => $menu,
-                        'menu_class'  => 'primary-menu',
-                        'container'   => false,
-                        'fallback_cb' => false,
-                        'walker'      => new TopLevelWalker(),
-                    ]);
-                } else {
-                    echo '<p>No navigation menu found.</p>';
-                }
-                ?>
+            if ($menu) {
+                wp_nav_menu([
+                    'menu'        => $menu,
+                    'menu_class'  => 'primary-menu',
+                    'container'   => false,
+                    'fallback_cb' => false,
+                    'walker'      => new TopLevelWalker(),
+                ]);
+            } else {
+                echo '<p>No navigation menu found.</p>';
+            }
+            ?>
             </nav>
         </div>
     <?php endif; ?>
