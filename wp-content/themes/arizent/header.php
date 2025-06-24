@@ -29,6 +29,31 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5DXTZXR"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
+    <!-- Multisite Switcher -->
+    <?php
+    $event_terms = get_terms([
+        'taxonomy'   => 'event-multisite',
+        'hide_empty' => false,
+    ]);
+
+    if (!is_wp_error($event_terms) && count($event_terms) > 1) :
+        $menu = wp_get_nav_menu_object('Multisite Switcher');
+        if ($menu) :
+            $menu_items = wp_get_nav_menu_items($menu->term_id);
+            if (!empty($menu_items)) :
+    ?>
+        <nav class="multisite-switcher-nav">
+            <ul class="multisite-switcher-menu">
+                <?php foreach ($menu_items as $item) : ?>
+                    <li><a href="<?php echo esc_url($item->url); ?>"><?php echo esc_html($item->title); ?></a></li>
+                <?php endforeach; ?>
+            </ul>
+        </nav>
+    <?php
+            endif;
+        endif;
+    endif;
+    ?>
     <header class="site-header">
         <div class="container">
             <!-- Site Logo / Branding -->
@@ -54,13 +79,23 @@
             <!-- Navigation Menu -->
             <nav class="primary-navigation">
                 <?php
-                    if ( has_nav_menu( 'primary' ) ) {
+                    $current_site = get_the_terms(get_queried_object_id(), 'event-multisite');
+                    $menu_name = 'General Primary'; // Default
+                
+                    if (!empty($current_site) && !is_wp_error($current_site)) {
+                        $slug = sanitize_title($current_site[0]->slug);
+                        $menu_name = ucwords($slug) . ' Primary';
+                    }
+                
+                    $menu_object = wp_get_nav_menu_object($menu_name);
+                
+                    if ($menu_object) {
                         wp_nav_menu([
-                            'theme_location' => 'primary',
-                            'menu_class'     => 'primary-menu',
-                            'container'      => false,
-                            'fallback_cb'    => false,
-                            'walker'         => new TopLevelWalker(),
+                            'menu'        => $menu_object,
+                            'menu_class'  => 'primary-menu',
+                            'container'   => false,
+                            'fallback_cb' => false,
+                            'walker'      => new TopLevelWalker(),
                         ]);
                     } else {
                         echo '<p>Please assign a menu to the Primary Menu location.</p>';
@@ -76,13 +111,23 @@
         <div id="mobile-navigation" class="mobile-nav-wrapper">
             <nav class="mobile-navigation">
                 <?php
-                if (has_nav_menu('primary')) {
+                $current_site = get_the_terms(get_queried_object_id(), 'event-multisite');
+                $menu_name = 'General Primary'; // Default
+            
+                if (!empty($current_site) && !is_wp_error($current_site)) {
+                    $slug = sanitize_title($current_site[0]->slug);
+                    $menu_name = ucwords($slug) . ' Primary';
+                }
+            
+                $menu_object = wp_get_nav_menu_object($menu_name);
+            
+                if ($menu_object) {
                     wp_nav_menu([
-                        'theme_location' => 'primary',
-                        'menu_class'     => 'mobile-menu',
-                        'container'      => false,
-                        'fallback_cb'    => false,
-                        'walker'         => new TopLevelWalker(),
+                        'menu'        => $menu_object,
+                        'menu_class'  => 'primary-menu',
+                        'container'   => false,
+                        'fallback_cb' => false,
+                        'walker'      => new TopLevelWalker(),
                     ]);
                 } else {
                     echo '<p>Please assign a menu to the Primary Menu location.</p>';
