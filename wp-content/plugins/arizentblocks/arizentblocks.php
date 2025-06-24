@@ -431,6 +431,7 @@ function arizentblocks_register_block_assets() {
 
 add_action('enqueue_block_assets', 'arizentblocks_register_block_assets');
 
+// Updating Page Table to include the Event Multisite Name
 add_filter('manage_page_posts_columns', function ($columns) {
     $columns['event_multisite'] = __('Event Site(s)', 'arizentblocks');
     return $columns;
@@ -443,57 +444,66 @@ add_action('manage_page_posts_custom_column', function ($column, $post_id) {
         if (!empty($terms) && !is_wp_error($terms)) {
             echo esc_html(implode(', ', wp_list_pluck($terms, 'name')));
         } else {
-            echo 'All';
+            echo 'Global';
         }
     }
 }, 10, 2);
 
-add_filter( 'post_type_link', 'event_site_custom_page_link', 10, 2 );
-function event_site_custom_page_link( $post_link, $post ) {
-	if ( $post->post_type !== 'page' ) {
-		return $post_link;
-	}
+add_action( 'save_post_page', 'assign_or_create_parent_based_on_event_site' );
+function assign_or_create_parent_based_on_event_site( $post_id ) {
+	remove_action( 'save_post_page', 'assign_or_create_parent_based_on_event_site' );
 
-	$terms = wp_get_post_terms( $post->ID, 'event-multisite' );
+	// Avoid autosaves or revisions
+	if ( defined('DOING_AUTOSAVE') && DOING_AUTOSAVE ) return;
+	if ( wp_is_post_revision( $post_id ) ) return;
 
-	// If no terms or error, return default link (no prefix)
+	// Get current parent
+	$current_post  = get_post( $post_id );
+	$current_parent = $current_post->post_parent;
+
+	// Get event site terms
+	$terms = wp_get_post_terms( $post_id, 'event-multisite' );
+
 	if ( is_wp_error( $terms ) || empty( $terms ) ) {
-		return $post_link;
-	}
-
-	// Use the first assigned event site
-	$event_slug = sanitize_title( $terms[0]->name );
-
-	return home_url( '/' . $event_slug . '/' . $post->post_name );
-}
-
-add_action( 'init', 'event_site_add_rewrite_rules' );
-function event_site_add_rewrite_rules() {
-	add_rewrite_tag( '%event_site%', '([^/]+)' );
-	add_permastruct( 'event_site_page', '/%event_site%/%pagename%', false );
-
-	add_rewrite_rule(
-		'^([^/]+)/([^/]+)/?$',
-		'index.php?pagename=$matches[2]',
-		'top'
-	);
-}
-
-// Ensure WordPress recognizes the custom structure
-add_filter( 'request', 'event_site_filter_request' );
-function event_site_filter_request( $query_vars ) {
-	if ( isset( $query_vars['pagename'] ) && ! isset( $query_vars['event_site'] ) ) {
-		$url_parts = explode( '/', trim( $_SERVER['REQUEST_URI'], '/' ) );
-		if ( count( $url_parts ) >= 2 ) {
-			$query_vars['event_site'] = sanitize_title( $url_parts[0] );
+		// No event site assigned; remove parent if needed
+		if ( $current_parent != 0 ) {
+			wp_update_post( array(
+				'ID' => $post_id,
+				'post_parent' => 0
+			) );
 		}
+		add_action( 'save_post_page', 'assign_or_create_parent_based_on_event_site' );
+		return;
 	}
-	return $query_vars;
-}
 
-// Optional: Automatically flush rewrite rules on plugin activation
-register_activation_hook( __FILE__, 'event_site_rewrite_flush' );
-function event_site_rewrite_flush() {
-	event_site_add_rewrite_rules();
-	flush_rewrite_rules();
+	// Use first term only
+	$event_slug = sanitize_title( $terms[0]->name );
+	$event_title = $terms[0]->name;
+
+	// Try to find page
+	$parent_page = get_page_by_path( $event_slug );
+
+	// If page doesn't exist, create it
+	if ( ! $parent_page ) {
+		$parent_id = wp_insert_post( array(
+			'post_title'   => $event_title,
+			'post_name'    => $event_slug,
+			'post_status'  => 'publish',
+			'post_type'    => 'page',
+			'post_content' => '',
+			'post_parent'  => 0,
+		) );
+	} else {
+		$parent_id = $parent_page->ID;
+	}
+
+	// Only assign if different
+	if ( $current_parent != $parent_id ) {
+		wp_update_post( array(
+			'ID' => $post_id,
+			'post_parent' => $parent_id
+		) );
+	}
+
+	add_action( 'save_post_page', 'assign_or_create_parent_based_on_event_site' );
 }
