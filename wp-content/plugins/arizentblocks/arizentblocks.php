@@ -447,3 +447,53 @@ add_action('manage_page_posts_custom_column', function ($column, $post_id) {
         }
     }
 }, 10, 2);
+
+add_filter( 'post_type_link', 'event_site_custom_page_link', 10, 2 );
+function event_site_custom_page_link( $post_link, $post ) {
+	if ( $post->post_type !== 'page' ) {
+		return $post_link;
+	}
+
+	$terms = wp_get_post_terms( $post->ID, 'event-multisite' );
+
+	// If no terms or error, return default link (no prefix)
+	if ( is_wp_error( $terms ) || empty( $terms ) ) {
+		return $post_link;
+	}
+
+	// Use the first assigned event site
+	$event_slug = sanitize_title( $terms[0]->name );
+
+	return home_url( '/' . $event_slug . '/' . $post->post_name );
+}
+
+add_action( 'init', 'event_site_add_rewrite_rules' );
+function event_site_add_rewrite_rules() {
+	add_rewrite_tag( '%event_site%', '([^/]+)' );
+	add_permastruct( 'event_site_page', '/%event_site%/%pagename%', false );
+
+	add_rewrite_rule(
+		'^([^/]+)/([^/]+)/?$',
+		'index.php?pagename=$matches[2]',
+		'top'
+	);
+}
+
+// Ensure WordPress recognizes the custom structure
+add_filter( 'request', 'event_site_filter_request' );
+function event_site_filter_request( $query_vars ) {
+	if ( isset( $query_vars['pagename'] ) && ! isset( $query_vars['event_site'] ) ) {
+		$url_parts = explode( '/', trim( $_SERVER['REQUEST_URI'], '/' ) );
+		if ( count( $url_parts ) >= 2 ) {
+			$query_vars['event_site'] = sanitize_title( $url_parts[0] );
+		}
+	}
+	return $query_vars;
+}
+
+// Optional: Automatically flush rewrite rules on plugin activation
+register_activation_hook( __FILE__, 'event_site_rewrite_flush' );
+function event_site_rewrite_flush() {
+	event_site_add_rewrite_rules();
+	flush_rewrite_rules();
+}
