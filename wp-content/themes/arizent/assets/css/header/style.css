@@ -1,8 +1,5 @@
 /* General Header Styles */
 .site-header {
-    background-color: #121212;
-    color: #FFFFFF;
-    padding: 27px 32px 28px;
     position: sticky;
     top: 0;
     z-index: 101;
@@ -12,6 +9,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background-color: #121212;
+    color: #FFFFFF;
+    padding: 27px 32px 28px;
 }
 
 /* Branding */
@@ -34,6 +34,42 @@
     display: inline-block;
     max-height: 64px;
     vertical-align: middle;
+}
+
+/* Multisite Navigation Menu */
+.multisite-switcher-navigation {
+    position: relative;
+    background-color: #121212;
+}
+
+.multisite-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 1.5rem;
+    padding: 0 32px;
+}
+
+.multisite-menu li a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 18px;
+    line-height: 52px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.multisite-menu li a:hover {
+    border-bottom: 2px solid;
+}
+
+.multisite-menu .current-menu-item {
+    background-color: #FFFFFF;
+}
+
+.multisite-menu .current-menu-item > a{
+    color: #121212;
 }
 
 /* Primary Navigation Menu */

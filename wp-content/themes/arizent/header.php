@@ -29,23 +29,24 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5DXTZXR"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <!-- Multisite Switcher -->
-    <?php
-    $menu_locations = get_nav_menu_locations();
-    if (isset($menu_locations['multisite-menu'])) {
-        $menu = wp_get_nav_menu_object($menu_locations['multisite-menu']);
-        if ($menu && wp_get_nav_menu_items($menu->term_id)) {
-            echo '<nav class="multisite-switcher-navigation">';
-            wp_nav_menu([
-                'theme_location' => 'multisite-menu',
-                'menu_class'     => 'multisite-menu',
-                'container'      => false,
-            ]);
-            echo '</nav>';
-        }
-    }
-    ?>
+    
     <header class="site-header">
+        <!-- Multisite Switcher -->
+        <?php
+        $menu_locations = get_nav_menu_locations();
+        if (isset($menu_locations['multisite-menu'])) {
+            $menu = wp_get_nav_menu_object($menu_locations['multisite-menu']);
+            if ($menu && wp_get_nav_menu_items($menu->term_id)) {
+                echo '<div class="multisite-switcher-navigation">';
+                wp_nav_menu([
+                    'theme_location' => 'multisite-menu',
+                    'menu_class'     => 'multisite-menu',
+                    'container'      => false,
+                ]);
+                echo '</div>';
+            }
+        }
+        ?>
         <div class="container">
             <!-- Site Logo / Branding -->
             <div class="site-branding">
@@ -110,26 +111,33 @@
         <div id="mobile-navigation" class="mobile-nav-wrapper">
             <nav class="mobile-navigation">
                 <?php
-                $current_site = get_the_terms(get_queried_object_id(), 'event-multisite');
-                $menu_name = 'Primary Menu'; // Default
-            
-                if (!empty($current_site) && !is_wp_error($current_site)) {
-                    $slug = sanitize_title($current_site[0]->slug);
-                    $menu_name = ucwords($slug) . ' Primary';
+                $default_menu_name = 'Primary Menu'; // This is your fallback
+                $menu_name = $default_menu_name;
+
+                $terms = get_the_terms(get_queried_object_id(), 'event-multisite');
+
+                if (!empty($terms) && !is_wp_error($terms)) {
+                    $slug = sanitize_title($terms[0]->slug);
+                    $dynamic_menu_name = ucwords(str_replace('-', ' ', $slug)) . ' Primary';
+                    
+                    $maybe_dynamic_menu = wp_get_nav_menu_object($dynamic_menu_name);
+                    if ($maybe_dynamic_menu) {
+                        $menu_name = $dynamic_menu_name;
+                    }
                 }
-            
-                $menu_object = wp_get_nav_menu_object($menu_name);
-            
-                if ($menu_object) {
+
+                $menu = wp_get_nav_menu_object($menu_name);
+
+                if ($menu) {
                     wp_nav_menu([
-                        'menu'        => $menu_object,
+                        'menu'        => $menu,
                         'menu_class'  => 'primary-menu',
                         'container'   => false,
                         'fallback_cb' => false,
                         'walker'      => new TopLevelWalker(),
                     ]);
                 } else {
-                    echo '<p>Please assign a menu to the Primary Menu location.</p>';
+                    echo '<p>No navigation menu found.</p>';
                 }
                 ?>
             </nav>
