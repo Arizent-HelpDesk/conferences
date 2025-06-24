@@ -78,7 +78,7 @@
 
             if (!empty($terms) && !is_wp_error($terms)) {
                 $slug = sanitize_title($terms[0]->slug);
-                $dynamic_menu_name = ucwords(str_replace('-', ' ', $slug)) . ' Primary';
+                $dynamic_menu_name = ucwords(str_replace('-', ' ', $slug)) . ' Menu';
 
                 error_log('[NAV DEBUG] Found event-multisite term: ' . $terms[0]->name);
                 error_log('[NAV DEBUG] Trying dynamic menu name: ' . $dynamic_menu_name);
