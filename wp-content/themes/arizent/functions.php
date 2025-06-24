@@ -129,7 +129,7 @@ function arizent_enqueue_styles() {
         );
     }
 
-    // single-speaker-specific styles
+    // single-session-specific styles
     if (is_singular('session')) {
         wp_enqueue_style(
             'single-session-style',
@@ -139,7 +139,7 @@ function arizent_enqueue_styles() {
         );
     }
 
-    // single-speaker-specific styles
+    // single-sponsor-specific styles
     if (is_singular('sponsor')) {
         wp_enqueue_style(
             'single-sponsor-style',
@@ -207,6 +207,7 @@ add_action('wp_enqueue_scripts', 'arizent_enqueue_scripts');
 require_once get_template_directory() . '/inc/acf-helpers.php';
 
 // Register Blocks Dynamically
+/*
 add_action('init', function () {
     $blocks_dir = get_template_directory() . '/build/blocks/';
     $block_folders = glob($blocks_dir . '*', GLOB_ONLYDIR);
@@ -219,4 +220,5 @@ add_action('init', function () {
         }
     }
 });
+*/
 

@@ -430,3 +430,20 @@ function arizentblocks_register_block_assets() {
 }
 
 add_action('enqueue_block_assets', 'arizentblocks_register_block_assets');
+
+add_filter('manage_page_posts_columns', function ($columns) {
+    $columns['event_multisite'] = __('Event Site(s)', 'arizentblocks');
+    return $columns;
+});
+
+add_action('manage_page_posts_custom_column', function ($column, $post_id) {
+    if ($column === 'event_multisite') {
+        $terms = get_the_terms($post_id, 'event-multisite');
+
+        if (!empty($terms) && !is_wp_error($terms)) {
+            echo esc_html(implode(', ', wp_list_pluck($terms, 'name')));
+        } else {
+            echo 'All';
+        }
+    }
+}, 10, 2);
