@@ -84,10 +84,10 @@
                 error_log('[NAV DEBUG] Trying dynamic menu name: ' . $dynamic_menu_name);
                 
                 $maybe_dynamic_menu = wp_get_nav_menu_object($dynamic_menu_name);
-                error_log('[NAV DEBUG] Maybe dynamic menu: ' . $maybe_dynamic_menu);
+                error_log('[NAV DEBUG] Maybe dynamic menu: ' . print_r($maybe_dynamic_menu, true));
                 if ($maybe_dynamic_menu) {
                     $maybe_items = wp_get_nav_menu_items($maybe_dynamic_menu->term_id);
-                    error_log('[NAV DEBUG] Dynamic menu items: ' . $maybe_items);
+                    error_log('[NAV DEBUG] Dynamic menu items: ' . print_r($maybe_items, true));
                     if (!empty($maybe_items)) {
                         $menu_name = $dynamic_menu_name;
                     }
@@ -95,7 +95,7 @@
             }
 
             $menu = wp_get_nav_menu_object($menu_name);
-            error_log('[NAV DEBUG] Assigned Menu name: ' . $menu);
+            error_log('[NAV DEBUG] Assigned Menu name: ' . print_r($menu, true));
 
             if ($menu) {
                 wp_nav_menu([
