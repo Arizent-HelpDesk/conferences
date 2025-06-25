@@ -35,8 +35,8 @@
         <?php
         $menu_locations = get_nav_menu_locations();
         if (isset($menu_locations['multisite-menu'])) {
-            $menu = wp_get_nav_menu_object($menu_locations['multisite-menu']);
-            if ($menu && wp_get_nav_menu_items($menu->term_id)) {
+            $multisite_menu = wp_get_nav_menu_object($menu_locations['multisite-menu']);
+            if ($multisite_menu && wp_get_nav_menu_items($multisite_menu->term_id)) {
                 echo '<div class="multisite-switcher-navigation">';
                 wp_nav_menu([
                     'theme_location' => 'multisite-menu',
@@ -71,6 +71,7 @@
             <!-- Navigation Menu -->
             <nav class="primary-navigation">
             <?php
+            global $menu;
             $default_menu_name = 'Primary Menu';
             $menu_name = $default_menu_name;
 
@@ -79,15 +80,9 @@
             if (!empty($terms) && !is_wp_error($terms)) {
                 $slug = sanitize_title($terms[0]->slug);
                 $dynamic_menu_name = ucwords(str_replace('-', ' ', $slug)) . ' Menu';
-
-                error_log('[NAV DEBUG] Found event-multisite term: ' . $terms[0]->name);
-                error_log('[NAV DEBUG] Trying dynamic menu name: ' . $dynamic_menu_name);
-                
                 $maybe_dynamic_menu = wp_get_nav_menu_object($dynamic_menu_name);
-                error_log('[NAV DEBUG] Maybe dynamic menu: ' . print_r($maybe_dynamic_menu, true));
                 if ($maybe_dynamic_menu) {
                     $maybe_items = wp_get_nav_menu_items($maybe_dynamic_menu->term_id);
-                    error_log('[NAV DEBUG] Dynamic menu items: ' . print_r($maybe_items, true));
                     if (!empty($maybe_items)) {
                         $menu_name = $dynamic_menu_name;
                     }
@@ -95,7 +90,6 @@
             }
 
             $menu = wp_get_nav_menu_object($menu_name);
-            error_log('[NAV DEBUG] Assigned Menu name: ' . print_r($menu, true));
 
             if ($menu) {
                 wp_nav_menu([
@@ -121,6 +115,7 @@
         <div id="mobile-navigation" class="mobile-nav-wrapper">
             <nav class="mobile-navigation">
             <?php
+            global $menu;
             $default_menu_name = 'Primary Menu';
             $menu_name = $default_menu_name;
 
@@ -128,10 +123,8 @@
 
             if (!empty($terms) && !is_wp_error($terms)) {
                 $slug = sanitize_title($terms[0]->slug);
-                $dynamic_menu_name = ucwords(str_replace('-', ' ', $slug)) . ' Primary';
-                
+                $dynamic_menu_name = ucwords(str_replace('-', ' ', $slug)) . ' Menu';
                 $maybe_dynamic_menu = wp_get_nav_menu_object($dynamic_menu_name);
-
                 if ($maybe_dynamic_menu) {
                     $maybe_items = wp_get_nav_menu_items($maybe_dynamic_menu->term_id);
                     if (!empty($maybe_items)) {
@@ -159,45 +152,49 @@
     <?php endif; ?>
     <!-- SECONDARY NAV -->
     <?php
-    $menu_locations = get_nav_menu_locations();
-    $primary_menu = wp_get_nav_menu_object($menu_locations['primary']);
-    $menu_items = wp_get_nav_menu_items($primary_menu->term_id);
-    $current_object_id = get_queried_object_id();
+    // Use the same menu used in the primary nav logic
+    global $menu;
+    
+    if (isset($menu) && $menu instanceof WP_Term) {
+        $menu_items = wp_get_nav_menu_items($menu->term_id);
+        $current_object_id = get_queried_object_id();
 
-    $top_level_parent_id = 0;
-    $has_sub_items = false;
+        $top_level_parent_id = 0;
+        $has_sub_items = false;
 
-    // Find the top-level parent menu item and check for sub-items
-    foreach ($menu_items as $menu_item) {
-        if ($menu_item->object_id == $current_object_id) {
-            $top_level_parent_id = ($menu_item->menu_item_parent == 0) ? $menu_item->ID : $menu_item->menu_item_parent;
-            break;
-        }
-    }
-
-    // Check if there are sub-items for the top-level parent
-    if ($top_level_parent_id) {
+        // Find the top-level parent menu item and check for sub-items
         foreach ($menu_items as $menu_item) {
-            if ($menu_item->menu_item_parent == $top_level_parent_id) {
-                $has_sub_items = true;
+            if ($menu_item->object_id == $current_object_id) {
+                $top_level_parent_id = ($menu_item->menu_item_parent == 0) ? $menu_item->ID : $menu_item->menu_item_parent;
                 break;
             }
         }
-    }
 
-    // Render the secondary navigation only if there are sub-items
-    if ($has_sub_items) :
-    ?>
-        <div class="secondary-navigation">
-            <ul class="secondary-menu">
-                <?php
-                foreach ($menu_items as $menu_item) {
-                    if ($menu_item->menu_item_parent == $top_level_parent_id) {
-                        $active_class = ($menu_item->object_id == $current_object_id) ? 'active' : '';
-                        echo '<li class="' . esc_attr($active_class) . '"><a href="' . esc_url($menu_item->url) . '">' . esc_html($menu_item->title) . '</a></li>';
-                    }
+        // Check for sub-items
+        if ($top_level_parent_id) {
+            foreach ($menu_items as $menu_item) {
+                if ($menu_item->menu_item_parent == $top_level_parent_id) {
+                    $has_sub_items = true;
+                    break;
                 }
-                ?>
-            </ul>
-        </div>
-    <?php endif; ?>
+            }
+        }
+
+        if ($has_sub_items) :
+    ?>
+            <div class="secondary-navigation">
+                <ul class="secondary-menu">
+                    <?php
+                    foreach ($menu_items as $menu_item) {
+                        if ($menu_item->menu_item_parent == $top_level_parent_id) {
+                            $active_class = ($menu_item->object_id == $current_object_id) ? 'active' : '';
+                            echo '<li class="' . esc_attr($active_class) . '"><a href="' . esc_url($menu_item->url) . '">' . esc_html($menu_item->title) . '</a></li>';
+                        }
+                    }
+                    ?>
+                </ul>
+            </div>
+    <?php
+        endif;
+    }
+    ?>
