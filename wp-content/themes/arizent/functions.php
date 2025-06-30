@@ -223,3 +223,10 @@ add_action('init', function () {
 });
 */
 
+function get_top_ancestor_id($post_id) {
+    $ancestor = get_post($post_id);
+    while ($ancestor && $ancestor->post_parent) {
+        $ancestor = get_post($ancestor->post_parent);
+    }
+    return $ancestor ? $ancestor->ID : $post_id;
+}
