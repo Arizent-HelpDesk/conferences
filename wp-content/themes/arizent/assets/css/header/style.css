@@ -9,8 +9,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #121212;
-    color: #FFFFFF;
+    background-color: var(--event-primary-menu-color);
+    color: var(--event-primary-menu-text-color);
     padding: 27px 32px 28px;
 }
 
@@ -39,7 +39,7 @@
 /* Multisite Navigation Menu */
 .multisite-switcher-navigation {
     position: relative;
-    background-color: #121212;
+    background-color: var(--event-multisite-menu-color);
 }
 
 .multisite-menu {
@@ -51,7 +51,7 @@
 }
 
 .multisite-menu li a {
-    color: #FFFFFF;
+    color: var(--event-multisite-menu-text-color);
     text-decoration: none;
     font-size: 18px;
     line-height: 52px;
@@ -96,7 +96,7 @@
 }
 
 .primary-menu li a {
-    color: #FFFFFF;
+    color: var(--event-primary-menu-text-color);
     text-decoration: none;
     font-weight: 600;
     font-size: 18px;

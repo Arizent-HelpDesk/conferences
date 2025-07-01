@@ -39,6 +39,10 @@ $menu = wp_get_nav_menu_object($menu_name);
             --event-primary-color: <?php the_field('event_primary_color', 'option'); ?>;
             --event-secondary-color: <?php the_field('event_secondary_color', 'option'); ?>;
             --event-tertiary-color: <?php the_field('event_tertiary_color', 'option'); ?>;
+            --event-multisite-menu-color: <?php the_field('multisite_menu_color', 'option'); ?>;
+            --event-multisite-menu-text-color: <?php the_field('multisite_menu_text_color', 'option'); ?>;
+            --event-primary-menu-color: <?php the_field('primary_menu_color', 'option'); ?>;
+            --event-primary-menu-text-color: <?php the_field('primary_menu_text_color', 'option'); ?>;
         }
     </style>
 </head>
