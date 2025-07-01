@@ -1,3 +1,31 @@
+<?php
+// Determine site menu based on top-level ancestor
+function get_top_ancestor_id($post_id) {
+    $ancestor = get_post($post_id);
+    while ($ancestor && $ancestor->post_parent) {
+        $ancestor = get_post($ancestor->post_parent);
+    }
+    return $ancestor ? $ancestor->ID : $post_id;
+}
+
+$current_id = get_queried_object_id();
+$top_ancestor_id = get_top_ancestor_id($current_id);
+$ancestor_title = get_the_title($top_ancestor_id);
+
+$default_menu_name = 'Primary Menu';
+$site_menu_name = $ancestor_title . ' Menu';
+
+$maybe_dynamic_menu = wp_get_nav_menu_object($site_menu_name);
+if ($maybe_dynamic_menu && wp_get_nav_menu_items($maybe_dynamic_menu->term_id)) {
+    $menu_name = $site_menu_name;
+} else {
+    $menu_name = $default_menu_name;
+}
+
+global $menu;
+$menu = wp_get_nav_menu_object($menu_name);
+?>
+
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -70,17 +98,6 @@
             <!-- Tier 2: Primary Navigation -->
             <nav class="primary-navigation">
             <?php
-            global $menu;
-            $default_menu_name = 'Primary Menu';
-            $menu_name = $default_menu_name;
-
-            $maybe_dynamic_menu = wp_get_nav_menu_object($site_menu_name);
-            if ($maybe_dynamic_menu && wp_get_nav_menu_items($maybe_dynamic_menu->term_id)) {
-                $menu_name = $site_menu_name;
-            }
-
-            $menu = wp_get_nav_menu_object($menu_name);
-
             if ($menu) {
                 wp_nav_menu([
                     'menu'        => $menu,
@@ -103,7 +120,6 @@
         <div id="mobile-navigation" class="mobile-nav-wrapper">
             <nav class="mobile-navigation">
             <?php
-            $menu = wp_get_nav_menu_object($menu_name);
             if ($menu) {
                 wp_nav_menu([
                     'menu'        => $menu,
@@ -120,7 +136,7 @@
 
     <!-- Tier 3: Secondary Navigation -->
     <?php
-    if (isset($menu) && $menu instanceof WP_Term) {
+    if ($menu instanceof WP_Term) {
         $menu_items = wp_get_nav_menu_items($menu->term_id);
         $current_object_id = get_queried_object_id();
 
