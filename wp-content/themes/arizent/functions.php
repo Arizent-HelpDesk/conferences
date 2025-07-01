@@ -223,10 +223,27 @@ add_action('init', function () {
 });
 */
 
+
+/* NAVIGATION FUNCTIONS */
 function get_top_ancestor_id($post_id) {
     $ancestor = get_post($post_id);
     while ($ancestor && $ancestor->post_parent) {
         $ancestor = get_post($ancestor->post_parent);
     }
     return $ancestor ? $ancestor->ID : $post_id;
+}
+
+add_filter('nav_menu_css_class', 'set_multisite_active_class', 10, 2);
+function set_multisite_active_class($classes, $item) {
+    if (is_page()) {
+        $current_id = get_queried_object_id();
+        $ancestor_id = get_top_ancestor_id($current_id);
+
+        // Match by title — must match menu item title exactly
+        if (trim($item->title) === get_the_title($ancestor_id)) {
+            $classes[] = 'current-menu-item';
+        }
+    }
+
+    return $classes;
 }

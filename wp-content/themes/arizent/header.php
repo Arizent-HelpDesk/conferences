@@ -112,6 +112,7 @@ $menu = wp_get_nav_menu_object($menu_name);
         <div id="mobile-navigation" class="mobile-nav-wrapper">
             <nav class="mobile-navigation">
             <?php
+            echo '<!-- Mobile Menu Debug: Menu name is ' . esc_html($menu_name) . ' -->'; 
             if ($menu) {
                 wp_nav_menu([
                     'menu'        => $menu,
