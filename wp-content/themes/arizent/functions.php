@@ -235,18 +235,41 @@ function get_top_ancestor_id($post_id) {
 
 add_filter('nav_menu_css_class', 'set_multisite_active_class', 10, 2);
 function set_multisite_active_class($classes, $item) {
-    if (is_page()) {
-        $current_id = get_queried_object_id();
-        $ancestor_id = get_top_ancestor_id($current_id);
-        $ancestor_title = get_the_title($ancestor_id);
+    if (!is_page()) return $classes;
 
-        // Match ancestor by title (for section nav like Conference, Gala, etc.)
-        if (trim($item->title) === $ancestor_title) {
-            $classes[] = 'current-menu-item';
+    $current_id = get_queried_object_id();
+    $ancestor_id = get_top_ancestor_id($current_id);
+    $ancestor_title = get_the_title($ancestor_id);
+
+    // Always highlight the section tab if it matches ancestor title
+    if (trim($item->title) === $ancestor_title) {
+        $classes[] = 'current-menu-item';
+        return $classes;
+    }
+
+    // Determine if the current page is part of a defined section in the multisite nav
+    $multisite_menu_id = get_nav_menu_locations()['multisite-menu'] ?? null;
+
+    if ($multisite_menu_id) {
+        $multisite_items = wp_get_nav_menu_items($multisite_menu_id);
+
+        $ancestor_found_in_multisite = false;
+        foreach ($multisite_items as $multisite_item) {
+            if (
+                (int) $multisite_item->object_id === (int) $ancestor_id ||
+                trim($multisite_item->title) === $ancestor_title
+            ) {
+                $ancestor_found_in_multisite = true;
+                break;
+            }
         }
 
-        // Match 'root' menu item (site-wide tab with URL = home)
-        if ($item->url === home_url('/') && $ancestor_id == get_option('page_on_front')) {
+        // If ancestor is NOT found in multisite menu, and this menu item is '/', mark it active
+        if (
+            !$ancestor_found_in_multisite &&
+            $item->url === home_url('/') &&
+            $current_id === $ancestor_id // page is not nested
+        ) {
             $classes[] = 'current-menu-item';
         }
     }
