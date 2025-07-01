@@ -238,9 +238,15 @@ function set_multisite_active_class($classes, $item) {
     if (is_page()) {
         $current_id = get_queried_object_id();
         $ancestor_id = get_top_ancestor_id($current_id);
+        $ancestor_title = get_the_title($ancestor_id);
 
-        // Match by title — must match menu item title exactly
-        if (trim($item->title) === get_the_title($ancestor_id)) {
+        // Match ancestor by title (for section nav like Conference, Gala, etc.)
+        if (trim($item->title) === $ancestor_title) {
+            $classes[] = 'current-menu-item';
+        }
+
+        // Match 'root' menu item (site-wide tab with URL = home)
+        if ($item->url === home_url('/') && $ancestor_id == get_option('page_on_front')) {
             $classes[] = 'current-menu-item';
         }
     }
