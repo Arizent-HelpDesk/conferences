@@ -1,13 +1,5 @@
 <?php
 // Determine site menu based on top-level ancestor
-function get_top_ancestor_id($post_id) {
-    $ancestor = get_post($post_id);
-    while ($ancestor && $ancestor->post_parent) {
-        $ancestor = get_post($ancestor->post_parent);
-    }
-    return $ancestor ? $ancestor->ID : $post_id;
-}
-
 $current_id = get_queried_object_id();
 $top_ancestor_id = get_top_ancestor_id($current_id);
 $ancestor_title = get_the_title($top_ancestor_id);
