@@ -288,7 +288,7 @@ add_filter('manage_page_posts_columns', function ($columns) {
 
 // Populate the "Parent Section" column using the existing get_top_ancestor_id() from your theme
 add_action('manage_page_posts_custom_column', function ($column, $post_id) {
-    if ($column === 'event_multisite') {
+    if ($column === 'parent_section') {
         $ancestor_id = get_top_ancestor_id($post_id);
         $ancestor_title = get_the_title($ancestor_id);
 
