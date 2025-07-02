@@ -79,8 +79,10 @@ $menu = wp_get_nav_menu_object($menu_name);
             $header_logo = get_multisite_logo('header');
 
             if ($header_logo): ?>
-                <img src="<?php echo esc_url($header_logo['url']); ?>" alt="<?php echo esc_attr($header_logo['alt']); ?>" />
-            <?php else: ?>
+            <span class="custom-logo-link">
+                <img class="custom-logo" src="<?php echo esc_url($header_logo['url']); ?>" alt="<?php echo esc_attr($header_logo['alt']); ?>" />
+            </span>
+                <?php else: ?>
                 <?php
                 if ( function_exists( 'the_custom_logo' ) ) {
                     the_custom_logo();
@@ -90,7 +92,7 @@ $menu = wp_get_nav_menu_object($menu_name);
                 ?>
             <?php endif; ?>
             </div>
-            
+
             <?php if (!is_page('register')) : ?>
             <!-- Mobile Toggle -->
             <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation">
