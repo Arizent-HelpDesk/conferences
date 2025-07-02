@@ -289,22 +289,33 @@ add_filter('manage_page_posts_columns', function ($columns) {
 // Populate the "Parent Section" column using the existing get_top_ancestor_id() from your theme
 add_action('manage_page_posts_custom_column', function ($column, $post_id) {
     if ($column === 'parent_section') {
-        if (function_exists('get_top_ancestor_id')) {
-            $ancestor_id = get_top_ancestor_id($post_id);
-
-            if ($ancestor_id) {
-                $ancestor_title = get_the_title($ancestor_id);
-
-                if ($post_id === $ancestor_id) {
-                    echo esc_html($ancestor_title . ' (Homepage)');
-                } else {
-                    echo esc_html($ancestor_title);
-                }
-            } else {
-                echo 'Global';
-            }
-        } else {
+        if (!function_exists('get_top_ancestor_id')) {
             echo '—';
+            return;
+        }
+
+        $ancestor_id = get_top_ancestor_id($post_id);
+        $ancestor_title = get_the_title($ancestor_id);
+
+        // Check if this page has children
+        $has_children = get_pages([
+            'child_of' => $post_id,
+            'post_type' => 'page',
+            'post_status' => 'publish',
+            'number' => 1,
+        ]);
+
+        // If the post is its own ancestor and has children, it's a section homepage
+        if ($post_id === $ancestor_id && !empty($has_children)) {
+            echo esc_html($ancestor_title . ' (Homepage)');
+        }
+        // If the post is its own ancestor and has no children, it's a Global page
+        elseif ($post_id === $ancestor_id) {
+            echo esc_html('Global');
+        }
+        // Otherwise, it's a child page and we show the ancestor name
+        else {
+            echo esc_html($ancestor_title);
         }
     }
 }, 10, 2);
