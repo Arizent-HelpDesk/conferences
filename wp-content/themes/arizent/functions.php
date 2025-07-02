@@ -278,6 +278,34 @@ function set_multisite_active_class($classes, $item) {
 }
 
 
+/* NAVIGATION LOGO ASSIGNMENT - Header & Footer */
+
+function get_multisite_logo($type = 'header') {
+    if (!function_exists('get_field')) return null;
+
+    // Get top ancestor page
+    global $post;
+    if (!$post) return null;
+    $top_ancestor_id = get_top_ancestor_id($post->ID);
+    $top_ancestor_title = get_the_title($top_ancestor_id);
+
+    // Load repeater from ACF Options
+    $rows = get_field('multisites', 'option');
+    if (!$rows) return null;
+
+    foreach ($rows as $row) {
+        if (strcasecmp($row['multisite_name'], $top_ancestor_title) === 0) {
+            if ($type === 'header') {
+                return $row['header_logo'];
+            } elseif ($type === 'footer') {
+                return $row['footer_logo'];
+            }
+        }
+    }
+
+    return null;
+}
+
 /* PAGE TABLE CUSTOM ROWS */
 
 // Add "Parent Section" column to the Pages table
