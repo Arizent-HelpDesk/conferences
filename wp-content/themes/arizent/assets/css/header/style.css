@@ -74,6 +74,7 @@
 
 .multisite-menu .current-menu-item > a{
     color: #121212;
+    font-weight: bold;
 }
 
 /*
