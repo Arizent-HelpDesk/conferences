@@ -5,14 +5,21 @@
 
                 <?php 
                     $multisite_footer = get_multisite_logo('footer');
+                    $global_footer_logo = get_field('footer_logo', 'option');
                     if ($multisite_footer && isset($multisite_footer['logo'])): ?>
                         <a class="custom-logo-link" href="<?php echo esc_url($multisite_footer['url']); ?>">
                             <img class="custom-logo"
                                 src="<?php echo esc_url($multisite_footer['logo']['url']); ?>"
                                 alt="<?php echo esc_attr($multisite_footer['logo']['alt']); ?>" />
                         </a>
+                <?php elseif (!empty($global_footer_logo)):?>
+                    <a class="custom-logo-link" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+                        <img class="custom-logo"
+                            src="<?php echo esc_url($global_footer_logo['url']); ?>"
+                            alt="<?php echo esc_url($global_footer_logo['alt']); ?>" />
+                    </a>
                 <?php elseif (function_exists('the_custom_logo') && has_custom_logo()): ?>
-                    <a href="<?php echo esc_url( home_url( '/' ) ); ?>">
+                    <a class="custom-logo-link" href="<?php echo esc_url( home_url( '/' ) ); ?>">
                     <?php the_custom_logo(); ?>
                     </a>
                 <?php else: ?>

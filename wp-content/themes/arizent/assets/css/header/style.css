@@ -139,7 +139,7 @@
     display: inline-block;
     width: 25px;
     height: 2px;
-    background-color: #ffffff;
+    background-color: var(--event-primary-menu-text-color);
     position: relative;
 }
 
@@ -149,7 +149,7 @@
     display: block;
     width: 25px;
     height: 2px;
-    background-color: #FFFFFF;
+    background-color: var(--event-primary-menu-text-color);
     position: absolute;
     left: 0;
 }
