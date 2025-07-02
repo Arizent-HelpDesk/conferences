@@ -2,15 +2,24 @@
     <div class="footer-content-wrapper">
         <div class="top-container">
             <div class="footer-logo-wrapper">
-                <a href="<?php echo esc_url( home_url( '/' ) ); ?>">
-                    <?php
-                    if ( has_custom_logo() ) {
-                        the_custom_logo();
-                    } else {
-                        bloginfo( 'name' );
-                    }
-                    ?>
-                </a>
+
+                <?php 
+                    $multisite_footer = get_multisite_logo('footer');
+                    if ($multisite_footer && isset($multisite_footer['logo'])): ?>
+                        <a class="custom-logo-link" href="<?php echo esc_url($multisite_footer['url']); ?>">
+                            <img class="custom-logo"
+                                src="<?php echo esc_url($multisite_footer['logo']['url']); ?>"
+                                alt="<?php echo esc_attr($multisite_footer['logo']['alt']); ?>" />
+                        </a>
+                <?php elseif (function_exists('the_custom_logo') && has_custom_logo()): ?>
+                    <a href="<?php echo esc_url( home_url( '/' ) ); ?>">
+                    <?php the_custom_logo(); ?>
+                    </a>
+                <?php else: ?>
+                    <a href="<?php echo esc_url(home_url('/')); ?>" class="site-name">
+                        <?php bloginfo('name'); ?>
+                    </a>
+                <?php endif; ?>
             </div>
             <div class="footer-social-wrapper">
                 <div class="footer-social-icon-wrapper">

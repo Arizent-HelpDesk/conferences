@@ -75,21 +75,20 @@ $menu = wp_get_nav_menu_object($menu_name);
         <div class="container">
             <!-- Site Branding -->
             <div class="site-branding">
-            <?php
-            $header_logo = get_multisite_logo('header');
-
-            if ($header_logo): ?>
-            <span class="custom-logo-link">
-                <img class="custom-logo" src="<?php echo esc_url($header_logo['url']); ?>" alt="<?php echo esc_attr($header_logo['alt']); ?>" />
-            </span>
-                <?php else: ?>
-                <?php
-                if ( function_exists( 'the_custom_logo' ) ) {
-                    the_custom_logo();
-                } else {
-                    bloginfo( 'name' );
-                }
-                ?>
+            <?php 
+                $multisite_header = get_multisite_logo('header');
+                if ($multisite_header && isset($multisite_header['logo'])): ?>
+                <a class="custom-logo-link" href="<?php echo esc_url($multisite_header['url']); ?>">
+                    <img class="custom-logo"
+                        src="<?php echo esc_url($multisite_header['logo']['url']); ?>"
+                        alt="<?php echo esc_attr($multisite_header['logo']['alt']); ?>" />
+                </a>
+            <?php elseif (function_exists('the_custom_logo') && has_custom_logo()): ?>
+                <?php the_custom_logo(); ?>
+            <?php else: ?>
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="site-name">
+                    <?php bloginfo('name'); ?>
+                </a>
             <?php endif; ?>
             </div>
 
