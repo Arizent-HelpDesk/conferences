@@ -276,3 +276,35 @@ function set_multisite_active_class($classes, $item) {
 
     return $classes;
 }
+
+
+/* PAGE TABLE CUSTOM ROWS */
+
+// Add "Parent Section" column to the Pages table
+add_filter('manage_page_posts_columns', function ($columns) {
+    $columns['parent_section'] = __('Parent Section', 'arizentblocks');
+    return $columns;
+});
+
+// Populate the "Parent Section" column using the existing get_top_ancestor_id() from your theme
+add_action('manage_page_posts_custom_column', function ($column, $post_id) {
+    if ($column === 'parent_section') {
+        if (function_exists('get_top_ancestor_id')) {
+            $ancestor_id = get_top_ancestor_id($post_id);
+
+            if ($ancestor_id) {
+                $ancestor_title = get_the_title($ancestor_id);
+
+                if ($post_id === $ancestor_id) {
+                    echo esc_html($ancestor_title . ' (Homepage)');
+                } else {
+                    echo esc_html($ancestor_title);
+                }
+            } else {
+                echo 'Global';
+            }
+        } else {
+            echo '—';
+        }
+    }
+}, 10, 2);
