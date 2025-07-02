@@ -292,26 +292,26 @@ add_action('manage_page_posts_custom_column', function ($column, $post_id) {
         $ancestor_id = get_top_ancestor_id($post_id);
         $ancestor_title = get_the_title($ancestor_id);
 
-        // Check if this page IS the ancestor
+        // Debug logging
+        error_log("Current Post ID: $post_id | Ancestor ID: $ancestor_id | Title: $ancestor_title");
+
+        // If this is the top-level page (ancestor of itself)
         if ($post_id === $ancestor_id) {
-            // Use WP_Query to check if it has children
-            $children_query = new WP_Query([
-                'post_type'      => 'page',
-                'post_status'    => 'publish',
-                'post_parent'    => $ancestor_id,
-                'posts_per_page' => 1,
-                'fields'         => 'ids',
+            $children = get_children([
+                'post_parent' => $ancestor_id,
+                'post_type'   => 'page',
+                'post_status' => 'publish',
+                'fields'      => 'ids'
             ]);
 
-            if ($children_query->have_posts()) {
+            error_log("Children found for page $ancestor_id: " . count($children));
+
+            if (!empty($children)) {
                 echo esc_html($ancestor_title . ' (Homepage)');
             } else {
                 echo 'Global';
             }
-
-            wp_reset_postdata();
         } else {
-            // This page is a child of another page
             echo esc_html($ancestor_title);
         }
     }
