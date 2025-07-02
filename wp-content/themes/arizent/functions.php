@@ -305,6 +305,8 @@ add_action('manage_page_posts_custom_column', function ($column, $post_id) {
             'number' => 1,
         ]);
 
+        error_log("Page ID: $post_id | Title: " . get_the_title($post_id) . " | Children count: " . count($has_children));
+
         // If the post is its own ancestor and has children, it's a section homepage
         if ($post_id === $ancestor_id && !empty($has_children)) {
             echo esc_html($ancestor_title . ' (Homepage)');
