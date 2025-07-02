@@ -288,35 +288,30 @@ add_filter('manage_page_posts_columns', function ($columns) {
 
 // Populate the "Parent Section" column using the existing get_top_ancestor_id() from your theme
 add_action('manage_page_posts_custom_column', function ($column, $post_id) {
-    if ($column === 'parent_section') {
-        if (!function_exists('get_top_ancestor_id')) {
-            echo '—';
-            return;
-        }
-
+    if ($column === 'event_multisite') {
         $ancestor_id = get_top_ancestor_id($post_id);
         $ancestor_title = get_the_title($ancestor_id);
 
-        // Check if this page has children
-        $has_children = get_pages([
-            'child_of' => $post_id,
-            'post_type' => 'page',
-            'post_status' => 'publish',
-            'number' => 1,
-        ]);
+        // Check if this page IS the ancestor
+        if ($post_id === $ancestor_id) {
+            // Use WP_Query to check if it has children
+            $children_query = new WP_Query([
+                'post_type'      => 'page',
+                'post_status'    => 'publish',
+                'post_parent'    => $ancestor_id,
+                'posts_per_page' => 1,
+                'fields'         => 'ids',
+            ]);
 
-        error_log("Page ID: $post_id | Title: " . get_the_title($post_id) . " | Children count: " . count($has_children));
+            if ($children_query->have_posts()) {
+                echo esc_html($ancestor_title . ' (Homepage)');
+            } else {
+                echo 'Global';
+            }
 
-        // If the post is its own ancestor and has children, it's a section homepage
-        if ($post_id === $ancestor_id && !empty($has_children)) {
-            echo esc_html($ancestor_title . ' (Homepage)');
-        }
-        // If the post is its own ancestor and has no children, it's a Global page
-        elseif ($post_id === $ancestor_id) {
-            echo esc_html('Global');
-        }
-        // Otherwise, it's a child page and we show the ancestor name
-        else {
+            wp_reset_postdata();
+        } else {
+            // This page is a child of another page
             echo esc_html($ancestor_title);
         }
     }
