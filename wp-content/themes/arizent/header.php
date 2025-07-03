@@ -128,7 +128,7 @@ $menu = wp_get_nav_menu_object($menu_name);
             if ($menu) {
                 wp_nav_menu([
                     'menu'        => $menu,
-                    'menu_class'  => 'primary-menu',
+                    'menu_class'  => 'mobile-menu',
                     'container'   => false,
                     'fallback_cb' => false,
                     'walker'      => new TopLevelWalker(),
