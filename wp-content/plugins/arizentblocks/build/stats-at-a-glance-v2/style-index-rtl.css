@@ -1,0 +1,117 @@
+/*!************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/stats-at-a-glance-v2/style.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************/
+.stats-module-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  background-color: var(--module-background-color);
+  padding: 24px 20px;
+}
+
+.stats-module-content-wrapper {
+  background-color: var(--module-background-color);
+  max-width: 1240px;
+  width: 100%;
+  color: var(--module-text-color);
+}
+
+.stats-module-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding-bottom: 24px;
+}
+
+.stats-module-title {
+  font-size: 23px;
+  line-height: 32px;
+  letter-spacing: 2.3px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.stats-module-body-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.stats-module-data-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-align: center;
+}
+
+.stats-module-data-item:not(:last-child) {
+  /* border-right: 1px solid var(--module-text-color); */
+}
+
+.stats-module-data-item-num {
+  color: var(--module-accent-color);
+  font-size: 54px;
+  font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.number {
+  font-size: 54px;
+  font-weight: 700;
+}
+
+.suffix {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.stats-module-data-item-title {
+  font-size: 18px;
+  line-height: 21px;
+}
+
+@media only screen and (max-width: 1080px) {
+  .number {
+    font-size: 40px;
+  }
+  .suffix {
+    font-size: 32px;
+  }
+}
+@media only screen and (max-width: 867px) {
+  .stats-module-content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stats-module-body-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 50%);
+    row-gap: 24px;
+    width: 500px;
+  }
+  .stats-module-data-item:not(:last-child) {
+    border-left: none;
+  }
+}
+@media only screen and (max-width: 678px) {
+  .stats-module-wrapper {
+    padding: 42px 20px;
+  }
+}
+@media only screen and (max-width: 576px) {
+  .number {
+    font-size: 54px;
+  }
+  .suffix {
+    font-size: 40px;
+  }
+}

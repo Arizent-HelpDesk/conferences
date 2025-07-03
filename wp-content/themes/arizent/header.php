@@ -1,3 +1,23 @@
+<?php
+// Determine site menu based on top-level ancestor
+$current_id = get_queried_object_id();
+$top_ancestor_id = get_top_ancestor_id($current_id);
+$ancestor_title = get_the_title($top_ancestor_id);
+
+$default_menu_name = 'Primary Menu';
+$site_menu_name = $ancestor_title . ' Menu';
+
+$maybe_dynamic_menu = wp_get_nav_menu_object($site_menu_name);
+if ($maybe_dynamic_menu && wp_get_nav_menu_items($maybe_dynamic_menu->term_id)) {
+    $menu_name = $site_menu_name;
+} else {
+    $menu_name = $default_menu_name;
+}
+
+global $menu;
+$menu = wp_get_nav_menu_object($menu_name);
+?>
+
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -19,6 +39,10 @@
             --event-primary-color: <?php the_field('event_primary_color', 'option'); ?>;
             --event-secondary-color: <?php the_field('event_secondary_color', 'option'); ?>;
             --event-tertiary-color: <?php the_field('event_tertiary_color', 'option'); ?>;
+            --event-multisite-menu-color: <?php the_field('multisite_menu_color', 'option'); ?>;
+            --event-multisite-menu-text-color: <?php the_field('multisite_menu_text_color', 'option'); ?>;
+            --event-primary-menu-color: <?php the_field('primary_menu_color', 'option'); ?>;
+            --event-primary-menu-text-color: <?php the_field('primary_menu_text_color', 'option'); ?>;
         }
     </style>
 </head>
@@ -29,109 +53,131 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5DXTZXR"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
+    
     <header class="site-header">
+        <!-- Tier 1: Multisite Switcher -->
+        <div class="multisite-switcher-container">
+        <?php
+        $menu_locations = get_nav_menu_locations();
+        if (isset($menu_locations['multisite-menu'])) {
+            $multisite_menu = wp_get_nav_menu_object($menu_locations['multisite-menu']);
+            if ($multisite_menu && wp_get_nav_menu_items($multisite_menu->term_id)) {
+                echo '<div class="multisite-switcher-navigation">';
+                wp_nav_menu([
+                    'theme_location' => 'multisite-menu',
+                    'menu_class'     => 'multisite-menu',
+                    'container'      => false,
+                ]);
+                echo '</div>';
+            }
+        }
+        ?>
+        </div>
+
         <div class="container">
-            <!-- Site Logo / Branding -->
+            <!-- Site Branding -->
             <div class="site-branding">
-                    <?php
-                    if ( function_exists( 'the_custom_logo' ) ) {
-                        the_custom_logo();
-                    } else {
-                        bloginfo( 'name' );
-                    }
-                    ?>
+            <?php 
+                $multisite_header = get_multisite_logo('header');
+                if ($multisite_header && isset($multisite_header['logo'])): ?>
+                <a class="custom-logo-link" href="<?php echo esc_url($multisite_header['url']); ?>">
+                    <img class="custom-logo"
+                        src="<?php echo esc_url($multisite_header['logo']['url']); ?>"
+                        alt="<?php echo esc_attr($multisite_header['logo']['alt']); ?>" />
+                </a>
+            <?php elseif (function_exists('the_custom_logo') && has_custom_logo()): ?>
+                <?php the_custom_logo(); ?>
+            <?php else: ?>
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="site-name">
+                    <?php bloginfo('name'); ?>
+                </a>
+            <?php endif; ?>
             </div>
 
             <?php if (!is_page('register')) : ?>
-            <!-- Mobile Menu Toggle -->
+            <!-- Mobile Toggle -->
             <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation">
                 <span class="menu-icon"></span>
                 <span class="screen-reader-text"><?php _e('Toggle Navigation', 'arizent'); ?></span>
             </button>
 
-            <!-- LEGACY MOBILE NAV POSITION -->
-
-            <!-- Navigation Menu -->
+            <!-- Tier 2: Primary Navigation -->
             <nav class="primary-navigation">
-                <?php
-                    if ( has_nav_menu( 'primary' ) ) {
-                        wp_nav_menu([
-                            'theme_location' => 'primary',
-                            'menu_class'     => 'primary-menu',
-                            'container'      => false,
-                            'fallback_cb'    => false,
-                            'walker'         => new TopLevelWalker(),
-                        ]);
-                    } else {
-                        echo '<p>Please assign a menu to the Primary Menu location.</p>';
-                    }
-                    ?>
+            <?php
+            if ($menu) {
+                wp_nav_menu([
+                    'menu'        => $menu,
+                    'menu_class'  => 'primary-menu',
+                    'container'   => false,
+                    'fallback_cb' => false,
+                    'walker'      => new TopLevelWalker(),
+                ]);
+            } else {
+                echo '<p>No navigation menu found.</p>';
+            }
+            ?>
             </nav>
             <?php endif; ?>
         </div>
     </header>
 
-    <!-- Mobile Navigation (Full-Width) -->
+    <!-- Mobile Navigation (Tier 2) -->
     <?php if (!is_page('register')) : ?>
         <div id="mobile-navigation" class="mobile-nav-wrapper">
             <nav class="mobile-navigation">
-                <?php
-                if (has_nav_menu('primary')) {
-                    wp_nav_menu([
-                        'theme_location' => 'primary',
-                        'menu_class'     => 'mobile-menu',
-                        'container'      => false,
-                        'fallback_cb'    => false,
-                        'walker'         => new TopLevelWalker(),
-                    ]);
-                } else {
-                    echo '<p>Please assign a menu to the Primary Menu location.</p>';
-                }
-                ?>
+            <?php
+            echo '<!-- Mobile Menu Debug: Menu name is ' . esc_html($menu_name) . ' -->'; 
+            if ($menu) {
+                wp_nav_menu([
+                    'menu'        => $menu,
+                    'menu_class'  => 'mobile-menu',
+                    'container'   => false,
+                    'fallback_cb' => false,
+                    'walker'      => new TopLevelWalker(),
+                ]);
+            }
+            ?>
             </nav>
         </div>
     <?php endif; ?>
-    <!-- SECONDARY NAV -->
+
+    <!-- Tier 3: Secondary Navigation -->
     <?php
-    $menu_locations = get_nav_menu_locations();
-    $primary_menu = wp_get_nav_menu_object($menu_locations['primary']);
-    $menu_items = wp_get_nav_menu_items($primary_menu->term_id);
-    $current_object_id = get_queried_object_id();
+    if ($menu instanceof WP_Term) {
+        $menu_items = wp_get_nav_menu_items($menu->term_id);
+        $current_object_id = get_queried_object_id();
 
-    $top_level_parent_id = 0;
-    $has_sub_items = false;
+        $top_level_parent_id = 0;
+        $has_sub_items = false;
 
-    // Find the top-level parent menu item and check for sub-items
-    foreach ($menu_items as $menu_item) {
-        if ($menu_item->object_id == $current_object_id) {
-            $top_level_parent_id = ($menu_item->menu_item_parent == 0) ? $menu_item->ID : $menu_item->menu_item_parent;
-            break;
-        }
-    }
-
-    // Check if there are sub-items for the top-level parent
-    if ($top_level_parent_id) {
         foreach ($menu_items as $menu_item) {
-            if ($menu_item->menu_item_parent == $top_level_parent_id) {
-                $has_sub_items = true;
+            if ((int)$menu_item->object_id === (int)$current_object_id) {
+                $top_level_parent_id = ($menu_item->menu_item_parent == 0) ? $menu_item->ID : $menu_item->menu_item_parent;
                 break;
             }
         }
-    }
 
-    // Render the secondary navigation only if there are sub-items
-    if ($has_sub_items) :
+        if ($top_level_parent_id) {
+            foreach ($menu_items as $menu_item) {
+                if ((int)$menu_item->menu_item_parent === (int)$top_level_parent_id) {
+                    $has_sub_items = true;
+                    break;
+                }
+            }
+        }
+
+        if ($has_sub_items) :
     ?>
         <div class="secondary-navigation">
             <ul class="secondary-menu">
                 <?php
                 foreach ($menu_items as $menu_item) {
-                    if ($menu_item->menu_item_parent == $top_level_parent_id) {
-                        $active_class = ($menu_item->object_id == $current_object_id) ? 'active' : '';
+                    if ((int)$menu_item->menu_item_parent === (int)$top_level_parent_id) {
+                        $active_class = ((int)$menu_item->object_id === (int)$current_object_id) ? 'active' : '';
                         echo '<li class="' . esc_attr($active_class) . '"><a href="' . esc_url($menu_item->url) . '">' . esc_html($menu_item->title) . '</a></li>';
                     }
                 }
                 ?>
             </ul>
         </div>
-    <?php endif; ?>
+    <?php endif; } ?>

@@ -1,8 +1,5 @@
 /* General Header Styles */
 .site-header {
-    background-color: #121212;
-    color: #FFFFFF;
-    padding: 27px 32px 28px;
     position: sticky;
     top: 0;
     z-index: 101;
@@ -12,6 +9,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background-color: var(--event-primary-menu-color);
+    color: var(--event-primary-menu-text-color);
+    padding: 27px 32px 28px;
 }
 
 /* Branding */
@@ -36,6 +36,67 @@
     vertical-align: middle;
 }
 
+/* Multisite Navigation Menu */
+.multisite-switcher-container {
+    position: relative;
+  }
+
+.multisite-switcher-navigation {
+    background-color: var(--event-multisite-menu-color);
+    /* NEW */
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+}
+
+/* NEW */
+.multisite-switcher-navigation::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+}
+
+.multisite-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    padding: 0 32px;
+    /* NEW */
+    white-space: nowrap;
+}
+
+.multisite-menu li a {
+    color: var(--event-multisite-menu-text-color);
+    text-decoration: none;
+    font-size: 18px;
+    line-height: 52px;
+    padding: 0 16px;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.multisite-menu li:not(.current-menu-item):hover {
+    background-color: #ededed;
+}
+
+.multisite-menu li:not(.current-menu-item):hover a {
+    color: #121212;
+}
+
+.multisite-menu .current-menu-item {
+    background-color: #FFFFFF;
+}
+
+.multisite-menu .current-menu-item > a{
+    color: #121212;
+    font-weight: bold;
+}
+
+/*
+.multisite-menu .current-menu-item:hover {
+    background-color: #FFFFFF;
+}
+*/
+
 /* Primary Navigation Menu */
 .primary-navigation {
     position: relative;
@@ -50,7 +111,7 @@
 }
 
 .primary-menu li a {
-    color: #FFFFFF;
+    color: var(--event-primary-menu-text-color);
     text-decoration: none;
     font-weight: 600;
     font-size: 18px;
@@ -92,7 +153,7 @@
     display: inline-block;
     width: 25px;
     height: 2px;
-    background-color: #ffffff;
+    background-color: var(--event-primary-menu-text-color);
     position: relative;
 }
 
@@ -102,7 +163,7 @@
     display: block;
     width: 25px;
     height: 2px;
-    background-color: #FFFFFF;
+    background-color: var(--event-primary-menu-text-color);
     position: absolute;
     left: 0;
 }
@@ -311,7 +372,7 @@
         right: -100%;
         width: 80%;
         max-width: 300px;
-        background: #000;
+        background: var(--event-primary-menu-color);
         display: flex;
         flex-direction: column;
         padding: 15px;
@@ -341,14 +402,14 @@
         font-size: 16px;
         line-height: 42px;
         text-decoration: none;
-        border-bottom: 1px solid #FFF;
+        border-bottom: 1px solid var(--event-primary-menu-text-color);
     }
 
     .mobile-menu li a {
         text-decoration: none;
         font-size: 16px;
         text-transform: uppercase;
-        color: #FFF;
+        color: var(--event-primary-menu-text-color);
         font-weight: 700;
         display: inline-block;
         width: 100%;

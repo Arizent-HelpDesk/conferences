@@ -62,6 +62,17 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'stats', 'data', 'display', 'glance', 'arizent' ),
         ) );
 
+        // STATS AT-A-GLANCE V2
+        acf_register_block_type( array(
+            'name'            => 'statsataglancev2',
+            'title'           => __( 'Stats at-a-Glance V2 Block', 'arizentblocks' ),
+            'description'     => __( 'Display stats module.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/stats-at-a-glance-v2/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'stats', 'data', 'display', 'glance', 'arizent' ),
+        ) );
+
         // ANNOUNCEMENTS
         acf_register_block_type( array(
             'name'            => 'announcements',
@@ -394,6 +405,7 @@ function arizentblocks_register_block_assets() {
         'hero' => 'build/hero/',
         'eventoverview' => 'build/event-overview/',
         'statsataglance' => 'build/stats-at-a-glance/',
+        'statsataglancev2' => 'build/stats-at-a-glance-v2/',
         'announcements' => 'build/announcements/',
         'flipcards' => 'build/flip-cards/',
         'staticcards' => 'build/static-cards/',

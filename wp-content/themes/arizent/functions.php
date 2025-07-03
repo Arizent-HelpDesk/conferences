@@ -60,6 +60,7 @@ add_action('after_setup_theme', 'arizent_setup');
 // Register navigation menus
 function arizent_register_menus() {
     register_nav_menus([
+        'multisite-menu' => __('Multisite Menu', 'arizent'),
         'primary' => __('Primary Menu', 'arizent'),
         'secondary-menu' => __('Secondary Menu', 'arizent'),
         'footer-menu' => __('Footer Menu', 'arizent'),
@@ -129,7 +130,7 @@ function arizent_enqueue_styles() {
         );
     }
 
-    // single-speaker-specific styles
+    // single-session-specific styles
     if (is_singular('session')) {
         wp_enqueue_style(
             'single-session-style',
@@ -139,7 +140,7 @@ function arizent_enqueue_styles() {
         );
     }
 
-    // single-speaker-specific styles
+    // single-sponsor-specific styles
     if (is_singular('sponsor')) {
         wp_enqueue_style(
             'single-sponsor-style',
@@ -207,6 +208,7 @@ add_action('wp_enqueue_scripts', 'arizent_enqueue_scripts');
 require_once get_template_directory() . '/inc/acf-helpers.php';
 
 // Register Blocks Dynamically
+/*
 add_action('init', function () {
     $blocks_dir = get_template_directory() . '/build/blocks/';
     $block_folders = glob($blocks_dir . '*', GLOB_ONLYDIR);
@@ -219,4 +221,125 @@ add_action('init', function () {
         }
     }
 });
+*/
 
+
+/* NAVIGATION FUNCTIONS */
+function get_top_ancestor_id($post_id) {
+    $ancestor = get_post($post_id);
+    while ($ancestor && $ancestor->post_parent) {
+        $ancestor = get_post($ancestor->post_parent);
+    }
+    return $ancestor ? $ancestor->ID : $post_id;
+}
+
+add_filter('nav_menu_css_class', 'set_multisite_active_class', 10, 2);
+function set_multisite_active_class($classes, $item) {
+    if (!is_page()) return $classes;
+
+    $current_id = get_queried_object_id();
+    $ancestor_id = get_top_ancestor_id($current_id);
+    $ancestor_title = get_the_title($ancestor_id);
+
+    // Always highlight the section tab if it matches ancestor title
+    if (trim($item->title) === $ancestor_title) {
+        $classes[] = 'current-menu-item';
+        return $classes;
+    }
+
+    // Determine if the current page is part of a defined section in the multisite nav
+    $multisite_menu_id = get_nav_menu_locations()['multisite-menu'] ?? null;
+
+    if ($multisite_menu_id) {
+        $multisite_items = wp_get_nav_menu_items($multisite_menu_id);
+
+        $ancestor_found_in_multisite = false;
+        foreach ($multisite_items as $multisite_item) {
+            if (
+                (int) $multisite_item->object_id === (int) $ancestor_id ||
+                trim($multisite_item->title) === $ancestor_title
+            ) {
+                $ancestor_found_in_multisite = true;
+                break;
+            }
+        }
+
+        // If ancestor is NOT found in multisite menu, and this menu item is '/', mark it active
+        if (
+            !$ancestor_found_in_multisite &&
+            $item->url === home_url('/') &&
+            $current_id === $ancestor_id // page is not nested
+        ) {
+            $classes[] = 'current-menu-item';
+        }
+    }
+
+    return $classes;
+}
+
+
+/* NAVIGATION LOGO ASSIGNMENT - Header & Footer */
+
+function get_multisite_logo($type = 'header') {
+    if (!function_exists('get_field')) return null;
+
+    global $post;
+    if (!$post) return null;
+
+    $top_ancestor_id = get_top_ancestor_id($post->ID);
+    $top_ancestor_title = get_the_title($top_ancestor_id);
+
+    $rows = get_field('multisites', 'option');
+    if (!$rows) return null;
+
+    foreach ($rows as $row) {
+        if (strcasecmp($row['multisite_name'], $top_ancestor_title) === 0) {
+            $logo = $type === 'footer' ? $row['footer_logo'] : $row['header_logo'];
+            return [
+                'logo' => $logo,
+                'url' => get_permalink($top_ancestor_id),
+            ];
+        }
+    }
+
+    return null;
+}
+
+/* PAGE TABLE CUSTOM ROWS */
+
+// Add "Parent Section" column to the Pages table
+add_filter('manage_page_posts_columns', function ($columns) {
+    $columns['parent_section'] = __('Parent Section', 'arizentblocks');
+    return $columns;
+});
+
+// Populate the "Parent Section" column using the existing get_top_ancestor_id() from your theme
+add_action('manage_page_posts_custom_column', function ($column, $post_id) {
+    if ($column === 'parent_section') {
+        $ancestor_id = get_top_ancestor_id($post_id);
+        $ancestor_title = get_the_title($ancestor_id);
+
+        // Debug logging
+        error_log("Current Post ID: $post_id | Ancestor ID: $ancestor_id | Title: $ancestor_title");
+
+        // If this is the top-level page (ancestor of itself)
+        if ($post_id === $ancestor_id) {
+            $children = get_children([
+                'post_parent' => $ancestor_id,
+                'post_type'   => 'page',
+                'post_status' => 'publish',
+                'fields'      => 'ids'
+            ]);
+
+            error_log("Children found for page $ancestor_id: " . count($children));
+
+            if (!empty($children)) {
+                echo esc_html($ancestor_title . ' (Homepage)');
+            } else {
+                echo 'Global';
+            }
+        } else {
+            echo esc_html($ancestor_title);
+        }
+    }
+}, 10, 2);
