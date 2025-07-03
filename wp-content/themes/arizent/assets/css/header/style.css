@@ -40,7 +40,44 @@
 .multisite-switcher-navigation {
     position: relative;
     background-color: var(--event-multisite-menu-color);
+    /* NEW */
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
 }
+
+/* NEW */
+.multisite-switcher-navigation::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+}
+
+/* NEW */
+/* Right fade effect */
+.multisite-switcher-navigation::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(to left, var(--event-multisite-menu-color) 80%, transparent); /* adjust #fff as needed */
+    z-index: 1;
+  }
+
+/* NEW */
+/* Optional left fade effect */
+.multisite-switcher-navigation::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(to right, var(--event-multisite-menu-color) 80%, transparent);
+    z-index: 1;
+  }  
 
 .multisite-menu {
     display: flex;
@@ -48,6 +85,9 @@
     margin: 0;
     padding: 0;
     padding: 0 32px;
+    /* NEW */
+    white-space: nowrap;
+    padding-right: 40px;
 }
 
 .multisite-menu li a {
