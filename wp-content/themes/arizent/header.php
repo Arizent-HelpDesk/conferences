@@ -56,6 +56,7 @@ $menu = wp_get_nav_menu_object($menu_name);
     
     <header class="site-header">
         <!-- Tier 1: Multisite Switcher -->
+        <div class="multisite-switcher-container">
         <?php
         $menu_locations = get_nav_menu_locations();
         if (isset($menu_locations['multisite-menu'])) {
@@ -71,6 +72,7 @@ $menu = wp_get_nav_menu_object($menu_name);
             }
         }
         ?>
+        </div>
 
         <div class="container">
             <!-- Site Branding -->

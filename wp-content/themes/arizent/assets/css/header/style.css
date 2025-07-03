@@ -37,8 +37,11 @@
 }
 
 /* Multisite Navigation Menu */
-.multisite-switcher-navigation {
+.multisite-switcher-container {
     position: relative;
+  }
+
+.multisite-switcher-navigation {
     background-color: var(--event-multisite-menu-color);
     /* NEW */
     overflow-x: auto;
@@ -58,7 +61,7 @@
     position: absolute;
     top: 0;
     right: 0;
-    width: 40px;
+    width: 32px;
     height: 100%;
     pointer-events: none;
     background: linear-gradient(to left, var(--event-multisite-menu-color) 80%, transparent); /* adjust #fff as needed */
@@ -72,7 +75,7 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 40px;
+    width: 32px;
     height: 100%;
     pointer-events: none;
     background: linear-gradient(to right, var(--event-multisite-menu-color) 80%, transparent);
@@ -87,7 +90,6 @@
     padding: 0 32px;
     /* NEW */
     white-space: nowrap;
-    padding-right: 40px;
 }
 
 .multisite-menu li a {
