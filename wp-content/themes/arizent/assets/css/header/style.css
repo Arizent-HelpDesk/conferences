@@ -54,34 +54,6 @@
     display: none; /* Chrome, Safari */
 }
 
-/* NEW */
-/* Right fade effect */
-.multisite-switcher-navigation::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 32px;
-    height: 100%;
-    pointer-events: none;
-    background: linear-gradient(to left, var(--event-multisite-menu-color) 80%, transparent); /* adjust #fff as needed */
-    z-index: 1;
-  }
-
-/* NEW */
-/* Optional left fade effect */
-.multisite-switcher-navigation::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 32px;
-    height: 100%;
-    pointer-events: none;
-    background: linear-gradient(to right, var(--event-multisite-menu-color) 80%, transparent);
-    z-index: 1;
-  }  
-
 .multisite-menu {
     display: flex;
     list-style: none;
@@ -97,7 +69,7 @@
     text-decoration: none;
     font-size: 18px;
     line-height: 52px;
-    padding: 17px 16px;
+    padding: 0 16px;
     text-decoration: none;
     text-transform: uppercase;
 }
