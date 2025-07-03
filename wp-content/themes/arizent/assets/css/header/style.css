@@ -358,7 +358,7 @@
         right: -100%;
         width: 80%;
         max-width: 300px;
-        background: #000;
+        background: var(--event-primary-menu-color);
         display: flex;
         flex-direction: column;
         padding: 15px;
@@ -388,14 +388,14 @@
         font-size: 16px;
         line-height: 42px;
         text-decoration: none;
-        border-bottom: 1px solid #FFF;
+        border-bottom: 1px solid var(--event-primary-menu-text-color);
     }
 
     .mobile-menu li a {
         text-decoration: none;
         font-size: 16px;
         text-transform: uppercase;
-        color: #FFF;
+        color: var(--event-primary-menu-text-color);
         font-weight: 700;
         display: inline-block;
         width: 100%;
