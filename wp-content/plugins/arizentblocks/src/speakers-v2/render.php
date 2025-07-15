@@ -53,7 +53,7 @@ $block_subtitle = get_field('subtitle');
 
 $show_tabs = get_field('show_tabs');
 $taxonomy_source = get_field('taxonomy_source');
-$tab_config = $taxonomy_source === 'award' ? get_field('awards_tab_config') : get_field('roles_tab_congif');
+$tab_config = $taxonomy_source === 'award' ? get_field('awards_tab_config') : get_field('roles_tab_congig');
 ?>
 <section>
     <div>
@@ -61,17 +61,26 @@ $tab_config = $taxonomy_source === 'award' ? get_field('awards_tab_config') : ge
         <div><?php echo esc_html($block_subtitle); ?></div>
     </div>
     <div>
+        <?php if ($show_tabs && $tab_config): ?>
         <div>
             <ul>
                 <?php foreach ($tab_config as $index => $tab): 
-                    $taxonomy_term = $tab['taxonomy_value'];
+                    $term = $tab['taxonomy_value'];
+                    $slug = is_array($term) ? $term['slug'] : get_term($term)->slug;
                     $custom_tab_title = $tab['custom_tab_title'];
 
                 ?>
-                    <li><?php echo esc_html($custom_tab_title); ?></li>
+                    <li 
+                        role="tab" 
+                        tabindex="<?php echo $index === 0 ? '0' : '-1'; ?>"
+                        aria-selected="<?php echo $index === 0 ? 'true' : 'false';?>"
+                        class="speaker-block__tab <?= $index === 0 ? 'is-active' : ''; ?>"
+                        data-tab-id="<?= esc_attr($slug); ?>"
+                    ><?php echo esc_html($custom_tab_title); ?></li>
                 <?php endforeach; ?>
             </ul>
         </div>
+        <?php endif; ?>
         <div>
             <div>SPEAKER RESULTS</div>
         </div>
