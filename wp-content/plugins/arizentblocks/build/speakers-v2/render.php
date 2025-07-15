@@ -162,7 +162,7 @@ if ($speaker_query->have_posts()) {
             <?php if (!empty($qualified_speakers)) : ?>
               <?php foreach ($qualified_speakers as $speaker_id): 
                 $name      = get_the_title($speaker_id);
-                $headshot  = get_field('headshot', $speaker_id);
+                $headshot  = get_field('speaker_image', $speaker_id);
                 $job_title = get_field('job_title', $speaker_id);
                 $company   = get_field('company', $speaker_id);
                 $click_action = get_field('click_action'); // 'modal' or 'page'
