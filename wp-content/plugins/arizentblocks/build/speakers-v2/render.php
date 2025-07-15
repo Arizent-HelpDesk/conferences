@@ -52,7 +52,9 @@ $title = get_field('title');
 $subtitle = get_field('subtitle');
 $show_tabs = get_field('show_tabs');
 $tab_source = get_field('taxonomy_source'); // 'award' or 'speaker_role'
-$tab_config = get_field('tab_config'); // Repeater: [taxonomy_value, custom_tab_title]
+$tab_config = get_field('taxonomy_source') === 'award'
+  ? get_field('awards_tab_config')
+  : get_field('roles_tab_config'); // Repeater: [taxonomy_value, custom_tab_title]
 
 $show_year_dropdown = get_field('show_year_dropdown');
 $year_type = get_field('year_source'); // 'event-year' or 'award-year'
