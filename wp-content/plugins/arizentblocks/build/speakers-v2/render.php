@@ -73,17 +73,14 @@ if ($speaker_query->have_posts()) {
     $speaker_query->the_post();
     $speaker_id = get_the_ID();
 
-    // Fetch Target Year(s) from Speaker (multi-select taxonomy field)
-    $target_year_terms = get_field('target_years', $speaker_id);
-    $target_year_ids = is_array($target_year_terms)
-      ? array_map(fn($t) => is_object($t) ? $t->term_id : (int)$t, $target_year_terms)
-      : [];
-
     // ✅ ROLES (Flat Taxonomy)
     $role_terms = get_the_terms($speaker_id, 'speaker-role');
-    if (!empty($role_terms)) {
+    $event_year_terms = get_the_terms($speaker_id, 'event_years');
+
+    if (!empty($role_terms) && !empty($event_year_terms)) {
+      $valid_year_ids = array_intersect($event_year_ids, $target_year_ids);
       foreach ($role_terms as $role_term) {
-        foreach ($target_year_ids as $year_id) {
+        foreach ($valid_year_ids as $year_id) {
           $qualified_speakers_by_taxonomy['role'][$role_term->term_id][$year_id][] = $speaker_id;
         }
       }
@@ -96,7 +93,7 @@ if ($speaker_query->have_posts()) {
         $award_id = (int) get_sub_field('award_name');
         $year_id = (int) get_sub_field('year_awarded');
 
-        if ($award_id && $year_id) {
+        if ($award_id && $year_id && in_array($year_id, $target_year_ids)) {
           $qualified_speakers_by_taxonomy['award'][$award_id][$year_id][] = $speaker_id;
         }
       }
