@@ -57,8 +57,8 @@ $tab_config = $taxonomy_source === 'award' ? get_field('awards_tab_config') : ge
 ?>
 <section>
     <div>
-        <div><?php esc_html($block_title); ?></div>
-        <div><?php esc_html($block_subtitle); ?></div>
+        <div><?php echo esc_html($block_title); ?></div>
+        <div><?php echo esc_html($block_subtitle); ?></div>
     </div>
     <div>
         <div>
@@ -68,7 +68,7 @@ $tab_config = $taxonomy_source === 'award' ? get_field('awards_tab_config') : ge
                     $custom_tab_title = $tab['custom_tab_title'];
 
                 ?>
-                    <li><?php esc_html($custom_tab_title); ?></li>
+                    <li><?php echo esc_html($custom_tab_title); ?></li>
                 <?php endforeach; ?>
             </ul>
         </div>
