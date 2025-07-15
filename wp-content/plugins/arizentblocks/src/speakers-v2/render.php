@@ -78,6 +78,7 @@ if ($speaker_query->have_posts()) {
     $event_year_terms = get_the_terms($speaker_id, 'event_years');
 
     if (!empty($role_terms) && !empty($event_year_terms)) {
+      $event_year_ids = wp_list_pluck($event_year_terms, 'term_id');
       $valid_year_ids = array_intersect($event_year_ids, $target_year_ids);
       foreach ($role_terms as $role_term) {
         foreach ($valid_year_ids as $year_id) {
