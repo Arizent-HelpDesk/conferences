@@ -60,7 +60,7 @@ $target_year_terms = get_field('target_years'); // multi-select taxonomy terms
 $target_year_ids   = $target_year_terms ? wp_list_pluck($target_year_terms, 'term_id') : [];
 
 // Speaker Filter Logic
-$qualified_speakers_by_taxonomy = [];
+$qualified_speakers_by_term = [];
 
 $speaker_query = new WP_Query([
   'post_type' => 'speaker',
@@ -82,7 +82,7 @@ if ($speaker_query->have_posts()) {
       $valid_year_ids = array_intersect($event_year_ids, $target_year_ids);
       foreach ($role_terms as $role_term) {
         foreach ($valid_year_ids as $year_id) {
-          $qualified_speakers_by_taxonomy['role'][$role_term->term_id][$year_id][] = $speaker_id;
+            $qualified_speakers_by_term[$role_term->term_id][$year_id][] = $speaker_id;
         }
       }
     }
@@ -95,7 +95,8 @@ if ($speaker_query->have_posts()) {
         $year_id = (int) get_sub_field('year_awarded');
 
         if ($award_id && $year_id && in_array($year_id, $target_year_ids)) {
-          $qualified_speakers_by_taxonomy['award'][$award_id][$year_id][] = $speaker_id;
+            $qualified_speakers_by_term[$award_id][$year_id][] = $speaker_id;
+          error_log("Speaker {$speaker_id} qualified for term {$award_id} and year {$year_id}");
         }
       }
     }
@@ -140,11 +141,8 @@ if ($speaker_query->have_posts()) {
 
         $qualified_speakers = [];
 
-        if (
-          isset($qualified_speakers_by_taxonomy[$taxonomy_source]) &&
-          isset($qualified_speakers_by_taxonomy[$taxonomy_source][$term_id])
-        ) {
-          $term_bucket = $qualified_speakers_by_taxonomy[$taxonomy_source][$term_id];
+        if (isset($qualified_speakers_by_term[$term_id])) {
+          $term_bucket = $qualified_speakers_by_term[$term_id];
 
           if (!empty($target_year_ids)) {
             foreach ($target_year_ids as $year_id) {
