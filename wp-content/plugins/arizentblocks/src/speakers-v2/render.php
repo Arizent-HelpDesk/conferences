@@ -48,41 +48,151 @@ Style Reqs:
 */
 
 // Block Settings
-$block_title = get_field('title');
-$block_subtitle = get_field('subtitle');
+$block_title       = get_field('title');
+$block_subtitle    = get_field('subtitle');
+$show_tabs         = get_field('show_tabs');
+$taxonomy_source   = get_field('taxonomy_source'); // 'award' or 'role'
+$tab_config        = $taxonomy_source === 'award'
+    ? get_field('awards_tab_config')
+    : get_field('roles_tab_config');
 
-$show_tabs = get_field('show_tabs');
-$taxonomy_source = get_field('taxonomy_source');
-$tab_config = $taxonomy_source === 'award' ? get_field('awards_tab_config') : get_field('roles_tab_congig');
+$target_year_terms = get_field('target_years'); // multi-select taxonomy terms
+$target_year_ids   = $target_year_terms ? wp_list_pluck($target_year_terms, 'term_id') : [];
+
+// Speaker Filter Logic
+$qualified_speakers_by_taxonomy = [];
+
+$speaker_query = new WP_Query([
+  'post_type' => 'speaker',
+  'posts_per_page' => -1,
+  'post_status' => 'publish',
+]);
+
+if ($speaker_query->have_posts()) {
+  while ($speaker_query->have_posts()) {
+    $speaker_query->the_post();
+    $speaker_id = get_the_ID();
+
+    // Fetch Target Year(s) from Speaker (multi-select taxonomy field)
+    $target_year_terms = get_field('target_year', $speaker_id);
+    $target_year_ids = is_array($target_year_terms)
+      ? array_map(fn($t) => is_object($t) ? $t->term_id : (int)$t, $target_year_terms)
+      : [];
+
+    // ✅ ROLES (Flat Taxonomy)
+    $role_terms = get_the_terms($speaker_id, 'speaker-role');
+    if (!empty($role_terms)) {
+      foreach ($role_terms as $role_term) {
+        foreach ($target_year_ids as $year_id) {
+          $qualified_speakers_by_taxonomy['role'][$role_term->term_id][$year_id][] = $speaker_id;
+        }
+      }
+    }
+
+    // ✅ AWARDS (Repeater with year)
+    if (have_rows('awards_received', $speaker_id)) {
+      while (have_rows('awards_received', $speaker_id)) {
+        the_row();
+        $award_id = (int) get_sub_field('award_name');
+        $year_id = (int) get_sub_field('year_awarded');
+
+        if ($award_id && $year_id) {
+          $qualified_speakers_by_taxonomy['award'][$award_id][$year_id][] = $speaker_id;
+        }
+      }
+    }
+  }
+
+  wp_reset_postdata();
+}
+
 ?>
-<section>
-    <div>
-        <div><?php echo esc_html($block_title); ?></div>
-        <div><?php echo esc_html($block_subtitle); ?></div>
-    </div>
-    <div>
-        <?php if ($show_tabs && $tab_config): ?>
-        <div>
-            <ul>
-                <?php foreach ($tab_config as $index => $tab): 
-                    $term = $tab['taxonomy_value'];
-                    $slug = is_array($term) ? $term['slug'] : get_term($term)->slug;
-                    $custom_tab_title = $tab['custom_tab_title'];
+<section class="speaker-block">
+  <div class="block-header">
+    <?php if ($block_title): ?>
+      <h2><?php echo esc_html($block_title); ?></h2>
+    <?php endif; ?>
+    <?php if ($block_subtitle): ?>
+      <p><?php echo esc_html($block_subtitle); ?></p>
+    <?php endif; ?>
+  </div>
 
-                ?>
-                    <li 
-                        role="tab" 
-                        tabindex="<?php echo $index === 0 ? '0' : '-1'; ?>"
-                        aria-selected="<?php echo $index === 0 ? 'true' : 'false';?>"
-                        class="speaker-block__tab <?= $index === 0 ? 'is-active' : ''; ?>"
-                        data-tab-id="<?= esc_attr($slug); ?>"
-                    ><?php echo esc_html($custom_tab_title); ?></li>
-                <?php endforeach; ?>
-            </ul>
-        </div>
-        <?php endif; ?>
-        <div>
-            <div>SPEAKER RESULTS</div>
-        </div>
+  <?php if ($show_tabs && !empty($tab_config)): ?>
+    <div class="tab-buttons">
+      <?php foreach ($tab_config as $tab_index => $tab): 
+        $custom_tab_title = $tab['custom_tab_title'];
+      ?>
+        <button class="tab-button" data-tab="<?php echo esc_attr($tab_index); ?>">
+          <?php echo esc_html($custom_tab_title); ?>
+        </button>
+      <?php endforeach; ?>
     </div>
+
+    <div class="tab-panels">
+      <?php foreach ($tab_config as $tab_index => $tab):
+        $term        = $tab['taxonomy_value'];
+        $term_id     = is_array($term) ? $term['term_id'] : (int) $term;
+        $custom_tab_title = $tab['custom_tab_title'];
+
+        $qualified_speakers = [];
+
+        if (
+          isset($qualified_speakers_by_taxonomy[$taxonomy_source]) &&
+          isset($qualified_speakers_by_taxonomy[$taxonomy_source][$term_id])
+        ) {
+          $term_bucket = $qualified_speakers_by_taxonomy[$taxonomy_source][$term_id];
+
+          if (!empty($target_year_ids)) {
+            foreach ($target_year_ids as $year_id) {
+              if (!empty($term_bucket[$year_id])) {
+                $qualified_speakers = array_merge($qualified_speakers, $term_bucket[$year_id]);
+              }
+            }
+          } else {
+            foreach ($term_bucket as $year_group) {
+              $qualified_speakers = array_merge($qualified_speakers, $year_group);
+            }
+          }
+
+          $qualified_speakers = array_unique($qualified_speakers);
+        }
+      ?>
+        <div class="speaker-tab-panel" data-tab-index="<?php echo esc_attr($tab_index); ?>">
+          <div class="speaker-grid">
+            <?php if (!empty($qualified_speakers)) : ?>
+              <?php foreach ($qualified_speakers as $speaker_id): 
+                $name      = get_the_title($speaker_id);
+                $headshot  = get_field('headshot', $speaker_id);
+                $job_title = get_field('job_title', $speaker_id);
+                $company   = get_field('company', $speaker_id);
+                $click_action = get_field('click_action'); // 'modal' or 'page'
+                $link_url = $click_action === 'page' ? get_permalink($speaker_id) : '#';
+              ?>
+                <div class="speaker-card" data-speaker-id="<?php echo esc_attr($speaker_id); ?>">
+                  <a href="<?php echo esc_url($link_url); ?>"
+                    <?php if ($click_action === 'modal') echo 'class="open-speaker-modal"'; ?>>
+                    <?php if ($headshot): ?>
+                      <img src="<?php echo esc_url($headshot['sizes']['medium']); ?>" alt="<?php echo esc_attr($name); ?>">
+                    <?php endif; ?>
+                    <div class="speaker-info">
+                      <h3><?php echo esc_html($name); ?></h3>
+                      <?php if ($job_title || $company): ?>
+                        <p class="speaker-meta">
+                          <?php echo esc_html($job_title); ?>
+                          <?php if ($job_title && $company) echo ', '; ?>
+                          <?php echo esc_html($company); ?>
+                        </p>
+                      <?php endif; ?>
+                    </div>
+                  </a>
+                </div>
+              <?php endforeach; ?>
+            <?php else: ?>
+              <p class="no-speakers-msg">No speakers found for this category.</p>
+            <?php endif; ?>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
 </section>
