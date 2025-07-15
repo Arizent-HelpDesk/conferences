@@ -329,6 +329,17 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'speakers', 'keynote', 'speaker' ),
         ) );
 
+        // SPEAKERS V2
+        acf_register_block_type( array(
+            'name'            => 'speakersv2',
+            'title'           => __( 'Speakers V2 Block', 'arizentblocks' ),
+            'description'     => __( 'Display a grid of speakers.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/speakers-v2/render.php',
+            'category'        => 'layout',
+            'icon'            => 'groups',
+            'keywords'        => array( 'speakers', 'keynote', 'speaker', 'v2' ),
+        ) );
+
         // SPONSORS
         acf_register_block_type( array(
             'name'            => 'sponsors',
@@ -427,6 +438,7 @@ function arizentblocks_register_block_assets() {
         'agendav2' => 'build/agenda-v2/',
         'agendaataglance' => 'build/agenda-at-a-glance/',
         'speakers' => 'build/speakers/',
+        'speakersv2' => 'build/speakers-v2/',
         'sponsors' => 'build/sponsors/',
         'featuredspeakers' => 'build/featured_speakers/',
         'testfilterablespeakers' => 'build/test-filterable-speakers/',
