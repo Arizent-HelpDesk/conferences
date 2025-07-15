@@ -129,7 +129,13 @@ if ($speaker_query->have_posts()) {
     <div class="tab-panels">
       <?php foreach ($tab_config as $tab_index => $tab):
         $term        = $tab['taxonomy_value'];
-        $term_id     = is_array($term) ? $term['term_id'] : (int) $term;
+        if (is_object($term) && property_exists($term, 'term_id')) {
+            $term_id = (int) $term->term_id;
+          } elseif (is_array($term) && isset($term['term_id'])) {
+            $term_id = (int) $term['term_id'];
+          } else {
+            $term_id = (int) $term; // fallback
+          }
         $custom_tab_title = $tab['custom_tab_title'];
 
         $qualified_speakers = [];
