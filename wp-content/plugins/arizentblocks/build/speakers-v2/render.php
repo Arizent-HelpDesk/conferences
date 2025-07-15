@@ -74,7 +74,7 @@ if ($speaker_query->have_posts()) {
     $speaker_id = get_the_ID();
 
     // Fetch Target Year(s) from Speaker (multi-select taxonomy field)
-    $target_year_terms = get_field('target_year', $speaker_id);
+    $target_year_terms = get_field('target_years', $speaker_id);
     $target_year_ids = is_array($target_year_terms)
       ? array_map(fn($t) => is_object($t) ? $t->term_id : (int)$t, $target_year_terms)
       : [];
