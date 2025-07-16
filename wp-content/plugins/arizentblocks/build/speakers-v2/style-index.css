@@ -68,15 +68,26 @@
   opacity: 0;
 }
 
+.speaker-taxonomy-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  justify-content: center;
+  padding-bottom: 64px;
+}
+
 .speaker-grid {
-  display: grid;
-  width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  justify-content: center;
+  padding-bottom: 64px;
 }
 
 .speaker-card {
-  max-width: 284px;
+  max-width: 282px;
   border: 1px solid #c0c0c0;
   border-radius: 2px;
 }
