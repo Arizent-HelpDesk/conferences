@@ -46,7 +46,7 @@ if ($speaker_query->have_posts()) {
     // Match speakers to terms based on tab_config
     foreach ($tab_config as $tab) {
       $term      = $tab['taxonomy_value']; // Term Object
-      $term_id   = $term->term_id;
+      $term_id = (is_object($term) && property_exists($term, 'term_id')) ? $term->term_id : (int) $term;
 
       if ($taxonomy_source === 'award' && have_rows('awards_received', $speaker_id)) {
         while (have_rows('awards_received', $speaker_id)) {
@@ -55,10 +55,13 @@ if ($speaker_query->have_posts()) {
           $year_term  = get_sub_field('year_awarded');
           $rank       = (int) get_sub_field('award_rank');
 
+          $award_id = (is_object($award_term) && isset($award_term->term_id)) ? $award_term->term_id : (int) $award_term;
+          $year_id  = (is_object($year_term) && isset($year_term->term_id)) ? $year_term->term_id : (int) $year_term;
+
           if ($award_term && $year_term
-              && $award_term->term_id === $term_id
-              && in_array($year_term->term_id, $target_year_ids)) {
-            $qualified_speakers_by_term[$term_id][$year_term->term_id][] = [
+              && $award_id === $term_id
+              && in_array($year_id, $target_year_ids)) {
+            $qualified_speakers_by_term[$term_id][$year_id][] = [
               'id'   => $speaker_id,
               'rank' => $rank,
             ];
