@@ -76,6 +76,13 @@ if ($speaker_query->have_posts()) {
 
         $event_year_ids = $event_year_terms ? wp_list_pluck($event_year_terms, 'term_id') : [];
         $valid_year_ids = array_intersect($event_year_ids, $target_year_ids);
+        error_log("SPEAKER ID: " . $speaker_id);
+        error_log("PRIMARY ROLE: " . print_r($primary_role, true));
+        error_log("ADDITIONAL ROLES: " . print_r($additional_roles, true));
+        error_log("EVENT YEAR TERMS: " . print_r($event_year_terms, true));
+        error_log("EVENT YEAR IDS: " . print_r($event_year_ids, true));
+        error_log("VALID YEAR IDS: " . print_r($valid_year_ids, true));
+        error_log("CURRENT TERM ID FROM TAB: " . $term_id);
 
         if (!empty($valid_year_ids)) {
           $matched = false;
