@@ -73,7 +73,7 @@ if ($speaker_query->have_posts()) {
       if ($taxonomy_source === 'role') {
         $primary_role = get_field('primary_speaker_role', $speaker_id);
         $additional_roles = get_field('additional_speaker_roles', $speaker_id);
-        $event_year_terms = get_the_terms($speaker_id, 'event_years');
+        $event_year_terms = get_the_terms($speaker_id, 'event-year');
 
         $event_year_ids = $event_year_terms ? wp_list_pluck($event_year_terms, 'term_id') : [];
         $valid_year_ids = array_intersect($event_year_ids, $target_year_ids);
