@@ -204,16 +204,14 @@
                 $rank = isset($speaker_ranks[$speaker_id]) ? $speaker_ranks[$speaker_id] : null;
               ?>
                 <div class="speaker-card" data-speaker-id="<?php echo esc_attr($speaker_id); ?>">
-                  <a href="<?php echo esc_url($link_url); ?>" <?php if ($click_action === 'modal') echo 'class="open-speaker-modal"'; ?>>
                     <?php if ($headshot): ?><img src="<?php echo esc_url($headshot); ?>" alt="<?php echo esc_attr($name); ?>"><?php endif; ?>
                     <div class="speaker-info">
-                      <div><?php echo esc_html($rank); ?></div>
+                      <?php if ($rank): ?><div><?php echo esc_html($rank); ?></div> <?php endif;?>
                       <h3><?php echo esc_html($name); ?></h3>
                       <?php if ($job_title || $company): ?>
                         <p class="speaker-meta"><?php echo esc_html($job_title); ?><?php if ($job_title && $company) echo ', '; ?><?php echo esc_html($company); ?></p>
                       <?php endif; ?>
                     </div>
-                  </a>
                 </div>
               <?php endforeach; ?>
             <?php else: ?>

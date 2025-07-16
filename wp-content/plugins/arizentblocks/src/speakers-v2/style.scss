@@ -69,15 +69,16 @@
   }
 
 .speaker-grid {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    flex-wrap: wrap;
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 34px;
 }
 
 .speaker-card {
     max-width: 284px;
+    border: 1px solid #c0c0c0;
+    border-radius: 2px;
 }
 
 .speaker-card img {
