@@ -136,7 +136,7 @@
  
 <section class="speaker-block">
   <div class="block-header">
-    <?php if ($block_title): ?><h2><?php echo esc_html($block_title); ?></h2><?php endif; ?>
+    <?php if ($block_title): ?><div class="block-title"><?php echo esc_html($block_title); ?></div><?php endif; ?>
     <?php if ($block_subtitle): ?><p><?php echo esc_html($block_subtitle); ?></p><?php endif; ?>
   </div>
 
@@ -189,7 +189,7 @@
         <div class="<?php echo $show_tabs ? 'speaker-tab-panel' : 'speaker-taxonomy-group'; ?>" data-tab-index="<?php echo esc_attr($index); ?>">
           <?php if (!$show_tabs): ?>
             <div class="list-grid-title">
-                <h3 class="taxonomy-label"><?php echo esc_html($title); ?></h3>
+                <div class="taxonomy-label"><?php echo esc_html($title); ?></div>
             </div>
           <?php endif; ?>
           <div class="speaker-grid">

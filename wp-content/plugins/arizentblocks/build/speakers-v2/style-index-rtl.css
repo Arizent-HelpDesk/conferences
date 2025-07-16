@@ -14,6 +14,13 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 24px;
+}
+
+.block-title {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
 }
 
 .tab-buttons {
@@ -44,6 +51,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.taxonomy-label {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
 }
 
 .speaker-tab-panel {
@@ -108,7 +121,7 @@
 }
 
 .speaker-info {
-  padding: 16px;
+  padding: 16px 16px 48px;
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
