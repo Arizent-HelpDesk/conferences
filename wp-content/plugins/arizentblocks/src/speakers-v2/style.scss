@@ -1,3 +1,36 @@
+.speaker-block {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: block;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.block-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.tab-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #C0C0C0;
+}
+
+.tab-buttons button.tab-button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    color: #121212;
+    font-size: 18px;
+    line-height: 32px;
+}
+
 .speaker-tab-panel {
     display: flex;
     align-items: center;
