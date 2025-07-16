@@ -43,9 +43,8 @@ if ($speaker_query->have_posts()) {
     $speaker_query->the_post();
     $speaker_id = get_the_ID();
 
-    // Match speakers to terms based on tab_config
     foreach ($tab_config as $tab) {
-      $term      = $tab['taxonomy_value']; // Term Object
+      $term    = $tab['taxonomy_value'];
       $term_id = (is_object($term) && property_exists($term, 'term_id')) ? $term->term_id : (int) $term;
 
       if ($taxonomy_source === 'award' && have_rows('awards_received', $speaker_id)) {
@@ -58,9 +57,7 @@ if ($speaker_query->have_posts()) {
           $award_id = (is_object($award_term) && isset($award_term->term_id)) ? $award_term->term_id : (int) $award_term;
           $year_id  = (is_object($year_term) && isset($year_term->term_id)) ? $year_term->term_id : (int) $year_term;
 
-          if ($award_term && $year_term
-              && $award_id === $term_id
-              && in_array($year_id, $target_year_ids)) {
+          if ($award_term && $year_term && $award_id === $term_id && in_array($year_id, $target_year_ids)) {
             $qualified_speakers_by_term[$term_id][$year_id][] = [
               'id'   => $speaker_id,
               'rank' => $rank,
@@ -71,7 +68,7 @@ if ($speaker_query->have_posts()) {
 
       if ($taxonomy_source === 'role') {
         $primary_role = get_field('primary_speaker_role', $speaker_id);
-        $additional_roles = get_field('additional_speaker_roles', $speaker_id); // array of term IDs
+        $additional_roles = get_field('additional_speaker_roles', $speaker_id);
         $event_year_terms = get_the_terms($speaker_id, 'event_years');
 
         $event_year_ids = $event_year_terms ? wp_list_pluck($event_year_terms, 'term_id') : [];
@@ -79,8 +76,9 @@ if ($speaker_query->have_posts()) {
 
         if (!empty($valid_year_ids)) {
           $matched = false;
+          $primary_id = (is_object($primary_role) && isset($primary_role->term_id)) ? $primary_role->term_id : (int) $primary_role;
 
-          if ($primary_role && $primary_role->term_id === $term_id) {
+          if ($primary_role && $primary_id === $term_id) {
             foreach ($valid_year_ids as $year_id) {
               $qualified_speakers_by_term[$term_id][$year_id][] = $speaker_id;
             }
@@ -119,8 +117,8 @@ if ($speaker_query->have_posts()) {
     <div class="<?php echo $show_tabs ? 'tab-panels' : 'taxonomy-groups'; ?>">
       <?php foreach ($tab_config as $index => $tab):
         $term      = $tab['taxonomy_value'];
-        $term_id   = $term->term_id;
-        $term_name = $term->name;
+        $term_id   = (is_object($term) && property_exists($term, 'term_id')) ? $term->term_id : (int) $term;
+        $term_name = (is_object($term) && property_exists($term, 'name')) ? $term->name : '';
         $title     = $tab['custom_display_title'] ?: $term_name;
 
         $qualified_speakers = [];
@@ -134,7 +132,6 @@ if ($speaker_query->have_posts()) {
             }
           }
 
-          // For awards, sort by rank
           if ($taxonomy_source === 'award') {
             usort($qualified_speakers, function($a, $b) {
               return $a['rank'] <=> $b['rank'];
