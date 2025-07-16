@@ -27,6 +27,8 @@ $tab_config        = $taxonomy_source === 'award'
     ? get_field('award_display_groups')
     : get_field('role_display_groups');
 
+$order_setting = $taxonomy_source === 'award' ? 'rank' : 'alpha';
+
 $target_year_terms = get_field('target_years'); // term objects
 $target_year_ids   = $target_year_terms ? wp_list_pluck($target_year_terms, 'term_id') : [];
 
@@ -61,6 +63,7 @@ if ($speaker_query->have_posts()) {
             $qualified_speakers_by_term[$term_id][$year_id][] = [
               'id'   => $speaker_id,
               'rank' => $rank,
+              'last_name' => get_field('last_name', $speaker_id),
             ];
           }
         }
@@ -80,14 +83,20 @@ if ($speaker_query->have_posts()) {
 
           if ($primary_role && $primary_id === $term_id) {
             foreach ($valid_year_ids as $year_id) {
-              $qualified_speakers_by_term[$term_id][$year_id][] = $speaker_id;
+              $qualified_speakers_by_term[$term_id][$year_id][] = [
+                'id' => $speaker_id,
+                'last_name' => get_field('last_name', $speaker_id)
+              ];;
             }
             $matched = true;
           }
 
           if (!$matched && is_array($additional_roles) && in_array($term_id, $additional_roles)) {
             foreach ($valid_year_ids as $year_id) {
-              $qualified_speakers_by_term[$term_id][$year_id][] = $speaker_id;
+              $qualified_speakers_by_term[$term_id][$year_id][] = [
+                'id' => $speaker_id,
+                'last_name' => get_field('last_name', $speaker_id)
+              ];;
             }
           }
         }
@@ -122,6 +131,7 @@ if ($speaker_query->have_posts()) {
         $title     = $tab['custom_display_title'] ?: $term_name;
 
         $qualified_speakers = [];
+        $speaker_ranks = [];
 
         if (isset($qualified_speakers_by_term[$term_id])) {
           $term_bucket = $qualified_speakers_by_term[$term_id];
@@ -136,6 +146,14 @@ if ($speaker_query->have_posts()) {
             usort($qualified_speakers, function($a, $b) {
               return $a['rank'] <=> $b['rank'];
             });
+            $speaker_ranks = array_column($qualified_speakers, 'rank', 'id');
+            $qualified_speakers = array_column($qualified_speakers, 'id');
+          }
+
+          if ($taxonomy_source === 'role') {
+            usort($qualified_speakers, function($a, $b) {
+              return strcmp($a['last_name'], $b['last_name']);
+            });
             $qualified_speakers = array_column($qualified_speakers, 'id');
           }
         }
@@ -149,17 +167,19 @@ if ($speaker_query->have_posts()) {
           <div class="speaker-grid">
             <?php if (!empty($qualified_speakers)): ?>
               <?php foreach ($qualified_speakers as $speaker_id):
-                $name        = get_the_title($speaker_id);
-                $headshot    = get_field('speaker_image', $speaker_id);
-                $job_title   = get_field('job_title', $speaker_id);
-                $company     = get_field('company', $speaker_id);
+                $name = get_the_title($speaker_id);
+                $headshot = get_field('speaker_image', $speaker_id);
+                $job_title = get_field('job_title', $speaker_id);
+                $company = get_field('company', $speaker_id);
                 $click_action = get_field('click_action', $speaker_id);
-                $link_url     = $click_action === 'page' ? get_permalink($speaker_id) : '#';
+                $link_url = $click_action === 'page' ? get_permalink($speaker_id) : '#';
+                $rank = isset($speaker_ranks[$speaker_id]) ? $speaker_ranks[$speaker_id] : null;
               ?>
                 <div class="speaker-card" data-speaker-id="<?php echo esc_attr($speaker_id); ?>">
                   <a href="<?php echo esc_url($link_url); ?>" <?php if ($click_action === 'modal') echo 'class="open-speaker-modal"'; ?>>
                     <?php if ($headshot): ?><img src="<?php echo esc_url($headshot); ?>" alt="<?php echo esc_attr($name); ?>"><?php endif; ?>
                     <div class="speaker-info">
+                      <div><?php echo esc_html($rank); ?></div>
                       <h3><?php echo esc_html($name); ?></h3>
                       <?php if ($job_title || $company): ?>
                         <p class="speaker-meta"><?php echo esc_html($job_title); ?><?php if ($job_title && $company) echo ', '; ?><?php echo esc_html($company); ?></p>
