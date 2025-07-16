@@ -23,6 +23,7 @@ $block_title       = get_field('title');
 $block_subtitle    = get_field('subtitle');
 $show_tabs         = get_field('show_tabs');
 $taxonomy_source   = get_field('taxonomy_source'); // 'award' or 'role'
+error_log("Taxonomy Source (raw): " . $taxonomy_source);
 $tab_config        = $taxonomy_source === 'award'
     ? get_field('award_display_groups')
     : get_field('role_display_groups');
