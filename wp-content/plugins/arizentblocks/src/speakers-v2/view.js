@@ -2,25 +2,33 @@ document.addEventListener('DOMContentLoaded', function () {
     const tabButtons = document.querySelectorAll('.tab-button');
     const tabPanels = document.querySelectorAll('.speaker-tab-panel');
 
-    if (tabButtons.length && tabPanels.length) {
-      // Hide all panels except the first
-      tabPanels.forEach((panel, index) => {
-        panel.style.display = index === 0 ? 'block' : 'none';
+    if (!tabButtons.length || !tabPanels.length) return;
+
+    let currentIndex = 0;
+    tabButtons[currentIndex].classList.add('active');
+    tabPanels[currentIndex].classList.add('active', 'fade-in');
+
+    tabButtons.forEach((button, index) => {
+      button.addEventListener('click', function () {
+        if (index === currentIndex) return; // Skip if same tab
+
+        // Buttons
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        // Panels
+        const currentPanel = tabPanels[currentIndex];
+        const nextPanel = tabPanels[index];
+
+        currentPanel.classList.remove('fade-in');
+        currentPanel.classList.add('fade-out');
+
+        // Wait for fade-out before switching
+        setTimeout(() => {
+          currentPanel.classList.remove('active', 'fade-out');
+          nextPanel.classList.add('active', 'fade-in');
+          currentIndex = index;
+        }, 200); // match fade-out duration
       });
-
-      // Activate first tab
-      tabButtons[0].classList.add('active');
-
-      tabButtons.forEach((button, index) => {
-        button.addEventListener('click', function () {
-          // Remove active class and hide all panels
-          tabButtons.forEach(btn => btn.classList.remove('active'));
-          tabPanels.forEach(panel => panel.style.display = 'none');
-
-          // Add active class to clicked tab and show the panel
-          this.classList.add('active');
-          tabPanels[index].style.display = 'block';
-        });
-      });
-    }
+    });
   });

@@ -18,7 +18,6 @@
     align-items: center;
     justify-content: flex-start;
     gap: 32px;
-    padding-bottom: 16px;
     border-bottom: 1px solid #C0C0C0;
 }
 
@@ -29,15 +28,36 @@
     color: #121212;
     font-size: 18px;
     line-height: 32px;
+    padding-bottom: 16px;
+}
+
+.tab-buttons button.tab-button.active {
+    border-bottom: 2px solid;
+    font-weight: 700;
+    margin-bottom: -2px;
 }
 
 .speaker-tab-panel {
-    display: flex;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
     padding: 32px;
-}
+  }
+  
+  .speaker-tab-panel.active {
+    display: flex;
+  }
+  
+  .speaker-tab-panel.fade-in {
+    opacity: 1;
+  }
+  
+  .speaker-tab-panel.fade-out {
+    opacity: 0;
+  }
 
 .speaker-grid {
     display: flex;
