@@ -13,6 +13,7 @@
     align-items: center;
 }
 
+// TABS
 .tab-buttons {
     display: flex;
     align-items: center;
@@ -37,6 +38,14 @@
     margin-bottom: -2px;
 }
 
+// LIST HEADER
+.list-grid-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+// SPEAKER GRID
 .speaker-tab-panel {
     display: none;
     opacity: 0;

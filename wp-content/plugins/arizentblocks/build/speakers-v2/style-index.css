@@ -40,6 +40,12 @@
   margin-bottom: -2px;
 }
 
+.list-grid-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .speaker-tab-panel {
   display: none;
   opacity: 0;

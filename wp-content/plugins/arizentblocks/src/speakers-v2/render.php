@@ -141,7 +141,11 @@ if ($speaker_query->have_posts()) {
         }
       ?>
         <div class="<?php echo $show_tabs ? 'speaker-tab-panel' : 'speaker-taxonomy-group'; ?>" data-tab-index="<?php echo esc_attr($index); ?>">
-          <?php if (!$show_tabs): ?><h3 class="taxonomy-label"><?php echo esc_html($title); ?></h3><?php endif; ?>
+          <?php if (!$show_tabs): ?>
+            <div class="list-grid-title">
+                <h3 class="taxonomy-label"><?php echo esc_html($title); ?></h3>
+            </div>
+          <?php endif; ?>
           <div class="speaker-grid">
             <?php if (!empty($qualified_speakers)): ?>
               <?php foreach ($qualified_speakers as $speaker_id):
