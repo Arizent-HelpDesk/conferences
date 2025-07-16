@@ -207,9 +207,10 @@
                     <?php if ($headshot): ?><img src="<?php echo esc_url($headshot); ?>" alt="<?php echo esc_attr($name); ?>"><?php endif; ?>
                     <div class="speaker-info">
                       <?php if ($rank): ?><div><?php echo esc_html($rank); ?></div> <?php endif;?>
-                      <h3><?php echo esc_html($name); ?></h3>
+                      <div class="name"><?php echo esc_html($name); ?></div>
                       <?php if ($job_title || $company): ?>
-                        <p class="speaker-meta"><?php echo esc_html($job_title); ?><?php if ($job_title && $company) echo ', '; ?><?php echo esc_html($company); ?></p>
+                        <?php if ($job_title): ?><div class="job-title"><?php echo esc_html($job_title); ?></div><?php endif; ?>
+                        <?php if ($company): ?><div class="company"><?php echo esc_html($company); ?></div><?php endif; ?>
                       <?php endif; ?>
                     </div>
                 </div>
