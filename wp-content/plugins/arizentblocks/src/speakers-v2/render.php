@@ -85,43 +85,50 @@
             ? wp_list_pluck($event_year_terms, 'term_id')
             : [];
         $valid_year_ids    = array_intersect($event_year_ids, $target_year_ids);
-  
-        if (empty($valid_year_ids)) {
-          continue; // Skip if speaker doesn't match any selected years
-        }
-  
+      
+        if (empty($valid_year_ids)) continue;
+      
         $matched = false;
-  
-        // First: Try primary role
+        $already_assigned = []; // To track term_id + year_id pairs
+      
+        // Primary role first
         $primary_id = is_object($primary_role) ? $primary_role->term_id : (int) $primary_role;
         if (in_array($primary_id, $tab_term_ids)) {
           foreach ($valid_year_ids as $year_id) {
-            $qualified_speakers_by_term[$primary_id][$year_id][] = [
-              'id' => $speaker_id,
-              'last_name' => get_field('last_name', $speaker_id)
-            ];
+            $key = $primary_id . '-' . $year_id;
+            if (!in_array($key, $already_assigned)) {
+              $qualified_speakers_by_term[$primary_id][$year_id][] = [
+                'id' => $speaker_id,
+                'last_name' => get_field('last_name', $speaker_id)
+              ];
+              $already_assigned[] = $key;
+            }
           }
           $matched = true;
           if (!$allow_duplicates) continue;
         }
-  
-        // Second: Try additional roles in order
+      
+        // Additional roles (in order)
         if ((!$matched || $allow_duplicates) && is_array($additional_roles)) {
           foreach ($additional_roles as $role_id) {
             $role_id = (int) $role_id;
             if (in_array($role_id, $tab_term_ids)) {
               foreach ($valid_year_ids as $year_id) {
-                $qualified_speakers_by_term[$role_id][$year_id][] = [
-                  'id' => $speaker_id,
-                  'last_name' => get_field('last_name', $speaker_id)
-                ];
+                $key = $role_id . '-' . $year_id;
+                if (!in_array($key, $already_assigned)) {
+                  $qualified_speakers_by_term[$role_id][$year_id][] = [
+                    'id' => $speaker_id,
+                    'last_name' => get_field('last_name', $speaker_id)
+                  ];
+                  $already_assigned[] = $key;
+                }
               }
               $matched = true;
               if (!$allow_duplicates) break;
             }
           }
         }
-      }
+      }      
     }
     wp_reset_postdata();
   }
