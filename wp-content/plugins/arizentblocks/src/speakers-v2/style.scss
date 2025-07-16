@@ -1,0 +1,23 @@
+.speaker-tab-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 32px;
+}
+
+.speaker-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 34px;
+}
+
+.speaker-card {
+    max-width: 284px;
+}
+
+.speaker-card img {
+    width: 100%;
+}
