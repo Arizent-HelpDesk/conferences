@@ -28,6 +28,7 @@
   $show_tabs         = get_field('show_tabs');
   $taxonomy_source   = get_field('taxonomy_source'); // 'award' or 'role'
   $allow_duplicates  = get_field('allow_duplicate_roles') === true;
+  
   $tab_config        = $taxonomy_source === 'award'
       ? get_field('award_display_groups')
       : get_field('role_display_groups');
@@ -36,6 +37,12 @@
   $target_year_ids   = $target_year_terms ? wp_list_pluck($target_year_terms, 'term_id') : [];
   
   $qualified_speakers_by_term = [];
+  
+  // Collect all valid term IDs from tab_config
+  $tab_term_ids = array_map(function($tab) {
+    $val = $tab['taxonomy_value'];
+    return is_object($val) && isset($val->term_id) ? $val->term_id : (int) $val;
+  }, $tab_config);
   
   $speaker_query = new WP_Query([
     'post_type' => 'speaker',
@@ -48,91 +55,72 @@
       $speaker_query->the_post();
       $speaker_id = get_the_ID();
   
-      // Collect speaker fields
-      $primary_role = get_field('primary_speaker_role', $speaker_id); // Term ID
-      $additional_roles = get_field('additional_speaker_roles', $speaker_id); // Array of Term IDs
-      $event_year_terms = get_the_terms($speaker_id, 'event-year');
-      $event_year_ids = $event_year_terms && !is_wp_error($event_year_terms)
-        ? wp_list_pluck($event_year_terms, 'term_id')
-        : [];
-      $valid_year_ids = array_intersect($event_year_ids, $target_year_ids);
-  
-      foreach ($tab_config as $tab) {
-        $term      = $tab['taxonomy_value'];
-        $term_id   = is_object($term) && property_exists($term, 'term_id') ? $term->term_id : (int) $term;
-  
-        if ($taxonomy_source === 'award' && have_rows('awards_received', $speaker_id)) {
+      if ($taxonomy_source === 'award') {
+        if (have_rows('awards_received', $speaker_id)) {
           while (have_rows('awards_received', $speaker_id)) {
             the_row();
             $award_term = get_sub_field('award_name');
             $year_term  = get_sub_field('year_awarded');
             $rank       = (int) get_sub_field('award_rank');
   
-            $award_id = is_object($award_term) && isset($award_term->term_id) ? $award_term->term_id : (int) $award_term;
-            $year_id  = is_object($year_term) && isset($year_term->term_id) ? $year_term->term_id : (int) $year_term;
+            $award_id = is_object($award_term) ? $award_term->term_id : (int) $award_term;
+            $year_id  = is_object($year_term) ? $year_term->term_id : (int) $year_term;
   
-            if ($award_term && $year_term && $award_id === $term_id && in_array($year_id, $target_year_ids)) {
-              $qualified_speakers_by_term[$term_id][$year_id][] = [
-                'id'        => $speaker_id,
-                'rank'      => $rank,
+            if ($award_term && $year_term && in_array($award_id, $tab_term_ids) && in_array($year_id, $target_year_ids)) {
+              $qualified_speakers_by_term[$award_id][$year_id][] = [
+                'id' => $speaker_id,
+                'rank' => $rank,
                 'last_name' => get_field('last_name', $speaker_id)
               ];
             }
           }
         }
+      }
   
-        if ($taxonomy_source === 'role' && !empty($valid_year_ids)) {
-            // Collect all tab term IDs
-            $tab_term_ids = array_map(function($tab) {
-              $val = $tab['taxonomy_value'];
-              return is_object($val) && isset($val->term_id) ? $val->term_id : (int) $val;
-            }, $tab_config);
-          
-            $assigned = false;
-          
-            // 1. Check primary role first
-            if ($primary_role && in_array((int) $primary_role, $tab_term_ids)) {
-              foreach ($tab_config as $tab) {
-                $tab_term = $tab['taxonomy_value'];
-                $tab_term_id = is_object($tab_term) ? $tab_term->term_id : (int) $tab_term;
-          
-                if ((int) $primary_role === $tab_term_id) {
-                  foreach ($valid_year_ids as $year_id) {
-                    $qualified_speakers_by_term[$tab_term_id][$year_id][] = [
-                      'id' => $speaker_id,
-                      'last_name' => get_field('last_name', $speaker_id)
-                    ];
-                  }
-                  $assigned = true;
-                  if (!$allow_duplicates) break; // Exit if only allowing 1 assignment
-                }
+      if ($taxonomy_source === 'role') {
+        $primary_role      = get_field('primary_speaker_role', $speaker_id); // Term ID
+        $additional_roles  = get_field('additional_speaker_roles', $speaker_id); // Array of Term IDs
+        $event_year_terms  = get_the_terms($speaker_id, 'event-year');
+        $event_year_ids    = $event_year_terms && !is_wp_error($event_year_terms)
+            ? wp_list_pluck($event_year_terms, 'term_id')
+            : [];
+        $valid_year_ids    = array_intersect($event_year_ids, $target_year_ids);
+  
+        if (empty($valid_year_ids)) {
+          continue; // Skip if speaker doesn't match any selected years
+        }
+  
+        $matched = false;
+  
+        // First: Try primary role
+        $primary_id = is_object($primary_role) ? $primary_role->term_id : (int) $primary_role;
+        if (in_array($primary_id, $tab_term_ids)) {
+          foreach ($valid_year_ids as $year_id) {
+            $qualified_speakers_by_term[$primary_id][$year_id][] = [
+              'id' => $speaker_id,
+              'last_name' => get_field('last_name', $speaker_id)
+            ];
+          }
+          $matched = true;
+          if (!$allow_duplicates) continue;
+        }
+  
+        // Second: Try additional roles in order
+        if ((!$matched || $allow_duplicates) && is_array($additional_roles)) {
+          foreach ($additional_roles as $role_id) {
+            $role_id = (int) $role_id;
+            if (in_array($role_id, $tab_term_ids)) {
+              foreach ($valid_year_ids as $year_id) {
+                $qualified_speakers_by_term[$role_id][$year_id][] = [
+                  'id' => $speaker_id,
+                  'last_name' => get_field('last_name', $speaker_id)
+                ];
               }
-            }
-          
-            // 2. If not assigned or duplicates allowed, check additional roles in speaker order
-            if ((!$assigned || $allow_duplicates) && is_array($additional_roles)) {
-              foreach ($additional_roles as $role_id) {
-                if (in_array((int) $role_id, $tab_term_ids)) {
-                  foreach ($tab_config as $tab) {
-                    $tab_term = $tab['taxonomy_value'];
-                    $tab_term_id = is_object($tab_term) ? $tab_term->term_id : (int) $tab_term;
-          
-                    if ((int) $role_id === $tab_term_id) {
-                      foreach ($valid_year_ids as $year_id) {
-                        $qualified_speakers_by_term[$tab_term_id][$year_id][] = [
-                          'id' => $speaker_id,
-                          'last_name' => get_field('last_name', $speaker_id)
-                        ];
-                      }
-                      $assigned = true;
-                      if (!$allow_duplicates) break 2; // Break both loops on first match
-                    }
-                  }
-                }
-              }
+              $matched = true;
+              if (!$allow_duplicates) break;
             }
           }
-          
+        }
       }
     }
     wp_reset_postdata();
