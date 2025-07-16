@@ -204,7 +204,11 @@
                 $rank = isset($speaker_ranks[$speaker_id]) ? $speaker_ranks[$speaker_id] : null;
               ?>
                 <div class="speaker-card" data-speaker-id="<?php echo esc_attr($speaker_id); ?>">
-                    <?php if ($headshot): ?><img src="<?php echo esc_url($headshot); ?>" alt="<?php echo esc_attr($name); ?>"><?php endif; ?>
+                    <?php if ($headshot): ?>
+                        <div class="speaker-image-wrapper">
+                        <img src="<?php echo esc_url($headshot); ?>" alt="<?php echo esc_attr($name); ?>">
+                        </div>
+                    <?php endif; ?>
                     <div class="speaker-info">
                       <?php if ($rank): ?><div><?php echo esc_html($rank); ?></div> <?php endif;?>
                       <div class="name"><?php echo esc_html($name); ?></div>
