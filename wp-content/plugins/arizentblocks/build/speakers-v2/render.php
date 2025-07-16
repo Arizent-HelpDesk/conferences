@@ -68,6 +68,8 @@ $speaker_query = new WP_Query([
   'post_status' => 'publish',
 ]);
 
+error_log('Target Year IDs: ' . print_r($target_year_ids, true));
+
 if ($speaker_query->have_posts()) {
   while ($speaker_query->have_posts()) {
     $speaker_query->the_post();
@@ -102,6 +104,8 @@ if ($speaker_query->have_posts()) {
     }
   }
 
+  error_log('Qualified Speakers Array: ' . print_r($qualified_speakers_by_term, true));
+
   wp_reset_postdata();
 }
 
@@ -129,7 +133,7 @@ if ($speaker_query->have_posts()) {
 
     <div class="tab-panels">
       <?php foreach ($tab_config as $tab_index => $tab):
-        $term        = $tab['taxonomy_value'];
+        $term = $tab['taxonomy_value'];
         if (is_object($term) && property_exists($term, 'term_id')) {
             $term_id = (int) $term->term_id;
           } elseif (is_array($term) && isset($term['term_id'])) {
