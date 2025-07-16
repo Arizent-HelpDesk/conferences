@@ -28,7 +28,6 @@ $tab_config        = $taxonomy_source === 'award'
     : get_field('role_display_groups');
 
 $order_setting = $taxonomy_source === 'award' ? 'rank' : 'alpha';
-
 $target_year_terms = get_field('target_years'); // term objects
 $target_year_ids   = $target_year_terms ? wp_list_pluck($target_year_terms, 'term_id') : [];
 
@@ -70,51 +69,51 @@ if ($speaker_query->have_posts()) {
       }
 
       if ($taxonomy_source === 'role') {
-        $primary_role = get_field('primary_speaker_role', $speaker_id);
-        $additional_roles = get_field('additional_speaker_roles', $speaker_id);
-        $event_year_terms = get_the_terms($speaker_id, 'event-year'); // ← FIXED taxonomy name
+        $primary_role      = get_field('primary_speaker_role', $speaker_id);
+        $additional_roles  = get_field('additional_speaker_roles', $speaker_id);
+        $event_year_terms  = get_the_terms($speaker_id, 'event-year');
       
-        $event_year_ids = is_array($event_year_terms) ? wp_list_pluck($event_year_terms, 'term_id') : [];
+        $event_year_ids = $event_year_terms && !is_wp_error($event_year_terms)
+          ? wp_list_pluck($event_year_terms, 'term_id')
+          : [];
+      
         $valid_year_ids = array_intersect($event_year_ids, $target_year_ids);
+        $allow_dupes = get_field('allow_duplicate_roles'); // ✅ true = allow dupes
       
-        $allow_duplicates = get_field('allow_duplicate_roles');
-        $matched = false;
+        $speaker_placed = false;
       
-        // Get all valid term IDs from tab config for comparison
-        $display_group_ids = array_map(function($tab) {
-          $val = $tab['taxonomy_value'];
-          return is_object($val) && isset($val->term_id) ? $val->term_id : (int) $val;
-        }, $tab_config);
+        if (!empty($valid_year_ids)) {
+          foreach ($tab_config as $tab) {
+            $term       = $tab['taxonomy_value'];
+            $term_id    = is_object($term) && isset($term->term_id) ? $term->term_id : (int) $term;
       
-        $primary_id = (int) $primary_role;
-      
-        if (in_array($primary_id, $display_group_ids)) {
-          foreach ($valid_year_ids as $year_id) {
-            $qualified_speakers_by_term[$primary_id][$year_id][] = [
-              'id' => $speaker_id,
-              'last_name' => get_field('last_name', $speaker_id)
-            ];
-          }
-          $matched = true;
-        }
-      
-        if (!$matched && is_array($additional_roles)) {
-          foreach ($additional_roles as $role_id) {
-            if (!$allow_duplicates && $matched) break;
-      
-            if (in_array((int) $role_id, $display_group_ids)) {
+            // Match primary role
+            if ((int) $primary_role === $term_id) {
               foreach ($valid_year_ids as $year_id) {
-                $qualified_speakers_by_term[$role_id][$year_id][] = [
+                $qualified_speakers_by_term[$term_id][$year_id][] = [
                   'id' => $speaker_id,
-                  'last_name' => get_field('last_name', $speaker_id)
+                  'last_name' => get_field('last_name', $speaker_id),
                 ];
               }
-              $matched = true;
-              if (!$allow_duplicates) break;
+              $speaker_placed = true;
+              if (!$allow_dupes) break;
+            }
+      
+            // If not placed by primary role, try additional roles
+            if ((!$speaker_placed || $allow_dupes) && is_array($additional_roles) && in_array($term_id, $additional_roles)) {
+              foreach ($valid_year_ids as $year_id) {
+                $qualified_speakers_by_term[$term_id][$year_id][] = [
+                  'id' => $speaker_id,
+                  'last_name' => get_field('last_name', $speaker_id),
+                ];
+              }
+              $speaker_placed = true;
+              if (!$allow_dupes) break;
             }
           }
         }
       }
+      
     }
   }
   wp_reset_postdata();
