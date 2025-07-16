@@ -154,7 +154,7 @@ if ($speaker_query->have_posts()) {
               ?>
                 <div class="speaker-card" data-speaker-id="<?php echo esc_attr($speaker_id); ?>">
                   <a href="<?php echo esc_url($link_url); ?>" <?php if ($click_action === 'modal') echo 'class="open-speaker-modal"'; ?>>
-                    <?php if ($headshot): ?><img src="<?php echo esc_url($headshot['sizes']['medium']); ?>" alt="<?php echo esc_attr($name); ?>"><?php endif; ?>
+                    <?php if ($headshot): ?><img src="<?php echo esc_url($headshot); ?>" alt="<?php echo esc_attr($name); ?>"><?php endif; ?>
                     <div class="speaker-info">
                       <h3><?php echo esc_html($name); ?></h3>
                       <?php if ($job_title || $company): ?>
