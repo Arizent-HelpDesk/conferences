@@ -23,7 +23,6 @@ $block_title       = get_field('title');
 $block_subtitle    = get_field('subtitle');
 $show_tabs         = get_field('show_tabs');
 $taxonomy_source   = get_field('taxonomy_source'); // 'award' or 'role'
-error_log("Taxonomy Source (raw): " . $taxonomy_source);
 $tab_config        = $taxonomy_source === 'award'
     ? get_field('award_display_groups')
     : get_field('role_display_groups');
@@ -73,38 +72,45 @@ if ($speaker_query->have_posts()) {
       if ($taxonomy_source === 'role') {
         $primary_role = get_field('primary_speaker_role', $speaker_id);
         $additional_roles = get_field('additional_speaker_roles', $speaker_id);
-        $event_year_terms = get_the_terms($speaker_id, 'event-year');
-
-        $event_year_ids = $event_year_terms ? wp_list_pluck($event_year_terms, 'term_id') : [];
+        $event_year_terms = get_the_terms($speaker_id, 'event-year'); // ← FIXED taxonomy name
+      
+        $event_year_ids = is_array($event_year_terms) ? wp_list_pluck($event_year_terms, 'term_id') : [];
         $valid_year_ids = array_intersect($event_year_ids, $target_year_ids);
-        error_log("SPEAKER ID: " . $speaker_id);
-        error_log("PRIMARY ROLE: " . print_r($primary_role, true));
-        error_log("ADDITIONAL ROLES: " . print_r($additional_roles, true));
-        error_log("EVENT YEAR TERMS: " . print_r($event_year_terms, true));
-        error_log("EVENT YEAR IDS: " . print_r($event_year_ids, true));
-        error_log("VALID YEAR IDS: " . print_r($valid_year_ids, true));
-        error_log("CURRENT TERM ID FROM TAB: " . $term_id);
-
-        if (!empty($valid_year_ids)) {
-          $matched = false;
-          $primary_id = (is_object($primary_role) && isset($primary_role->term_id)) ? $primary_role->term_id : (int) $primary_role;
-
-          if ($primary_role && $primary_id === $term_id) {
-            foreach ($valid_year_ids as $year_id) {
-              $qualified_speakers_by_term[$term_id][$year_id][] = [
-                'id' => $speaker_id,
-                'last_name' => get_field('last_name', $speaker_id)
-              ];;
-            }
-            $matched = true;
+      
+        $allow_duplicates = get_field('allow_duplicate_roles');
+        $matched = false;
+      
+        // Get all valid term IDs from tab config for comparison
+        $display_group_ids = array_map(function($tab) {
+          $val = $tab['taxonomy_value'];
+          return is_object($val) && isset($val->term_id) ? $val->term_id : (int) $val;
+        }, $tab_config);
+      
+        $primary_id = (int) $primary_role;
+      
+        if (in_array($primary_id, $display_group_ids)) {
+          foreach ($valid_year_ids as $year_id) {
+            $qualified_speakers_by_term[$primary_id][$year_id][] = [
+              'id' => $speaker_id,
+              'last_name' => get_field('last_name', $speaker_id)
+            ];
           }
-
-          if (!$matched && is_array($additional_roles) && in_array($term_id, $additional_roles)) {
-            foreach ($valid_year_ids as $year_id) {
-              $qualified_speakers_by_term[$term_id][$year_id][] = [
-                'id' => $speaker_id,
-                'last_name' => get_field('last_name', $speaker_id)
-              ];;
+          $matched = true;
+        }
+      
+        if (!$matched && is_array($additional_roles)) {
+          foreach ($additional_roles as $role_id) {
+            if (!$allow_duplicates && $matched) break;
+      
+            if (in_array((int) $role_id, $display_group_ids)) {
+              foreach ($valid_year_ids as $year_id) {
+                $qualified_speakers_by_term[$role_id][$year_id][] = [
+                  'id' => $speaker_id,
+                  'last_name' => get_field('last_name', $speaker_id)
+                ];
+              }
+              $matched = true;
+              if (!$allow_duplicates) break;
             }
           }
         }
