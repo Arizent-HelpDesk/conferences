@@ -191,7 +191,7 @@
         }
       ?>
         <div class="<?php echo $show_tabs ? 'speaker-tab-panel' : 'speaker-taxonomy-group'; ?>" data-tab-index="<?php echo esc_attr($index); ?>">
-          <?php if (!$show_tabs): ?>
+          <?php if ($taxonomy_source === 'role'): ?>
             <div class="list-grid-title">
                 <div class="taxonomy-label"><?php echo esc_html($title); ?></div>
             </div>
