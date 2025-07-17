@@ -224,10 +224,24 @@
                     $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($background_texture);
 
                     // Award info
-                    $award_terms = get_the_terms($speaker_id, 'award');
-                    $award_name = !empty($award_terms) && !is_wp_error($award_terms) ? $award_terms[0]->name : null;
-                    $award_years = $acf_fields['target_year'] ?? [];
-                    $rank = $acf_fields['rank'] ?? null;
+                    $awards_data = [];
+                    if (have_rows('awards_received', $speaker_id)) {
+                        while (have_rows('awards_received', $speaker_id)) {
+                            the_row();
+                            $award_term = get_sub_field('award');
+                            $year_received = get_sub_field('year_received');
+                            $award_rank = get_sub_field('rank');
+
+                            if ($award_term && is_object($award_term)) {
+                                $awards_data[] = [
+                                    'award_name' => $award_term->name,
+                                    'award_slug' => $award_term->slug,
+                                    'year_received' => $year_received,
+                                    'rank' => $award_rank,
+                                ];
+                            }
+                        }
+                    }
 
                     // Linked sessions
                     $linked_sessions_query_args = [
@@ -306,21 +320,22 @@
                         'image' => $speaker_image,
                         'background' => $background_texture,
                         'speaker_type' => $primary_role_name,
-                        'award_name' => $award_name,
-                        'award_years' => $award_years,
-                        'rank' => $rank,
+                        'awards' => $awards_data,
                         'sessions' => $sessions_data,
                     ];
+
+                    $data_attribute = htmlspecialchars(json_encode($speaker_info), ENT_QUOTES, 'UTF-8');
+
                     ?>
                     <div class="speaker-card"
-                        data-speaker-info='<?php echo json_encode($speaker_data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>'>
+                        data-speaker-info='<?php echo $data_attribute; ?>'>
                         <div class="speaker-image-wrapper" style="background-image: url('<?php echo esc_url($background_texture); ?>');">
                             <?php if ($speaker_image): ?>
                                 <img src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($name); ?>">
                             <?php endif; ?>
 
-                            <?php if ($rank): ?>
-                                <div class="speaker-image-overlay rank-box"><span><?php echo esc_html($rank); ?></span></div>
+                            <?php if ($awards_data['rank']): ?>
+                                <div class="speaker-image-overlay rank-box"><span><?php echo esc_html($$awards_data['rank']); ?></span></div>
                             <?php elseif ($company_logo): ?>
                                 <div class="speaker-image-overlay company-logo">
                                     <img src="<?php echo esc_url($company_logo); ?>" alt="Company Logo">
