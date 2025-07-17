@@ -191,6 +191,10 @@
             <div class="list-grid-title">
                 <div class="taxonomy-label"><?php echo esc_html($title); ?></div>
             </div>
+            <?php else: ?>
+            <div class="list-grid-title">
+                <div class="taxonomy-label"><?php echo esc_html($$term_name); ?></div>
+            </div>
           <?php endif; ?>
           <div class="speaker-grid">
             <?php if (!empty($qualified_speakers)): ?>
