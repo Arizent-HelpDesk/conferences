@@ -117,6 +117,8 @@
     width: 100%;
     overflow: hidden;
     position: relative;
+    background-size: contain;
+    background-position: center;
 }
 
 .speaker-image-wrapper img {
