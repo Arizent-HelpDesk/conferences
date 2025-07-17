@@ -324,7 +324,7 @@
                         'sessions' => $sessions_data,
                     ];
 
-                    $data_attribute = htmlspecialchars(json_encode($speaker_info), ENT_QUOTES, 'UTF-8');
+                    $data_attribute = htmlspecialchars(json_encode($speaker_data), ENT_QUOTES, 'UTF-8');
 
                     ?>
                     <div class="speaker-card"
@@ -334,8 +334,10 @@
                                 <img src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($name); ?>">
                             <?php endif; ?>
 
-                            <?php if ($awards_data['rank']): ?>
-                                <div class="speaker-image-overlay rank-box"><span><?php echo esc_html($$awards_data['rank']); ?></span></div>
+                            <?php 
+                                $rank = $speaker_ranks[$speaker_id] ?? null;
+                                if ($rank): ?>
+                                <div class="speaker-image-overlay rank-box"><span><?php echo esc_html($rank); ?></span></div>
                             <?php elseif ($company_logo): ?>
                                 <div class="speaker-image-overlay company-logo">
                                     <img src="<?php echo esc_url($company_logo); ?>" alt="Company Logo">
