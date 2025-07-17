@@ -35,6 +35,10 @@
   
   $target_year_terms = get_field('target_years');
   $target_year_ids   = $target_year_terms ? wp_list_pluck($target_year_terms, 'term_id') : [];
+
+  // Style Variables
+  $speaker_background_texture = get_field('speaker_background_texture', 'option');
+  $highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
   
   $qualified_speakers_by_term = [];
   
@@ -54,6 +58,9 @@
     while ($speaker_query->have_posts()) {
       $speaker_query->the_post();
       $speaker_id = get_the_ID();
+      $primary_role_id = get_field('primary_speaker_role', $speaker_id);
+      $primary_role_term = get_term($primary_role_id, 'speaker_role'); // Replace with your actual taxonomy
+      $primary_role_name = is_object($primary_role_term) ? $primary_role_term->name : '';
   
       if ($taxonomy_source === 'award') {
         if (have_rows('awards_received', $speaker_id)) {
@@ -201,16 +208,20 @@
               <?php foreach ($qualified_speakers as $speaker_id):
                 $name = get_the_title($speaker_id);
                 $headshot = get_field('speaker_image', $speaker_id);
+                $headshot = get_field('speaker_image', $speaker_id);
+                $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
+                $speaker_image = !empty($headshot) ? esc_url($headshot) : esc_url($background_texture);
                 $job_title = get_field('job_title', $speaker_id);
                 $company = get_field('company', $speaker_id);
                 $click_action = get_field('click_action', $speaker_id);
                 $link_url = $click_action === 'page' ? get_permalink($speaker_id) : '#';
                 $rank = isset($speaker_ranks[$speaker_id]) ? $speaker_ranks[$speaker_id] : null;
+                
               ?>
                 <div class="speaker-card" data-speaker-id="<?php echo esc_attr($speaker_id); ?>">
-                    <div class="speaker-image-wrapper">
-                    <?php if ($headshot): ?>
-                        <img src="<?php echo esc_url($headshot); ?>" alt="<?php echo esc_attr($name); ?>">
+                    <div class="speaker-image-wrapper"  style="background-image: url('<?php echo $background_texture; ?>');">
+                    <?php if ($speaker_image): ?>
+                        <img src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($name); ?>">
                     <?php endif; ?>
                     <?php if ($rank): ?>
                         <div class="rank-box"><span><?php echo esc_html($rank); ?></span></div>
