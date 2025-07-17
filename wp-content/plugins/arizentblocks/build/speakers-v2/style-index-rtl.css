@@ -137,11 +137,24 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
 }
 
-.rank-box {
+.speaker-image-overlay.rank-box {
   background-color: #121212;
   color: #FFF;
+}
+
+.speaker-image-overlay.company-logo {
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.3);
+  padding: 2px;
+}
+
+.speaker-image-overlay.company-logo img {
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 
 .speaker-info {

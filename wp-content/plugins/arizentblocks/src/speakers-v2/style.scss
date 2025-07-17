@@ -140,14 +140,23 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
 }
 
-.rank-box {
+.speaker-image-overlay.rank-box {
     background-color: #121212;
     color: #FFF;
 }
 
-.company-logo {}
+.speaker-image-overlay.company-logo {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.30);
+    padding: 2px;
+}
+
+.speaker-image-overlay.company-logo img {
+    object-fit: contain;
+}
 
 .speaker-info {
     padding: 16px 16px 48px;
