@@ -202,65 +202,143 @@
           <?php endif; ?>
           <div class="speaker-grid">
             <?php if (!empty($qualified_speakers)): ?>
-              <?php foreach ($qualified_speakers as $speaker_id):
-                $acf_fields = get_fields($speaker_id);
-                $full_name = get_the_title($speaker_id);
-                $first_name = $acf_fields['first_name'] ?? '';
-                $last_name = $acf_fields['last_name'] ?? '';
-                $job_title = $acf_fields['job_title'] ?? '';
-                $company = $acf_fields['company'] ?? '';
-                $headshot = $acf_fields['speaker_image'] ?? '';
-                $primary_role_name = !empty($acf_fields['primary_speaker_role']) ? get_term($acf_fields['primary_speaker_role'])->name : null;
-                $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
-                $speaker_image = !empty($headshot) ? esc_url($headshot) : esc_url($background_texture);
-                $company_logo = !empty($acf_fields['company_logo']) ? esc_url($acf_fields['company_logo']) : null;
-                $rank = isset($speaker_ranks[$speaker_id]) ? $speaker_ranks[$speaker_id] : null;
+              <?php foreach ($qualified_speakers as $speaker_id): ?>
+                <?php
+                    $acf_fields = get_fields($speaker->ID);
+                    $speaker_id = $speaker->ID;
 
-                $click_action = get_field('click_action', $speaker_id);
-                $link_url = $click_action === 'page' ? get_permalink($speaker_id) : '#';
-                
-              ?>
-                <div class="speaker-card" 
-                    data-speaker-id="<?php echo esc_attr($speaker_id); ?>"
-                    data-name="<?php echo esc_attr($full_name); ?>"
-                    data-first-name="<?php echo esc_attr($first_name); ?>"
-                    data-last-name="<?php echo esc_attr($last_name); ?>"
-                    data-job="<?php echo esc_attr($job_title); ?>"
-                    data-company="<?php echo esc_attr($company); ?>"
-                    data-company-logo="<?php echo esc_url($company_logo); ?>"
-                    data-image="<?php echo $speaker_image; ?>"
-                    data-background-image="<?php echo esc_url($background_texture); ?>"
-                    <?php if (!empty($acf_fields['display_email_on_website']) && $acf_fields['display_email_on_website'] !== '0') : ?>
-                    data-social-email="<?php echo esc_attr($acf_fields['email'] ?? ''); ?>"
-                    <?php endif; ?>
-                    <?php if (!empty($acf_fields['show_speaker_socials']) && $acf_fields['show_speaker_socials'] !== '0') : ?>
-                    data-social-linkedin="<?php echo esc_attr($acf_fields['linkedin']); ?>"
-                    data-social-x="<?php echo esc_attr($acf_fields['twitter']); ?>"
-                    <?php endif; ?>
-                    data-description="<?php echo esc_attr(apply_filters('the_content', get_post_field('post_content', $speaker_id))); ?>"
-                    data-speaker-type="<?php echo esc_attr($primary_role_name); ?>"
-                    data-sessions="<?php echo esc_attr(json_encode($sessions_data)); ?>"
-                >
-                    <div class="speaker-image-wrapper"  style="background-image: url('<?php echo $background_texture; ?>');">
-                    <?php if ($speaker_image): ?>
-                        <img src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($name); ?>">
-                    <?php endif; ?>
-                    <?php if ($rank): ?>
-                        <div class="rank-box"><span><?php echo esc_html($rank); ?></span></div>
-                    <?php endif;?>
+                    // Core info
+                    $first_name = $acf_fields['first_name'] ?? '';
+                    $last_name = $acf_fields['last_name'] ?? '';
+                    $job_title = $acf_fields['job_title'] ?? '';
+                    $company = $acf_fields['company'] ?? '';
+                    $email = $acf_fields['email'] ?? '';
+                    $linkedin = $acf_fields['linkedin'] ?? '';
+                    $twitter = $acf_fields['twitter'] ?? '';
+                    $description = apply_filters('the_content', get_post_field('post_content', $speaker_id));
+                    $company_logo = !empty($acf_fields['company_logo']) ? esc_url($acf_fields['company_logo']) : null;
+
+                    $primary_role_id = $acf_fields['primary_speaker_role'] ?? null;
+                    $primary_role_name = $primary_role_id ? get_term($primary_role_id)->name : null;
+                    $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
+                    $speaker_image_raw = $acf_fields['speaker_image'] ?? '';
+                    $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($background_texture);
+
+                    // Award info
+                    $award_terms = get_the_terms($speaker_id, 'award');
+                    $award_name = !empty($award_terms) && !is_wp_error($award_terms) ? $award_terms[0]->name : null;
+                    $award_years = $acf_fields['target_year'] ?? [];
+                    $rank = $acf_fields['rank'] ?? null;
+
+                    // Linked sessions
+                    $linked_sessions_query_args = [
+                        'post_type' => 'session',
+                        'post_status' => 'publish',
+                        'meta_query' => [
+                            'relation' => 'AND',
+                            'speaker_clause' => [
+                                'key' => 'speakers',
+                                'value' => '"' . $speaker_id . '"',
+                                'compare' => 'LIKE',
+                            ],
+                            'date_clause' => [
+                                'key' => 'session_date',
+                                'compare' => 'EXISTS',
+                                'type' => 'DATE',
+                            ],
+                            'time_clause' => [
+                                'key' => 'start_time',
+                                'compare' => 'EXISTS',
+                                'type' => 'TIME',
+                            ],
+                            'exclusion_clause' => [
+                                'relation' => 'OR',
+                                [
+                                    'key' => 'hide_from_dynamic_results',
+                                    'compare' => 'NOT EXISTS',
+                                ],
+                                [
+                                    'key' => 'hide_from_dynamic_results',
+                                    'value' => 0,
+                                    'compare' => '=',
+                                    'type' => 'NUMERIC',
+                                ],
+                            ],
+                        ],
+                        'orderby' => [
+                            'date_clause' => 'ASC',
+                            'time_clause' => 'ASC',
+                        ],
+                    ];
+
+                    $linked_sessions = new WP_Query($linked_sessions_query_args);
+
+                    $sessions_data = [];
+                    if ($linked_sessions->have_posts()) {
+                        while ($linked_sessions->have_posts()) {
+                            $linked_sessions->the_post();
+                            $session_id = get_the_ID();
+                            $sessions_data[] = [
+                                'title' => get_the_title(),
+                                'id' => $session_id,
+                                'date' => get_field('session_date', $session_id),
+                                'startTime' => get_field('start_time', $session_id),
+                                'endTime' => get_field('end_time', $session_id),
+                                'location' => get_field('location', $session_id),
+                                'link' => get_permalink($session_id),
+                            ];
+                        }
+                        wp_reset_postdata();
+                    }
+
+                    // JSON data
+                    $speaker_data = [
+                        'id' => $speaker_id,
+                        'name' => $speaker->post_title,
+                        'first_name' => $first_name,
+                        'last_name' => $last_name,
+                        'job_title' => $job_title,
+                        'company' => $company,
+                        'email' => $email,
+                        'linkedin' => $linkedin,
+                        'twitter' => $twitter,
+                        'description' => $description,
+                        'company_logo' => $company_logo,
+                        'image' => $speaker_image,
+                        'background' => $background_texture,
+                        'speaker_type' => $primary_role_name,
+                        'award_name' => $award_name,
+                        'award_years' => $award_years,
+                        'rank' => $rank,
+                        'sessions' => $sessions_data,
+                    ];
+                    ?>
+                    <div class="speaker-item"
+                        data-speaker-info='<?php echo json_encode($speaker_data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>'>
+                        <div class="speaker-image-wrapper" style="background-image: url('<?php echo esc_url($background_texture); ?>');">
+                            <?php if ($speaker_image): ?>
+                                <img src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($name); ?>">
+                            <?php endif; ?>
+
+                            <?php if ($rank): ?>
+                                <div class="rank-box"><span><?php echo esc_html($rank); ?></span></div>
+                            <?php elseif ($company_logo): ?>
+                                <div class="company-logo-overlay">
+                                    <img src="<?php echo esc_url($company_logo); ?>" alt="Company Logo">
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                        <div class="speaker-info">
+                            <div class="speaker-info-name">
+                                <?php echo esc_html($first_name && $last_name ? "$first_name $last_name" : $speaker->post_title); ?>
+                            </div>
+                            <div class="speaker-info-job"><?php echo esc_html($job_title); ?></div>
+                            <div class="speaker-info-company"><?php echo esc_html($company); ?></div>
+                            <?php if ($rank): ?>
+                                <div class="speaker-rank"><?php echo esc_html($rank); ?></div>
+                            <?php endif; ?>
+                        </div>
                     </div>
-                    <div class="speaker-info">
-                        <?php if ( !empty($first_name) && !empty($last_name) ) : ?>
-                            <div class="name"><?php echo esc_html($first_name . ' ' . $last_name); ?></div>
-                        <?php else : ?>
-                            <div class="name"><?php echo esc_html($full_name); ?></div>
-                        <?php endif; ?>
-                      <?php if ($job_title || $company): ?>
-                        <?php if ($job_title): ?><div class="job-title"><?php echo esc_html($job_title); ?></div><?php endif; ?>
-                        <?php if ($company): ?><div class="company"><?php echo esc_html($company); ?></div><?php endif; ?>
-                      <?php endif; ?>
-                    </div>
-                </div>
               <?php endforeach; ?>
             <?php else: ?>
               <p class="no-speakers-msg">No speakers found for this category.</p>

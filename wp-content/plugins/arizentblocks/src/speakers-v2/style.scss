@@ -128,7 +128,7 @@
     display: block;
 }
 
-.rank-box {
+.speaker-image-overlay {
     position: absolute;
     bottom: 0;
     right: 0;
@@ -143,6 +143,10 @@
     align-items: center;
     justify-content: center;
 }
+
+.rank-box {}
+
+.company-logo {}
 
 .speaker-info {
     padding: 16px 16px 48px;
