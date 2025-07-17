@@ -25,6 +25,7 @@
  
   $block_title       = get_field('title');
   $block_subtitle    = get_field('subtitle');
+  $cta_text = get_field('cta_text');
   $cta_link = get_acf_link(get_field('cta_link'));
 
   $show_tabs         = get_field('show_tabs');
