@@ -228,18 +228,15 @@
                     if (have_rows('awards_received', $speaker_id)) {
                         while (have_rows('awards_received', $speaker_id)) {
                             the_row();
-                            $award_term = get_sub_field('award_name');
-                            $year_received = get_sub_field('year_awarded');
-                            $award_rank = get_sub_field('award_rank');
+                            $award_id = get_sub_field('award_name');
+                            $year_id = get_sub_field('year_awarded');
+                            $rank = get_sub_field('award_rank');
 
-                            if ($award_term && is_object($award_term)) {
-                                $awards_data[] = [
-                                    'award_name' => $award_term->name,
-                                    'award_slug' => $award_term->slug,
-                                    'year_received' => $year_received,
-                                    'rank' => $award_rank,
-                                ];
-                            }
+                            $awards_data [] = [
+                                'name' => $award_id ? get_term($award_id)->name : '',
+                                'year' => $year_id ? get_term($year_id)->name : '',
+                                'rank' => $rank ?? null,
+                            ];
                         }
                     }
 
