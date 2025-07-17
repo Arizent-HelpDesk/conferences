@@ -312,7 +312,7 @@
                         'sessions' => $sessions_data,
                     ];
                     ?>
-                    <div class="speaker-item"
+                    <div class="speaker-card"
                         data-speaker-info='<?php echo json_encode($speaker_data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>'>
                         <div class="speaker-image-wrapper" style="background-image: url('<?php echo esc_url($background_texture); ?>');">
                             <?php if ($speaker_image): ?>
@@ -320,9 +320,9 @@
                             <?php endif; ?>
 
                             <?php if ($rank): ?>
-                                <div class="rank-box"><span><?php echo esc_html($rank); ?></span></div>
+                                <div class="speaker-image-overlay rank-box"><span><?php echo esc_html($rank); ?></span></div>
                             <?php elseif ($company_logo): ?>
-                                <div class="company-logo-overlay">
+                                <div class="speaker-image-overlay company-logo">
                                     <img src="<?php echo esc_url($company_logo); ?>" alt="Company Logo">
                                 </div>
                             <?php endif; ?>
@@ -333,9 +333,6 @@
                             </div>
                             <div class="speaker-info-job"><?php echo esc_html($job_title); ?></div>
                             <div class="speaker-info-company"><?php echo esc_html($company); ?></div>
-                            <?php if ($rank): ?>
-                                <div class="speaker-rank"><?php echo esc_html($rank); ?></div>
-                            <?php endif; ?>
                         </div>
                     </div>
               <?php endforeach; ?>
