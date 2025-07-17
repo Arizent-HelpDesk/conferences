@@ -204,13 +204,15 @@
                 $rank = isset($speaker_ranks[$speaker_id]) ? $speaker_ranks[$speaker_id] : null;
               ?>
                 <div class="speaker-card" data-speaker-id="<?php echo esc_attr($speaker_id); ?>">
+                    <div class="speaker-image-wrapper">
                     <?php if ($headshot): ?>
-                        <div class="speaker-image-wrapper">
                         <img src="<?php echo esc_url($headshot); ?>" alt="<?php echo esc_attr($name); ?>">
-                        </div>
                     <?php endif; ?>
+                    <?php if ($rank): ?>
+                        <div class="rank-box"><span><?php echo esc_html($rank); ?></span></div>
+                    <?php endif;?>
+                    </div>
                     <div class="speaker-info">
-                      <?php if ($rank): ?><div><?php echo esc_html($rank); ?></div> <?php endif;?>
                       <div class="name"><?php echo esc_html($name); ?></div>
                       <?php if ($job_title || $company): ?>
                         <?php if ($job_title): ?><div class="job-title"><?php echo esc_html($job_title); ?></div><?php endif; ?>

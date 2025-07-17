@@ -66,7 +66,7 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  padding: 32px;
+  padding: 32px 0;
 }
 
 .speaker-tab-panel.active {
@@ -119,6 +119,22 @@
   -o-object-fit: cover;
      object-fit: cover;
   display: block;
+}
+
+.rank-box {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 64px;
+  width: 64px;
+  background-color: #121212;
+  color: #FFF;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .speaker-info {
