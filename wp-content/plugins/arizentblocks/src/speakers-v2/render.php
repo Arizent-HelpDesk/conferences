@@ -28,6 +28,7 @@
   $show_tabs         = get_field('show_tabs');
   $taxonomy_source   = get_field('taxonomy_source'); // 'award' or 'role'
   $allow_duplicates  = get_field('allow_duplicate_roles') === true;
+  $display_group_header = get_field('display_group_header');
   
   $tab_config        = $taxonomy_source === 'award'
       ? get_field('award_display_groups')
@@ -191,14 +192,16 @@
         }
       ?>
         <div class="<?php echo $show_tabs ? 'speaker-tab-panel' : 'speaker-taxonomy-group'; ?>" data-tab-index="<?php echo esc_attr($index); ?>">
-          <?php if ($taxonomy_source === 'role'): ?>
-            <div class="list-grid-title">
-                <div class="taxonomy-label"><?php echo esc_html($title); ?></div>
-            </div>
-            <?php else: ?>
-            <div class="list-grid-title">
-                <div class="taxonomy-label"><?php echo esc_html($term_name); ?></div>
-            </div>
+          <?php if ($display_group_header): ?>
+            <?php if ($taxonomy_source === 'role'): ?>
+                <div class="list-grid-title">
+                    <div class="taxonomy-label"><?php echo esc_html($title); ?></div>
+                </div>
+                <?php else: ?>
+                <div class="list-grid-title">
+                    <div class="taxonomy-label"><?php echo esc_html($term_name); ?></div>
+                </div>
+            <?php endif; ?>
           <?php endif; ?>
           <div class="speaker-grid">
             <?php if (!empty($qualified_speakers)): ?>
