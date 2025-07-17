@@ -204,8 +204,7 @@
             <?php if (!empty($qualified_speakers)): ?>
               <?php foreach ($qualified_speakers as $speaker_id): ?>
                 <?php
-                    $acf_fields = get_fields($speaker->ID);
-                    $speaker_id = $speaker->ID;
+                    $acf_fields = get_fields($speaker_id);
 
                     // Core info
                     $first_name = $acf_fields['first_name'] ?? '';
