@@ -237,7 +237,7 @@
                     data-social-linkedin="<?php echo esc_attr($acf_fields['linkedin']); ?>"
                     data-social-x="<?php echo esc_attr($acf_fields['twitter']); ?>"
                     <?php endif; ?>
-                    data-description="<?php echo esc_attr(apply_filters('the_content', get_post_field('post_content', $speaker->ID))); ?>"
+                    data-description="<?php echo esc_attr(apply_filters('the_content', get_post_field('post_content', $speaker_id))); ?>"
                     data-speaker-type="<?php echo esc_attr($primary_role_name); ?>"
                     data-sessions="<?php echo esc_attr(json_encode($sessions_data)); ?>">
                 >
