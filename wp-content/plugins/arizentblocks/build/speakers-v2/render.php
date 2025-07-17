@@ -58,9 +58,6 @@
     while ($speaker_query->have_posts()) {
       $speaker_query->the_post();
       $speaker_id = get_the_ID();
-      $primary_role_id = get_field('primary_speaker_role', $speaker_id);
-      $primary_role_term = get_term($primary_role_id, 'speaker_role'); // Replace with your actual taxonomy
-      $primary_role_name = is_object($primary_role_term) ? $primary_role_term->name : '';
   
       if ($taxonomy_source === 'award') {
         if (have_rows('awards_received', $speaker_id)) {
@@ -206,19 +203,44 @@
           <div class="speaker-grid">
             <?php if (!empty($qualified_speakers)): ?>
               <?php foreach ($qualified_speakers as $speaker_id):
-                $name = get_the_title($speaker_id);
-                $headshot = get_field('speaker_image', $speaker_id);
-                $headshot = get_field('speaker_image', $speaker_id);
+                $acf_fields = get_fields($speaker_id);
+                $full_name = get_the_title($speaker_id);
+                $first_name = $acf_fields['first_name'] ?? '';
+                $last_name = $acf_fields['last_name'] ?? '';
+                $job_title = $acf_fields['job_title'] ?? '';
+                $company = $acf_fields['company'] ?? '';
+                $headshot = $acf_fields['speaker_image'] ?? '';
+                $primary_role_name = !empty($acf_fields['primary_speaker_role']) ? get_term($acf_fields['primary_speaker_role'])->name : null;
                 $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
                 $speaker_image = !empty($headshot) ? esc_url($headshot) : esc_url($background_texture);
-                $job_title = get_field('job_title', $speaker_id);
-                $company = get_field('company', $speaker_id);
+                $company_logo = !empty($acf_fields['company_logo']) ? esc_url($acf_fields['company_logo']) : null;
+                $rank = isset($speaker_ranks[$speaker_id]) ? $speaker_ranks[$speaker_id] : null;
+
                 $click_action = get_field('click_action', $speaker_id);
                 $link_url = $click_action === 'page' ? get_permalink($speaker_id) : '#';
-                $rank = isset($speaker_ranks[$speaker_id]) ? $speaker_ranks[$speaker_id] : null;
                 
               ?>
-                <div class="speaker-card" data-speaker-id="<?php echo esc_attr($speaker_id); ?>">
+                <div class="speaker-card" 
+                    data-speaker-id="<?php echo esc_attr($speaker_id); ?>"
+                    data-name="<?php echo esc_attr($full_name); ?>"
+                    data-first-name="<?php echo esc_attr($first_name); ?>"
+                    data-last-name="<?php echo esc_attr($last_name); ?>"
+                    data-job="<?php echo esc_attr($job_title); ?>"
+                    data-company="<?php echo esc_attr($company); ?>"
+                    data-company-logo="<?php echo esc_url($company_logo); ?>"
+                    data-image="<?php echo $speaker_image; ?>"
+                    data-background-image="<?php echo esc_url($background_texture); ?>"
+                    <?php if (!empty($acf_fields['display_email_on_website']) && $acf_fields['display_email_on_website'] !== '0') : ?>
+                    data-social-email="<?php echo esc_attr($acf_fields['email'] ?? ''); ?>"
+                    <?php endif; ?>
+                    <?php if (!empty($acf_fields['show_speaker_socials']) && $acf_fields['show_speaker_socials'] !== '0') : ?>
+                    data-social-linkedin="<?php echo esc_attr($acf_fields['linkedin']); ?>"
+                    data-social-x="<?php echo esc_attr($acf_fields['twitter']); ?>"
+                    <?php endif; ?>
+                    data-description="<?php echo esc_attr(apply_filters('the_content', get_post_field('post_content', $speaker->ID))); ?>"
+                    data-speaker-type="<?php echo esc_attr($primary_role_name); ?>"
+                    data-sessions="<?php echo esc_attr(json_encode($sessions_data)); ?>">
+                >
                     <div class="speaker-image-wrapper"  style="background-image: url('<?php echo $background_texture; ?>');">
                     <?php if ($speaker_image): ?>
                         <img src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($name); ?>">
@@ -228,7 +250,11 @@
                     <?php endif;?>
                     </div>
                     <div class="speaker-info">
-                      <div class="name"><?php echo esc_html($name); ?></div>
+                        <?php if ( !empty($first_name) && !empty($last_name) ) : ?>
+                            <div class="name"><?php echo esc_html($first_name . ' ' . $last_name); ?></div>
+                        <?php else : ?>
+                            <div class="name"><?php echo esc_html($full_name); ?></div>
+                        <?php endif; ?>
                       <?php if ($job_title || $company): ?>
                         <?php if ($job_title): ?><div class="job-title"><?php echo esc_html($job_title); ?></div><?php endif; ?>
                         <?php if ($company): ?><div class="company"><?php echo esc_html($company); ?></div><?php endif; ?>
