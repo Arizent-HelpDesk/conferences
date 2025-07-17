@@ -228,9 +228,9 @@
                     if (have_rows('awards_received', $speaker_id)) {
                         while (have_rows('awards_received', $speaker_id)) {
                             the_row();
-                            $award_term = get_sub_field('award');
-                            $year_received = get_sub_field('year_received');
-                            $award_rank = get_sub_field('rank');
+                            $award_term = get_sub_field('award_name');
+                            $year_received = get_sub_field('year_awarded');
+                            $award_rank = get_sub_field('award_rank');
 
                             if ($award_term && is_object($award_term)) {
                                 $awards_data[] = [
@@ -307,7 +307,7 @@
                     // JSON data
                     $speaker_data = [
                         'id' => $speaker_id,
-                        'name' => $speaker->post_title,
+                        'name' => get_the_title($speaker_id),
                         'first_name' => $first_name,
                         'last_name' => $last_name,
                         'job_title' => $job_title,
