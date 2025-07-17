@@ -181,3 +181,18 @@
 .speaker-info .speaker-info-company {
     font-weight: 700;
 }
+
+// CTA
+.speaker-block .cta-wrapper {
+
+}
+
+.speaker-block .cta-wrapper a {
+    border-radius: 2px;
+    text-transform: uppercase;
+    padding: 15px 55px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}

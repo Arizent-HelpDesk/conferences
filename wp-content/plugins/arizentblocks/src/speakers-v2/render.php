@@ -25,12 +25,15 @@
  
   $block_title       = get_field('title');
   $block_subtitle    = get_field('subtitle');
+  $cta_link = get_acf_link(get_field('cta_link'));
+
   $show_tabs         = get_field('show_tabs');
-  $taxonomy_source   = get_field('taxonomy_source'); // 'award' or 'role'
   $allow_duplicates  = get_field('allow_duplicate_roles') === true;
   $display_group_header = get_field('display_group_header');
-  
-  $tab_config        = $taxonomy_source === 'award'
+ 
+
+  $taxonomy_source   = get_field('taxonomy_source'); // 'award' or 'role'
+  $display_group_config        = $taxonomy_source === 'award'
       ? get_field('award_display_groups')
       : get_field('role_display_groups');
   
@@ -41,13 +44,34 @@
   $speaker_background_texture = get_field('speaker_background_texture', 'option');
   $highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
   
+  //BUTTON CSS
+    $btn_style = get_field('button_style') ?: 'default';
+    $btn_class = '';
+    $btn_inline_styles = '';
+    if ($btn_style === 'custom') {
+        
+        $custom_bg     = get_field('button_color') ?: '#121212';
+        $custom_border = get_field('button_border_color') ?: '#121212';
+        $custom_text   = get_field('button_text_color') ?: '#FFFFFF';
+
+        $btn_class = 'btn--custom';
+
+        $btn_inline_styles .= 'background-color: ' . esc_attr($custom_bg) . ';';
+        $btn_inline_styles .= 'border: 1px solid ' . esc_attr($custom_border) . ';';
+        $btn_inline_styles .= 'color: ' . esc_attr($custom_text) . ';';
+            
+    } elseif ($btn_style) {
+        $btn_class = 'btn--' . $btn_style;
+    }
+
+  // SPEAKER POPULATION LOGIC
   $qualified_speakers_by_term = [];
   
   // Collect all valid term IDs from tab_config
   $tab_term_ids = array_map(function($tab) {
     $val = $tab['taxonomy_value'];
     return is_object($val) && isset($val->term_id) ? $val->term_id : (int) $val;
-  }, $tab_config);
+  }, $display_group_config);
   
   $speaker_query = new WP_Query([
     'post_type' => 'speaker',
@@ -145,10 +169,10 @@
     <?php if ($block_subtitle): ?><p><?php echo esc_html($block_subtitle); ?></p><?php endif; ?>
   </div>
 
-  <?php if (!empty($tab_config)): ?>
+  <?php if (!empty($display_group_config)): ?>
     <?php if ($show_tabs): ?>
       <div class="tab-buttons">
-        <?php foreach ($tab_config as $index => $tab): ?>
+        <?php foreach ($display_group_config as $index => $tab): ?>
           <button class="tab-button" data-tab="<?php echo esc_attr($index); ?>">
             <?php echo esc_html($tab['custom_display_title']); ?>
           </button>
@@ -157,7 +181,7 @@
     <?php endif; ?>
 
     <div class="<?php echo $show_tabs ? 'tab-panels' : 'taxonomy-groups'; ?>">
-      <?php foreach ($tab_config as $index => $tab):
+      <?php foreach ($display_group_config as $index => $tab):
         $term      = $tab['taxonomy_value'];
         $term_id   = (is_object($term) && property_exists($term, 'term_id')) ? $term->term_id : (int) $term;
         $term_name = (is_object($term) && property_exists($term, 'name')) ? $term->name : '';
@@ -359,6 +383,19 @@
           </div>
         </div>
       <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
+  <?php if ($cta_link): ?>
+    <div class="cta-wrapper">
+        <a class="<?php echo esc_attr($btn_class); ?>" 
+        href="<?php echo esc_url($cta_link['url']); ?>" 
+        target="<?php echo $cta_link['target']; ?>" 
+        <?php if (!empty($btn_inline_styles)): ?>
+        style="<?php echo esc_attr($btn_inline_styles); ?>"
+        <?php endif; ?>
+        >
+            <?php echo esc_html($cta_text); ?>
+        </a>
     </div>
   <?php endif; ?>
 </section>
