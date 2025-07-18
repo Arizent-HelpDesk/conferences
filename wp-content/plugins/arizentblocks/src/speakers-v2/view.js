@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // TAB FUNCTIONALITY
     const tabButtons = document.querySelectorAll('.tab-button');
-    const tabPanels = document.querySelectorAll('.speaker-tab-panel');
+    const tabPanels = document.querySelectorAll('.speaker-group-tab');
 
     if (!tabButtons.length || !tabPanels.length) return;
 
