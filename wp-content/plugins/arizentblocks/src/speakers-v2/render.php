@@ -226,7 +226,7 @@
           }
         }
       ?>
-        <div class="<?php echo $show_tabs ? 'speaker-group-tab' : 'speaker-group-list'; ?>" data-tab-index="<?php echo esc_attr($index); ?>" data-group-info='<?php echo json_encode($taxonomy_group_metadata); ?>'>
+        <div class="group-wrapper <?php echo $show_tabs ? 'speaker-group-tab' : 'speaker-group-list'; ?>" data-tab-index="<?php echo esc_attr($index); ?>" data-group-info='<?php echo json_encode($taxonomy_group_metadata); ?>'>
           <?php if ($display_group_header): ?>
             <?php if ($taxonomy_source === 'role'): ?>
                 <div class="list-grid-title">

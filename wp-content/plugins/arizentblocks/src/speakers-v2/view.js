@@ -39,7 +39,9 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.speaker-card').forEach(card => {
         card.addEventListener('click', () => {
           const speakerData = JSON.parse(card.dataset.speakerInfo);
-
+          const groupEl = card.closest('.group-wrapper');
+          const groupData = JSON.parse(groupEl.dataset.groupInfo);
+          console.log(groupData);
           if (speakerData.click_behavior === 'modal') {
             if (speakerData.taxonomy_source === 'award') {
               openAwardModal(speakerData);  // Specific layout for award modal
