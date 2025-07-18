@@ -60,9 +60,9 @@ function setupSpeakerClickHandlers() {
       };
       if (modalPayload.group.click_behavior === 'modal') {
         if (modalPayload.group.taxonomy_source === 'award') {
-          console.log('award', speakerData);
+          console.log('award', modalPayload);
         } else {
-          console.log('general', speakerData);
+          console.log('general', modalPayload);
         }
       } else if (modalPayload.group.click_behavior === 'page') {
         // fallback URL should use slug - but realistically should not hardcode the url here. should just notify user that the page they are looking for does not exist
@@ -72,10 +72,10 @@ function setupSpeakerClickHandlers() {
     });
   });
 }
-function openAwardModal(speakerData) {
+function openAwardModal(modalPayload) {
   alert('AWARD MODAL');
 }
-function openGeneralModal(speakerData) {
+function openGeneralModal(modalPayload) {
   alert('GENERAL MODAL');
 }
 /******/ })()
