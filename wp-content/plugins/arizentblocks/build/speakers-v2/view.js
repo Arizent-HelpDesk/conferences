@@ -33,32 +33,39 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // SPEAKER CARD CLICK FUNCTION
-  // MODAL || PAGE
-  document.querySelectorAll('.speaker-card').forEach(card => {
-    card.addEventListener('click', () => {
-      /*
-      const speakerData = JSON.parse(card.dataset.speakerInfo);
-      const groupEl = card.closest('.group-wrapper');
-      const groupData = JSON.parse(groupEl.dataset.groupInfo);
-      console.log(groupData);
-      if (speakerData.click_behavior === 'modal') {
-      if (groupData.taxonomy_source === 'award') {
-        console.log('award', speakerData);  // Specific layout for award modal
-      } else {
-        console.log('general', speakerData); // Default modal layout
-      }
-      } else if (speakerData.click_behavior === 'page') {
-      // the link actually uses the speaker slug BUT the permalink should always be returned. If there is an error in firing the page, its best to just fire a small notice saying the page you are trying to reach is currently unavailable (either modal or page)
-      const speakerPageUrl = speakerData.permalink || `/speaker/${speakerData.id}`; 
-      // this is ok for now - but breadcrumb trail should be established so we don't need to open new tabs
-      window.open(speakerPageUrl, '_blank');
-      }
-      */
-      console.log(click);
-    });
+  // SPEAKER CARD CLICK EVENT HANDLER - MUTATION OBSERVER
+  setupSpeakerClickHandlers();
+
+  // Also watch for dynamically added speaker cards
+  const observer = new MutationObserver(() => {
+    setupSpeakerClickHandlers();
+  });
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
   });
 });
+
+// SPEAKER CARD EVENT HANDLER FUNCTION
+function setupSpeakerClickHandlers() {
+  document.querySelectorAll('.speaker-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const speakerData = JSON.parse(card.dataset.speakerInfo || '{}');
+      const groupEl = card.closest('.group-wrapper');
+      const groupData = JSON.parse(groupEl?.dataset.groupInfo || '{}');
+      if (speakerData.click_behavior === 'modal') {
+        if (groupData.taxonomy_source === 'award') {
+          console.log('award', speakerData);
+        } else {
+          console.log('general', speakerData);
+        }
+      } else if (speakerData.click_behavior === 'page') {
+        const speakerPageUrl = speakerData.permalink || `/speaker/${speakerData.id}`;
+        window.open(speakerPageUrl, '_blank');
+      }
+    });
+  });
+}
 function openAwardModal(speakerData) {
   alert('AWARD MODAL');
 }
