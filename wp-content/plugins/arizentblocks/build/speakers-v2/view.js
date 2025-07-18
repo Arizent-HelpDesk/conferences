@@ -36,7 +36,7 @@ function setupTabFunctionality() {
         currentPanel.classList.remove('active', 'fade-out');
         nextPanel.classList.add('active', 'fade-in');
         currentIndex = index;
-      }, 200); // match fade-out duration
+      }, 500); // match fade-out duration
     });
   });
 }
