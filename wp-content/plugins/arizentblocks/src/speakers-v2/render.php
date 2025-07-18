@@ -23,16 +23,19 @@
   * Speaker Block Rendering
   */
  
+  // Block Component Fields
   $block_title       = get_field('title');
   $block_subtitle    = get_field('subtitle');
   $cta_text = get_field('cta_text');
   $cta_link = get_acf_link(get_field('cta_link'));
 
+  // Block Dynamic Options
   $show_tabs         = get_field('show_tabs');
   $allow_duplicates  = get_field('allow_duplicate_roles') === true;
   $display_group_header = get_field('display_group_header');
- 
+  $click_behavior = get_field('click_behavior');
 
+ // Population Logic Fields
   $taxonomy_source   = get_field('taxonomy_source'); // 'award' or 'role'
   $display_group_config        = $taxonomy_source === 'award'
       ? get_field('award_display_groups')
@@ -244,7 +247,7 @@
                     $twitter = $acf_fields['twitter'] ?? '';
                     $description = apply_filters('the_content', get_post_field('post_content', $speaker_id));
                     $company_logo = !empty($acf_fields['company_logo']) ? esc_url($acf_fields['company_logo']) : null;
-
+                    $speaker_permalink = get_permalink($speaker_id);
                     $primary_role_id = $acf_fields['primary_speaker_role'] ?? null;
                     $primary_role_name = $primary_role_id ? get_term($primary_role_id)->name : null;
                     $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
@@ -347,6 +350,9 @@
                         'speaker_type' => $primary_role_name,
                         'awards' => $awards_data,
                         'sessions' => $sessions_data,
+                        'permalink' => $speaker_permalink,
+                        'click_behavior' => $click_behavior,
+                        'taxonomy_source' => $taxonomy_source,
                     ];
 
                     $data_attribute = htmlspecialchars(json_encode($speaker_data), ENT_QUOTES, 'UTF-8');

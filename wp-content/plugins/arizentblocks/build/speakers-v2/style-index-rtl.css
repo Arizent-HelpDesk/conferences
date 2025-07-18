@@ -23,6 +23,11 @@
   font-weight: 700;
 }
 
+.block-header p {
+  max-width: 720px;
+  text-align: center;
+}
+
 .tab-buttons {
   display: flex;
   align-items: center;
