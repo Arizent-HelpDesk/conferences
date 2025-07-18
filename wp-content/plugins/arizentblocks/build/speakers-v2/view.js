@@ -52,15 +52,21 @@ function setupSpeakerClickHandlers() {
       const speakerData = JSON.parse(card.dataset.speakerInfo || '{}');
       const groupEl = card.closest('.group-wrapper');
       const groupData = JSON.parse(groupEl?.dataset.groupInfo || '{}');
-      if (speakerData.click_behavior === 'modal') {
-        if (groupData.taxonomy_source === 'award') {
+
+      // Merge both objects into one
+      const modalPayload = {
+        ...speakerData,
+        group: groupData
+      };
+      if (modalPayload.group.click_behavior === 'modal') {
+        if (modalPayload.group.taxonomy_source === 'award') {
           console.log('award', speakerData);
         } else {
           console.log('general', speakerData);
         }
-      } else if (speakerData.click_behavior === 'page') {
+      } else if (modalPayload.group.click_behavior === 'page') {
         // fallback URL should use slug - but realistically should not hardcode the url here. should just notify user that the page they are looking for does not exist
-        const speakerPageUrl = speakerData.permalink || `/speaker/${speakerData.id}`;
+        const speakerPageUrl = modalPayload.permalink || `/speaker/${modalPayload.slug}`;
         window.open(speakerPageUrl, '_blank');
       }
     });

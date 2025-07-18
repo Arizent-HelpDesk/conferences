@@ -197,6 +197,7 @@
             'term_custom_title' => $term_custom_title,
             'taxonomy_source' => $taxonomy_source,
             'target_year_ids' => $target_year_ids,
+            'click_behavior' => $click_behavior,
         ];
 
         $qualified_speakers = [];
@@ -256,6 +257,7 @@
                     $description = apply_filters('the_content', get_post_field('post_content', $speaker_id));
                     $company_logo = !empty($acf_fields['company_logo']) ? esc_url($acf_fields['company_logo']) : null;
                     $speaker_permalink = get_permalink($speaker_id);
+                    $speaker_slug = get_post_field( 'post_name', $speaker_id );
                     $primary_role_id = $acf_fields['primary_speaker_role'] ?? null;
                     $primary_role_name = $primary_role_id ? get_term($primary_role_id)->name : null;
                     $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
@@ -344,6 +346,7 @@
                     // JSON data
                     $speaker_data = [
                         'id' => $speaker_id,
+                        'slug' => $speaker_slug,
                         'name' => get_the_title($speaker_id),
                         'first_name' => $first_name,
                         'last_name' => $last_name,
@@ -360,7 +363,6 @@
                         'awards' => $awards_data,
                         'sessions' => $sessions_data,
                         'permalink' => $speaker_permalink,
-                        'click_behavior' => $click_behavior,
                     ];
 
                     $data_attribute = htmlspecialchars(json_encode($speaker_data), ENT_QUOTES, 'UTF-8');
@@ -413,4 +415,5 @@
         </a>
     </div>
   <?php endif; ?>
+  <div class="speaker-modal"></div>
 </section>
