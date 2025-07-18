@@ -196,6 +196,7 @@
             'term_name' => $term_name,
             'term_custom_title' => $term_custom_title,
             'taxonomy_source' => $taxonomy_source,
+            'target_year_ids' => $target_year_ids,
         ];
 
         $qualified_speakers = [];
@@ -273,6 +274,7 @@
                             $awards_data [] = [
                                 'name' => $award_id ? get_term($award_id)->name : '',
                                 'year' => $year_id ? get_term($year_id)->name : '',
+                                'year_id' => $year_id,
                                 'rank' => $rank ?? null,
                             ];
                         }
