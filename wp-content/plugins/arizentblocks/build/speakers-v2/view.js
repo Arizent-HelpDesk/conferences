@@ -4,14 +4,16 @@
   \*********************************/
 document.addEventListener('DOMContentLoaded', function () {
   setupTabFunctionality();
-  setupSpeakerClickHandlers();
+  // Only run tab setup if tab structure is present
+  if (document.querySelectorAll('.tab-button').length && document.querySelectorAll('.speaker-group-tab').length) {
+    setupTabFunctionality();
+  }
 });
 
 // TAB FUNCTIONALITY FUNCTION
 function setupTabFunctionality() {
   const tabButtons = document.querySelectorAll('.tab-button');
   const tabPanels = document.querySelectorAll('.speaker-group-tab');
-  if (!tabButtons.length || !tabPanels.length) return;
   let currentIndex = 0;
   tabButtons[currentIndex].classList.add('active');
   tabPanels[currentIndex].classList.add('active', 'fade-in');
@@ -44,7 +46,6 @@ function setupSpeakerClickHandlers() {
   console.log('Running setupSpeakerClickHandlers');
   document.querySelectorAll('.speaker-card').forEach(card => {
     if (card.dataset.listenerAttached === 'true') return; // already handled
-    console.log('Attaching listener to:', card);
     card.dataset.listenerAttached = 'true';
     card.addEventListener('click', () => {
       console.log('Speaker card clicked!');
@@ -58,6 +59,7 @@ function setupSpeakerClickHandlers() {
           console.log('general', speakerData);
         }
       } else if (speakerData.click_behavior === 'page') {
+        // fallback URL should use slug - but realistically should not hardcode the url here. should just notify user that the page they are looking for does not exist
         const speakerPageUrl = speakerData.permalink || `/speaker/${speakerData.id}`;
         window.open(speakerPageUrl, '_blank');
       }
