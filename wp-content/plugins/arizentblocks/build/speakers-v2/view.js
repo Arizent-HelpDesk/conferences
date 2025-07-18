@@ -3,7 +3,12 @@
   !*** ./src/speakers-v2/view.js ***!
   \*********************************/
 document.addEventListener('DOMContentLoaded', function () {
-  // TAB FUNCTIONALITY
+  setupTabFunctionality();
+  setupSpeakerClickHandlers();
+});
+
+// TAB FUNCTIONALITY FUNCTION
+function setupTabFunctionality() {
   const tabButtons = document.querySelectorAll('.tab-button');
   const tabPanels = document.querySelectorAll('.speaker-group-tab');
   if (!tabButtons.length || !tabPanels.length) return;
@@ -32,19 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }, 200); // match fade-out duration
     });
   });
-
-  // SPEAKER CARD CLICK EVENT HANDLER - MUTATION OBSERVER
-  setupSpeakerClickHandlers();
-
-  // Also watch for dynamically added speaker cards
-  const observer = new MutationObserver(() => {
-    setupSpeakerClickHandlers();
-  });
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true
-  });
-});
+}
 
 // SPEAKER CARD EVENT HANDLER FUNCTION
 function setupSpeakerClickHandlers() {

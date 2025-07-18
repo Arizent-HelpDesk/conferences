@@ -1,53 +1,43 @@
 document.addEventListener('DOMContentLoaded', function () {
-
-    // TAB FUNCTIONALITY
-    const tabButtons = document.querySelectorAll('.tab-button');
-    const tabPanels = document.querySelectorAll('.speaker-group-tab');
-
-    if (!tabButtons.length || !tabPanels.length) return;
-
-    let currentIndex = 0;
-    tabButtons[currentIndex].classList.add('active');
-    tabPanels[currentIndex].classList.add('active', 'fade-in');
-
-    tabButtons.forEach((button, index) => {
-      button.addEventListener('click', function () {
-        if (index === currentIndex) return; // Skip if same tab
-
-        // Buttons
-        tabButtons.forEach(btn => btn.classList.remove('active'));
-        button.classList.add('active');
-
-        // Panels
-        const currentPanel = tabPanels[currentIndex];
-        const nextPanel = tabPanels[index];
-
-        currentPanel.classList.remove('fade-in');
-        currentPanel.classList.add('fade-out');
-
-        // Wait for fade-out before switching
-        setTimeout(() => {
-          currentPanel.classList.remove('active', 'fade-out');
-          nextPanel.classList.add('active', 'fade-in');
-          currentIndex = index;
-        }, 200); // match fade-out duration
-      });
-    });
-
-    // SPEAKER CARD CLICK EVENT HANDLER - MUTATION OBSERVER
+    setupTabFunctionality();
     setupSpeakerClickHandlers();
+});
 
-    // Also watch for dynamically added speaker cards
-    const observer = new MutationObserver(() => {
-        setupSpeakerClickHandlers();
+  // TAB FUNCTIONALITY FUNCTION
+  function setupTabFunctionality() {
+    const tabButtons = document.querySelectorAll('.tab-button');
+        const tabPanels = document.querySelectorAll('.speaker-group-tab');
+
+        if (!tabButtons.length || !tabPanels.length) return;
+
+        let currentIndex = 0;
+        tabButtons[currentIndex].classList.add('active');
+        tabPanels[currentIndex].classList.add('active', 'fade-in');
+
+        tabButtons.forEach((button, index) => {
+        button.addEventListener('click', function () {
+            if (index === currentIndex) return; // Skip if same tab
+
+            // Buttons
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            // Panels
+            const currentPanel = tabPanels[currentIndex];
+            const nextPanel = tabPanels[index];
+
+            currentPanel.classList.remove('fade-in');
+            currentPanel.classList.add('fade-out');
+
+            // Wait for fade-out before switching
+            setTimeout(() => {
+            currentPanel.classList.remove('active', 'fade-out');
+            nextPanel.classList.add('active', 'fade-in');
+            currentIndex = index;
+            }, 200); // match fade-out duration
+        });
     });
-
-    observer.observe(document.body, {
-        childList: true,
-        subtree: true
-    });
-
-  });
+  }
 
   // SPEAKER CARD EVENT HANDLER FUNCTION
   function setupSpeakerClickHandlers() {
