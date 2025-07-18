@@ -52,11 +52,11 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   });
-  function openAwardModal() {
-    alert('AWARD MODAL');
+  function openAwardModal(speakerData) {
+    alert('AWARD MODAL', speakerData);
   }
-  function openGeneralModal() {
-    alert('GENERAL MODAL');
+  function openGeneralModal(speakerData) {
+    alert('GENERAL MODAL', speakerData);
   }
 });
 /******/ })()

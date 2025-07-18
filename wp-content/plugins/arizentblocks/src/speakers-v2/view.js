@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.speaker-card').forEach(card => {
         card.addEventListener('click', () => {
           const speakerData = JSON.parse(card.dataset.speakerInfo);
-      
+
           if (speakerData.click_behavior === 'modal') {
             if (speakerData.taxonomy_source === 'award') {
               openAwardModal(speakerData);  // Specific layout for award modal
@@ -55,11 +55,11 @@ document.addEventListener('DOMContentLoaded', function () {
         });
       });
 
-      function openAwardModal() {
-        alert('AWARD MODAL');
+      function openAwardModal(speakerData) {
+        alert('AWARD MODAL', speakerData);
       }
 
-      function openGeneralModal() {
-        alert('GENERAL MODAL');
+      function openGeneralModal(speakerData) {
+        alert('GENERAL MODAL', speakerData);
       }
   });
