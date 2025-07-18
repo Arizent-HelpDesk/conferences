@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
-    setupTabFunctionality();
+    setupSpeakerClickHandlers();
     // Only run tab setup if tab structure is present
   if (document.querySelectorAll('.tab-button').length && document.querySelectorAll('.speaker-group-tab').length) {
     setupTabFunctionality();
