@@ -189,7 +189,14 @@
         $term      = $tab['taxonomy_value'];
         $term_id   = (is_object($term) && property_exists($term, 'term_id')) ? $term->term_id : (int) $term;
         $term_name = (is_object($term) && property_exists($term, 'name')) ? $term->name : '';
-        $title     = $tab['custom_display_title'] ?: $term_name;
+        $term_custom_title     = $tab['custom_display_title'] ?: $term_name;
+
+        $taxonomy_group_metadata = [
+            'term_id' => $term_id,
+            'term_name' => $term_name,
+            'term_custom_title' => $term_custom_title,
+            'taxonomy_source' => $taxonomy_source,
+        ];
 
         $qualified_speakers = [];
         $speaker_ranks = [];
@@ -219,11 +226,11 @@
           }
         }
       ?>
-        <div class="<?php echo $show_tabs ? 'speaker-tab-panel' : 'speaker-taxonomy-group'; ?>" data-tab-index="<?php echo esc_attr($index); ?>">
+        <div class="<?php echo $show_tabs ? 'speaker-group-tab' : 'speaker-group-list'; ?>" data-tab-index="<?php echo esc_attr($index); ?>" data-group-info='<?php echo json_encode($taxonomy_group_metadata); ?>'>
           <?php if ($display_group_header): ?>
             <?php if ($taxonomy_source === 'role'): ?>
                 <div class="list-grid-title">
-                    <div class="taxonomy-label"><?php echo esc_html($title); ?></div>
+                    <div class="taxonomy-label"><?php echo esc_html($term_custom_title); ?></div>
                 </div>
                 <?php else: ?>
                 <div class="list-grid-title">
@@ -352,7 +359,6 @@
                         'sessions' => $sessions_data,
                         'permalink' => $speaker_permalink,
                         'click_behavior' => $click_behavior,
-                        'taxonomy_source' => $taxonomy_source,
                     ];
 
                     $data_attribute = htmlspecialchars(json_encode($speaker_data), ENT_QUOTES, 'UTF-8');
