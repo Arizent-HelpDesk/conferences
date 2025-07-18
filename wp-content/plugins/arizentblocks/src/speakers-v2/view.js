@@ -38,12 +38,13 @@ document.addEventListener('DOMContentLoaded', function () {
     // MODAL || PAGE
     document.querySelectorAll('.speaker-card').forEach(card => {
         card.addEventListener('click', () => {
+            /*
           const speakerData = JSON.parse(card.dataset.speakerInfo);
           const groupEl = card.closest('.group-wrapper');
           const groupData = JSON.parse(groupEl.dataset.groupInfo);
           console.log(groupData);
           if (speakerData.click_behavior === 'modal') {
-            if (speakerData.taxonomy_source === 'award') {
+            if (groupData.taxonomy_source === 'award') {
               console.log('award', speakerData);  // Specific layout for award modal
             } else {
               console.log('general', speakerData); // Default modal layout
@@ -54,14 +55,18 @@ document.addEventListener('DOMContentLoaded', function () {
             // this is ok for now - but breadcrumb trail should be established so we don't need to open new tabs
             window.open(speakerPageUrl, '_blank');
           }
+            */
+           console.log(click);
         });
       });
-
-      function openAwardModal(speakerData) {
-        alert('AWARD MODAL', speakerData);
-      }
-
-      function openGeneralModal(speakerData) {
-        alert('GENERAL MODAL', speakerData);
-      }
   });
+
+
+
+  function openAwardModal(speakerData) {
+    alert('AWARD MODAL');
+  }
+
+  function openGeneralModal(speakerData) {
+    alert('GENERAL MODAL');
+  }
