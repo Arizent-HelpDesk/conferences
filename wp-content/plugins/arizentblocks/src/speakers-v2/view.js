@@ -51,10 +51,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // SPEAKER CARD EVENT HANDLER FUNCTION
   function setupSpeakerClickHandlers() {
+    console.log('Running setupSpeakerClickHandlers');
     document.querySelectorAll('.speaker-card').forEach(card => {
       if (card.dataset.listenerAttached === 'true') return; // already handled
+      console.log('Attaching listener to:', card);
       card.dataset.listenerAttached = 'true';
       card.addEventListener('click', () => {
+        console.log('Speaker card clicked!');
         const speakerData = JSON.parse(card.dataset.speakerInfo || '{}');
         const groupEl = card.closest('.group-wrapper');
         const groupData = JSON.parse(groupEl?.dataset.groupInfo || '{}');
