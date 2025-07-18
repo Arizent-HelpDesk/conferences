@@ -44,9 +44,9 @@ document.addEventListener('DOMContentLoaded', function () {
           console.log(groupData);
           if (speakerData.click_behavior === 'modal') {
             if (speakerData.taxonomy_source === 'award') {
-              openAwardModal(speakerData);  // Specific layout for award modal
+              console.log('award', speakerData);  // Specific layout for award modal
             } else {
-              openGeneralModal(speakerData); // Default modal layout
+              console.log('general', speakerData); // Default modal layout
             }
           } else if (speakerData.click_behavior === 'page') {
             // the link actually uses the speaker slug BUT the permalink should always be returned. If there is an error in firing the page, its best to just fire a small notice saying the page you are trying to reach is currently unavailable (either modal or page)
