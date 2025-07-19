@@ -58,8 +58,9 @@
         }
     } else {
         // Static year selection (no dropdown)
+        $target_year = get_field('target_year');
         if (!empty($target_year)) {
-            $selected_year_id = get_field('target_year');
+            $selected_year_id = is_object($target_year) ? $target_year->term_id : (int) $target_year;
         }
     }
 
@@ -400,7 +401,7 @@
                         data-speaker-info='<?php echo $data_attribute; ?>'>
                         <div class="speaker-image-wrapper" style="background-image: url('<?php echo esc_url($background_texture); ?>');">
                             <?php if ($speaker_image): ?>
-                                <img src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr($name); ?>">
+                                <img src="<?php echo esc_url($speaker_image); ?>" alt="<?php echo esc_attr(get_the_title($speaker_id)); ?>">
                             <?php endif; ?>
 
                             <?php 
