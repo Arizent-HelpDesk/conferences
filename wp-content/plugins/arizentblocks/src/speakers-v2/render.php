@@ -99,12 +99,11 @@
     'post_type' => 'speaker',
     'posts_per_page' => -1,
     'post_status' => 'publish',
-    'tax_query' => [
+    'meta_query' => [
         [
-        'taxonomy' => 'event-year',
-        'field'    => 'term_id',
-        'terms'    => $selected_year_id, // This is the year filter
-        'operator' => 'IN',
+        'key'     => 'event_years', // ACF field name
+        'value'   => '"' . $selected_year_id . '"', // wrap in quotes
+        'compare' => 'LIKE'
         ],
     ],
   ]);
