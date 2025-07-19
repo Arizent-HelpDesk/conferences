@@ -59,7 +59,7 @@
             $selected_year_id = term_exists($requested_year_id, 'event-year') ? $requested_year_id : $year_terms[0];
           }
           
-          if (!$selected_year_id && !empty($year_terms)) {
+          if (!$selected_year_id && !empty($dropdown_years_terms)) {
             $selected_year_id = $year_terms[0]->term_id; // fallback to most recent year
           }
     } else {
