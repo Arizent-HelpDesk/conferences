@@ -34,15 +34,40 @@
   $allow_duplicates  = get_field('allow_duplicate_roles') === true;
   $display_group_header = get_field('display_group_header');
   $click_behavior = get_field('click_behavior');
+  $year_dropdown_enabled = get_field('show_year_dropdown');
 
  // Population Logic Fields
   $taxonomy_source   = get_field('taxonomy_source'); // 'award' or 'role'
   $display_group_config        = $taxonomy_source === 'award'
       ? get_field('award_display_groups')
       : get_field('role_display_groups');
-  
-  $target_year_terms = get_field('target_years');
-  $target_year_ids   = $target_year_terms ? wp_list_pluck($target_year_terms, 'term_id') : [];
+
+      /* NEW YEAR VARIABLE DECLARATION */
+    
+    // Determine selected year to filter by
+    $selected_year_id = null;
+
+    if ($year_dropdown_enabled) {
+        // Get selected year ID from frontend (via query string or JS param)
+        $dropdown_years = get_field('target_dropdown_years');
+        $selected_year_id = isset($_GET['selected_year']) ? intval($_GET['selected_year']) : null;
+
+        // Optional fallback: default to first available year if none selected
+        if (!$selected_year_id && !empty($dropdown_years)) {
+            $selected_year_id = $dropdown_years[0]->term_id;
+        }
+    } else {
+        // Static year selection (no dropdown)
+        if (!empty($target_year)) {
+            $selected_year_id = get_field('target_year');
+        }
+    }
+
+    /* LEGACY YEAR VARIABLES */
+    /*
+      $target_year_terms = get_field('target_years');
+      $target_year_ids   = $target_year_terms ? wp_list_pluck($target_year_terms, 'term_id') : [];
+    */
 
   // Style Variables
   $speaker_background_texture = get_field('speaker_background_texture', 'option');
@@ -81,6 +106,13 @@
     'post_type' => 'speaker',
     'posts_per_page' => -1,
     'post_status' => 'publish',
+    'tax_query' => [
+        [
+        'taxonomy' => 'event-year',
+        'field'    => 'term_id',
+        'terms'    => $selected_year_id, // This is the year filter
+        ],
+    ],
   ]);
   
   if ($speaker_query->have_posts()) {
@@ -99,6 +131,16 @@
             $award_id = is_object($award_term) ? $award_term->term_id : (int) $award_term;
             $year_id  = is_object($year_term) ? $year_term->term_id : (int) $year_term;
   
+            if ($award_term && $year_term && in_array($award_id, $tab_term_ids) && $year_id === $selected_year_id) {
+              $qualified_speakers_by_term[$award_id][$year_id][] = [
+                'id' => $speaker_id,
+                'rank' => $rank,
+                'last_name' => get_field('last_name', $speaker_id)
+              ];
+            }
+
+            /* NEW YEAR LOGIC */
+            /* 
             if ($award_term && $year_term && in_array($award_id, $tab_term_ids) && in_array($year_id, $target_year_ids)) {
               $qualified_speakers_by_term[$award_id][$year_id][] = [
                 'id' => $speaker_id,
@@ -106,6 +148,7 @@
                 'last_name' => get_field('last_name', $speaker_id)
               ];
             }
+              */
           }
         }
       }
@@ -113,13 +156,6 @@
       if ($taxonomy_source === 'role') {
         $primary_role      = get_field('primary_speaker_role', $speaker_id); // Term ID
         $additional_roles  = get_field('additional_speaker_roles', $speaker_id); // Array of Term IDs
-        $event_year_terms  = get_the_terms($speaker_id, 'event-year');
-        $event_year_ids    = $event_year_terms && !is_wp_error($event_year_terms)
-            ? wp_list_pluck($event_year_terms, 'term_id')
-            : [];
-        $valid_year_ids    = array_intersect($event_year_ids, $target_year_ids);
-      
-        if (empty($valid_year_ids)) continue;
       
         $matched = false;
         $already_assigned = []; // To track term_id + year_id pairs
@@ -127,16 +163,13 @@
         // Primary role first
         $primary_id = is_object($primary_role) ? $primary_role->term_id : (int) $primary_role;
         if (in_array($primary_id, $tab_term_ids)) {
-          foreach ($valid_year_ids as $year_id) {
-            $key = $primary_id . '-' . $year_id;
-            if (!in_array($key, $already_assigned)) {
-              $qualified_speakers_by_term[$primary_id][$year_id][] = [
+            if (!in_array($primary_id, $already_assigned)) {
+              $qualified_speakers_by_term[$primary_id][$selected_year_id][] = [
                 'id' => $speaker_id,
                 'last_name' => get_field('last_name', $speaker_id)
               ];
-              $already_assigned[] = $key;
+              $already_assigned[] = $primary_id;
             }
-          }
           $matched = true;
           if (!$allow_duplicates) continue;
         }
@@ -146,16 +179,13 @@
           foreach ($additional_roles as $role_id) {
             $role_id = (int) $role_id;
             if (in_array($role_id, $tab_term_ids)) {
-              foreach ($valid_year_ids as $year_id) {
-                $key = $role_id . '-' . $year_id;
-                if (!in_array($key, $already_assigned)) {
-                  $qualified_speakers_by_term[$role_id][$year_id][] = [
+                if (!in_array($role_id, $already_assigned)) {
+                  $qualified_speakers_by_term[$role_id][$selected_year_id][] = [
                     'id' => $speaker_id,
                     'last_name' => get_field('last_name', $speaker_id)
                   ];
-                  $already_assigned[] = $key;
+                  $already_assigned[] = $role_id;
                 }
-              }
               $matched = true;
               if (!$allow_duplicates) break;
             }
@@ -196,7 +226,7 @@
             'term_name' => $term_name,
             'term_custom_title' => $term_custom_title,
             'taxonomy_source' => $taxonomy_source,
-            'target_year_ids' => $target_year_ids,
+            'target_year_id' => $selected_year_id ,
             'click_behavior' => $click_behavior,
         ];
 
@@ -206,10 +236,8 @@
         if (isset($qualified_speakers_by_term[$term_id])) {
           $term_bucket = $qualified_speakers_by_term[$term_id];
 
-          foreach ($target_year_ids as $year_id) {
-            if (!empty($term_bucket[$year_id])) {
-              $qualified_speakers = array_merge($qualified_speakers, $term_bucket[$year_id]);
-            }
+          if (!empty($term_bucket[$selected_year_id])) {
+            $qualified_speakers = $term_bucket[$selected_year_id];
           }
 
           if ($taxonomy_source === 'award') {

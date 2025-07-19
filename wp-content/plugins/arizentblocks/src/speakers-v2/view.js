@@ -60,6 +60,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (modalPayload.group.click_behavior === 'modal') {
           if (modalPayload.group.taxonomy_source === 'award') {
             console.log('Modal Payload (static snapshot):', JSON.parse(JSON.stringify(modalPayload)));
+            
           } else {
             console.log('general', modalPayload);
           }
