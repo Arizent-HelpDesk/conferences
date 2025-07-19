@@ -41,8 +41,6 @@
   $display_group_config        = $taxonomy_source === 'award'
       ? get_field('award_display_groups')
       : get_field('role_display_groups');
-
-      /* NEW YEAR VARIABLE DECLARATION */
     
     // Determine selected year to filter by
     $selected_year_id = null;
@@ -63,12 +61,6 @@
             $selected_year_id = is_object($target_year) ? $target_year->term_id : (int) $target_year;
         }
     }
-
-    /* LEGACY YEAR VARIABLES */
-    /*
-      $target_year_terms = get_field('target_years');
-      $target_year_ids   = $target_year_terms ? wp_list_pluck($target_year_terms, 'term_id') : [];
-    */
 
   // Style Variables
   $speaker_background_texture = get_field('speaker_background_texture', 'option');
@@ -112,6 +104,7 @@
         'taxonomy' => 'event-year',
         'field'    => 'term_id',
         'terms'    => $selected_year_id, // This is the year filter
+        'operator' => 'IN',
         ],
     ],
   ]);
