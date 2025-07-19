@@ -8,6 +8,38 @@ document.addEventListener('DOMContentLoaded', function () {
   if (document.querySelectorAll('.tab-button').length && document.querySelectorAll('.speaker-group-tab').length) {
     setupTabFunctionality();
   }
+
+  // Year dropdown functionality
+  const yearDropdown = document.getElementById('yearDropdown');
+  if (yearDropdown) {
+    yearDropdown.addEventListener('change', function () {
+      const selectedYear = this.value;
+      const currentUrl = new URL(window.location.href);
+
+      // Update the year param in the URL without reloading
+      currentUrl.searchParams.set('year', selectedYear);
+      window.history.pushState({
+        year: selectedYear
+      }, '', currentUrl.toString());
+
+      // Fetch new speakers based on the selected year
+      loadSpeakers(selectedYear);
+    });
+  }
+
+  // Optional: detect back/forward navigation
+  window.addEventListener('popstate', function (event) {
+    const year = new URL(window.location.href).searchParams.get('year');
+    if (year) {
+      loadSpeakers(year);
+    }
+  });
+
+  // Run once on page load if a year is present in the URL
+  const initialYear = new URL(window.location.href).searchParams.get('year');
+  if (initialYear) {
+    loadSpeakers(initialYear);
+  }
 });
 
 // TAB FUNCTIONALITY FUNCTION

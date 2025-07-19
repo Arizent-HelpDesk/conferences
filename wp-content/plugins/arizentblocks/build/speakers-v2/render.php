@@ -47,13 +47,21 @@
 
     if ($year_dropdown_enabled) {
         // Get selected year ID from frontend (via query string or JS param)
-        $dropdown_years = get_field('target_dropdown_years');
-        $selected_year_id = isset($_GET['selected_year']) ? intval($_GET['selected_year']) : null;
+        $dropdown_years_terms = get_terms([
+            'taxonomy'   => 'event-year',
+            'hide_empty' => true, // only get years assigned to speakers
+            'orderby'    => 'name', // name should be numeric (e.g. "2023")
+            'order'      => 'DESC', // most recent first
+          ]);
 
-        // Optional fallback: default to first available year if none selected
-        if (!$selected_year_id && !empty($dropdown_years)) {
-            $selected_year_id = $dropdown_years[0]->term_id;
-        }
+          if (!empty($_GET['year'])) {
+            $requested_year_id = intval($_GET['year']);
+            $selected_year_id = term_exists($requested_year_id, 'event-year') ? $requested_year_id : $year_terms[0];
+          }
+          
+          if (!$selected_year_id && !empty($year_terms)) {
+            $selected_year_id = $year_terms[0]->term_id; // fallback to most recent year
+          }
     } else {
         // Static year selection (no dropdown)
         $target_year = get_field('target_year');
@@ -195,7 +203,23 @@
     <?php if ($block_title): ?><div class="block-title"><?php echo esc_html($block_title); ?></div><?php endif; ?>
     <?php if ($block_subtitle): ?><p><?php echo esc_html($block_subtitle); ?></p><?php endif; ?>
   </div>
-
+    
+   <?php if ($year_dropdown_enabled): ?>
+   <div class="year-dropdown-wrapper">
+   <div>
+  Viewing&nbsp;
+  <?php echo esc_html($taxonomy_source === 'award' ? 'Honorees' : 'Speakers'); ?>
+  &nbsp;from
+</div>
+    <select class="year-dropdown">
+        <?php foreach ($dropdown_years_terms as $dropdown_year): ?>
+            <option value="<?php echo esc_attr($dropdown_year->term_id); ?>" <?php selected($selected_year_id, $dropdown_year->term_id); ?>>
+            <?php echo esc_html($dropdown_year->name); ?>
+            </option>
+        <?php endforeach; ?>
+        </select>
+   </div>
+   <?php endif; ?>     
   <?php if (!empty($display_group_config)): ?>
     <?php if ($show_tabs): ?>
       <div class="tab-buttons">
