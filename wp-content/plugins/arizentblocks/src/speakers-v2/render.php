@@ -51,9 +51,7 @@ $available_year_ids = [];
 // used as reference for qulifying speaker groups to display on the FE - will always be a single year
 $active_year_id = null;
 
-// If year dropdown is enabled
 if ($year_dropdown_enabled) {
-    // Automatically fetch all 'event-year' terms assigned to at least one speaker and return them in descending order (most recent year is first)
     $dropdown_years_terms = get_terms([
         'taxonomy'   => 'event-year',
         'hide_empty' => true,
@@ -61,41 +59,36 @@ if ($year_dropdown_enabled) {
         'order'      => 'DESC',
     ]);
 
-    // if the array of year terms are returned
     if (!is_wp_error($dropdown_years_terms)) {
-        // assign to an array of year term IDs
-        $available_year_ids = wp_list_pluck($dropdown_years_terms, 'term_id');
-    }
-    // if the IDs are correctly assigned
-    if (!empty($available_year_ids)) {
-        // assign array as a query param to query for multi-year list of speakers
+        $available_year_ids = array_map(function($term) {
+            return is_object($term) ? $term->term_id : (int) $term;
+        }, $dropdown_years_terms);
+
         $meta_year_query[] = [
             'key'     => 'event_years',
             'value'   => $available_year_ids,
             'compare' => 'IN',
         ];
 
-        $active_year_id = $available_year_ids[0];
+        $active_year_id = $available_year_ids[0] ?? null;
     }
 
-    // else if year dropdown is disabled
 } else {
-    // retrieve the single year from the field that is set to conditionally display when year dropdown is disabled
-    $selected_year_id = get_field('target_year');
+    $selected_year_term = get_field('target_year');
+    $selected_year_id = is_object($selected_year_term) ? $selected_year_term->term_id : (int) $selected_year_term;
 
-    // if the value exists
     if ($selected_year_id) {
-        // assign that value to the query param and search for speakers who have an event_year value that includes the single select year
         $meta_year_query[] = [
             'key'     => 'event_years',
             'value'   => $selected_year_id,
             'compare' => 'LIKE',
         ];
+
+        $available_year_ids = [$selected_year_id];
+        $active_year_id = $selected_year_id;
     }
-    // assign that single select year to the global active_year_id variable
-    $available_year_ids = [$selected_year_id];
-    $active_year_id = $selected_year_id;
 }
+
 
 
 // Style Variables
