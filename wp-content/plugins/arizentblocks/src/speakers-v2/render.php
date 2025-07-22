@@ -296,7 +296,11 @@ if ($population_method === 'manual' && !empty($manual_speakers)) {
   }
 }
 ?>
-<section class="speaker-block" data-click-behavior="<?= esc_attr($click_behavior); ?>">
+<?php
+// [... previous population logic ...]
+?>
+
+<section class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>">
   <?php if ($show_search): ?>
     <input type="text" class="speaker-search" placeholder="Search speakers..." />
   <?php endif; ?>
@@ -309,6 +313,21 @@ if ($population_method === 'manual' && !empty($manual_speakers)) {
         </option>
       <?php endforeach; ?>
     </select>
+  <?php endif; ?>
+
+  <?php if ($tabbed_display): ?>
+    <div class="tab-navigation">
+      <?php
+      $first_year = array_key_first($qualified_speakers_by_year);
+      $first_group = $qualified_speakers_by_year[$first_year] ?? [];
+      foreach ($first_group as $group_id => $_):
+        $term_obj = get_term($group_id);
+        ?>
+        <button class="tab" data-group-id="<?= esc_attr($group_id); ?>">
+          <?= esc_html($term_obj->name ?? ''); ?>
+        </button>
+      <?php endforeach; ?>
+    </div>
   <?php endif; ?>
 
   <div class="taxonomy-groups tab-panels">
@@ -325,12 +344,28 @@ if ($population_method === 'manual' && !empty($manual_speakers)) {
               <?php foreach ($speakers as $speaker): ?>
                 <div class="speaker-card" data-speaker-id="<?= esc_attr($speaker['id']); ?>">
                   <?php if (!empty($speaker['photo'])): ?>
-                    <img src="<?= esc_url($speaker['photo']['url']); ?>" alt="<?= esc_attr($speaker['name']); ?>">
+                    <img class="speaker-photo" src="<?= esc_url($speaker['photo']['url']); ?>" alt="<?= esc_attr($speaker['name']); ?>">
                   <?php endif; ?>
+
+                  <?php if ($taxonomy_source === 'award' && isset($speaker['award_rank'])): ?>
+                    <div class="rank-badge">
+                      <?= esc_html($speaker['award_rank']); ?>
+                    </div>
+                  <?php endif; ?>
+
                   <div class="speaker-info">
                     <h4><?= esc_html($speaker['name']); ?></h4>
                     <p><?= esc_html($speaker['job_title']); ?>, <?= esc_html($speaker['company']); ?></p>
                   </div>
+
+                  <?php if ($taxonomy_source === 'role'): ?>
+                    <?php $logo = get_field('company_logo', $speaker['id']); ?>
+                    <?php if (!empty($logo)): ?>
+                      <div class="company-logo">
+                        <img src="<?= esc_url($logo['url']); ?>" alt="<?= esc_attr($speaker['company']); ?>">
+                      </div>
+                    <?php endif; ?>
+                  <?php endif; ?>
                 </div>
               <?php endforeach; ?>
             </div>
