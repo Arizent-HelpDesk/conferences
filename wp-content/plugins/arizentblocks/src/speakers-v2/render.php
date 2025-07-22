@@ -95,7 +95,7 @@ foreach ($all_speakers as $speaker) {
         $award_year = $award['year_awarded'] ?? null;
         $award_rank = $award['award_rank'] ?? null;
         if (!$award_term || !in_array($award_term->term_id, $allowed_term_ids)) continue;
-        if ($year_mode === 'dropdown' && (!is_object($award_year) || $award_year->term_id !== $year_id)) continue;
+        if (!is_object($award_year) || $award_year->term_id !== $year_id) continue;
 
         $qualified_speakers_by_year[$year_id][$award_term->term_id][] = [
           'id' => $id,
@@ -175,7 +175,6 @@ if ($population_method === 'random') {
     $qualified_speakers_by_year[$yid][0] = $group;
   }
 }
-
 ?>
 
 
