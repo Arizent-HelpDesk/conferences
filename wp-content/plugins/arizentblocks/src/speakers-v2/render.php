@@ -64,11 +64,17 @@ if ($year_dropdown_enabled) {
             return is_object($term) ? $term->term_id : (int) $term;
         }, $dropdown_years_terms);
 
-        $meta_year_query[] = [
-            'key'     => 'event_years',
-            'value'   => $available_year_ids,
-            'compare' => 'IN',
+        $meta_year_query = [
+            'relation' => 'OR',
         ];
+        
+        foreach ($available_year_ids as $year_id) {
+            $meta_year_query[] = [
+                'key'     => 'event_years',
+                'value'   => '"' . $year_id . '"',
+                'compare' => 'LIKE',
+            ];
+        }
 
         $active_year_id = $available_year_ids[0] ?? null;
     }
