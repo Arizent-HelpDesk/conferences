@@ -170,6 +170,9 @@ if ($speaker_query->have_posts()) {
                             'rank' => $rank,
                             'last_name' => get_field('last_name', $speaker_id)
                         ];
+
+                        $speaker_name = get_the_title($speaker_id);
+                        error_log("✔ AWARD MATCH | $speaker_name (#$speaker_id) added to year $year_id, award $award_id");
                     }
                 }
             }
@@ -204,6 +207,8 @@ if ($speaker_query->have_posts()) {
                             'id' => $speaker_id,
                             'last_name' => get_field('last_name', $speaker_id),
                         ];
+                        $speaker_name = get_the_title($speaker_id);
+                        error_log("✔ AWARD MATCH | $speaker_name (#$speaker_id) added to year $year_id, award $award_id");
                         $already_assigned[] = $primary_id;
                         $matched = true;
 
@@ -223,6 +228,8 @@ if ($speaker_query->have_posts()) {
                                     'id' => $speaker_id,
                                     'last_name' => get_field('last_name', $speaker_id),
                                 ];
+                                $speaker_name = get_the_title($speaker_id);
+                                error_log("✔ AWARD MATCH | $speaker_name (#$speaker_id) added to year $year_id, award $award_id");
                                 $already_assigned[] = $role_id;
 
                                 if (!$allow_duplicates && !$matched) break; // stop after first valid match

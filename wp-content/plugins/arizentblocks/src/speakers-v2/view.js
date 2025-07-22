@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	) {
 		setupTabFunctionality();
 	}
-    setupYearSwitchingfunctionality()
+    setupYearSwitching();
 });
 
 // TAB FUNCTIONALITY FUNCTION
@@ -43,26 +43,51 @@ function setupTabFunctionality() {
 	});
 }
 
-function setupYearSwitchingfunctionality() {
-    const yearSelect = document.getElementById('speaker-year-selector');
-    const groups = document.querySelectorAll('.group-wrapper');
+function setupYearSwitching() {
+	const yearSelect = document.getElementById("speaker-year-selector");
+	const groups = document.querySelectorAll(".group-wrapper");
+	let currentYear = null;
 
-    function updateGroupsForYear(yearId) {
-        groups.forEach(group => {
-            if (group.dataset.groupInfo.year_id === yearId) {
-                group.classList.remove("fade-in");
-            } else {
-                group.classList.add("fade-out");
-            }
-        });
-    }
+	// Extract year from groupInfo (safely)
+	function getYearFromGroup(group) {
+		try {
+			return JSON.parse(group.dataset.groupInfo).year_id.toString();
+		} catch (e) {
+			return null;
+		}
+	}
 
-    if (yearSelect) {
-        updateGroupsForYear(yearSelect.value); // Initial display
-        yearSelect.addEventListener('change', function () {
-            updateGroupsForYear(this.value);
-        });
-    }
+	function updateGroupsForYear(newYear) {
+		if (newYear === currentYear) return;
+        
+		groups.forEach((group) => {
+			const groupYear = getYearFromGroup(group);
+
+			if (groupYear === newYear) {
+				group.classList.remove("fade-out");
+				group.classList.add("active", "fade-in");
+			} else {
+				group.classList.remove("fade-in");
+				group.classList.add("fade-out");
+
+				// Wait for fade-out before removing "active"
+				setTimeout(() => {
+					group.classList.remove("active");
+				}, 200);
+			}
+		});
+
+		currentYear = newYear;
+	}
+
+	if (yearSelect) {
+		// Initialize first year
+		updateGroupsForYear(yearSelect.value);
+
+		yearSelect.addEventListener("change", function () {
+			updateGroupsForYear(this.value);
+		});
+	}
 }
 
 // SPEAKER CARD EVENT HANDLER FUNCTION

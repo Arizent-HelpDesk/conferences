@@ -89,12 +89,27 @@
 }
 
 .speaker-group-list {
-  display: flex;
-  flex-direction: column;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
   align-items: center;
-  gap: 40px;
   justify-content: center;
+  flex-direction: column;
+  gap: 40px;
+  flex-wrap: wrap;
   padding-bottom: 64px;
+}
+
+.speaker-group-list.active {
+  display: flex;
+}
+
+.speaker-group-list.fade-in {
+  opacity: 1;
+}
+
+.speaker-group-list.fade-out {
+  opacity: 0;
 }
 
 .speaker-grid {
