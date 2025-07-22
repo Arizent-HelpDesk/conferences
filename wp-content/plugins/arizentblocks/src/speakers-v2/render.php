@@ -178,76 +178,49 @@ if ($population_method === 'random') {
 
 ?>
 
-
-<section class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>">
+<div class="speaker-block-wrapper" data-year-mode="<?php echo esc_attr($year_mode); ?>">
   <?php if ($show_search): ?>
-    <input type="text" class="speaker-search" placeholder="Search speakers..." />
-  <?php endif; ?>
-
-  <?php if ($show_year_dropdown && count($available_years) > 1): ?>
-    <select class="speaker-year-select">
-      <?php foreach ($available_years as $year): ?>
-        <option value="<?= esc_attr($year->term_id); ?>">
-          <?= esc_html($year->name); ?>
-        </option>
-      <?php endforeach; ?>
-    </select>
-  <?php endif; ?>
-
-  <?php if ($tabbed_display && !empty($display_groups)): ?>
-    <div class="tab-navigation">
-      <?php foreach ($display_groups as $group_id => $label): ?>
-        <button class="tab" data-group-id="<?= esc_attr($group_id); ?>">
-          <?= esc_html($label); ?>
-        </button>
-      <?php endforeach; ?>
+    <div class="speaker-search">
+      <input type="text" class="speaker-search-input" placeholder="Search speakers..." />
     </div>
   <?php endif; ?>
 
-  <div class="taxonomy-groups tab-panels">
-    <?php foreach ($qualified_speakers_by_year as $year_id => $groups): ?>
-      <div class="speaker-year-group" data-year-id="<?= esc_attr($year_id); ?>">
-        <?php foreach ($display_groups as $group_id => $label): ?>
-          <?php $speakers = $groups[$group_id] ?? []; ?>
-          <?php if (empty($speakers)) continue; ?>
-          <div class="group-wrapper" data-group-id="<?= esc_attr($group_id); ?>">
-            <?php if ($display_group_header): ?>
-              <h3 class="group-title">
-                <?= esc_html($label); ?>
-              </h3>
-            <?php endif; ?>
-            <div class="speaker-list">
-              <?php foreach ($speakers as $speaker): ?>
-                <div class="speaker-card" data-speaker-id="<?= esc_attr($speaker['id']); ?>">
-                  <?php if (!empty($speaker['speaker_image'])): ?>
-                    <img class="speaker-photo" src="<?= esc_url($speaker['speaker_image']); ?>" alt="<?= esc_attr($speaker['name']); ?>">
-                  <?php endif; ?>
-
-                  <?php if ($taxonomy_source === 'award' && isset($speaker['award_rank'])): ?>
-                    <div class="rank-badge">
-                      <?= esc_html($speaker['award_rank']); ?>
-                    </div>
-                  <?php endif; ?>
-
-                  <div class="speaker-info">
-                    <h4><?= esc_html($speaker['name']); ?></h4>
-                    <p><?= esc_html($speaker['job_title']); ?>, <?= esc_html($speaker['company']); ?></p>
-                  </div>
-
-                  <?php if ($taxonomy_source === 'role'): ?>
-                    <?php $logo = get_field('company_logo', $speaker['id']); ?>
-                    <?php if (!empty($logo)): ?>
-                      <div class="company-logo">
-                        <img src="<?= esc_url($logo['url']); ?>" alt="<?= esc_attr($speaker['company']); ?>">
-                      </div>
-                    <?php endif; ?>
-                  <?php endif; ?>
-                </div>
-              <?php endforeach; ?>
-            </div>
-          </div>
+  <?php if ($year_mode === 'dropdown'): ?>
+    <div class="year-selector">
+      <select class="speaker-year-dropdown">
+        <?php foreach ($available_years as $term): ?>
+          <option value="<?php echo esc_attr($term->term_id); ?>"><?php echo esc_html($term->name); ?></option>
         <?php endforeach; ?>
-      </div>
+      </select>
+    </div>
+  <?php endif; ?>
+
+  <div class="taxonomy-groups <?php echo $tabbed_display ? 'tab-panels' : 'list-groups'; ?>">
+    <?php foreach ($qualified_speakers_by_year as $year_id => $groups): ?>
+      <?php foreach ($groups as $term_id => $speakers): ?>
+        <div class="group-wrapper" data-year="<?php echo esc_attr($year_id); ?>" data-group="<?php echo esc_attr($term_id); ?>">
+          <?php if ($display_group_header): ?>
+            <h3 class="group-header">
+              <?php echo esc_html($display_groups[$term_id] ?? 'Speakers'); ?>
+            </h3>
+          <?php endif; ?>
+
+          <div class="speaker-grid">
+            <?php foreach ($speakers as $speaker): ?>
+              <div class="speaker-card" data-speaker-id="<?php echo esc_attr($speaker['id']); ?>">
+                <?php if ($speaker['speaker_image']): ?>
+                  <img class="speaker-photo" src="<?php echo esc_url($speaker['speaker_image']); ?>" alt="<?php echo esc_attr($speaker['name']); ?>">
+                <?php endif; ?>
+                <h4 class="speaker-name"><?php echo esc_html($speaker['name']); ?></h4>
+                <div class="speaker-meta">
+                  <span class="speaker-title"><?php echo esc_html($speaker['job_title']); ?></span><br>
+                  <span class="speaker-company"><?php echo esc_html($speaker['company']); ?></span>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        </div>
+      <?php endforeach; ?>
     <?php endforeach; ?>
   </div>
-</section>
+</div>
