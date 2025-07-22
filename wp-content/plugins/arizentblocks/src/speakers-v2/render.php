@@ -155,18 +155,6 @@ foreach ($all_speakers as $speaker) {
   }
 }
 
-foreach ($qualified_speakers_by_year as $year_id => &$grouped_terms) {
-    foreach ($grouped_terms as $term_id => &$speakers) {
-      if ($taxonomy_source === 'award') {
-        usort($speakers, fn($a, $b) => ($a['award_rank'] ?? 9999) <=> ($b['award_rank'] ?? 9999));
-      } else {
-        usort($speakers, fn($a, $b) => strcasecmp($a['last_name'], $b['last_name']));
-      }
-    }
-  }
-  unset($grouped_terms); // best practice to avoid reference issues
-  unset($speakers);
-
 if ($population_method === 'random') {
   foreach ($qualified_speakers_by_year as $year_id => &$groups) {
     $all = array_merge(...array_values($groups));
