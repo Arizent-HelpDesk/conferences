@@ -67,7 +67,7 @@ if ($year_dropdown_enabled) {
         $meta_year_query = [
             'relation' => 'OR',
         ];
-        
+
         foreach ($available_year_ids as $year_id) {
             $meta_year_query[] = [
                 'key'     => 'event_years',
@@ -143,6 +143,7 @@ if ($speaker_query->have_posts()) {
         $speaker_id = get_the_ID();
 
         foreach ($available_year_ids as $looped_year_id) {
+            error_log($looped_year_id);
             if ($taxonomy_source === 'award') {
                 if (have_rows('awards_received', $speaker_id)) {
                     while (have_rows('awards_received', $speaker_id)) {
@@ -159,11 +160,13 @@ if ($speaker_query->have_posts()) {
                             $year_id === $looped_year_id &&
                             in_array($award_id, $tab_term_ids)
                         ) {
+
                             $qualified_speakers_by_year[$looped_year_id][$award_id][] = [
                                 'id' => $speaker_id,
                                 'rank' => $rank,
                                 'last_name' => get_field('last_name', $speaker_id),
                             ];
+                            $seen_speakers[$speaker_key] = true;
                         }
                     }
                 }
@@ -187,7 +190,9 @@ if ($speaker_query->have_posts()) {
                         $matched = false;
 
                         // Check primary role
-                        $primary_id = is_object($primary_role) ? $primary_role->term_id : (int) $primary_role;
+                        $primary_id = is_object($primary_role) ? $primary_role->term_id 
+                        : (int) $primary_role;
+
                         if (in_array($primary_id, $tab_term_ids)) {
                             $qualified_speakers_by_year[$looped_year_id][$primary_id][] = [
                                 'id' => $speaker_id,
