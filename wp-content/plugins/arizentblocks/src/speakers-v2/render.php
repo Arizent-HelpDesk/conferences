@@ -60,7 +60,7 @@ if ($year_dropdown_enabled) {
     ]);
 
     if (!is_wp_error($dropdown_years_terms)) {
-        $available_year_ids = array_map(function($term) {
+        $available_year_ids = array_map(function ($term) {
             return is_object($term) ? $term->term_id : (int) $term;
         }, $dropdown_years_terms);
 
@@ -72,7 +72,6 @@ if ($year_dropdown_enabled) {
 
         $active_year_id = $available_year_ids[0] ?? null;
     }
-
 } else {
     $selected_year_term = get_field('target_year');
     $selected_year_id = is_object($selected_year_term) ? $selected_year_term->term_id : (int) $selected_year_term;
@@ -136,94 +135,80 @@ if ($speaker_query->have_posts()) {
         $speaker_query->the_post();
         $speaker_id = get_the_ID();
 
-        // AWARD FILTRATION
-        if ($taxonomy_source === 'award') {
-            if (have_rows('awards_received', $speaker_id)) {
-                while (have_rows('awards_received', $speaker_id)) {
-                    the_row();
-                    $award_term = get_sub_field('award_name');
-                    $year_term  = get_sub_field('year_awarded');
-                    $rank       = (int) get_sub_field('award_rank');
+        foreach ($available_year_ids as $looped_year_id) {
+            if ($taxonomy_source === 'award') {
+                if (have_rows('awards_received', $speaker_id)) {
+                    while (have_rows('awards_received', $speaker_id)) {
+                        the_row();
+                        $award_term = get_sub_field('award_name');
+                        $year_term  = get_sub_field('year_awarded');
+                        $rank       = (int) get_sub_field('award_rank');
 
-                    $award_id = is_object($award_term) ? $award_term->term_id : (int) $award_term;
-                    $year_id  = is_object($year_term) ? $year_term->term_id : (int) $year_term;
+                        $award_id = is_object($award_term) ? $award_term->term_id : (int) $award_term;
+                        $year_id  = is_object($year_term) ? $year_term->term_id : (int) $year_term;
 
-                    if (
-                        $award_term && $year_term &&
-                        in_array($award_id, $tab_term_ids) &&
-                        (
-                            ($year_dropdown_enabled && in_array($year_id, $available_year_ids)) ||
-                            (!$year_dropdown_enabled && $year_id === $selected_year_id)
-                        )
-                    ) {
-                        $qualified_speakers_by_year[$year_id][$award_id][] = [
-                            'id' => $speaker_id,
-                            'rank' => $rank,
-                            'last_name' => get_field('last_name', $speaker_id)
-                        ];
-
-                        $speaker_name = get_the_title($speaker_id);
-                        error_log("AWARD MATCH | $speaker_name (#$speaker_id) added to year $year_id, award $award_id");
+                        if (
+                            $award_term && $year_term &&
+                            $year_id === $looped_year_id &&
+                            in_array($award_id, $tab_term_ids)
+                        ) {
+                            $qualified_speakers_by_year[$looped_year_id][$award_id][] = [
+                                'id' => $speaker_id,
+                                'rank' => $rank,
+                                'last_name' => get_field('last_name', $speaker_id),
+                            ];
+                        }
                     }
                 }
             }
-        }
 
+            // ROLE FILTRATION (inside speaker loop)
+            if ($taxonomy_source === 'role') {
+                if (have_rows('speaker_roles', $speaker_id)) {
+                    while (have_rows('speaker_roles', $speaker_id)) {
+                        the_row();
+                        $year_term = get_sub_field('active_role_year');
+                        $year_id = is_object($year_term) ? $year_term->term_id : (int) $year_term;
 
-        // ROLE FILTRATION
-        if ($taxonomy_source === 'role') {
-            if (have_rows('speaker_roles', $speaker_id)) {
-                while (have_rows('speaker_roles', $speaker_id)) {
-                    the_row();
-                    $year_term = get_sub_field('active_role_year');
-                    $year_id = is_object($year_term) ? $year_term->term_id : (int) $year_term;
+                        // Only process roles that match this looped year
+                        if ($year_id !== $looped_year_id) continue;
 
-                    // Skip if year doesn't match current view
-                    if (
-                        ($year_dropdown_enabled && !in_array($year_id, $available_year_ids)) ||
-                        (!$year_dropdown_enabled && $year_id !== $selected_year_id)
-                    ) continue;
+                        $primary_role = get_sub_field('primary_role');
+                        $additional_roles = get_sub_field('additional_roles');
 
-                    $primary_role = get_sub_field('primary_role');
-                    $additional_roles = get_sub_field('additional_roles');
+                        $already_assigned = [];
+                        $matched = false;
 
-                    $already_assigned = [];
+                        // Check primary role
+                        $primary_id = is_object($primary_role) ? $primary_role->term_id : (int) $primary_role;
+                        if (in_array($primary_id, $tab_term_ids)) {
+                            $qualified_speakers_by_year[$looped_year_id][$primary_id][] = [
+                                'id' => $speaker_id,
+                                'last_name' => get_field('last_name', $speaker_id),
+                            ];
+                            $already_assigned[] = $primary_id;
+                            $matched = true;
 
-                    $matched = false;
+                            if (!$allow_duplicates) continue 2; // move to next speaker
+                        }
 
-                    // Check primary role first
-                    $primary_id = is_object($primary_role) ? $primary_role->term_id : (int) $primary_role;
-                    if (in_array($primary_id, $tab_term_ids)) {
-                        $qualified_speakers_by_year[$year_id][$primary_id][] = [
-                            'id' => $speaker_id,
-                            'last_name' => get_field('last_name', $speaker_id),
-                        ];
-                        $speaker_name = get_the_title($speaker_id);
-                        error_log("PRIMARY ROLE MATCH | $speaker_name (#$speaker_id) added to year $year_id, Primary Role $primary_id,");
-                        $already_assigned[] = $primary_id;
-                        $matched = true;
+                        // Then check additional roles
+                        if (is_array($additional_roles)) {
+                            foreach ($additional_roles as $role_term) {
+                                $role_id = is_object($role_term) ? $role_term->term_id : (int) $role_term;
 
-                        if (!$allow_duplicates) continue 2; // Move to next speaker
-                    }
+                                if (
+                                    in_array($role_id, $tab_term_ids) &&
+                                    !in_array($role_id, $already_assigned)
+                                ) {
+                                    $qualified_speakers_by_year[$looped_year_id][$role_id][] = [
+                                        'id' => $speaker_id,
+                                        'last_name' => get_field('last_name', $speaker_id),
+                                    ];
+                                    $already_assigned[] = $role_id;
 
-                    // Then check additional roles
-                    if (is_array($additional_roles)) {
-                        foreach ($additional_roles as $role_term) {
-                            $role_id = is_object($role_term) ? $role_term->term_id : (int) $role_term;
-
-                            if (
-                                in_array($role_id, $tab_term_ids) &&
-                                !in_array($role_id, $already_assigned)
-                            ) {
-                                $qualified_speakers_by_year[$year_id][$role_id][] = [
-                                    'id' => $speaker_id,
-                                    'last_name' => get_field('last_name', $speaker_id),
-                                ];
-                                $speaker_name = get_the_title($speaker_id);
-                                error_log("ADDITIONAL ROLE MATCH | $speaker_name (#$speaker_id) added to year $year_id, Additional Role $role_id");
-                                $already_assigned[] = $role_id;
-
-                                if (!$allow_duplicates && !$matched) break; // stop after first valid match
+                                    if (!$allow_duplicates && !$matched) break;
+                                }
                             }
                         }
                     }
@@ -234,7 +219,7 @@ if ($speaker_query->have_posts()) {
     wp_reset_postdata();
 }
 
-error_log("🧠 Final qualified_speakers_by_year structure:\n" . print_r($qualified_speakers_by_year, true));
+error_log("Final qualified_speakers_by_year structure:\n" . print_r($qualified_speakers_by_year, true));
 
 ?>
 
