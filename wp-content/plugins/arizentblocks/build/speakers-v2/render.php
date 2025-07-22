@@ -115,15 +115,6 @@ if ($btn_style === 'custom') {
 }
 
 // SPEAKER POPULATION LOGIC
-// define the global array that speakers will be filtered into
-/* 
-if award:
-    [award_id][year_id]
-
-if role:
-    [role_id][year_id]
-*/
-// $qualified_speakers = [];
 $qualified_speakers_by_year = [];
 
 // Collect all valid term IDs from tab_config
@@ -242,6 +233,9 @@ if ($speaker_query->have_posts()) {
     }
     wp_reset_postdata();
 }
+
+error_log("🧠 Final qualified_speakers_by_year structure:\n" . print_r($qualified_speakers_by_year, true));
+
 ?>
 
 <section class="speaker-block">
