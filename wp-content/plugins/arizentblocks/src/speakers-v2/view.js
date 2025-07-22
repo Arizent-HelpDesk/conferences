@@ -49,7 +49,7 @@ function setupYearSwitchingfunctionality() {
 
     function updateGroupsForYear(yearId) {
         groups.forEach(group => {
-            if (group.dataset.yearId === yearId) {
+            if (group.dataset.groupInfo.year_id === yearId) {
                 group.classList.remove("fade-in");
             } else {
                 group.classList.add("fade-out");
