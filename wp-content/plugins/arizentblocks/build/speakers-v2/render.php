@@ -1,14 +1,11 @@
 <?php
 /**
  * Speaker Group Display Block
- *
- * Unified PHP Render: Handles speaker display by award or role taxonomy, with optional year dropdown,
- * tabbed or list view, modal triggers, and CTA support.
  */
 
 // === Define block field variables ===
-$population_method = get_field('population_method') ?? 'all'; // all, random, manual, featured
-$taxonomy_source = get_field('taxonomy_source') ?? 'none'; // award, role, none
+$population_method = get_field('population_method') ?? 'all';
+$taxonomy_source = get_field('taxonomy_source') ?? 'none';
 
 $show_year_dropdown = get_field('show_year_dropdown') ?? false;
 $target_year = get_field('target_year');
@@ -24,6 +21,30 @@ $allow_duplicates = get_field('allow_duplicate_roles') ?? false;
 $manual_speakers = get_field('manual_speaker_selection') ?? [];
 $role_display_groups = ($taxonomy_source === 'role') ? get_field('role_display_groups') : [];
 $award_display_groups = ($taxonomy_source === 'award') ? get_field('award_display_groups') : [];
+
+$display_groups = [];
+$allowed_term_ids = [];
+
+// === Build display groups and term filter list ===
+if ($taxonomy_source === 'award') {
+  foreach ($award_display_groups as $item) {
+    $term_id = is_object($item['taxonomy_value']) ? $item['taxonomy_value']->term_id : $item['taxonomy_value'];
+    $term_obj = get_term($term_id, 'award');
+    if ($term_obj && !is_wp_error($term_obj)) {
+      $display_groups[$term_id] = $item['custom_display_title'] ?: $term_obj->name;
+      $allowed_term_ids[] = $term_id;
+    }
+  }
+} elseif ($taxonomy_source === 'role') {
+  foreach ($role_display_groups as $item) {
+    $term_id = is_object($item['taxonomy_value']) ? $item['taxonomy_value']->term_id : $item['taxonomy_value'];
+    $term_obj = get_term($term_id, 'speaker_role');
+    if ($term_obj && !is_wp_error($term_obj)) {
+      $display_groups[$term_id] = $item['custom_display_title'] ?: $term_obj->name;
+      $allowed_term_ids[] = $term_id;
+    }
+  }
+}
 
 $available_years = [];
 $active_year_ids = [];
@@ -58,24 +79,21 @@ foreach ($all_speakers as $speaker) {
   $roles = get_field('speaker_roles', $id) ?: [];
   $awards = get_field('awards_received', $id) ?: [];
 
-  $entry_year_ids = [];
   if ($population_method === 'manual' && !in_array($id, $manual_speakers)) continue;
   if ($population_method === 'featured' && !$featured) continue;
 
-  if ($population_method === 'random' || $population_method === 'manual') {
-    $entry_year_ids = [$target_year->term_id];
-  } else {
-    $entry_year_ids = array_map(fn($y) => is_object($y) ? $y->term_id : (get_term($y, 'event-year')->term_id ?? null), (array) $event_years);
-  }
+  $entry_year_ids = ($population_method === 'manual' || $population_method === 'random')
+    ? [$target_year->term_id]
+    : array_map(fn($y) => is_object($y) ? $y->term_id : (get_term($y, 'event-year')->term_id ?? null), (array) $event_years);
 
   foreach ($entry_year_ids as $year_id) {
     if (!in_array($year_id, $active_year_ids)) continue;
 
     if ($taxonomy_source === 'award') {
       foreach ($awards as $award) {
-        $award_term = $award['award_name'];
-        $award_year = $award['year_awarded'];
-        $award_rank = $award['award_rank'];
+        $award_term = $award['award_name'] ?? null;
+        $award_year = $award['year_awarded'] ?? null;
+        $award_rank = $award['award_rank'] ?? null;
         if (!$award_term || !in_array($award_term->term_id, $allowed_term_ids)) continue;
         if ($year_mode === 'dropdown' && (!is_object($award_year) || $award_year->term_id !== $year_id)) continue;
 
@@ -90,9 +108,9 @@ foreach ($all_speakers as $speaker) {
       }
     } elseif ($taxonomy_source === 'role') {
       foreach ($roles as $row) {
-        $primary = $row['primary_role'];
+        $primary = $row['primary_role'] ?? null;
         $additional = $row['additional_roles'] ?? [];
-        $role_year = $row['active_role_year'];
+        $role_year = $row['active_role_year'] ?? null;
         if (!is_object($role_year) || $role_year->term_id !== $year_id) continue;
 
         $groups = [];
@@ -158,30 +176,8 @@ if ($population_method === 'random') {
   }
 }
 
-// === Build ordered display group structure and allowed term IDs ===
-$display_groups = [];
-$allowed_term_ids = [];
-
-if ($taxonomy_source === 'award') {
-  foreach ($award_display_groups as $item) {
-    $term_id = is_object($item['taxonomy_value']) ? $item['taxonomy_value']->term_id : $item['taxonomy_value'];
-    $term_obj = get_term($term_id, 'award');
-    if ($term_obj && !is_wp_error($term_obj)) {
-      $display_groups[$term_obj->term_id] = $item['custom_display_title'] ?: $term_obj->name;
-      $allowed_term_ids[] = $term_obj->term_id;
-    }
-  }
-} elseif ($taxonomy_source === 'role') {
-  foreach ($role_display_groups as $item) {
-    $term_id = is_object($item['taxonomy_value']) ? $item['taxonomy_value']->term_id : $item['taxonomy_value'];
-    $term_obj = get_term($term_id, 'speaker_role');
-    if ($term_obj && !is_wp_error($term_obj)) {
-      $display_groups[$term_obj->term_id] = $item['custom_display_title'] ?: $term_obj->name;
-      $allowed_term_ids[] = $term_obj->term_id;
-    }
-  }
-}
 ?>
+
 
 <section class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>">
   <?php if ($show_search): ?>
