@@ -73,7 +73,7 @@ foreach ($all_speakers as $speaker) {
   $name = get_the_title($speaker_id);
   $job_title = get_field('job_title', $speaker_id);
   $company = get_field('company', $speaker_id);
-  $image = get_the_post_thumbnail_url($speaker_id, 'medium');
+  $image = get_field('speaker_image', $speaker_id);
   $featured = get_field('featured_speaker', $speaker_id);
   $event_years = get_field('event_years', $speaker_id);
   $roles = get_field('speaker_roles', $speaker_id) ?: [];
@@ -138,7 +138,6 @@ foreach ($all_speakers as $speaker) {
             'job_title' => $job_title,
             'company' => $company,
             'speaker_image' => $image,
-            'last_name' => get_field('last_name', $speaker_id),
           ];
         }
       }
@@ -149,7 +148,6 @@ foreach ($all_speakers as $speaker) {
         'job_title' => $job_title,
         'company' => $company,
         'speaker_image' => $image,
-        'last_name' => get_field('last_name', $speaker_id),
       ];
     }
   }
@@ -170,16 +168,13 @@ if ($population_method === 'random') {
       'name' => get_the_title($speaker_id),
       'job_title' => get_field('job_title', $speaker_id),
       'company' => get_field('company', $speaker_id),
-      'speaker_image' => get_the_post_thumbnail_url($speaker_id, 'medium'),
+      'speaker_image' => get_field('speaker_image', $speaker_id),
     ];
   }
   foreach ($active_year_ids as $yid) {
     $qualified_speakers_by_year[$yid][0] = $group;
   }
 }
-
-
-
 ?>
 
 
