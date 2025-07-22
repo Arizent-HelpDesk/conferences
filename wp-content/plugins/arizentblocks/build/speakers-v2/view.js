@@ -4,25 +4,30 @@
   \*********************************/
 document.addEventListener("DOMContentLoaded", function () {
   setupSpeakerClickHandlers();
-  // Only run tab setup if tab structure is present
-  if (document.querySelectorAll(".tab-button").length && document.querySelectorAll(".speaker-group-tab").length) {
-    setupTabFunctionality();
-  }
   setupYearSwitching();
+
+  // Check if tabs exist in current view
+  const isTabbed = document.querySelectorAll(".tab-button").length > 0;
+  if (isTabbed) {
+    setupTabFunctionality(); // will only target visible `.group-wrapper`
+  }
 });
 
 // TAB FUNCTIONALITY FUNCTION
 function setupTabFunctionality() {
-  const tabButtons = document.querySelectorAll(".tab-button");
-  const tabPanels = document.querySelectorAll(".speaker-group-tab");
+  const activeWrapper = document.querySelector(".group-wrapper.active");
+  if (!activeWrapper) return;
+  const tabButtons = activeWrapper.querySelectorAll(".tab-button");
+  const tabPanels = activeWrapper.querySelectorAll(".speaker-group-tab");
+  if (!tabButtons.length || !tabPanels.length) return;
   let currentIndex = 0;
-  tabButtons[currentIndex].classList.add("active");
-  tabPanels[currentIndex].classList.add("active", "fade-in");
+  tabButtons.forEach((btn, i) => btn.classList.toggle("active", i === 0));
+  tabPanels.forEach((panel, i) => panel.classList.toggle("active", i === 0));
   tabButtons.forEach((button, index) => {
     button.addEventListener("click", function () {
-      if (index === currentIndex) return; // Skip if same tab
+      if (index === currentIndex) return;
 
-      // Buttons
+      // Reset all buttons
       tabButtons.forEach(btn => btn.classList.remove("active"));
       button.classList.add("active");
 
@@ -31,50 +36,47 @@ function setupTabFunctionality() {
       const nextPanel = tabPanels[index];
       currentPanel.classList.remove("fade-in");
       currentPanel.classList.add("fade-out");
-
-      // Wait for fade-out before switching
       setTimeout(() => {
         currentPanel.classList.remove("active", "fade-out");
         nextPanel.classList.add("active", "fade-in");
         currentIndex = index;
-      }, 200); // match fade-out duration
+      }, 200);
     });
   });
 }
 function setupYearSwitching() {
   const yearSelect = document.getElementById("speaker-year-selector");
-  const groups = document.querySelectorAll(".group-wrapper");
+  const allGroups = document.querySelectorAll(".group-wrapper");
   let currentYear = null;
-
-  // Extract year from groupInfo (safely)
-  function getYearFromGroup(group) {
+  function getGroupInfo(group) {
     try {
-      return JSON.parse(group.dataset.groupInfo).year_id.toString();
+      return JSON.parse(group.dataset.groupInfo);
     } catch (e) {
-      return null;
+      return {};
     }
   }
   function updateGroupsForYear(newYear) {
     if (newYear === currentYear) return;
-    groups.forEach(group => {
-      const groupYear = getYearFromGroup(group);
-      if (groupYear === newYear) {
+    allGroups.forEach(group => {
+      const {
+        year_id
+      } = getGroupInfo(group);
+      const isMatch = year_id?.toString() === newYear;
+      if (isMatch) {
         group.classList.remove("fade-out");
         group.classList.add("active", "fade-in");
       } else {
         group.classList.remove("fade-in");
         group.classList.add("fade-out");
-
-        // Wait for fade-out before removing "active"
-        setTimeout(() => {
-          group.classList.remove("active");
-        }, 200);
+        setTimeout(() => group.classList.remove("active"), 200);
       }
     });
     currentYear = newYear;
+
+    // Optional: re-run tab logic in visible year group
+    setupTabFunctionality(); // Ensures only visible year is tab-switchable
   }
   if (yearSelect) {
-    // Initialize first year
     updateGroupsForYear(yearSelect.value);
     yearSelect.addEventListener("change", function () {
       updateGroupsForYear(this.value);
