@@ -3,40 +3,45 @@
   !*** ./src/speakers-v2/view.js ***!
   \*********************************/
 document.addEventListener('DOMContentLoaded', function () {
-  const yearMode = document.querySelector('.speaker-block-wrapper')?.dataset.yearMode;
-  const yearSelect = document.querySelector('.speaker-year-dropdown');
-  const tabs = document.querySelectorAll('.speaker-tab');
-  const wrappers = document.querySelectorAll('.group-wrapper');
-  function updateVisibleGroups(selectedYear, selectedGroup = null) {
-    wrappers.forEach(wrapper => {
-      const yearMatch = wrapper.dataset.year === selectedYear;
-      const groupMatch = selectedGroup ? wrapper.dataset.group === selectedGroup : true;
-      wrapper.style.display = yearMatch && groupMatch ? '' : 'none';
+  const yearSelect = document.querySelector('.speaker-year-select');
+  const tabButtons = document.querySelectorAll('.tab-navigation .tab');
+  const yearGroups = document.querySelectorAll('.speaker-year-group');
+  function showRelevantGroups(selectedYearId, selectedGroupId = null) {
+    yearGroups.forEach(yearGroup => {
+      const yearId = yearGroup.dataset.yearId;
+      const isYearMatch = yearId === selectedYearId;
+      yearGroup.style.display = isYearMatch ? '' : 'none';
+      if (isYearMatch) {
+        const groupWrappers = yearGroup.querySelectorAll('.group-wrapper');
+        groupWrappers.forEach(wrapper => {
+          const groupId = wrapper.dataset.groupId;
+          const show = !selectedGroupId || groupId === selectedGroupId;
+          wrapper.style.display = show ? '' : 'none';
+        });
+      }
     });
   }
   if (yearSelect) {
-    yearSelect.addEventListener('change', e => {
-      const year = e.target.value;
-      const activeTab = document.querySelector('.speaker-tab.active');
-      const group = activeTab ? activeTab.dataset.group : null;
-      updateVisibleGroups(year, group);
+    yearSelect.addEventListener('change', () => {
+      const selectedYearId = yearSelect.value;
+      const activeTab = document.querySelector('.tab-navigation .tab.active');
+      const selectedGroupId = activeTab ? activeTab.dataset.groupId : null;
+      showRelevantGroups(selectedYearId, selectedGroupId);
     });
   }
-  if (tabs.length) {
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        const year = yearSelect ? yearSelect.value : document.querySelector('.group-wrapper')?.dataset.year;
-        updateVisibleGroups(year, tab.dataset.group);
+  if (tabButtons.length) {
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const selectedYearId = yearSelect ? yearSelect.value : document.querySelector('.speaker-year-group')?.dataset.yearId;
+        const selectedGroupId = btn.dataset.groupId;
+        showRelevantGroups(selectedYearId, selectedGroupId);
       });
     });
-
-    // Trigger default tab on load
-    tabs[0]?.click();
+    tabButtons[0]?.click();
   } else if (yearSelect) {
-    // No tabs? Filter by year only
-    updateVisibleGroups(yearSelect.value);
+    showRelevantGroups(yearSelect.value);
   }
 });
 /******/ })()

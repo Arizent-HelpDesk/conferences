@@ -1,23 +1,14 @@
 /*!***************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/speakers-v2/style.scss ***!
   \***************************************************************************************************************************************************************************************************************************************************/
-.speaker-block {
-  max-width: 1240px;
-  display: block;
-  margin: 0 auto;
-  box-sizing: border-box;
-  padding: 20px;
-}
-
-/* TABS */
-.speaker-tab-controls {
+.tab-navigation {
   display: flex;
   gap: 0.5rem;
   margin-bottom: 1rem;
   flex-wrap: wrap;
 }
 
-.speaker-tab {
+.tab-navigation .tab {
   padding: 0.5rem 1rem;
   border: none;
   background: #eee;
@@ -26,17 +17,29 @@
   font-weight: bold;
 }
 
-.speaker-tab.active {
+.tab-navigation .tab.active {
   background: #333;
   color: #fff;
 }
 
-/* GROUP WRAPPER */
+.speaker-search {
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.speaker-year-select {
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
 .group-wrapper {
   margin-bottom: 2rem;
 }
 
-.speaker-grid {
+.speaker-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
@@ -57,19 +60,30 @@
   margin-bottom: 0.5rem;
 }
 
-.speaker-name {
-  font-size: 1.1rem;
+.rank-badge {
+  background: #f60;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  display: inline-block;
   font-weight: bold;
-  margin: 0.5rem 0;
+  margin-bottom: 0.5rem;
 }
 
-.speaker-meta {
+.speaker-info h4 {
+  font-size: 1.1rem;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.speaker-info p {
+  margin: 0;
   font-size: 0.9rem;
-  color: #666;
+  color: #555;
 }
 
-.year-selector {
-  margin-bottom: 1rem;
+.company-logo img {
+  max-width: 100px;
+  margin-top: 0.5rem;
 }
 
 /*# sourceMappingURL=style-index.css.map*/
