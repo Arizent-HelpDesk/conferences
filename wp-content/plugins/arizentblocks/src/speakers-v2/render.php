@@ -6,24 +6,21 @@
  * tabbed or list view, modal triggers, and CTA support.
  */
 
- // === Define block field variables ===
+// === Define block field variables ===
 $taxonomy_source = get_field('taxonomy_source') ?? 'role';
-$year_dropdown_enabled = get_field('show_year_dropdown') ?? false;
-
-$display_group_config        = $taxonomy_source === 'award'
-    ? get_field('award_display_groups')
-    : get_field('role_display_groups');
+$year_dropdown_enabled = get_field('year_dropdown_enabled') ?? false;
+$display_group_config = get_field('display_group_config') ?? [];
 $show_tabs = get_field('show_tabs') ?? false;
 $allow_duplicates = get_field('allow_duplicate_roles') ?? false;
-$display_group_header = get_field('display_group_header');
-$cta_text = get_field('cta_text');
-$cta_link = get_acf_link(get_field('cta_link'));
+$display_group_header = true;
+$cta_link = get_field('cta_link');
+$cta_text = get_field('cta_text') ?? 'Learn More';
 $btn_class = get_field('cta_button_class') ?? 'cta-button';
 $btn_inline_styles = get_field('cta_button_styles') ?? '';
-$speaker_background_texture = get_field('speaker_background_texture', 'option');
-$highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
-$block_title = get_field('title') ?? '';
-$block_subtitle = get_field('subtitle') ?? '';
+$highlight_speaker_background_texture = get_field('highlight_background_texture') ?? '';
+$speaker_background_texture = get_field('default_background_texture') ?? '';
+$block_title = get_field('block_title') ?? '';
+$block_subtitle = get_field('block_subtitle') ?? '';
 
 $speakers = get_posts([
   'post_type' => 'speaker',
@@ -136,6 +133,16 @@ foreach ($speakers as $speaker) {
     }
     wp_reset_postdata();
   }
+}
+
+// === Dynamically derive dropdown years from qualified speakers data ===
+$dropdown_years_terms = [];
+if ($year_dropdown_enabled && !empty($qualified_speakers_by_year)) {
+  $year_ids = array_keys($qualified_speakers_by_year);
+  $dropdown_years_terms = array_map(function ($year_id) {
+    return get_term($year_id);
+  }, $year_ids);
+  usort($dropdown_years_terms, fn($a, $b) => strcmp($b->name, $a->name)); // Sort descending by year name
 }
 ?>
 

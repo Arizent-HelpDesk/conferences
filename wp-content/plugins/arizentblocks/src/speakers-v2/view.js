@@ -1,88 +1,52 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const yearSelector = document.getElementById('speaker-year-selector');
+document.addEventListener('DOMContentLoaded', function () {
+    const yearDropdown = document.getElementById('speaker-year-selector');
     const tabButtons = document.querySelectorAll('.tab-button');
-    const groups = document.querySelectorAll('.group-wrapper');
-    const modal = document.querySelector('.speaker-modal');
-  
-    function hasFade(el, className) {
-      return el.classList.contains(className);
-    }
-  
-    function applyFadeTransition(el, type) {
-      if (type === 'in') {
-        if (!hasFade(el, 'fade-in')) {
-          el.classList.remove('fade-out');
-          el.classList.add('fade-in');
-          el.style.display = 'block';
-        }
-      } else {
-        if (!hasFade(el, 'fade-out')) {
-          el.classList.remove('fade-in');
-          el.classList.add('fade-out');
-          setTimeout(() => el.style.display = 'none', 300);
-        }
-      }
-    }
+    const groupWrappers = document.querySelectorAll('.group-wrapper');
+    const isTabbed = document.querySelector('.tab-buttons') !== null;
   
     function updateVisibleGroups() {
-      const activeYear = yearSelector?.value;
-      const activeTab = document.querySelector('.tab-button.active')?.dataset.tab;
+      const activeYear = yearDropdown ? yearDropdown.value : null;
+      const activeTabIndex = document.querySelector('.tab-button.active')?.dataset.tab;
   
-      groups.forEach(group => {
-        const groupData = JSON.parse(group.dataset.groupInfo);
-        const yearMatch = !activeYear || groupData.year_id === activeYear;
-        const tabMatch = !activeTab || group.dataset.tabIndex === activeTab;
-        const shouldShow = yearMatch && tabMatch;
+      groupWrappers.forEach(wrapper => {
+        const wrapperYear = wrapper.dataset.yearId;
+        const wrapperTerm = wrapper.dataset.termId;
   
-        applyFadeTransition(group, shouldShow ? 'in' : 'out');
+        let isVisible = true;
+  
+        if (activeYear && wrapperYear !== activeYear) {
+          isVisible = false;
+        }
+  
+        if (isTabbed && activeTabIndex !== null) {
+          const configTabs = document.querySelectorAll('.tab-button');
+          const matchingTerm = configTabs[activeTabIndex]?.dataset.termId;
+          if (matchingTerm && wrapperTerm !== matchingTerm) {
+            isVisible = false;
+          }
+        }
+  
+        wrapper.style.display = isVisible ? 'block' : 'none';
       });
     }
   
-    function setInitialTab() {
-      const firstTab = document.querySelector('.tab-button');
-      if (firstTab) {
-        firstTab.classList.add('active');
-      }
+    if (yearDropdown) {
+      yearDropdown.addEventListener('change', updateVisibleGroups);
     }
   
-    function attachClickHandlers() {
-      tabButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          tabButtons.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          updateVisibleGroups();
-        });
-      });
-  
-      yearSelector?.addEventListener('change', () => {
+    tabButtons.forEach(button => {
+      button.addEventListener('click', function () {
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
         updateVisibleGroups();
       });
+    });
   
-      document.querySelectorAll('.speaker-card').forEach(card => {
-        card.addEventListener('click', () => {
-          const data = JSON.parse(card.dataset.speakerInfo);
-          renderModal(data);
-        });
-      });
+    // Initialize with first tab and selected year
+    if (tabButtons.length > 0) {
+      tabButtons[0].classList.add('active');
     }
   
-    function renderModal(data) {
-      modal.innerHTML = `
-        <div class="modal-content">
-          <button class="modal-close">&times;</button>
-          <h2>${data.name}</h2>
-          <p>${data.job_title}, ${data.company}</p>
-          <div>${data.description}</div>
-        </div>
-      `;
-      modal.classList.add('open');
-      modal.querySelector('.modal-close').addEventListener('click', () => {
-        modal.classList.remove('open');
-      });
-    }
-  
-    setInitialTab();
-    attachClickHandlers();
     updateVisibleGroups();
   });
   
