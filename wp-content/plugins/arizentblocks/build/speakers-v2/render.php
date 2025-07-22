@@ -171,8 +171,40 @@ if ($year_dropdown_enabled && !empty($qualified_speakers_by_year)) {
   <?php endif; ?>
 
   <div class="taxonomy-groups tab-panels">
-    <!-- Group Wrappers Render Here by JS -->
-  </div>
+  <?php foreach ($qualified_speakers_by_year as $year_id => $terms): ?>
+    <?php foreach ($terms as $term_id => $speakers): ?>
+      <div class="group-wrapper"
+           data-year-id="<?php echo esc_attr($year_id); ?>"
+           data-term-id="<?php echo esc_attr($term_id); ?>">
+        <?php
+          $term = get_term($term_id);
+          if ($display_group_header && $term):
+        ?>
+          <h3 class="group-title"><?php echo esc_html($term->name); ?></h3>
+        <?php endif; ?>
+
+        <div class="speaker-cards">
+          <?php foreach ($speakers as $speaker): ?>
+            <div class="speaker-card"
+                 data-speaker-id="<?php echo esc_attr($speaker['id']); ?>"
+                 data-speaker-info='<?php echo json_encode($speaker); ?>'>
+              <div class="image">
+                <?php if (!empty($speaker['image'])): ?>
+                  <img src="<?php echo esc_url($speaker['image']); ?>" alt="<?php echo esc_attr($speaker['first_name'] . ' ' . $speaker['last_name']); ?>" />
+                <?php endif; ?>
+              </div>
+              <div class="info">
+                <h4><?php echo esc_html($speaker['first_name'] . ' ' . $speaker['last_name']); ?></h4>
+                <p><?php echo esc_html($speaker['job_title']); ?> | <?php echo esc_html($speaker['company']); ?></p>
+              </div>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    <?php endforeach; ?>
+  <?php endforeach; ?>
+</div>
+
 
   <div class="speaker-modal"></div>
 
