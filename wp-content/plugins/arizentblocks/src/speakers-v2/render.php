@@ -300,9 +300,6 @@ if ($population_method === 'manual' && !empty($manual_speakers)) {
   }
 }
 ?>
-<?php
-// [... previous population logic ...]
-?>
 
 <section class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>">
   <?php if ($show_search): ?>
@@ -319,16 +316,33 @@ if ($population_method === 'manual' && !empty($manual_speakers)) {
     </select>
   <?php endif; ?>
 
-  <?php if ($tabbed_display): ?>
+  <?php
+  // Build ordered display group structure
+  $display_groups = [];
+  if ($taxonomy_source === 'award') {
+    foreach ($award_display_groups as $item) {
+      $term_id = is_object($item['award_name']) ? $item['award_name']->term_id : $item['award_name'];
+      $term_obj = get_term($term_id, 'award');
+      if ($term_obj && !is_wp_error($term_obj)) {
+        $display_groups[$term_obj->term_id] = $item['custom_display_title'] ?: $term_obj->name;
+      }
+    }
+  } elseif ($taxonomy_source === 'role') {
+    foreach ($role_display_groups as $item) {
+      $term_id = is_object($item['taxonomy_value']) ? $item['taxonomy_value']->term_id : $item['taxonomy_value'];
+      $term_obj = get_term($term_id, 'speaker_role');
+      if ($term_obj && !is_wp_error($term_obj)) {
+        $display_groups[$term_obj->term_id] = $item['custom_display_title'] ?: $term_obj->name;
+      }
+    }
+  }
+  ?>
+
+  <?php if ($tabbed_display && !empty($display_groups)): ?>
     <div class="tab-navigation">
-      <?php
-      $first_year = array_key_first($qualified_speakers_by_year);
-      $first_group = $qualified_speakers_by_year[$first_year] ?? [];
-      foreach ($first_group as $group_id => $_):
-        $term_obj = get_term($group_id);
-        ?>
+      <?php foreach ($display_groups as $group_id => $label): ?>
         <button class="tab" data-group-id="<?= esc_attr($group_id); ?>">
-          <?= esc_html($term_obj->name ?? ''); ?>
+          <?= esc_html($label); ?>
         </button>
       <?php endforeach; ?>
     </div>
@@ -337,11 +351,13 @@ if ($population_method === 'manual' && !empty($manual_speakers)) {
   <div class="taxonomy-groups tab-panels">
     <?php foreach ($qualified_speakers_by_year as $year_id => $groups): ?>
       <div class="speaker-year-group" data-year-id="<?= esc_attr($year_id); ?>">
-        <?php foreach ($groups as $group_id => $speakers): ?>
+        <?php foreach ($display_groups as $group_id => $label): ?>
+          <?php $speakers = $groups[$group_id] ?? []; ?>
+          <?php if (empty($speakers)) continue; ?>
           <div class="group-wrapper" data-group-id="<?= esc_attr($group_id); ?>">
             <?php if ($display_group_header): ?>
               <h3 class="group-title">
-                <?= esc_html(get_term($group_id)->name ?? ''); ?>
+                <?= esc_html($label); ?>
               </h3>
             <?php endif; ?>
             <div class="speaker-list">
