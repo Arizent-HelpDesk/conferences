@@ -131,6 +131,7 @@ $speaker_query = new WP_Query([
 ]);
 
 if ($speaker_query->have_posts()) {
+    error_log('Speaker query has posts');
     while ($speaker_query->have_posts()) {
         $speaker_query->the_post();
         $speaker_id = get_the_ID();
