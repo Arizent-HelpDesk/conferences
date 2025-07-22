@@ -1,101 +1,74 @@
-document.addEventListener('DOMContentLoaded', function () {
-    setupSpeakerClickHandlers();
-    setupSpeakerGroupDisplay();
-  });
-  
-  // 🧠 Group Visibility Logic (Tabbed/List + Year Dropdown Support)
-  function setupSpeakerGroupDisplay() {
-    const speakerBlock = document.querySelector('.speaker-block');
-    if (!speakerBlock) return;
-  
-    const tabButtons = speakerBlock.querySelectorAll('.speaker-tabs .tab-button');
-    const yearDropdown = speakerBlock.querySelector('.speaker-year-dropdown select');
-    const groupWrappers = speakerBlock.querySelectorAll('.group-wrapper[data-group-info]');
-    const isTabbed = tabButtons.length > 0;
-    const isMultiYear = !!yearDropdown;
-  
-    let activeTabTermId = isTabbed ? tabButtons[0].dataset.termId : null;
-    let activeYearId = isMultiYear ? yearDropdown.value : null;
-  
-    function parseData(el) {
-      try {
-        return JSON.parse(el.getAttribute('data-group-info'));
-      } catch {
-        return {};
-      }
-    }
-  
-    function updateVisibleGroups() {
-      groupWrappers.forEach(wrapper => {
-        const data = parseData(wrapper);
-        const matchesTab = !isTabbed || data.term_id == activeTabTermId;
-        const matchesYear = !isMultiYear || data.year_id == activeYearId;
-  
-        if (matchesTab && matchesYear) {
-          wrapper.style.display = '';
-          wrapper.classList.add('active');
-        } else {
-          wrapper.style.display = 'none';
-          wrapper.classList.remove('active');
-        }
-      });
-    }
-  
-    if (isTabbed) {
-      tabButtons.forEach(tab => {
-        tab.addEventListener('click', () => {
-          activeTabTermId = tab.dataset.termId;
-          tabButtons.forEach(btn => btn.classList.remove('active'));
-          tab.classList.add('active');
-          updateVisibleGroups();
-        });
-      });
-    }
-  
-    if (isMultiYear) {
-      yearDropdown.addEventListener('change', () => {
-        activeYearId = yearDropdown.value;
-        updateVisibleGroups();
-      });
-    }
-  
-    // Initial render
-    updateVisibleGroups();
-  }
-  
-  // Modal/Page Handling for Speaker Cards
-  function setupSpeakerClickHandlers() {
-    document.querySelectorAll('.speaker-card').forEach(card => {
-      if (card.dataset.listenerAttached === 'true') return;
-      card.dataset.listenerAttached = 'true';
-  
-      card.addEventListener('click', () => {
-        const speakerData = JSON.parse(card.dataset.speakerInfo || '{}');
-        const groupEl = card.closest('.group-wrapper');
-        const groupData = JSON.parse(groupEl?.dataset.groupInfo || '{}');
-  
-        const modalPayload = {
-          ...speakerData,
-          group: groupData,
-        };
-  
-        if (modalPayload.group.click_behavior === 'modal') {
-          modalPayload.group.taxonomy_source === 'award'
-            ? openAwardModal(modalPayload)
-            : openGeneralModal(modalPayload);
-        } else if (modalPayload.group.click_behavior === 'page') {
-          const url = modalPayload.permalink || `/speaker/${modalPayload.slug}`;
-          window.open(url, '_blank');
-        }
-      });
+function showGroupsForActiveTab(tabIndex, activeYearId) {
+    document.querySelectorAll('.group-wrapper').forEach(wrapper => {
+        const metadata = JSON.parse(wrapper.dataset.groupInfo);
+        const matchesYear = metadata.year_id == activeYearId;
+        const matchesTab = wrapper.dataset.tabIndex == tabIndex;
+
+        wrapper.style.display = (matchesYear && matchesTab) ? 'block' : 'none';
     });
-  }
-  
-  function openAwardModal(data) {
-    alert('AWARD MODAL');
-  }
-  
-  function openGeneralModal(data) {
-    alert('GENERAL MODAL');
-  }
-  
+}
+
+function showGroupsForListView(activeYearId) {
+    document.querySelectorAll('.group-wrapper').forEach(wrapper => {
+        const metadata = JSON.parse(wrapper.dataset.groupInfo);
+        wrapper.style.display = (metadata.year_id == activeYearId) ? 'block' : 'none';
+    });
+}
+
+function handleTabClicks(activeYearId) {
+    document.querySelectorAll('.tab-button').forEach(button => {
+        button.addEventListener('click', () => {
+            const tabIndex = button.dataset.tab;
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            showGroupsForActiveTab(tabIndex, activeYearId);
+        });
+    });
+}
+
+function handleYearDropdownChange(showTabs) {
+    const yearSelector = document.getElementById('speaker-year-selector');
+    if (!yearSelector) return;
+
+    yearSelector.addEventListener('change', () => {
+        const selectedYearId = yearSelector.value;
+        if (showTabs) {
+            const activeTab = document.querySelector('.tab-button.active')?.dataset.tab || 0;
+            showGroupsForActiveTab(activeTab, selectedYearId);
+        } else {
+            showGroupsForListView(selectedYearId);
+        }
+    });
+}
+
+function speakerClickHandler() {
+    const cards = document.querySelectorAll('.speaker-card');
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            const data = JSON.parse(card.dataset.speakerInfo);
+            // Open modal or execute behavior based on data
+            console.log('Speaker clicked:', data);
+        });
+    });
+}
+
+// DOMContentLoaded only initializes the UI using the above functions
+document.addEventListener('DOMContentLoaded', () => {
+    const showTabs = document.querySelector('.tab-buttons') !== null;
+    const yearSelector = document.getElementById('speaker-year-selector');
+    const activeYearId = yearSelector ? yearSelector.value : document.querySelector('.group-wrapper')?.dataset.groupInfo?.year_id;
+
+    if (showTabs) {
+        document.querySelectorAll('.tab-button')[0]?.classList.add('active');
+        showGroupsForActiveTab(0, activeYearId);
+        handleTabClicks(activeYearId);
+    } else {
+        showGroupsForListView(activeYearId);
+    }
+
+    if (yearSelector) {
+        handleYearDropdownChange(showTabs);
+    }
+
+    speakerClickHandler();
+});
