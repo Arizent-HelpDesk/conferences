@@ -69,17 +69,17 @@ $all_speakers = get_posts([
 ]);
 
 foreach ($all_speakers as $speaker) {
-  $id = $speaker->ID;
-  $name = get_the_title($id);
-  $job_title = get_field('job_title', $id);
-  $company = get_field('company', $id);
-  $image = get_the_post_thumbnail_url($id, 'medium');
-  $featured = get_field('featured_speaker', $id);
-  $event_years = get_field('event_years', $id);
-  $roles = get_field('speaker_roles', $id) ?: [];
-  $awards = get_field('awards_received', $id) ?: [];
+  $speaker_id = $speaker->ID;
+  $name = get_the_title($speaker_id);
+  $job_title = get_field('job_title', $speaker_id);
+  $company = get_field('company', $speaker_id);
+  $image = get_the_post_thumbnail_url($speaker_id, 'medium');
+  $featured = get_field('featured_speaker', $speaker_id);
+  $event_years = get_field('event_years', $speaker_id);
+  $roles = get_field('speaker_roles', $speaker_id) ?: [];
+  $awards = get_field('awards_received', $speaker_id) ?: [];
 
-  if ($population_method === 'manual' && !in_array($id, $manual_speakers)) continue;
+  if ($population_method === 'manual' && !in_array($speaker_id, $manual_speakers)) continue;
   if ($population_method === 'featured' && !$featured) continue;
 
   $entry_year_ids = ($population_method === 'manual' || $population_method === 'random')
@@ -98,7 +98,7 @@ foreach ($all_speakers as $speaker) {
         if (!is_object($award_year) || $award_year->term_id !== $year_id) continue;
 
         $qualified_speakers_by_year[$year_id][$award_term->term_id][] = [
-          'id' => $id,
+          'id' => $speaker_id,
           'name' => $name,
           'job_title' => $job_title,
           'company' => $company,
@@ -133,25 +133,39 @@ foreach ($all_speakers as $speaker) {
 
         foreach ($groups as $role_id) {
           $qualified_speakers_by_year[$year_id][$role_id][] = [
-            'id' => $id,
+            'id' => $speaker_id,
             'name' => $name,
             'job_title' => $job_title,
             'company' => $company,
             'speaker_image' => $image,
+            'last_name' => get_field('last_name', $speaker_id),
           ];
         }
       }
     } else {
       $qualified_speakers_by_year[$year_id][0][] = [
-        'id' => $id,
+        'id' => $speaker_id,
         'name' => $name,
         'job_title' => $job_title,
         'company' => $company,
         'speaker_image' => $image,
+        'last_name' => get_field('last_name', $speaker_id),
       ];
     }
   }
 }
+
+foreach ($qualified_speakers_by_year as $year_id => &$grouped_terms) {
+    foreach ($grouped_terms as $term_id => &$speakers) {
+      if ($taxonomy_source === 'award') {
+        usort($speakers, fn($a, $b) => ($a['award_rank'] ?? 9999) <=> ($b['award_rank'] ?? 9999));
+      } else {
+        usort($speakers, fn($a, $b) => strcasecmp($a['last_name'], $b['last_name']));
+      }
+    }
+  }
+  unset($grouped_terms); // best practice to avoid reference issues
+  unset($speakers);
 
 if ($population_method === 'random') {
   foreach ($qualified_speakers_by_year as $year_id => &$groups) {
@@ -162,19 +176,22 @@ if ($population_method === 'random') {
 } elseif ($population_method === 'manual') {
   $qualified_speakers_by_year = [];
   $group = [];
-  foreach ($manual_speakers as $id) {
+  foreach ($manual_speakers as $speaker_id) {
     $group[] = [
-      'id' => $id,
-      'name' => get_the_title($id),
-      'job_title' => get_field('job_title', $id),
-      'company' => get_field('company', $id),
-      'speaker_image' => get_the_post_thumbnail_url($id, 'medium'),
+      'id' => $speaker_id,
+      'name' => get_the_title($speaker_id),
+      'job_title' => get_field('job_title', $speaker_id),
+      'company' => get_field('company', $speaker_id),
+      'speaker_image' => get_the_post_thumbnail_url($speaker_id, 'medium'),
     ];
   }
   foreach ($active_year_ids as $yid) {
     $qualified_speakers_by_year[$yid][0] = $group;
   }
 }
+
+
+
 ?>
 
 
