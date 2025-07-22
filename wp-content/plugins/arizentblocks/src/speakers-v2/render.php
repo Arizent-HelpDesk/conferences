@@ -175,6 +175,20 @@ if ($population_method === 'random') {
     $qualified_speakers_by_year[$yid][0] = $group;
   }
 }
+
+// 🔁 Then sort groups once
+if (!in_array($population_method, ['manual', 'random'])) {
+    foreach ($qualified_speakers_by_year as $year_id => &$grouped_terms) {
+      foreach ($grouped_terms as $term_id => &$speakers) {
+        if ($taxonomy_source === 'award') {
+          usort($speakers, fn($a, $b) => ($a['award_rank'] ?? 9999) <=> ($b['award_rank'] ?? 9999));
+        } else {
+          usort($speakers, fn($a, $b) => strcasecmp($a['last_name'] ?? '', $b['last_name'] ?? ''));
+        }
+      }
+    }
+    unset($grouped_terms, $speakers); // avoid lingering references
+  }
 ?>
 
 
