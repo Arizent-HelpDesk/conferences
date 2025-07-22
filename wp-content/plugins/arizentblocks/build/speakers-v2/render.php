@@ -6,6 +6,25 @@
  * tabbed or list view, modal triggers, and CTA support.
  */
 
+ // === Define block field variables ===
+$taxonomy_source = get_field('taxonomy_source') ?? 'role';
+$year_dropdown_enabled = get_field('show_year_dropdown') ?? false;
+
+$display_group_config        = $taxonomy_source === 'award'
+    ? get_field('award_display_groups')
+    : get_field('role_display_groups');
+$show_tabs = get_field('show_tabs') ?? false;
+$allow_duplicates = get_field('allow_duplicate_roles') ?? false;
+$display_group_header = get_field('display_group_header');
+$cta_text = get_field('cta_text');
+$cta_link = get_acf_link(get_field('cta_link'));
+$btn_class = get_field('cta_button_class') ?? 'cta-button';
+$btn_inline_styles = get_field('cta_button_styles') ?? '';
+$speaker_background_texture = get_field('speaker_background_texture', 'option');
+$highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
+$block_title = get_field('title') ?? '';
+$block_subtitle = get_field('subtitle') ?? '';
+
 $speakers = get_posts([
   'post_type' => 'speaker',
   'posts_per_page' => -1,
