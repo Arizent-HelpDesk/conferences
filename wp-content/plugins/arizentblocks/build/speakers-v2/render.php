@@ -275,11 +275,15 @@ if ($population_method === 'manual' && !empty($manual_speakers)) {
     $speaker_data = [
       'id' => $speaker_id,
       'name' => get_the_title($speaker_id),
+      'first_name' => get_field('first_name', $speaker_id),
+      'last_name' => get_field('last_name', $speaker_id),
       'permalink' => get_permalink($speaker_id),
       'job_title' => get_field('job_title', $speaker_id),
       'company' => get_field('company', $speaker_id),
       'photo' => get_field('photo', $speaker_id),
       'featured' => get_field('featured_speaker', $speaker_id),
+      'speaker_image' => get_field('speaker_image', $speaker_id),
+      'company_logo' => get_field('company_logo', $speaker_id) ?: null,
     ];
 
     $speaker_years = get_field('event_years', $speaker_id);
@@ -343,8 +347,8 @@ if ($population_method === 'manual' && !empty($manual_speakers)) {
             <div class="speaker-list">
               <?php foreach ($speakers as $speaker): ?>
                 <div class="speaker-card" data-speaker-id="<?= esc_attr($speaker['id']); ?>">
-                  <?php if (!empty($speaker['photo'])): ?>
-                    <img class="speaker-photo" src="<?= esc_url($speaker['photo']['url']); ?>" alt="<?= esc_attr($speaker['name']); ?>">
+                  <?php if (!empty($speaker['speaker_image'])): ?>
+                    <img class="speaker-photo" src="<?= esc_url($speaker['speaker_image']); ?>" alt="<?= esc_attr($speaker['name']); ?>">
                   <?php endif; ?>
 
                   <?php if ($taxonomy_source === 'award' && isset($speaker['award_rank'])): ?>
