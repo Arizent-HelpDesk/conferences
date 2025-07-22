@@ -84,7 +84,8 @@ if ($population_method === 'all') {
       if (!$speaker_years) continue;
 
       foreach ($speaker_years as $year_term) {
-        $year_id = $year_term->term_id;
+        $year_obj = is_object($year_term) ? $year_term : get_term($year_term, 'event-year');
+        $year_id = $year_obj->term_id;
         if ($year_mode === 'single' && !in_array($year_id, $active_year_ids)) continue;
 
         if ($taxonomy_source === 'none') {
@@ -169,7 +170,8 @@ if ($population_method === 'featured') {
       if (!$speaker_years) continue;
 
       foreach ($speaker_years as $year_term) {
-        $year_id = $year_term->term_id;
+        $year_obj = is_object($year_term) ? $year_term : get_term($year_term, 'event-year');
+        $year_id = $year_obj->term_id;
         if (!in_array($year_id, $active_year_ids)) continue;
         $qualified_speakers_by_year[$year_id]['featured'][] = $speaker_data;
       }
@@ -207,7 +209,9 @@ if ($population_method === 'random') {
       if (!$speaker_years) continue;
 
       foreach ($speaker_years as $year_term) {
-        if (!in_array($year_term->term_id, $active_year_ids)) continue;
+        $year_obj = is_object($year_term) ? $year_term : get_term($year_term, 'event-year');
+        $year_id = $year_obj->term_id;
+        if (!in_array($year_id, $active_year_ids)) continue;
         $has_match = true;
       }
       if (!$has_match) continue;
@@ -282,7 +286,8 @@ if ($population_method === 'manual' && !empty($manual_speakers)) {
     if (!$speaker_years || empty($speaker_years)) continue;
 
     foreach ($speaker_years as $year_term) {
-      $year_id = $year_term->term_id;
+        $year_obj = is_object($year_term) ? $year_term : get_term($year_term, 'event-year');
+        $year_id = $year_obj->term_id;
       if (!in_array($year_id, $active_year_ids)) continue;
 
       $qualified_speakers_by_year[$year_id]['manual'][] = $speaker_data;
