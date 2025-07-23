@@ -395,7 +395,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
 
                                     <?php if ($taxonomy_source === 'award' && isset($speaker['award']['award_rank'])): ?>
                                         <div class="rank-badge">
-                                            <?= esc_html($speaker['award_rank']); ?>
+                                            <?= esc_html($speaker['award']['award_rank']); ?>
                                         </div>
                                     <?php endif; ?>
 
@@ -405,10 +405,9 @@ if (!in_array($population_method, ['manual', 'random'])) {
                                     </div>
 
                                     <?php if ($taxonomy_source === 'role'): ?>
-                                        <?php $logo = get_field('company_logo', $speaker['id']); ?>
-                                        <?php if (!empty($logo)): ?>
+                                        <?php if (!empty($speaker['company_logo'])): ?>
                                             <div class="company-logo">
-                                                <img src="<?= esc_url($logo['url']); ?>" alt="<?= esc_attr($speaker['company']); ?>">
+                                                <img src="<?= esc_url($speaker['company_logo']); ?>" alt="<?= esc_attr($speaker['company']); ?>">
                                             </div>
                                         <?php endif; ?>
                                     <?php endif; ?>
