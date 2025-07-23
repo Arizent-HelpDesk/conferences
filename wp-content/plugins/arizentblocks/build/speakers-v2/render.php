@@ -5,6 +5,9 @@
  */
 
 // === Define block field variables ===
+$block_title = get_field('title') ?? null;
+$block_subtitle = get_field('subtitle') ?? null;
+
 $population_method = get_field('population_method') ?? 'all';
 $taxonomy_source = get_field('taxonomy_source') ?? 'none';
 
@@ -367,6 +370,12 @@ if (!in_array($population_method, ['manual', 'random'])) {
 
 
 <section class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>">
+    <?php if ($block_title) : ?>
+        <div><?= esc_html($block_title); ?></div>
+    <?php endif; ?>
+    <?php if ($block_subtitle) : ?>
+        <div><?= esc_html($block_subtitle); ?></div>
+    <?php endif; ?>
     <?php if ($show_search): ?>
         <input type="text" class="speaker-search" placeholder="Search speakers..." />
     <?php endif; ?>
