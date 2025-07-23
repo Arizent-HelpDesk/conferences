@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
 					wrapper.classList.remove("js-hidden");
 				});
 
-				const tabs = document.querySelectorAll(".speaker-tab");
+				const tabs = document.querySelectorAll(".taxonomy-tab");
 				let firstVisibleTab = null;
 
 				tabs.forEach((tab) => {

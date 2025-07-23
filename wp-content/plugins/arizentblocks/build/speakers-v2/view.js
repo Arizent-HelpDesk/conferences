@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
           wrapper.style.display = show ? "" : "none";
           wrapper.classList.remove("js-hidden");
         });
-        const tabs = document.querySelectorAll(".speaker-tab");
+        const tabs = document.querySelectorAll(".taxonomy-tab");
         let firstVisibleTab = null;
         tabs.forEach(tab => {
           const groupId = tab.dataset.groupId;
