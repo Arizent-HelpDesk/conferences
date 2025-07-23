@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
 	const yearSelect = document.querySelector(".speaker-year-select");
-	const tabButtons = document.querySelectorAll(".tab-navigation .tab");
+	const tabButtons = document.querySelectorAll(".tab-navigation .taxonomy-tab");
 	const yearGroups = document.querySelectorAll(".speaker-year-group");
 
 	function showRelevantGroups(selectedYearId, selectedGroupId = null) {
@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				});
 
 				// 👇 Automatically switch to first visible tab if current tab was hidden
-				const activeTab = document.querySelector(".speaker-tab.active");
+				const activeTab = document.querySelector(".taxonomy-tab.active");
 				const activeGroupId = activeTab?.dataset.groupId;
 				const activeGroupWrapper = yearGroup.querySelector(
 					`.group-wrapper[data-group-id="${activeGroupId}"]`,
@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	if (yearSelect) {
 		yearSelect.addEventListener("change", () => {
 			const selectedYearId = yearSelect.value;
-			const activeTab = document.querySelector(".tab-navigation .tab.active");
+			const activeTab = document.querySelector(".tab-navigation .taxonomy-tab.active");
 			const selectedGroupId = activeTab ? activeTab.dataset.groupId : null;
 			showRelevantGroups(selectedYearId, selectedGroupId);
 		});
