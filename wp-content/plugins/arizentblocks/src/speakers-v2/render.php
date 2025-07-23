@@ -310,7 +310,7 @@ if ($population_method === 'random') {
         }
         $roles = get_field('speaker_roles', $speaker_id) ?: [];
         $awards = get_field('awards_received', $speaker_id) ?: [];
-        
+
         $group[] = [
             'id' => $speaker_id,
             'name' => $name,
@@ -393,7 +393,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
                                         <img class="speaker-photo" src="<?= esc_url($speaker['speaker_image']); ?>" alt="<?= esc_attr($speaker['name']); ?>">
                                     <?php endif; ?>
 
-                                    <?php if ($taxonomy_source === 'award' && isset($speaker['award_rank'])): ?>
+                                    <?php if ($taxonomy_source === 'award' && isset($speaker['award']['award_rank'])): ?>
                                         <div class="rank-badge">
                                             <?= esc_html($speaker['award_rank']); ?>
                                         </div>
