@@ -346,9 +346,8 @@ if ($population_method === 'random') {
             'population_method' => $population_method,
         ];
     }
-    foreach ($active_year_ids as $yid) {
-        $qualified_speakers_by_year[$yid][0] = $group;
-    }
+
+    $qualified_speakers_by_year[0][0] = $group;
 }
 
 // 🔁 Then sort groups once
@@ -367,7 +366,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
 ?>
 
 
-<section class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>">
+<section class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>" data-population-method="<?= esc_attr($population_method); ?>">
     <?php if ($show_search): ?>
         <input type="text" class="speaker-search" placeholder="Search speakers..." />
     <?php endif; ?>
@@ -398,16 +397,27 @@ if (!in_array($population_method, ['manual', 'random'])) {
     <div class="taxonomy-groups tab-panels">
         <?php foreach ($qualified_speakers_by_year as $year_id => $groups): ?>
             <div class="speaker-year-group" data-year-id="<?= esc_attr($year_id); ?>">
-                <?php foreach ($display_groups as $group_id => $group_info): ?>
+                <?php
+                $group_ids_to_render = [];
+
+                if ($population_method === 'manual') {
+                    // Manual speakers live in [0][0]
+                    $group_ids_to_render = [0 => ['label' => '', 'term_name' => '']];
+                } else {
+                    $group_ids_to_render = $display_groups;
+                }
+                ?>
+
+                <?php foreach ($group_ids_to_render as $group_id => $group_info): ?>
                     <?php $speakers = $groups[$group_id] ?? []; ?>
                     <?php if (empty($speakers)) continue; ?>
                     <div class="group-wrapper js-hidden" data-group-id="<?= esc_attr($group_id); ?>">
                         <?php if ($display_group_header): ?>
                             <h3 class="group-title">
                                 <?= esc_html(
-                                    $taxonomy_source === 'award'
-                                        ? $group_info['term_name']  // Award = actual taxonomy name
-                                        : $group_info['label']      // Role/default = custom label
+                                    $population_method === 'manual'
+                                        ? ''
+                                        : ($taxonomy_source === 'award' ? $group_info['term_name'] : $group_info['label'])
                                 ); ?>
                             </h3>
                         <?php endif; ?>
