@@ -361,7 +361,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
 
     <?php if ($show_year_dropdown && count($available_years) > 1): ?>
         <div class="year-dropdown-wrapper">
-            <div>Viewing <?php echo esc_html($taxonomy_source === 'award' ? 'Honorees' : 'Speakers'); ?> from </div>
+            <div class="year-dropdown-copy">Viewing <?php echo esc_html($taxonomy_source === 'award' ? 'Honorees' : 'Speakers'); ?> from </div>
                 <select class="speaker-year-select" name="years" id="year-dropdown">
                     <?php foreach ($available_years as $year): ?>
                         <option value="<?= esc_attr($year->term_id); ?>">
