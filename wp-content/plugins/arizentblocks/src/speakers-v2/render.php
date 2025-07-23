@@ -385,7 +385,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
                 <?php foreach ($display_groups as $group_id => $label): ?>
                     <?php $speakers = $groups[$group_id] ?? []; ?>
                     <?php if (empty($speakers)) continue; ?>
-                    <div class="group-wrapper" data-group-id="<?= esc_attr($group_id); ?>">
+                    <div class="group-wrapper js-hidden" data-group-id="<?= esc_attr($group_id); ?>">
                         <?php if ($display_group_header): ?>
                             <h3 class="group-title">
                                 <?= esc_html($label); ?>

@@ -1,3 +1,13 @@
+.js-hidden {
+    display: none !important;
+  }
+
+.speaker-block {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
 .tab-navigation {
     display: flex;
     gap: 0.5rem;

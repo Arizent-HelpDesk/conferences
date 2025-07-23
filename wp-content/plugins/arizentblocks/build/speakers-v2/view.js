@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
           const groupId = wrapper.dataset.groupId;
           const show = !selectedGroupId || groupId === selectedGroupId;
           wrapper.style.display = show ? '' : 'none';
+          wrapper.classList.remove('js-hidden');
         });
       }
     });
