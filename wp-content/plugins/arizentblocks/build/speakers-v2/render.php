@@ -346,11 +346,11 @@ if ($population_method === 'random') {
             'population_method' => $population_method,
         ];
     }
-
+    
     $qualified_speakers_by_year[0][0] = $group;
 }
 
-// 🔁 Then sort groups once
+// Then sort groups once
 if (!in_array($population_method, ['manual', 'random'])) {
     foreach ($qualified_speakers_by_year as $year_id => &$grouped_terms) {
         foreach ($grouped_terms as $term_id => &$speakers) {
@@ -366,7 +366,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
 ?>
 
 
-<section class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>" data-population-method="<?= esc_attr($population_method); ?>">
+<section class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>">
     <?php if ($show_search): ?>
         <input type="text" class="speaker-search" placeholder="Search speakers..." />
     <?php endif; ?>
@@ -388,7 +388,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
         <div class="tab-navigation">
             <?php foreach ($display_groups as $group_id => $group_info): ?>
                 <button class="taxonomy-tab" data-group-id="<?= esc_attr($group_id); ?>">
-                    <?= esc_html($$group_info['label']); ?>
+                    <?= esc_html($group_info['label']); ?>
                 </button>
             <?php endforeach; ?>
         </div>
