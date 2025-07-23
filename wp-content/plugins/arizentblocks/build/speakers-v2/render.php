@@ -371,7 +371,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
 
 <section class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>">
     <?php if ($block_title) : ?>
-        <h1 class="block_title"><?= esc_html($block_title); ?></h1>
+        <div class="block_title"><?= esc_html($block_title); ?></div>
     <?php endif; ?>
     <?php if ($block_subtitle) : ?>
         <div class="block_subtitle"><?= esc_html($block_subtitle); ?></div>
