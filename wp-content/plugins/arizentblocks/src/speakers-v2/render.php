@@ -159,7 +159,7 @@ foreach ($all_speakers as $speaker) {
 
                 $assigned = false;
 
-                // 🔷 Check primary role
+                // Check primary role
                 if ($primary instanceof WP_Term && in_array($primary->term_id, $allowed_term_ids)) {
                     $qualified_speakers_by_year[$year_id][$primary->term_id][] = [
                         'id' => $speaker_id,
@@ -186,7 +186,7 @@ foreach ($all_speakers as $speaker) {
                     if (!$allow_duplicates) break;
                 }
 
-                // 🔷 Check additional roles if not assigned yet or allow_duplicates
+                // Check additional roles if not assigned yet or allow_duplicates
                 if ($allow_duplicates || !$assigned) {
                     foreach ($additional as $add_term) {
                         if ($add_term instanceof WP_Term && in_array($add_term->term_id, $allowed_term_ids)) {
@@ -400,7 +400,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
                 <?php foreach ($display_groups as $group_id => $group_info): ?>
                     <?php $speakers = $groups[$group_id] ?? []; ?>
                     <?php if (empty($speakers)) continue; ?>
-                    <div class="group-wrapper js-hidden" data-group-id="<?= esc_attr($group_id); ?>">
+                    <div class="group-wrapper<?= (($show_year_dropdown || $tabbed_display) ? ' js-hidden' : ''); ?>" data-group-id="<?= esc_attr($group_id); ?>">
                         <?php if ($display_group_header): ?>
                             <h3 class="group-title">
                                 <?= esc_html(
