@@ -360,7 +360,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
     <?php endif; ?>
 
     <?php if ($show_year_dropdown && count($available_years) > 1): ?>
-        <select class="speaker-year-select">
+        <select class="speaker-year-select" name="years" id="year-dropdown">
             <?php foreach ($available_years as $year): ?>
                 <option value="<?= esc_attr($year->term_id); ?>">
                     <?= esc_html($year->name); ?>
