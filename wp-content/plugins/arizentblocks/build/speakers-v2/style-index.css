@@ -11,6 +11,22 @@
   padding: 20px;
 }
 
+.speaker-block .block-title {
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 700;
+  padding: 0 20px 16px;
+  text-align: center;
+}
+
+.speaker-block .block-subtitle {
+  font-size: 20px;
+  line-height: 32px;
+  padding-left: 20px;
+  padding-right: 20px;
+  text-align: center;
+}
+
 .year-dropdown-wrapper {
   display: flex;
   align-items: center;
