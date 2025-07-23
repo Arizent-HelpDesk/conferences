@@ -23,6 +23,10 @@ $manual_speakers = get_field('manual_speaker_selection') ?? [];
 $role_display_groups = ($taxonomy_source === 'role') ? get_field('role_display_groups') : [];
 $award_display_groups = ($taxonomy_source === 'award') ? get_field('award_display_groups') : [];
 
+// STYLING VARIABLES
+$speaker_background_texture = get_field('speaker_background_texture', 'option');
+$highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
+
 $display_groups = [];
 $allowed_term_ids = [];
 
@@ -79,7 +83,9 @@ foreach ($all_speakers as $speaker) {
     $job_title = get_field('job_title', $speaker_id);
     $company = get_field('company', $speaker_id);
     $company_logo = get_field('company_logo', $speaker_id);
-    $headshot = get_field('speaker_image', $speaker_id);
+    $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
+    $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
+    $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($background_texture);
     $show_email = get_field('display_email_on_website', $speaker_id);
     $email = $show_email ? get_field('email', $speaker_id) : '';
     $show_socials = get_field('show_speaker_socials', $speaker_id);
@@ -94,9 +100,6 @@ foreach ($all_speakers as $speaker) {
     $event_years = get_field('event_years', $speaker_id);
     $roles = get_field('speaker_roles', $speaker_id) ?: [];
     $awards = get_field('awards_received', $speaker_id) ?: [];
-
-    error_log("Evaluating speaker ID {$speaker_id} for role assignment");
-    error_log("Roles: " . print_r($roles, true));
 
     if ($population_method === 'manual' && !in_array($speaker_id, $manual_speakers)) continue;
     if ($population_method === 'featured' && !$featured) continue;
@@ -126,7 +129,7 @@ foreach ($all_speakers as $speaker) {
                     'job_title' => $job_title,
                     'company' => $company,
                     'company_logo' => $company_logo,
-                    'speaker_image' => $headshot,
+                    'speaker_image' =>  $speaker_image,
                     'email' => $email,
                     'socials' => $socials,
                     'featured' => $featured,
@@ -162,7 +165,7 @@ foreach ($all_speakers as $speaker) {
                         'job_title' => $job_title,
                         'company' => $company,
                         'company_logo' => $company_logo,
-                        'speaker_image' => $headshot,
+                        'speaker_image' =>  $speaker_image,
                         'email' => $email,
                         'socials' => $socials,
                         'featured' => $featured,
@@ -191,7 +194,7 @@ foreach ($all_speakers as $speaker) {
                                 'job_title' => $job_title,
                                 'company' => $company,
                                 'company_logo' => $company_logo,
-                                'speaker_image' => $headshot,
+                                'speaker_image' =>  $speaker_image,
                                 'email' => $email,
                                 'socials' => $socials,
                                 'featured' => $featured,
@@ -218,7 +221,7 @@ foreach ($all_speakers as $speaker) {
                 'job_title' => $job_title,
                 'company' => $company,
                 'company_logo' => $company_logo,
-                'speaker_image' => $headshot,
+                'speaker_image' =>  $speaker_image,
                 'email' => $email,
                 'socials' => $socials,
                 'featured' => $featured,
@@ -253,7 +256,9 @@ if ($population_method === 'random') {
         $job_title = get_field('job_title', $speaker_id);
         $company = get_field('company', $speaker_id);
         $company_logo = get_field('company_logo', $speaker_id);
-        $headshot = get_field('speaker_image', $speaker_id);
+        $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
+        $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
+        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($background_texture);
         $show_email = get_field('display_email_on_website', $speaker_id);
         $email = $show_email ? get_field('email', $speaker_id) : '';
         $show_socials = get_field('show_speaker_socials', $speaker_id);
@@ -277,7 +282,7 @@ if ($population_method === 'random') {
             'job_title' => $job_title,
             'company' => $company,
             'company_logo' => $company_logo,
-            'speaker_image' => $headshot,
+            'speaker_image' =>  $speaker_image,
             'email' => $email,
             'socials' => $socials,
             'featured' => $featured,
@@ -302,7 +307,9 @@ if ($population_method === 'random') {
         $job_title = get_field('job_title', $speaker_id);
         $company = get_field('company', $speaker_id);
         $company_logo = get_field('company_logo', $speaker_id);
-        $headshot = get_field('speaker_image', $speaker_id);
+        $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
+        $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
+        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($background_texture);
         $show_email = get_field('display_email_on_website', $speaker_id);
         $email = $show_email ? get_field('email', $speaker_id) : '';
         $show_socials = get_field('show_speaker_socials', $speaker_id);
@@ -326,7 +333,7 @@ if ($population_method === 'random') {
             'job_title' => $job_title,
             'company' => $company,
             'company_logo' => $company_logo,
-            'speaker_image' => $headshot,
+            'speaker_image' =>  $speaker_image,
             'email' => $email,
             'socials' => $socials,
             'featured' => $featured,
@@ -362,13 +369,13 @@ if (!in_array($population_method, ['manual', 'random'])) {
     <?php if ($show_year_dropdown && count($available_years) > 1): ?>
         <div class="year-dropdown-wrapper">
             <div class="year-dropdown-copy">Viewing <?php echo esc_html($taxonomy_source === 'award' ? 'Honorees' : 'Speakers'); ?> from </div>
-                <select class="speaker-year-select" name="years" id="year-dropdown">
-                    <?php foreach ($available_years as $year): ?>
-                        <option value="<?= esc_attr($year->term_id); ?>">
-                            <?= esc_html($year->name); ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
+            <select class="speaker-year-select" name="years" id="year-dropdown">
+                <?php foreach ($available_years as $year): ?>
+                    <option value="<?= esc_attr($year->term_id); ?>">
+                        <?= esc_html($year->name); ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
         </div>
     <?php endif; ?>
 
@@ -397,28 +404,24 @@ if (!in_array($population_method, ['manual', 'random'])) {
                         <div class="speaker-list">
                             <?php foreach ($speakers as $speaker): ?>
                                 <div class="speaker-card" data-speaker-id="<?= esc_attr($speaker['id']); ?>">
-                                    <?php if (!empty($speaker['speaker_image'])): ?>
-                                        <img class="speaker-photo" src="<?= esc_url($speaker['speaker_image']); ?>" alt="<?= esc_attr($speaker['name']); ?>">
-                                    <?php endif; ?>
-
-                                    <?php if ($taxonomy_source === 'award' && isset($speaker['award']['award_rank'])): ?>
-                                        <div class="rank-badge">
-                                            <?= esc_html($speaker['award']['award_rank']); ?>
-                                        </div>
-                                    <?php endif; ?>
-
+                                    <div class="speaker-image-wrapper" style="background-image: url('<?php echo esc_url($background_texture); ?>');">
+                                        <?php if (!empty($speaker['speaker_image'])): ?>
+                                            <img src="<?php echo esc_url($speaker['speaker_image']); ?>" alt="<?php echo esc_attr($speaker['name']); ?>">
+                                        <?php endif; ?>
+                                        <?php if ($taxonomy_source === 'award' && isset($speaker['award']['award_rank'])): ?>
+                                            <div class="speaker-image-overlay rank-box">
+                                                <span><?php echo esc_html($speaker['award']['award_rank']); ?></span>
+                                            </div>
+                                        <?php elseif (isset($speaker['company_logo'])): ?>
+                                            <div class="speaker-image-overlay company-logo">
+                                                <img src="<?php echo esc_url($speaker['company_logo']); ?>" alt="<?php echo esc_html($speaker['company']); ?>">
+                                            </div>
+                                        <?php endif; ?>
+                                    </div>
                                     <div class="speaker-info">
                                         <h4><?= esc_html($speaker['name']); ?></h4>
                                         <p><?= esc_html($speaker['job_title']); ?>, <?= esc_html($speaker['company']); ?></p>
                                     </div>
-
-                                    <?php if ($taxonomy_source === 'role'): ?>
-                                        <?php if (!empty($speaker['company_logo'])): ?>
-                                            <div class="company-logo">
-                                                <img src="<?= esc_url($speaker['company_logo']); ?>" alt="<?= esc_attr($speaker['company']); ?>">
-                                            </div>
-                                        <?php endif; ?>
-                                    <?php endif; ?>
                                 </div>
                             <?php endforeach; ?>
                         </div>

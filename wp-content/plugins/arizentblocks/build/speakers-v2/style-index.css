@@ -38,7 +38,7 @@
 .tab-navigation {
   display: flex;
   gap: 0.5rem;
-  margin-bottom: 1rem;
+  margin-bottom: 3rem;
   flex-wrap: wrap;
   border-bottom: 1px solid #c0c0c0;
 }
@@ -70,46 +70,101 @@
   margin-bottom: 2rem;
 }
 
+.group-title {
+  padding-bottom: 40px;
+  text-align: center;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
 .speaker-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  justify-content: center;
+  max-width: 1240px;
+  margin: 0 auto;
 }
 
 .speaker-card {
-  border: 1px solid #ccc;
-  padding: 1rem;
-  text-align: center;
-  border-radius: 0.25rem;
+  border: 1px solid #c0c0c0;
+  border-radius: 2px;
   background: #fff;
-}
-
-.speaker-photo {
   width: 100%;
-  height: auto;
-  border-radius: 0.25rem;
-  margin-bottom: 0.5rem;
 }
 
-.rank-badge {
-  background: #f60;
-  color: white;
-  padding: 0.25rem 0.5rem;
-  border-radius: 999px;
-  display: inline-block;
-  font-weight: bold;
-  margin-bottom: 0.5rem;
+.speaker-image-wrapper {
+  aspect-ratio: 1/1;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background-size: contain;
+  background-position: center;
 }
 
-.speaker-info h4 {
-  font-size: 1.1rem;
-  margin: 0.5rem 0 0.25rem;
+.speaker-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
 }
 
-.speaker-info p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: #555;
+.speaker-image-overlay {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 64px;
+  width: 64px;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.speaker-image-overlay.rank-box {
+  background-color: #121212;
+  color: #FFF;
+}
+
+.speaker-image-overlay.company-logo {
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.3);
+  padding: 2px;
+}
+
+.speaker-image-overlay.company-logo img {
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+
+.speaker-info {
+  padding: 16px 16px 48px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.speaker-info .name {
+  font-size: 22px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.speaker-info .job-title, .speaker-info .company {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.speaker-info .company {
+  font-weight: 700;
 }
 
 .company-logo img {
