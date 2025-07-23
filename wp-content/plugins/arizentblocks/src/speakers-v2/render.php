@@ -255,7 +255,7 @@ if ($population_method === 'random') {
         $last_name = get_field('last_name', $speaker_id);
         $job_title = get_field('job_title', $speaker_id);
         $company = get_field('company', $speaker_id);
-        $company_logo = get_field('company_logo', $speaker_id);
+        $company_logo = get_field('company_logo', $speaker_id) ?: null;
         $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
         $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
         $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($background_texture);
@@ -408,11 +408,11 @@ if (!in_array($population_method, ['manual', 'random'])) {
                                         <?php if (!empty($speaker['speaker_image'])): ?>
                                             <img src="<?php echo esc_url($speaker['speaker_image']); ?>" alt="<?php echo esc_attr($speaker['name']); ?>">
                                         <?php endif; ?>
-                                        <?php if ($taxonomy_source === 'award' && isset($speaker['award']['award_rank'])): ?>
+                                        <?php if ($taxonomy_source === 'award' && $speaker['award']['award_rank']): ?>
                                             <div class="speaker-image-overlay rank-box">
                                                 <span><?php echo esc_html($speaker['award']['award_rank']); ?></span>
                                             </div>
-                                        <?php elseif (isset($speaker['company_logo'])): ?>
+                                        <?php elseif ($speaker['company_logo']): ?>
                                             <div class="speaker-image-overlay company-logo">
                                                 <img src="<?php echo esc_url($speaker['company_logo']); ?>" alt="<?php echo esc_html($speaker['company']); ?>">
                                             </div>
