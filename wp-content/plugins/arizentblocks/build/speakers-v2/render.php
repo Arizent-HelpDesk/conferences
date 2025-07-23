@@ -36,7 +36,10 @@ if ($taxonomy_source === 'award') {
         $term_id = is_object($item['taxonomy_value']) ? $item['taxonomy_value']->term_id : $item['taxonomy_value'];
         $term_obj = get_term($term_id, 'award');
         if ($term_obj && !is_wp_error($term_obj)) {
-            $display_groups[$term_id] = $item['custom_display_title'] ?: $term_obj->name;
+            $display_groups[$term_id] = [
+                'label' => $item['custom_display_title'] ?: $term_obj->name,
+                'term_name' => $term_obj->name,
+            ];
             $allowed_term_ids[] = $term_id;
         }
     }
@@ -45,7 +48,10 @@ if ($taxonomy_source === 'award') {
         $term_id = is_object($item['taxonomy_value']) ? $item['taxonomy_value']->term_id : $item['taxonomy_value'];
         $term_obj = get_term($term_id, 'speaker_role');
         if ($term_obj && !is_wp_error($term_obj)) {
-            $display_groups[$term_id] = $item['custom_display_title'] ?: $term_obj->name;
+            $display_groups[$term_id] = [
+                'label' => $item['custom_display_title'] ?: $term_obj->name,
+                'term_name' => $term_obj->name,
+            ];
             $allowed_term_ids[] = $term_id;
         }
     }
@@ -381,9 +387,9 @@ if (!in_array($population_method, ['manual', 'random'])) {
 
     <?php if ($tabbed_display && !empty($display_groups)): ?>
         <div class="tab-navigation">
-            <?php foreach ($display_groups as $group_id => $label): ?>
+            <?php foreach ($display_groups as $group_id => $group_info): ?>
                 <button class="taxonomy-tab" data-group-id="<?= esc_attr($group_id); ?>">
-                    <?= esc_html($label); ?>
+                    <?= esc_html($$group_info['label']); ?>
                 </button>
             <?php endforeach; ?>
         </div>
@@ -392,13 +398,17 @@ if (!in_array($population_method, ['manual', 'random'])) {
     <div class="taxonomy-groups tab-panels">
         <?php foreach ($qualified_speakers_by_year as $year_id => $groups): ?>
             <div class="speaker-year-group" data-year-id="<?= esc_attr($year_id); ?>">
-                <?php foreach ($display_groups as $group_id => $label): ?>
+                <?php foreach ($display_groups as $group_id => $group_info): ?>
                     <?php $speakers = $groups[$group_id] ?? []; ?>
                     <?php if (empty($speakers)) continue; ?>
                     <div class="group-wrapper js-hidden" data-group-id="<?= esc_attr($group_id); ?>">
                         <?php if ($display_group_header): ?>
                             <h3 class="group-title">
-                                <?= esc_html($label); ?>
+                                <?= esc_html(
+                                    $taxonomy_source === 'award'
+                                        ? $group_info['term_name']  // Award = actual taxonomy name
+                                        : $group_info['label']      // Role/default = custom label
+                                ); ?>
                             </h3>
                         <?php endif; ?>
                         <div class="speaker-list">
