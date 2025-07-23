@@ -32,19 +32,35 @@
     width: 100%;
     max-width: 400px;
   }
-  .speaker-year-select {
-    margin-bottom: 1rem;
-    padding: 0.5rem;
-    font-size: 1rem;
+
+  // YEAR DROPDOWN
+  .year-dropdown-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    padding-bottom: 40px;
   }
+
+  .speaker-year-select {
+    padding: 8px 16px;
+    font-size: 18px;
+    border: unset;
+    border-radius: 2px;
+    border-right: 16px solid transparent;
+    outline: 1px solid #C0C0C0;
+  }
+
   .group-wrapper {
     margin-bottom: 2rem;
   }
+
   .speaker-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1rem;
   }
+
   .speaker-card {
     border: 1px solid #ccc;
     padding: 1rem;
@@ -52,12 +68,14 @@
     border-radius: 0.25rem;
     background: #fff;
   }
+
   .speaker-photo {
     width: 100%;
     height: auto;
     border-radius: 0.25rem;
     margin-bottom: 0.5rem;
   }
+
   .rank-badge {
     background: #f60;
     color: white;
@@ -67,15 +85,18 @@
     font-weight: bold;
     margin-bottom: 0.5rem;
   }
+
   .speaker-info h4 {
     font-size: 1.1rem;
     margin: 0.5rem 0 0.25rem;
   }
+
   .speaker-info p {
     margin: 0;
     font-size: 0.9rem;
     color: #555;
   }
+
   .company-logo img {
     max-width: 100px;
     margin-top: 0.5rem;

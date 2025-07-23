@@ -143,13 +143,13 @@ foreach ($all_speakers as $speaker) {
                 $primary = $role_entry['primary_role'] ?? null;
                 $additional = $role_entry['additional_roles'] ?? [];
                 $role_year = $role_entry['active_role_year'] ?? null;
-        
+
                 if (!is_object($role_year) || $role_year->term_id !== $year_id) {
                     continue; // Year mismatch
                 }
-        
+
                 $assigned = false;
-        
+
                 // 🔷 Check primary role
                 if ($primary instanceof WP_Term && in_array($primary->term_id, $allowed_term_ids)) {
                     $qualified_speakers_by_year[$year_id][$primary->term_id][] = [
@@ -176,7 +176,7 @@ foreach ($all_speakers as $speaker) {
                     $assigned = true;
                     if (!$allow_duplicates) break;
                 }
-        
+
                 // 🔷 Check additional roles if not assigned yet or allow_duplicates
                 if ($allow_duplicates || !$assigned) {
                     foreach ($additional as $add_term) {
@@ -360,13 +360,16 @@ if (!in_array($population_method, ['manual', 'random'])) {
     <?php endif; ?>
 
     <?php if ($show_year_dropdown && count($available_years) > 1): ?>
-        <select class="speaker-year-select" name="years" id="year-dropdown">
-            <?php foreach ($available_years as $year): ?>
-                <option value="<?= esc_attr($year->term_id); ?>">
-                    <?= esc_html($year->name); ?>
-                </option>
-            <?php endforeach; ?>
-        </select>
+        <div class="year-dropdown-wrapper">
+            <div>Viewing <?php echo esc_html($taxonomy_source === 'award' ? 'Honorees' : 'Speakers'); ?> from </div>
+                <select class="speaker-year-select" name="years" id="year-dropdown">
+                    <?php foreach ($available_years as $year): ?>
+                        <option value="<?= esc_attr($year->term_id); ?>">
+                            <?= esc_html($year->name); ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+        </div>
     <?php endif; ?>
 
     <?php if ($tabbed_display && !empty($display_groups)): ?>
