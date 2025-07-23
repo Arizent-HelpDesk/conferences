@@ -14,7 +14,7 @@
     margin-bottom: 1rem;
     flex-wrap: wrap;
   }
-  .tab-navigation .tab {
+  .tab-navigation .taxonomy-tab {
     padding: 0.5rem 1rem;
     border: none;
     background: #eee;
@@ -22,7 +22,7 @@
     border-radius: 0.25rem;
     font-weight: bold;
   }
-  .tab-navigation .tab.active {
+  .tab-navigation .taxonomy-tab.active {
     background: #333;
     color: #fff;
   }
