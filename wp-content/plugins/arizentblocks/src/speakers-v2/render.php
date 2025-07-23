@@ -370,12 +370,17 @@ if (!in_array($population_method, ['manual', 'random'])) {
 
 
 <section class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>">
-    <?php if ($block_title) : ?>
-        <h1 class="block-title"><?= esc_html($block_title); ?></h1>
+    <?php if ($block_title || $block_subtitle) : ?>
+        <div class="header-wrapper">
+        <?php if ($block_title) : ?>
+            <h1 class="block-title"><?= esc_html($block_title); ?></h1>
+        <?php endif; ?>
+        <?php if ($block_subtitle) : ?>
+            <div class="block-subtitle"><?= esc_html($block_subtitle); ?></div>
+        <?php endif; ?>
+        </div>
     <?php endif; ?>
-    <?php if ($block_subtitle) : ?>
-        <div class="block-subtitle"><?= esc_html($block_subtitle); ?></div>
-    <?php endif; ?>
+
     <?php if ($show_search): ?>
         <input type="text" class="speaker-search" placeholder="Search speakers..." />
     <?php endif; ?>
