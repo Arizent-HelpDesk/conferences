@@ -43,7 +43,6 @@ if ($taxonomy_source === 'award') {
         if ($term_obj && !is_wp_error($term_obj)) {
             $display_groups[$term_id] = $item['custom_display_title'] ?: $term_obj->name;
             $allowed_term_ids[] = $term_id;
-            error_log(print_r($allowed_term_ids));
         }
     }
 }
@@ -96,6 +95,8 @@ foreach ($all_speakers as $speaker) {
     $roles = get_field('speaker_roles', $speaker_id) ?: [];
     $awards = get_field('awards_received', $speaker_id) ?: [];
 
+    error_log("Evaluating speaker ID {$speaker_id} for role assignment");
+    error_log("Roles: " . print_r($roles, true));
     if ($population_method === 'manual' && !in_array($speaker_id, $manual_speakers)) continue;
     if ($population_method === 'featured' && !$featured) continue;
 
