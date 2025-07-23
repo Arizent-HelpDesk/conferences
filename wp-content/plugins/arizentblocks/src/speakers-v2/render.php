@@ -442,8 +442,13 @@ if (!in_array($population_method, ['manual', 'random'])) {
                                         <?php endif; ?>
                                     </div>
                                     <div class="speaker-info">
-                                        <h4><?= esc_html($speaker['name']); ?></h4>
-                                        <p><?= esc_html($speaker['job_title']); ?>, <?= esc_html($speaker['company']); ?></p>
+                                        <?php if ( !empty($speaker['first_name']) && !empty($speaker['last_name']) ) : ?>
+                                        <div class="speaker-info-name"><?php echo esc_html($speaker['first_name'] . ' ' . $speaker['last_name']); ?></div>
+                                        <?php else : ?>
+                                        <div class="speaker-info-name"><?php echo esc_html($speaker['name']); ?></div>
+                                        <?php endif; ?>
+                                        <div class="speaker-info-job"><?php echo esc_html($speaker['job_title']); ?></div>
+                                        <div class="speaker-info-company"><?php echo esc_html($speaker['company']); ?></div>
                                     </div>
                                 </div>
                             <?php endforeach; ?>
