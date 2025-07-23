@@ -372,7 +372,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
     <?php if ($tabbed_display && !empty($display_groups)): ?>
         <div class="tab-navigation">
             <?php foreach ($display_groups as $group_id => $label): ?>
-                <button class="tab" data-group-id="<?= esc_attr($group_id); ?>">
+                <button class="taxonomy-tab" data-group-id="<?= esc_attr($group_id); ?>">
                     <?= esc_html($label); ?>
                 </button>
             <?php endforeach; ?>
