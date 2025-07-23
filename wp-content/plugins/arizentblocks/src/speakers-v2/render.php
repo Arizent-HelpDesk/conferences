@@ -97,6 +97,7 @@ foreach ($all_speakers as $speaker) {
 
     error_log("Evaluating speaker ID {$speaker_id} for role assignment");
     error_log("Roles: " . print_r($roles, true));
+
     if ($population_method === 'manual' && !in_array($speaker_id, $manual_speakers)) continue;
     if ($population_method === 'featured' && !$featured) continue;
 
@@ -138,49 +139,20 @@ foreach ($all_speakers as $speaker) {
                 ];
             }
         } elseif ($taxonomy_source === 'role') {
-            foreach ((array) $roles as $role_entry) {
-                if (!is_array($role_entry)) continue; // Skip malformed repeater row
-
+            foreach ($roles as $role_entry) {
                 $primary = $role_entry['primary_role'] ?? null;
-                $additional_roles = $role_entry['additional_roles'] ?? [];
-                $active_role_year = $role_entry['active_role_year'] ?? null;
-
-                if (!is_object($active_role_year) || $active_role_year->term_id !== $year_id) continue;
-
-                $assigned_group_ids = [];
-
-                // Step 1: Always check primary role first
+                $additional = $role_entry['additional_roles'] ?? [];
+                $role_year = $role_entry['active_role_year'] ?? null;
+        
+                if (!is_object($role_year) || $role_year->term_id !== $year_id) {
+                    continue; // Year mismatch
+                }
+        
+                $assigned = false;
+        
+                // 🔷 Check primary role
                 if ($primary instanceof WP_Term && in_array($primary->term_id, $allowed_term_ids)) {
-                    $assigned_group_ids[] = $primary->term_id;
-
-                    // If duplicates aren't allowed, stop here
-                    if (!$allow_duplicates) {
-                        break;
-                    }
-                }
-
-                // Step 2: If dupes are allowed, or primary didn't match — check additional roles
-                foreach ((array) $additional_roles as $additional) {
-                    if (!($additional instanceof WP_Term)) continue;
-
-                    $role_id = $additional->term_id;
-                    if (!in_array($role_id, $allowed_term_ids)) continue;
-
-                    // If duplicates allowed, gather all valid roles
-                    if ($allow_duplicates) {
-                        if (!in_array($role_id, $assigned_group_ids)) {
-                            $assigned_group_ids[] = $role_id;
-                        }
-                    } elseif (empty($assigned_group_ids)) {
-                        // If no valid primary and dupes not allowed, assign to first valid additional only
-                        $assigned_group_ids[] = $role_id;
-                        break;
-                    }
-                }
-
-                // Assign speaker to all matching role groups
-                foreach ($assigned_group_ids as $role_id) {
-                    $qualified_speakers_by_year[$year_id][$role_id][] = [
+                    $qualified_speakers_by_year[$year_id][$primary->term_id][] = [
                         'id' => $speaker_id,
                         'name' => $name,
                         'slug' => $slug,
@@ -196,11 +168,43 @@ foreach ($all_speakers as $speaker) {
                         'featured' => $featured,
                         'population_method' => $population_method,
                         'role' => [
-                            'primary' => $primary_role_term ?? null,
-                            'additional' => $additional_roles ?? [],
+                            'primary' => $primary ?? null,
+                            'additional' => $additional ?? [],
                             'active_year' => $role_year ?? null,
                         ],
                     ];
+                    $assigned = true;
+                    if (!$allow_duplicates) break;
+                }
+        
+                // 🔷 Check additional roles if not assigned yet or allow_duplicates
+                if ($allow_duplicates || !$assigned) {
+                    foreach ($additional as $add_term) {
+                        if ($add_term instanceof WP_Term && in_array($add_term->term_id, $allowed_term_ids)) {
+                            $qualified_speakers_by_year[$year_id][$add_term->term_id][] = [
+                                'id' => $speaker_id,
+                                'name' => $name,
+                                'slug' => $slug,
+                                'permalink' => $permalink,
+                                'first_name' => $first_name,
+                                'last_name' => $last_name,
+                                'job_title' => $job_title,
+                                'company' => $company,
+                                'company_logo' => $company_logo,
+                                'speaker_image' => $headshot,
+                                'email' => $email,
+                                'socials' => $socials,
+                                'featured' => $featured,
+                                'population_method' => $population_method,
+                                'role' => [
+                                    'primary' => $primary_role_term ?? null,
+                                    'additional' => $additional_roles ?? [],
+                                    'active_year' => $role_year ?? null,
+                                ],
+                            ];
+                            if (!$allow_duplicates) break 2; // Exit both loops
+                        }
+                    }
                 }
             }
         } else {
