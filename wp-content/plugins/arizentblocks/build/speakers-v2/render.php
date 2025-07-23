@@ -397,27 +397,16 @@ if (!in_array($population_method, ['manual', 'random'])) {
     <div class="taxonomy-groups tab-panels">
         <?php foreach ($qualified_speakers_by_year as $year_id => $groups): ?>
             <div class="speaker-year-group" data-year-id="<?= esc_attr($year_id); ?>">
-                <?php
-                $group_ids_to_render = [];
-
-                if ($population_method === 'manual') {
-                    // Manual speakers live in [0][0]
-                    $group_ids_to_render = [0 => ['label' => '', 'term_name' => '']];
-                } else {
-                    $group_ids_to_render = $display_groups;
-                }
-                ?>
-
-                <?php foreach ($group_ids_to_render as $group_id => $group_info): ?>
+                <?php foreach ($display_groups as $group_id => $group_info): ?>
                     <?php $speakers = $groups[$group_id] ?? []; ?>
                     <?php if (empty($speakers)) continue; ?>
                     <div class="group-wrapper js-hidden" data-group-id="<?= esc_attr($group_id); ?>">
                         <?php if ($display_group_header): ?>
                             <h3 class="group-title">
                                 <?= esc_html(
-                                    $population_method === 'manual'
-                                        ? ''
-                                        : ($taxonomy_source === 'award' ? $group_info['term_name'] : $group_info['label'])
+                                    $taxonomy_source === 'award'
+                                        ? $group_info['term_name']  // Award = actual taxonomy name
+                                        : $group_info['label']      // Role/default = custom label
                                 ); ?>
                             </h3>
                         <?php endif; ?>

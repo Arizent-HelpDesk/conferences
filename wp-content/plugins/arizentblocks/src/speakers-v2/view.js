@@ -1,8 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const blockEl = document.querySelector('.speaker-block');
-    const isTabbed = blockEl?.classList.contains('tabbed');
-    const isManual = blockEl?.querySelector('[data-group-id="0"]') && !isTabbed;
-
 	const yearSelect = document.querySelector(".speaker-year-select");
 	const tabButtons = document.querySelectorAll(".tab-navigation .taxonomy-tab");
 	const yearGroups = document.querySelectorAll(".speaker-year-group");
@@ -87,12 +83,4 @@ document.addEventListener("DOMContentLoaded", function () {
 	} else if (yearSelect) {
 		showRelevantGroups(yearSelect.value);
 	}
-        
-    if (isManual) {
-        const manualGroup = document.querySelector('.group-wrapper[data-group-id="0"]');
-        if (manualGroup) {
-            manualGroup.style.display = "";
-            manualGroup.classList.remove("js-hidden");
-        }
-    }
 });
