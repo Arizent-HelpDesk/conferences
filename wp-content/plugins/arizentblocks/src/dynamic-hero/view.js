@@ -1,23 +1,37 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const container = document.querySelector('.hero-block');
-    const animatedContainer = container.querySelector('.animated-copy-text');
-    const copyOptions = JSON.parse(container.dataset.animatedOptions || '[]');
+  const container = document.querySelector('.hero-block');
+  const animatedContainer = container.querySelector('.animated-copy-text');
+  const raw = container.getAttribute('data-animated-options');
+  let copyOptions = [];
 
-    if (!animatedContainer || copyOptions.length < 2) return;
+  try {
+    copyOptions = JSON.parse(raw);
+  } catch (e) {
+    console.error('Invalid JSON in data-animated-options:', e);
+    return;
+  }
 
-    let index = 1; // Start at 1 since [0] is already rendered by PHP
+  if (!animatedContainer || copyOptions.length === 0) return;
 
-    const animateText = () => {
-        animatedContainer.classList.remove('animate');
+  let index = 0;
 
-        // Force reflow to restart animation
-        void animatedContainer.offsetWidth;
+  const animateText = () => {
+    animatedContainer.classList.remove('animate');
 
-        animatedContainer.textContent = copyOptions[index];
-        animatedContainer.classList.add('animate');
+    // Force reflow to restart animation
+    void animatedContainer.offsetWidth;
 
-        index = (index + 1) % copyOptions.length;
-    };
+    animatedContainer.textContent = copyOptions[index];
+    animatedContainer.classList.add('animate');
 
-    setInterval(animateText, 4000);
+    index = (index + 1) % copyOptions.length;
+  };
+
+  // Animate the first word immediately
+  animateText();
+
+  // Then cycle the rest starting after delay
+  setInterval(() => {
+    animateText();
+  }, 4000);
 });
