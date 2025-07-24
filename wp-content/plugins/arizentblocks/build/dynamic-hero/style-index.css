@@ -42,23 +42,31 @@
 }
 
 /* Animiated Copy */
-.animated-copy-container {
-  display: inline-block;
+.animated-copy-container .words {
   position: relative;
-  overflow: hidden;
+  display: inline-block;
   height: 1em;
 }
 
-.animated-copy-text {
-  display: inline-block;
-  transition: transform 0.6s ease, opacity 0.6s ease;
+.animated-copy-container span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: opacity 0.5s, transform 0.5s;
   opacity: 0;
   transform: translateY(100%);
 }
 
-.animated-copy-text.animate {
+.animated-copy-container .current {
   opacity: 1;
   transform: translateY(0);
+  z-index: 2;
+}
+
+.animated-copy-container .next {
+  opacity: 1;
+  transform: translateY(0);
+  z-index: 1;
 }
 
 /* Alignment options from supports */

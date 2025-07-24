@@ -2,36 +2,23 @@
 /*!**********************************!*\
   !*** ./src/dynamic-hero/view.js ***!
   \**********************************/
-document.addEventListener('DOMContentLoaded', function () {
-  const container = document.querySelector('.hero-block');
-  const animatedContainer = container.querySelector('.animated-copy-text');
-  const raw = container.getAttribute('data-animated-options');
-  let copyOptions = [];
-  try {
-    copyOptions = JSON.parse(raw);
-  } catch (e) {
-    console.error('Invalid JSON in data-animated-options:', e);
-    return;
-  }
-  if (!animatedContainer || copyOptions.length === 0) return;
-  let index = 0;
-  const animateText = () => {
-    animatedContainer.classList.remove('animate');
-
-    // Force reflow to restart animation
-    void animatedContainer.offsetWidth;
-    animatedContainer.textContent = copyOptions[index];
-    animatedContainer.classList.add('animate');
-    index = (index + 1) % copyOptions.length;
+document.addEventListener('DOMContentLoaded', () => {
+  const container = document.querySelector('.animated-copy-container .words');
+  const words = Array.from(container.querySelectorAll('span'));
+  if (words.length < 2) return;
+  let currentIndex = 0;
+  const cycleWords = () => {
+    const current = words[currentIndex];
+    current.classList.remove('current');
+    currentIndex = (currentIndex + 1) % words.length;
+    const next = words[currentIndex];
+    words.forEach(w => w.classList.remove('next'));
+    current.classList.add('next'); // Fade current out as next
+    next.classList.add('current'); // Animate next in
   };
 
-  // Animate the first word immediately
-  animateText();
-
-  // Then cycle the rest starting after delay
-  setInterval(() => {
-    animateText();
-  }, 4000);
+  // Start cycling
+  setInterval(cycleWords, 4000);
 });
 /******/ })()
 ;
