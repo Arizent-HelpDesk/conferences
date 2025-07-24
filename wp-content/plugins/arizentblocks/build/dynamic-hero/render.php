@@ -18,7 +18,7 @@ $background_color = get_field('background_color') ?: '';
 
 $animated_text_options = [];
 foreach ($animated_text as $option) {
-    $animated_text_options[] = $option;
+    $animated_text_options[] = $option['animated_text_item'];
 }
 
 
@@ -85,7 +85,7 @@ if ($btn_style === 'custom') {
             <?php endif; ?>
             <div class="hero-title">
                 <?php if ($is_animated_copy): ?>
-                <span>Animated</span>
+                <span class="animated-copy-text"><?php echo esc_html($animated_text_options[0] ?? ''); ?></span>
                 <?php endif; ?>
                 <?php echo esc_html($title); ?>
             </div>
