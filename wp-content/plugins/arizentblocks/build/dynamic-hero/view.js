@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const words = Array.from(wordsContainer.querySelectorAll('span'));
   if (words.length < 2) return;
   let currentIndex = 0;
-  container.style.width = words[0].offsetWidth;
+  container.style.width = words[0].offsetWidth + 'px';
   const cycleWords = () => {
     const current = words[currentIndex];
     current.classList.remove('current');
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const next = words[currentIndex];
     words.forEach(w => w.classList.remove('last'));
     current.classList.add('last'); // Fade current out as next
-    container.style.width = next.offsetWidth;
+    container.style.width = next.offsetWidth + 'px';
     next.classList.add('current'); // Animate next in
   };
 
