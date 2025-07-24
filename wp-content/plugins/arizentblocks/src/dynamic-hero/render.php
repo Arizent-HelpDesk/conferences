@@ -93,7 +93,7 @@ if ($btn_style === 'custom') {
                     </div>
                 </div>
                 <?php endif; ?>
-                <?php echo esc_html($title); ?>
+                &nbsp;<?php echo esc_html($title); ?>
             </div>
             <?php if ($subtitle) : ?>
             <div class="hero-subtitle"><?php echo wp_kses_post($subtitle); ?></div>
