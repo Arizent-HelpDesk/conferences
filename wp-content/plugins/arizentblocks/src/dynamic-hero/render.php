@@ -85,13 +85,13 @@ if ($btn_style === 'custom') {
             <?php endif; ?>
             <div class="hero-title">
                 <?php if ($is_animated_copy): ?>
-                <div class="animated-copy-container">
-                    <div class="words">
-                        <?php foreach ($animated_text_options as $i => $word): ?>
-                        <span class="<?= $i === 0 ? 'current' : ($i === 1 ? 'next' : '') ?>" data-word-index="<?= $i ?>"><?php echo esc_html($word); ?></span>
-                        <?php endforeach; ?>
-                    </div>
-                </div>
+                <span class="animated-copy-container">
+                    <span class="words">
+                    <?php foreach ($animated_text_options as $i => $word): ?>
+                        <span class="<?= $i === 0 ? 'current' : '' ?>"><?php echo esc_html($word); ?></span>
+                    <?php endforeach; ?>
+                    </span>
+                </span>
                 <?php endif; ?>
                 <?php echo esc_html($title); ?>
             </div>

@@ -38,28 +38,31 @@
 }
 
 /* Animiated Copy */
-.animated-copy-container .words {
-  position: relative;
+.animated-copy-container {
   display: inline-block;
-  height: 1em;
+  position: relative;
+  vertical-align: bottom;
 }
 
-.animated-copy-container span {
+.words {
+  display: inline-block;
+  position: relative;
+  height: 1em;
+  line-height: 1em;
+}
+
+.words span {
   position: absolute;
-  left: 0;
   top: 0;
-  transition: opacity 0.3s, transform 0.5s;
+  left: 0;
   opacity: 0;
   transform: translateY(100%);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  white-space: nowrap;
 }
 
-.animated-copy-container .current {
+.words span.current {
   opacity: 1;
-  transform: translateY(0);
-}
-
-.animated-copy-container .next {
-  opacity: 0;
   transform: translateY(0);
 }
 
