@@ -84,22 +84,16 @@ if ($btn_style === 'custom') {
             <div class="hero-eyebrow"><img src="<?php echo esc_url($eyebrow) ?>" ></div>
             <?php endif; ?>
             <div class="hero-title">
-            <?php if ($is_animated_copy): ?>
-                <span class="nowrap-line" style="white-space: nowrap;">
-                <span class="animated-copy-container">
-                    <span class="words">
-                    <?php foreach ($animated_text_options as $i => $word): ?>
-                        <span class="<?= $i === 0 ? 'current' : ''; ?>" data-word-index="<?= $i ?>">
-                        <?php echo esc_html($word); ?>
-                        </span>
-                    <?php endforeach; ?>
-                    </span>
-                </span>&nbsp;
+                <?php if ($is_animated_copy): ?>
+                <div class="animated-copy-container">
+                    <div class="words">
+                        <?php foreach ($animated_text_options as $i => $word): ?>
+                        <span class="<?= $i === 0 ? 'current' : '';?>" data-word-index="<?= $i ?>"><?php echo esc_html($word); ?></span>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+                <?php endif; ?>
                 <?php echo esc_html($title); ?>
-                </span>
-            <?php else: ?>
-                <?php echo esc_html($title); ?>
-            <?php endif; ?>
             </div>
             <?php if ($subtitle) : ?>
             <div class="hero-subtitle"><?php echo wp_kses_post($subtitle); ?></div>
