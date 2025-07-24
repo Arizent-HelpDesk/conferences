@@ -12,8 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
     currentIndex = (currentIndex + 1) % words.length;
 
     const next = words[currentIndex];
-    words.forEach(w => w.classList.remove('next'));
-    current.classList.add('next'); // Fade current out as next
+    words.forEach(w => w.classList.remove('last'));
+    current.classList.add('last'); // Fade current out as next
     next.classList.add('current'); // Animate next in
   };
 

@@ -62,7 +62,7 @@
   transform: translateY(0);
 }
 
-.animated-copy-container .next {
+.animated-copy-container .last {
   opacity: 0;
   transform: translateY(0);
 }
