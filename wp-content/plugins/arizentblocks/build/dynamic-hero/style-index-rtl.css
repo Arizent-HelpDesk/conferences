@@ -42,6 +42,11 @@
 }
 
 /* Animiated Copy */
+.animated-copy-container {
+  display: inline-block;
+  transition: width 0.3s;
+}
+
 .animated-copy-container .words {
   position: relative;
   display: inline-block;
