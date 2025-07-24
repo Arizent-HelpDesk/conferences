@@ -88,7 +88,7 @@ if ($btn_style === 'custom') {
                 <div class="animated-copy-container">
                     <div class="words">
                         <?php foreach ($animated_text_options as $i => $word): ?>
-                        <span class="<?= $i === 0 ? 'next' : ($i === 1 ? 'current' : '') ?>" data-word-index="<?= $i ?>"><?php echo esc_html($word); ?></span>
+                        <span class="<?= $i === 0 ? 'current' : ($i === 1 ? 'next' : '') ?>" data-word-index="<?= $i ?>"><?php echo esc_html($word); ?></span>
                         <?php endforeach; ?>
                     </div>
                 </div>

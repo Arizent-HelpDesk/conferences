@@ -56,13 +56,11 @@
 .animated-copy-container .current {
   opacity: 1;
   transform: translateY(0);
-  z-index: 2;
 }
 
 .animated-copy-container .next {
   opacity: 0;
   transform: translateY(0);
-  z-index: 1;
 }
 
 
