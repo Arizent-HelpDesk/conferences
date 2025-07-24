@@ -90,10 +90,9 @@ if ($btn_style === 'custom') {
                         <?php foreach ($animated_text_options as $i => $word): ?>
                         <span class="<?= $i === 0 ? 'current' : '';?>" data-word-index="<?= $i ?>"><?php echo esc_html($word); ?></span>
                         <?php endforeach; ?>
-                        </span>
                     </span>
-                <?php endif; ?>
-                &nbsp;<?php echo esc_html($title); ?>
+                </span>
+                <?php endif; ?>&nbsp;<?php echo esc_html($title); ?>
             </div>
             <?php if ($subtitle) : ?>
             <div class="hero-subtitle"><?php echo wp_kses_post($subtitle); ?></div>

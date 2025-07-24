@@ -53,7 +53,7 @@
   height: 1em;
 }
 
-.animated-copy-container span {
+.animated-copy-container .words span {
   position: absolute;
   left: 0;
   top: 0;
