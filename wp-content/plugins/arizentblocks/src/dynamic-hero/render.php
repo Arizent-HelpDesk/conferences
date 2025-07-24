@@ -85,7 +85,7 @@ if ($btn_style === 'custom') {
             <?php endif; ?>
             <div class="hero-title">
                 <?php if ($is_animated_copy): ?>
-                <span></span>
+                <span>Animated</span>
                 <?php endif; ?>
                 <?php echo esc_html($title); ?>
             </div>
