@@ -3,7 +3,7 @@
 $hero_size = get_field('hero_size');
 $eyebrow = get_field('eyebrow_unbranded_event_logo') ?: '';
 $is_animated_copy = get_field('animated_text');
-$animated_text_options = get_field('animated_copy_options'); // repeater
+$animated_text = get_field('animated_copy_options') ?? []; // repeater
 $title = get_field('hero_title') ?: '';
 $subtitle = get_field('hero_subtitle') ?: '';
 $event_dates = get_field('event_dates') ?: '';
@@ -15,6 +15,13 @@ $video_poster = get_field('video_placeholder_image') ?: '';
 $cta_text = get_field('hero_cta_text') ?: 'Register Now';
 $cta_link = get_acf_link(get_field('hero_cta_link'));
 $background_color = get_field('background_color') ?: '';
+
+$animated_text_options = [];
+foreach ($animated_text as $option) {
+    $animated_text_options[] = $option;
+}
+
+
 
 // Get alignment from block attributes (supports: align)
 $text_alignment = isset($block['align_text']) ? $block['align_text'] : 'center'; // Default alignment is 'center'
@@ -63,7 +70,7 @@ if ($btn_style === 'custom') {
 }
 ?>
 
-<section class="hero-block" style="<?php if (!empty($inline_styles)) echo esc_attr($inline_styles); ?>">
+<section class="hero-block" style="<?php if (!empty($inline_styles)) echo esc_attr($inline_styles); ?>" data-animated-options="<?= $animated_text_options; ?>">
     <?php if ($background_asset_type === 'video_file' && $background_video) : ?>
         <video title="Hero Video" id="hero-block-video" class="hero-background-video" autoplay muted loop playsinline <?php echo !empty($video_poster) ? 'poster="' . esc_url($video_poster) . '"' : '';  ?>>
             <source src="<?php echo esc_url($background_video); ?>" type="video/mp4">
@@ -76,7 +83,12 @@ if ($btn_style === 'custom') {
             <?php if ($eyebrow) : ?>
             <div class="hero-eyebrow"><img src="<?php echo esc_url($eyebrow) ?>" ></div>
             <?php endif; ?>
-            <div class="hero-title"><?php echo esc_html($title); ?></div>
+            <div class="hero-title">
+                <?php if ($is_animated_copy): ?>
+                <span></span>
+                <?php endif; ?>
+                <?php echo esc_html($title); ?>
+            </div>
             <?php if ($subtitle) : ?>
             <div class="hero-subtitle"><?php echo wp_kses_post($subtitle); ?></div>
             <?php endif; ?>
