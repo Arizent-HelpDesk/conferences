@@ -41,6 +41,26 @@
   justify-content: flex-start;
 }
 
+/* Animiated Copy */
+.animated-copy-container {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  height: 1em;
+}
+
+.animated-copy-text {
+  display: inline-block;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.animated-copy-text.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Alignment options from supports */
 .hero-content-wrapper.alignleft {
   text-align: right;
