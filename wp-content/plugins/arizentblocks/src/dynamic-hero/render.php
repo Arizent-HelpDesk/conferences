@@ -70,7 +70,7 @@ if ($btn_style === 'custom') {
 }
 ?>
 
-<section class="hero-block" style="<?php if (!empty($inline_styles)) echo esc_attr($inline_styles); ?>" data-animated-options="<?= json_encode($animated_text_options); ?>">
+<section class="hero-block" style="<?php if (!empty($inline_styles)) echo esc_attr($inline_styles); ?>" data-animated-options='<?= json_encode($animated_text_options); ?>'>
     <?php if ($background_asset_type === 'video_file' && $background_video) : ?>
         <video title="Hero Video" id="hero-block-video" class="hero-background-video" autoplay muted loop playsinline <?php echo !empty($video_poster) ? 'poster="' . esc_url($video_poster) . '"' : '';  ?>>
             <source src="<?php echo esc_url($background_video); ?>" type="video/mp4">
