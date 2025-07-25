@@ -1,6 +1,5 @@
 .hero-block {
     position: relative;
-    min-height: 475px; /* Adjust as needed */
     background-size: cover; /* Ensures the image covers the container */
     background-position: center;
     background-repeat: no-repeat;
@@ -9,6 +8,19 @@
     justify-content: center;
     color: #fff; /* Default text color */
     padding: 1.6rem 1.6rem 46px;
+}
+
+// VARIABLE SIZING
+.hero-block--large {
+  min-height: 690px;
+}
+
+.hero-block--default {
+  min-height: 532px;
+}
+
+.hero-block--small {
+  min-height: 250px;
 }
 
 .hero-background-video {
@@ -23,7 +35,7 @@
 }
 
 .hero-block-inner {
-    max-width: 1240px;
+    max-width: 90%;
     padding: 100px 20px 10px;
     width: 100%;
     position: relative;
