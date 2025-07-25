@@ -61,6 +61,10 @@
   white-space: nowrap;
 }
 
+.animated-copy-container .words span {
+  color: var(--animated-color, inherit);
+}
+
 .animated-copy-container .words span:not(.placeholder) {
   position: absolute;
   left: 0;
