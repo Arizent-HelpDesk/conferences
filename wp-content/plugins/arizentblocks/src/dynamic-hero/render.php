@@ -87,8 +87,8 @@ if ($btn_style === 'custom') {
             <div class="hero-title">
                 <?php if ($is_animated_copy): ?>
                     <span class="nowrap-line">
-                    <span class="animated-copy-container">
-                        <span class="words" style="<?php echo esc_attr($animated_text_color ? 'color:' . $animated_text_color . ';': ''); ?>">
+                    <span class="animated-copy-container" style="<?php echo esc_attr($animated_text_color ? 'color:' . $animated_text_color . ';': ''); ?>">
+                        <span class="words">
                             <span class="placeholder"><?php echo esc_html($animated_text_options[0]); ?></span>
                         <?php foreach ($animated_text_options as $i => $word): ?>
                             <span class="<?= $i === 0 ? 'current' : ''; ?>" data-word-index="<?= $i ?>">
