@@ -98,7 +98,7 @@ if ($btn_style === 'custom') {
                     <?php
                     // Get the first word of the title
                     $words = explode(' ', trim($title));
-                    echo '&nbsp;' . esc_html($words[0]); // Add the 1st static word
+                    echo esc_html($words[0]); // Add the 1st static word
                     ?>
                     </span>
                     <?php
