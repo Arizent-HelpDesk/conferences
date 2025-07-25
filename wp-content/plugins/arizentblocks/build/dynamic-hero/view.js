@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Start cycling
-  setInterval(cycleWords, 4000);
+  setInterval(cycleWords, 2500);
 });
 /******/ })()
 ;
