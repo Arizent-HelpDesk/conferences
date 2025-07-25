@@ -85,17 +85,28 @@ if ($btn_style === 'custom') {
             <?php endif; ?>
             <div class="hero-title">
                 <?php if ($is_animated_copy): ?>
-                <span class="nowrap-line">
+                    <span class="nowrap-line">
                     <span class="animated-copy-container">
                         <span class="words">
-                            <?php foreach ($animated_text_options as $i => $word): ?>
-                            <span class="<?= $i === 0 ? 'current' : '';?>" data-word-index="<?= $i ?>"><?php echo esc_html($word); ?></span>
-                            <?php endforeach; ?>
+                        <?php foreach ($animated_text_options as $i => $word): ?>
+                            <span class="<?= $i === 0 ? 'current' : ''; ?>" data-word-index="<?= $i ?>">
+                            <?php echo esc_html($word); ?>
+                            </span>
+                        <?php endforeach; ?>
                         </span>
                     </span>
-                </span><?php echo esc_html($title); ?>
+                    <?php
+                    // Get the first word of the title
+                    $words = explode(' ', trim($title));
+                    echo '&nbsp;' . esc_html($words[0]); // Add the 1st static word
+                    ?>
+                    </span>
+                    <?php
+                    // Print the rest of the title starting from word 2
+                    echo ' ' . esc_html(implode(' ', array_slice($words, 1)));
+                    ?>
                 <?php else: ?>
-                <?php echo esc_html($title); ?>
+                    <?php echo esc_html($title); ?>
                 <?php endif; ?>
             </div>
             <?php if ($subtitle) : ?>
