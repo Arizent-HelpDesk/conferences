@@ -85,15 +85,18 @@ if ($btn_style === 'custom') {
             <?php endif; ?>
             <div class="hero-title">
                 <?php if ($is_animated_copy): ?>
-                <span class="animated-copy-container">
-                    <span class="words">
-                        <?php foreach ($animated_text_options as $i => $word): ?>
-                        <span class="<?= $i === 0 ? 'current' : '';?>" data-word-index="<?= $i ?>"><?php echo esc_html($word); ?></span>
-                        <?php endforeach; ?>
+                <span class="nowrap-line">
+                    <span class="animated-copy-container">
+                        <span class="words">
+                            <?php foreach ($animated_text_options as $i => $word): ?>
+                            <span class="<?= $i === 0 ? 'current' : '';?>" data-word-index="<?= $i ?>"><?php echo esc_html($word); ?></span>
+                            <?php endforeach; ?>
+                        </span>
                     </span>
-                </span>
-                <?php endif; ?>
+                </span><?php echo esc_html($title); ?>
+                <?php else: ?>
                 <?php echo esc_html($title); ?>
+                <?php endif; ?>
             </div>
             <?php if ($subtitle) : ?>
             <div class="hero-subtitle"><?php echo wp_kses_post($subtitle); ?></div>
