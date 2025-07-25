@@ -88,6 +88,7 @@ if ($btn_style === 'custom') {
                     <span class="nowrap-line">
                     <span class="animated-copy-container">
                         <span class="words">
+                            <span class="placeholder"><?php echo esc_html($animated_text_options[0]); ?></span>
                         <?php foreach ($animated_text_options as $i => $word): ?>
                             <span class="<?= $i === 0 ? 'current' : ''; ?>" data-word-index="<?= $i ?>">
                             <?php echo esc_html($word); ?>
