@@ -86,7 +86,6 @@
   background-size: cover;
   background-repeat: no-repeat;
   display: flex;
-  justify-content: center;
   color: #fff;
   padding: 46px 1.6rem;
   box-sizing: border-box;
@@ -195,6 +194,10 @@
 }
 
 /* === Horizontal Alignment === */
+.hero-block--halignleft {
+  justify-content: flex-start;
+}
+
 .hero-block--halignleft .hero-content-wrapper {
   text-align: left;
   justify-content: flex-start;
@@ -202,6 +205,10 @@
 
 .hero-block--halignleft .hero-content { align-items: flex-start; }
 .hero-block--halignleft .animated-copy-container .words span:not(.placeholder) { left: 0; }
+
+.hero-block--haligncenter {
+  justify-content: center;
+}
 
 .hero-block--haligncenter .hero-content-wrapper {
   text-align: center;
@@ -221,6 +228,10 @@
 
 .hero-block--haligncenter .animated-copy-container .words span.last {
   transform: translate(-50%, 0);
+}
+
+.hero-block--halignright {
+  justify-content: flex-end;
 }
 
 .hero-block--halignright .hero-content-wrapper {
