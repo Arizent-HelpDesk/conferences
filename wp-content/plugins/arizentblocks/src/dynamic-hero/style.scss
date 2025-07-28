@@ -1,13 +1,25 @@
 .hero-block {
     position: relative;
     background-size: cover; /* Ensures the image covers the container */
-    background-position: center;
     background-repeat: no-repeat;
     display: flex;
     justify-content: center;
     color: #fff; /* Default text color */
     padding: 46px 1.6rem;
     box-sizing: border-box;
+}
+
+// Horizonal Image Alignment 
+.hero-block--bg-center {
+    background-position: center;
+}
+
+.hero-block--bg-left {
+    background-position: left;
+}
+
+.hero-block--bg-right {
+    background-position: right;
 }
 
 // VARIABLE SIZING
@@ -23,7 +35,7 @@
   min-height: 250px;
 }
 
-/* Vertical Alignmnent */
+/* Vertical Text Alignmnent */
 .hero-block--valigntop {
     align-items: flex-start;
 }
