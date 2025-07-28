@@ -7,10 +7,22 @@
   background-position: center;
   background-repeat: no-repeat;
   display: flex;
-  align-items: flex-end;
   justify-content: center;
   color: #fff; /* Default text color */
   padding: 1.6rem 1.6rem 46px;
+}
+
+/* Vertical Alignmnent */
+.hero-block--valigntop {
+  align-items: flex-start;
+}
+
+.hero-block--valigncenter {
+  align-items: center;
+}
+
+.hero-block--valignbottom {
+  align-items: flex-end;
 }
 
 .hero-block--large {
@@ -101,20 +113,36 @@
   transform: translateY(0);
 }
 
-/* Alignment options from supports */
-.hero-content-wrapper.alignleft {
+/* Horizontal Alignment */
+/* LEFT */
+.hero-block--halignleft .hero-content-wrapper {
   text-align: right;
   justify-content: flex-start;
 }
 
-.hero-content-wrapper.alignright {
+.hero-block--halignleft .hero-content {
+  align-items: flex-start;
+}
+
+.hero-block--halignleft .animated-copy-container .words span:not(.placeholder) {
+  right: 0;
+  left: unset;
+}
+
+/* CENTER */
+/* RIGHT */
+.hero-block--halignright .hero-content-wrapper {
   text-align: left;
   justify-content: flex-end;
 }
 
-.hero-content-wrapper.aligncenter {
-  text-align: center;
-  justify-content: center;
+.hero-block--halignright .hero-content {
+  align-items: flex-end;
+}
+
+.hero-block--halignleft .animated-copy-container .words span:not(.placeholder) {
+  right: unset;
+  left: 0;
 }
 
 .hero-content {
