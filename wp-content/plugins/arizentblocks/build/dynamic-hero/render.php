@@ -10,6 +10,8 @@ $animated_text_color = get_field('animated_word_accent_color');
 $title = get_field('hero_title') ?: '';
 $subtitle = get_field('hero_subtitle') ?: '';
 $event_dates = get_field('event_dates') ?: '';
+$event_venue = get_field('event_venue') ?: '';
+$event_location = get_field('event_location') ?: '';
 $background_asset_type = get_field('background_asset_type') ?: '';
 $background_image = get_field('hero_background_image') ?: ''; // Background image field
 $background_gif = get_field('asset_src_link') ?: '';
@@ -87,7 +89,11 @@ if ($btn_style === 'custom') {
             <div class="hero-eyebrow"><img src="<?php echo esc_url($eyebrow) ?>" ></div>
             <?php endif; ?>
             <div class="hero-title">
-                <?php if ($is_animated_copy): ?>
+                <?php if ($is_animated_copy): 
+                    $words = explode(' ', trim($title));
+                    $first_word = $words[0] ?? '';
+                    $remaining_words = implode(' ', array_slice($words, 1));
+                    ?>
                     <span class="nowrap-line">
                     <span class="animated-copy-container" style="<?php echo $animated_text_color ? '--animated-color:' . esc_attr($animated_text_color) . ';' : ''; ?>">
                         <span class="words">
@@ -99,16 +105,9 @@ if ($btn_style === 'custom') {
                         <?php endforeach; ?>
                         </span>
                     </span>
-                    <?php
-                    // Get the first word of the title
-                    $words = explode(' ', trim($title));
-                    echo esc_html($words[0]); // Add the 1st static word
-                    ?>
+                    <?php echo esc_html($first_word); ?>
                     </span><br>
-                    <?php
-                    // Print the rest of the title starting from word 2
-                    echo ' ' . esc_html(implode(' ', array_slice($words, 1)));
-                    ?>
+                    <?php echo esc_html($remaining_words); ?>
                 <?php else: ?>
                     <?php echo esc_html($title); ?>
                 <?php endif; ?>
@@ -116,9 +115,24 @@ if ($btn_style === 'custom') {
             <?php if ($subtitle) : ?>
             <div class="hero-subtitle"><?php echo wp_kses_post($subtitle); ?></div>
             <?php endif; ?>
-            <?php if ($event_dates): ?>
-            <div class="hero-date"><?php echo esc_html($event_dates); ?></div>
-            <?php endif; ?>
+            <?php
+                $details = [];
+
+                if ($event_dates) {
+                    $details[] = '<span class="date">' . esc_html($event_dates) . '</span>';
+                }
+                if ($event_venue) {
+                    $details[] = '<span class="venue">' . esc_html($event_venue) . '</span>';
+                }
+                if ($event_location) {
+                    $details[] = '<span class="location">' . esc_html($event_location) . '</span>';
+                }
+
+                if (!empty($details)): ?>
+                <div class="hero-details-wrapper">
+                    <?= implode(' <span class="pipe">|</span> ', $details); ?>
+                </div>
+                <?php endif; ?>
             <?php if ($cta_link): ?>
             <div class="hero-button-wrapper">
                 <a class="<?php echo esc_attr($btn_class); ?>"

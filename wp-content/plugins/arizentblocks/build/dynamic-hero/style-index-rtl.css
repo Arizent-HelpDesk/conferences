@@ -195,8 +195,16 @@
   line-height: 32px;
 }
 
-.hero-date {
-  font-size: 1.5rem;
+.hero-details-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem; /* space between items when stacked */
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.hero-details-wrapper .pipe {
+  margin: 0 0.5rem;
 }
 
 .hero-button-wrapper {
