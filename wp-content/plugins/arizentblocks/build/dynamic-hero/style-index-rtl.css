@@ -139,7 +139,7 @@
   align-items: flex-end;
 }
 
-.hero-block--halignleft .animated-copy-container .words span:not(.placeholder) {
+.hero-block--halignright .animated-copy-container .words span:not(.placeholder) {
   right: unset;
   left: 0;
 }
