@@ -88,13 +88,13 @@
     min-height: 180px;
   }
   .hero-block--halignleft {
-    justify-content: flex-start;
+    justify-content: flex-start !important;
   }
   .hero-block--haligncenter {
-    justify-content: center;
+    justify-content: center !important;
   }
   .hero-block--halignright {
-    justify-content: flex-end;
+    justify-content: flex-end !important;
   }
   .hero-details-wrapper {
     flex-direction: column;
