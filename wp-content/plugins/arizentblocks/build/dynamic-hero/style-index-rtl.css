@@ -9,12 +9,12 @@
   display: flex;
   justify-content: center;
   color: #fff; /* Default text color */
-  padding: 1.6rem 1.6rem 46px;
+  padding: 46px 1.6rem;
   box-sizing: border-box;
 }
 
 .hero-block--large {
-  min-height: 690px;
+  min-height: 730px;
 }
 
 .hero-block--default {
