@@ -125,7 +125,6 @@
 
 .hero-block--halignleft .animated-copy-container .words span:not(.placeholder) {
   left: 0;
-  right: unset;
 }
 
 /* CENTER */
@@ -136,6 +135,11 @@
 
 .hero-block--haligncenter .hero-content {
   align-items: center;
+}
+
+.hero-block--haligncenter .animated-copy-container .words span:not(.placeholder) {
+  left: 50%;
+  transform: translate(-50%, 100%);
 }
 
 /* RIGHT */
@@ -149,7 +153,6 @@
 }
 
 .hero-block--halignright .animated-copy-container .words span:not(.placeholder) {
-  left: unset;
   right: 0;
 }
 
