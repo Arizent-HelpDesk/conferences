@@ -104,7 +104,7 @@ if ($btn_style === 'custom') {
                     $words = explode(' ', trim($title));
                     echo esc_html($words[0]); // Add the 1st static word
                     ?>
-                    </span>
+                    </span><br>
                     <?php
                     // Print the rest of the title starting from word 2
                     echo ' ' . esc_html(implode(' ', array_slice($words, 1)));

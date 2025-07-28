@@ -7,19 +7,7 @@
     justify-content: center;
     color: #fff; /* Default text color */
     padding: 1.6rem 1.6rem 46px;
-}
-
-/* Vertical Alignmnent */
-.hero-block--valigntop {
-    align-items: flex-start;
-}
-
-.hero-block--valigncenter {
-    align-items: center;
-}
-
-.hero-block--valignbottom {
-    align-items: flex-end;
+    box-sizing: border-box;
 }
 
 // VARIABLE SIZING
@@ -33,6 +21,19 @@
 
 .hero-block--small {
   min-height: 250px;
+}
+
+/* Vertical Alignmnent */
+.hero-block--valigntop {
+    align-items: flex-start;
+}
+
+.hero-block--valigncenter {
+    align-items: center;
+}
+
+.hero-block--valignbottom {
+    align-items: flex-end;
 }
 
 .hero-background-video {
