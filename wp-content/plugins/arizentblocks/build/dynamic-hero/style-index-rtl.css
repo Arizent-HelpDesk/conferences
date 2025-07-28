@@ -94,7 +94,6 @@
 
 .animated-copy-container .words span:not(.placeholder) {
   position: absolute;
-  right: 0;
   top: 0;
   transition: opacity 0.3s ease, transform 0.5s ease;
   opacity: 0;
