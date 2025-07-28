@@ -232,23 +232,41 @@
     text-decoration: none;
 }
 
+@media only screen and (max-width: 1080px) {
+    .hero-title {
+        font-size: 64px;
+    }
+}
+
 @media only screen and (max-width: 769px) {
     .hero-block-inner { 
-        padding: 50px 20px;
+        max-width: 100%;
     }
 
     .hero-title {
-        font-size: 32px;
+        font-size: 48px;
     }
 
     .hero-subtitle {
         font-size: 20px;
         line-height: 30px;
     }
+
+    .hero-block {
+         background-position: center !important;
+    }
+
+    .hero-details-wrapper {
+        flex-direction: column;
+    }
+
+    .hero-details-wrapper .pipe {
+        display: none;
+    }
 }
 
-@media only screen and (max-width: 769px) { 
-    .hero-block-inner { 
-        padding: 40px 0;
+@media only screen and (max-width: 687px) {
+    .hero-title {
+        font-size: 32px;
     }
 }
