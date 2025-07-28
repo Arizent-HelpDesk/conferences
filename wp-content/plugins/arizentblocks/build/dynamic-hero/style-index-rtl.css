@@ -93,6 +93,9 @@
   .hero-details-wrapper .pipe {
     display: none;
   }
+  .hero-block-inner {
+    max-width: 100%;
+  }
 }
 /* === Hero Block Container === */
 .hero-block {
