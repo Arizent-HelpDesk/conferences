@@ -67,6 +67,7 @@
 }
 
 @media (max-width: 767px) {
+  .hero-block { padding: 20px; }
   .hero-block--large { min-height: 350px; }
   .hero-block--default { min-height: 280px; }
   .hero-block--small { min-height: 180px; }
