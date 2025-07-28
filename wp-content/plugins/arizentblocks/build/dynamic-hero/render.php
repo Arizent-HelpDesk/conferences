@@ -15,6 +15,7 @@ $event_venue = get_field('event_venue') ?: '';
 $event_location = get_field('event_location') ?: '';
 $background_asset_type = get_field('background_asset_type') ?: '';
 $background_image = get_field('hero_background_image') ?: ''; // Background image field
+$mobile_background_image = get_field('mobile_hero_background_image') ?: '';
 $background_gif = get_field('asset_src_link') ?: '';
 $background_video = get_field('video_file') ?: '';
 $video_poster = get_field('video_placeholder_image') ?: '';

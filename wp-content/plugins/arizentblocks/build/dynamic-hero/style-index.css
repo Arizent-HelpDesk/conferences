@@ -1,6 +1,43 @@
 /*!****************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/dynamic-hero/style.scss ***!
   \****************************************************************************************************************************************************************************************************************************************************/
+.hero-block--large {
+  --hero-min-height: clamp(350px, 50vh, 730px);
+  --hero-title-size: clamp(40px, 6vw, 72px);
+  --hero-subtitle-size: clamp(20px, 2vw, 28px);
+  --hero-details-size: clamp(18px, 1.8vw, 24px);
+}
+
+.hero-block--default {
+  --hero-min-height: clamp(280px, 40vh, 532px);
+  --hero-title-size: clamp(32px, 4vw, 56px);
+  --hero-subtitle-size: clamp(18px, 1.8vw, 24px);
+  --hero-details-size: clamp(16px, 1.6vw, 20px);
+}
+
+.hero-block--small {
+  --hero-min-height: clamp(180px, 25vh, 250px);
+  --hero-title-size: clamp(28px, 3.5vw, 40px);
+  --hero-subtitle-size: clamp(16px, 1.5vw, 20px);
+  --hero-details-size: clamp(14px, 1.4vw, 18px);
+}
+
+.hero-block {
+  min-height: var(--hero-min-height) !important;
+}
+
+.hero-title {
+  font-size: var(--hero-title-size) !important;
+}
+
+.hero-subtitle {
+  font-size: var(--hero-subtitle-size) !important;
+}
+
+.hero-details-wrapper {
+  font-size: var(--hero-details-size) !important;
+}
+
 .hero-block {
   position: relative;
   background-size: cover; /* Ensures the image covers the container */
@@ -24,6 +61,7 @@
   background-position: right;
 }
 
+/*
 .hero-block--large {
   min-height: 730px;
 }
@@ -35,7 +73,7 @@
 .hero-block--small {
   min-height: 250px;
 }
-
+  */
 /* Vertical Text Alignmnent */
 .hero-block--valigntop {
   align-items: flex-start;
