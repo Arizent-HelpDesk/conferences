@@ -129,6 +129,15 @@
 }
 
 /* CENTER */
+.hero-block--haligncenter .hero-content-wrapper {
+  text-align: center;
+  justify-content: center;
+}
+
+.hero-block--halignleft .hero-content {
+  align-items: center;
+}
+
 /* RIGHT */
 .hero-block--halignright .hero-content-wrapper {
   text-align: left;
