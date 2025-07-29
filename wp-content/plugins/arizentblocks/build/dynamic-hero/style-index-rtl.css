@@ -50,7 +50,6 @@
   line-height: var(--hero-details-line-height);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
 }
 
 .hero-details-wrapper .pipe {
@@ -69,17 +68,30 @@
   justify-content: center;
 }
 
-/* === Background Image Alignment === */
-.hero-block--bg-center {
-  background-position: center;
+/* === Background Image Horizontal Alignment === */
+.hero-block--bg-h-center {
+  background-position-x: center;
 }
 
-.hero-block--bg-left {
-  background-position: right;
+.hero-block--bg-h-left {
+  background-position-x: right;
 }
 
-.hero-block--bg-right {
-  background-position: left;
+.hero-block--bg-h-right {
+  background-position-x: left;
+}
+
+/* === Background Image Vertical Alignment === */
+.hero-block--bg-v-center {
+  background-position-y: center;
+}
+
+.hero-block--bg-v-top {
+  background-position-y: left;
+}
+
+.hero-block--bg-v-bottom {
+  background-position-y: right;
 }
 
 /* === Vertical Text Alignment === */
@@ -281,7 +293,7 @@
     padding: 20px;
   }
   .hero-block--large {
-    min-height: 350px;
+    min-height: 420px;
   }
   .hero-block--default {
     min-height: 280px;
