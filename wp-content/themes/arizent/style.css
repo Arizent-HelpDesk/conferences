@@ -9,10 +9,24 @@ Text Domain: arizent
 Tags: custom-theme
 */
 
+/* === Base Styles === */
+:root {
+  --h1-size: clamp(28px, 4vw, 36px);
+  --h1-line-height: clamp(36px, 5vw, 44px);
+
+  --h2-size: clamp(22px, 3vw, 26px);
+  --h2-line-height: clamp(30px, 4vw, 40px);
+
+  --h3-size: clamp(18px, 2.5vw, 20px);
+  --h3-line-height: clamp(24px, 3.5vw, 32px);
+
+  --p-size: clamp(16px, 2vw, 18px);
+  --p-line-height: clamp(24px, 3vw, 32px);
+}
+
 /* Base Styles */
 body {
-    font-family: "Inter", serif; /* Update with chosen font */
-    /* -webkit-font-smoothing: antialiased; */
+    font-family: var(--secondary-font);
     color: #333;
     background-color: #fff;
     margin: 0;
@@ -21,18 +35,60 @@ body {
     cursor: default;
 }
 
-.container {
-    
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--primary-font);
+  font-weight: 700;
+  margin: 0;
 }
 
-/* Utility Classes */
+h1 { font-size: var(--h1-size); line-height: var(--h1-line-height); }
+h2 { font-size: var(--h2-size); line-height: var(--h2-line-height); }
+h3 { font-size: var(--h3-size); line-height: var(--h3-line-height); }
+
+p {
+  font-size: var(--p-size);
+  line-height: var(--p-line-height);
+  margin: 8px 0;
+}
+
+/* === Containers === */
+.container > h1 {
+  padding-top: 72px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.container > p {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* === Buttons === */
+.btn--default {
+  color: var(--event-secondary-color);
+  background-color: var(--event-primary-color);
+  border: 1px solid var(--event-primary-color);
+}
+
+.btn--secondary {
+  color: var(--event-primary-color);
+  background-color: var(--event-secondary-color);
+  border: 1px solid var(--event-primary-color);
+}
+
+.btn--black {
+  color: #FFFFFF;
+  background-color: #121212;
+  border: 1px solid #121212;
+}
+
+/* === Utility === */
 .text-primary { color: #0055a5; }
 .bg-primary { background-color: #0055a5; }
 
-/* Block Styles */
 .wp-block { margin-bottom: 2rem; }
 
-/* GRAVITY FORMS */
+/* === GRAVITY FORMS === */
 .gform_wrapper {
     display: flex;
     flex-direction: column;
@@ -73,94 +129,4 @@ legend.gfield_label.gform-field-label {
 
 span.gfield_required.gfield_required_text {
     display: none;
-}
-
-/* FONT STYLE DECLARATIONS */
-/* 36px */
-h1 {
-    font-size: 2.25rem;
-    line-height: 2.5rem;
-    font-weight: 700;
-    margin: 0;
-}
-
-/* h1 elements that are outside of blocks */
-.container > h1 {
-    padding-top: 72px;
-    padding-left: 20px;
-    padding-right: 20px;
-}
-
-.container > p {
-    padding-left: 20px;
-    padding-right: 20px;
-}
-
-/* 26px */
-h2 {
-    font-size: 1.625rem;
-    line-height: 2.5rem;
-    font-weight: 700;
-    margin: 0;
-}
-
-/* 20px */
-h3 {
-    font-size: 1.25rem;
-    line-height: 2rem;
-    margin: 0;
-}
-
-/* 18px */
-p {
-    font-size: 1.125rem;
-    line-height: 2rem;
-    margin: 8px 0;
-}
-
-/* BUTTONS */
-.btn--default {
-    color: var(--event-secondary-color);
-    background-color: var(--event-primary-color);
-    border: 1px solid var(--event-primary-color);
-}
-
-.btn--secondary {
-    color: var(--event-primary-color);
-    background-color: var(--event-secondary-color);
-    border: 1px solid var(--event-primary-color);
-}
-
-.btn--black {
-    color: #FFFFFF;
-    background-color: #121212;
-    border: 1px solid #121212;
-}
-
-@media only screen and (max-width: 1080px) {
-    /* 28px */
-    h1 {
-        font-size: 1.75rem;
-        line-height: 2.25rem;
-        font-weight: 700;
-    }
-
-    /* 22px */
-    h2 {
-        font-size: 1.375rem;
-        line-height: 2.25rem;
-        font-weight: 700;
-    }
-
-    /* 18px */
-    h3 {
-        font-size: 1.25rem;
-        line-height: 1.75rem;
-    }
-
-    /* 16px */
-    p {
-        font-size: 1rem;
-        line-height: 1.75rem;
-    }
 }
