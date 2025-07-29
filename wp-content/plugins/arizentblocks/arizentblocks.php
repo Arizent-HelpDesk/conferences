@@ -40,6 +40,19 @@ function arizentblocks_register_acf_blocks() {
             ),
         ) );
 
+        acf_register_block_type( array(
+            'name'            => 'dynamichero',
+            'title'           => __( 'Dynamic Hero Block', 'arizentblocks' ),
+            'description'     => __( 'A block to display a hero section dynamically.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/dynamic-hero/render.php',
+            'category'        => 'layout',
+            'icon'            => 'format-image',
+            'keywords'        => array( 'hero', 'dynamic', 'title' ),
+            'supports'        => array(
+                'align' => array('wide', 'full'), // Enable wide and full alignment options
+            ),
+        ) );
+
         // EVENT OVERVIEW
         acf_register_block_type( array(
             'name'            => 'eventoverview',
@@ -329,6 +342,17 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'speakers', 'keynote', 'speaker' ),
         ) );
 
+        // SPEAKERS V2
+        acf_register_block_type( array(
+            'name'            => 'speakersv2',
+            'title'           => __( 'Speakers V2 Block', 'arizentblocks' ),
+            'description'     => __( 'Display a grid of speakers.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/speakers-v2/render.php',
+            'category'        => 'layout',
+            'icon'            => 'groups',
+            'keywords'        => array( 'speakers', 'keynote', 'speaker', 'v2' ),
+        ) );
+
         // SPONSORS
         acf_register_block_type( array(
             'name'            => 'sponsors',
@@ -403,6 +427,7 @@ function arizentblocks_register_block_assets() {
     // List of blocks and their respective directories
     $blocks = [
         'hero' => 'build/hero/',
+        'dynamichero' => 'build/dynamic-hero/',
         'eventoverview' => 'build/event-overview/',
         'statsataglance' => 'build/stats-at-a-glance/',
         'statsataglancev2' => 'build/stats-at-a-glance-v2/',
@@ -427,6 +452,7 @@ function arizentblocks_register_block_assets() {
         'agendav2' => 'build/agenda-v2/',
         'agendaataglance' => 'build/agenda-at-a-glance/',
         'speakers' => 'build/speakers/',
+        'speakersv2' => 'build/speakers-v2/',
         'sponsors' => 'build/sponsors/',
         'featuredspeakers' => 'build/featured_speakers/',
         'testfilterablespeakers' => 'build/test-filterable-speakers/',

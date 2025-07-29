@@ -1,0 +1,194 @@
+.js-hidden {
+    display: none !important;
+  }
+
+.speaker-block {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+// HEADER
+.speaker-block .header-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 40px 20px;
+    gap: 24px;
+}
+
+.speaker-block .block-title {
+    font-size: 36px;
+    line-height: 40px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.speaker-block .block-subtitle {
+    font-size: 18px;
+    line-height: 32px;
+    text-align: center;
+    max-width: 720px;
+}
+
+  // YEAR DROPDOWN
+  .year-dropdown-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    padding-bottom: 40px;
+  }
+
+  .year-dropdown-copy {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 32px;
+    color: #121212;
+  }
+
+  .speaker-year-select {
+    padding: 8px 16px 8px 12px;
+    font-size: 18px;
+    border: unset;
+    border-radius: 2px;
+    border-right: 16px solid transparent;
+    outline: 1px solid #C0C0C0;
+  }
+
+// TABS
+.tab-navigation {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #c0c0c0;
+  }
+  .tab-navigation .taxonomy-tab {
+    padding: 0.5rem 1rem 1rem;
+    font-size: 18px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    background: transparent;
+    color: #121212;
+  }
+
+  .tab-navigation .taxonomy-tab.active {
+    color: #121212;
+    font-weight: bold;
+    border-bottom: 3px solid #121212;
+  }
+
+  // SEARCH
+  .speaker-search {
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  // GROUPING
+  .group-wrapper {
+    margin-bottom: 2rem;
+  }
+
+  .group-title {
+    padding-bottom: 40px;
+    text-align: center;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 700;
+  }
+
+  .speaker-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    justify-content: center;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  // SPEAKER CARD
+  .speaker-card {
+    border: 1px solid #c0c0c0;
+    border-radius: 2px;
+    background: #fff;
+    width: 100%;
+  }
+
+  .speaker-image-wrapper {
+    aspect-ratio: 1/1;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    background-size: contain;
+    background-position: center;
+}
+
+.speaker-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.speaker-image-overlay {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    height: 64px;
+    width: 64px;
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.speaker-image-overlay.rank-box {
+    background-color: #121212;
+    color: #FFF;
+}
+
+.speaker-image-overlay.company-logo {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.30);
+    padding: 2px;
+}
+
+.speaker-image-overlay.company-logo img {
+    object-fit: contain;
+}
+
+.speaker-info {
+    padding: 16px 16px 48px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Speaker Name */
+.speaker-info-name {
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 32px;
+}
+
+/* Speaker Job Title and Company */
+.speaker-info-job {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.speaker-info-company {
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+}
