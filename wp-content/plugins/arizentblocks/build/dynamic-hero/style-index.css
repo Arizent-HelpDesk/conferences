@@ -57,58 +57,6 @@
   margin: 0 0.5rem;
 }
 
-/* === Static Height Adjustments by Breakpoint === */
-@media (max-width: 1439px) {
-  .hero-block--large {
-    min-height: 600px;
-  }
-  .hero-block--default {
-    min-height: 450px;
-  }
-}
-@media (max-width: 1079px) {
-  .hero-block--large {
-    min-height: 500px;
-  }
-  .hero-block--default {
-    min-height: 380px;
-  }
-  .hero-block--small {
-    min-height: 200px;
-  }
-}
-@media (max-width: 767px) {
-  .hero-block {
-    padding: 20px;
-  }
-  .hero-block--large {
-    min-height: 350px;
-  }
-  .hero-block--default {
-    min-height: 280px;
-  }
-  .hero-block--small {
-    min-height: 180px;
-  }
-  .hero-block--halignleft {
-    justify-content: flex-start !important;
-  }
-  .hero-block--haligncenter {
-    justify-content: center !important;
-  }
-  .hero-block--halignright {
-    justify-content: flex-end !important;
-  }
-  .hero-details-wrapper {
-    flex-direction: column;
-  }
-  .hero-details-wrapper .pipe {
-    display: none;
-  }
-  .hero-block-inner {
-    max-width: 100%;
-  }
-}
 /* === Hero Block Container === */
 .hero-block {
   position: relative;
@@ -306,6 +254,59 @@
   font-weight: bold;
   font-family: "Lato";
   text-decoration: none;
+}
+
+/* === Static Height Adjustments by Breakpoint === */
+@media (max-width: 1439px) {
+  .hero-block--large {
+    min-height: 600px;
+  }
+  .hero-block--default {
+    min-height: 450px;
+  }
+}
+@media (max-width: 1079px) {
+  .hero-block--large {
+    min-height: 500px;
+  }
+  .hero-block--default {
+    min-height: 380px;
+  }
+  .hero-block--small {
+    min-height: 200px;
+  }
+}
+@media (max-width: 767px) {
+  .hero-block {
+    padding: 20px;
+  }
+  .hero-block--large {
+    min-height: 350px;
+  }
+  .hero-block--default {
+    min-height: 280px;
+  }
+  .hero-block--small {
+    min-height: 180px;
+  }
+  .hero-block--halignleft {
+    justify-content: flex-start !important;
+  }
+  .hero-block--haligncenter {
+    justify-content: center !important;
+  }
+  .hero-block--halignright {
+    justify-content: flex-end !important;
+  }
+  .hero-details-wrapper {
+    flex-direction: column;
+  }
+  .hero-details-wrapper .pipe {
+    display: none;
+  }
+  .hero-block-inner {
+    max-width: 100%;
+  }
 }
 
 /*# sourceMappingURL=style-index.css.map*/
