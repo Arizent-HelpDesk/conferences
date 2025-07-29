@@ -72,8 +72,8 @@
 
 /* === Background Image Vertical Alignment === */
 .hero-block--bg-v-center { background-position-y: center; }
-.hero-block--bg-v-top { background-position-y: left; }
-.hero-block--bg-v-bottom { background-position-y: right; }
+.hero-block--bg-v-top { background-position-y: top; }
+.hero-block--bg-v-bottom { background-position-y: bottom; }
 
 /* === Vertical Text Alignment === */
 .hero-block--valigntop { align-items: flex-start; }
