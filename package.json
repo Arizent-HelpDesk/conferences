@@ -11,7 +11,7 @@
     "deploy:all": "npm run deploy:dev && npm run deploy:prod",
     "install:blocks": "cd wp-content/plugins/arizentblocks && npm install",
     "install:theme": "cd wp-content/themes/arizent && npm install",
-    "install:all": "npm install:blocks && npm install:theme"
+    "install:all": "npm run install:blocks && npm run install:theme"
   },
   "author": "",
   "license": "ISC"
