@@ -85,16 +85,62 @@ class TopLevelWalker extends Walker_Nav_Menu {
     }
 }
 
+// Dynamic Fonts
+function arizent_enqueue_fonts() {
+    // Get font selections from ACF (or defaults)
+    $primary_font   = get_field('primary_font_family', 'option') ?: 'lato';
+    $secondary_font = get_field('secondary_font_family', 'option') ?: 'lato';
+
+    // Map fonts to proper Google Fonts strings
+    $font_map = [
+        'lato' => 'Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900',
+        'merriweather' => 'Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900',
+        'inter' => 'Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900'
+    ];
+
+    // If both fonts are the same, load only once
+    if ($primary_font === $secondary_font) {
+        $google_fonts_url = 'https://fonts.googleapis.com/css2?family=' 
+            . urlencode($font_map[$primary_font]) . '&display=swap';
+    } else {
+        $google_fonts_url = 'https://fonts.googleapis.com/css2?family=' 
+            . urlencode($font_map[$primary_font]) . '&family=' 
+            . urlencode($font_map[$secondary_font]) . '&display=swap';
+    }
+
+    // Enqueue the combined Google Fonts URL
+    wp_enqueue_style('arizent-google-fonts', $google_fonts_url, [], null);
+}
+add_action('wp_enqueue_scripts', 'arizent_enqueue_fonts');
+
+function arizent_output_font_variables() {
+    $primary_font   = get_field('primary_font_family', 'option') ?: 'lato';
+    $secondary_font = get_field('secondary_font_family', 'option') ?: 'lato';
+
+    // Map the font keys to proper CSS font-family stacks
+    $font_families = [
+        'lato'         => "'Lato', serif",
+        'merriweather' => "'Merriweather', serif",
+        'inter'        => "'Inter', serif",
+    ];
+
+    // Ensure valid fonts
+    $primary_css   = isset($font_families[$primary_font]) ? $font_families[$primary_font] : "'Lato', sans-serif";
+    $secondary_css = isset($font_families[$secondary_font]) ? $font_families[$secondary_font] : "'Lato', sans-serif";
+
+    echo "<style>
+        :root {
+            --primary-font: {$primary_css};
+            --secondary-font: {$secondary_css};
+        }
+    </style>";
+}
+add_action('wp_head', 'arizent_output_font_variables');
+
+
 
 // Enqueue Styles
 function arizent_enqueue_styles() {
-    // Enqueue Google Fonts
-    wp_enqueue_style(
-        'arizent-google-fonts',
-        'https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap',
-        [],
-        null
-    );
 
     // Global theme stylesheet
     wp_enqueue_style(

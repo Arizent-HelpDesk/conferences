@@ -34,6 +34,7 @@
 
 /* === Apply Variables === */
 .hero-title {
+  font-family: var(--primary-font);
   font-size: var(--hero-title-size);
   line-height: var(--hero-title-line-height);
   font-weight: 700;
