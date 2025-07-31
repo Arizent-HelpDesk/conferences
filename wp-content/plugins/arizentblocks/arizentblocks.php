@@ -396,6 +396,17 @@ function arizentblocks_register_acf_blocks() {
             'icon'            => 'groups',
             'keywords'        => array( 'cards', 'benefits', 'content' ),
         ) );
+
+        // TEST FILTERABLE SPEAKERS BLOCK
+        acf_register_block_type( array(
+            'name'            => 'contentfeature',
+            'title'           => __( 'Content Feature Block', 'arizentblocks' ),
+            'description'     => __( 'Displays two columns split to display a highlight and a list.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/content-feature/render.php',
+            'category'        => 'layout',
+            'icon'            => 'groups',
+            'keywords'        => array( 'content', 'feature', 'table', 'list' ),
+        ) );
     }
 }
 add_action( 'acf/init', 'arizentblocks_register_acf_blocks' );
@@ -469,6 +480,7 @@ function arizentblocks_register_block_assets() {
         'testfilterablespeakers' => 'build/test-filterable-speakers/',
         'multicolumn' => 'build/multi-column/',
         'standoutbenefitcards' => 'build/standout-benefit-cards/',
+        'contentfeature' => 'build/content-feature/'
     ];
 
     // Loop through blocks and enqueue assets only if they exist on the page
