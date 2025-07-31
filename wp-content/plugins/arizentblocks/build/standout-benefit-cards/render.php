@@ -75,7 +75,7 @@ $benefit_cards  = get_field('benefit_cards') ?: [];
 
                 <?php if ($cta_text && $cta_link) : ?>
                     <div class="benefit-card-cta-wrapper">
-                        <a href="<?php echo esc_url($cta_link); ?>"><?php echo esc_html($cta_text); ?></a>
+                        <a href="<?php echo esc_url($cta_link['url']); ?>" target="<?php echo $cta_link['target']; ?>" ><?php echo esc_html($cta_text); ?></a>
                     </div>
                 <?php endif; ?>
             </div>
