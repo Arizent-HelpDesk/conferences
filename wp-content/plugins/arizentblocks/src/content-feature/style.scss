@@ -1,13 +1,40 @@
 .content-feature-block-wrapper {
+    max-width: 1240px;
+    padding: 64px 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 40px;
 }
 
 .content-feature-content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-direction: row;
+}
+
+.content-feature-content-wrapper div {
+    flex: 1;
 }
 
 .content-feature-highlight-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 24px;
 }
 
 .content-feature-highlight-asset-wrapper {
+    width: 100%
+}
+
+.content-feature-highlight-asset-wrapper img {
+    width: 100%
 }
 
 .promo-youtube-facade {
@@ -17,6 +44,11 @@
 }
 
 .content-feature-highlight-content-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 24px
 }
 
 .content-feature-highlight-title-wrapper {
@@ -29,22 +61,52 @@
 }
 
 .content-feature-list-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.content-feature-list-title {
+    font-size: 24px;
+    line-height: 32px;
+    font-family: var(--preimary-font);
+    font-weight: 700;
 }
 
 .content-feature-list-items-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 32px;
+    flex-direction: column;
 }
 
 .content-feature-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: row;
+    gap: 15px;
 }
 
 .content-feature-list-item-image {
+    height: 94px;
+    width: 94px;
 }
 
 .content-feature-list-item-copy {
 }
 
 .content-feature-cta-wrapper {
+    display: block;
+    margin: 0 auto;
+    max-width: 376px;
+    text-align: center;
 }
 
 .content-feature-button {
+    width: 100%;
+    display: inline-block;
 }

@@ -105,7 +105,7 @@ if (!function_exists('get_youtube_thumbnail')) {
             </div>
         </div>
         <div class="content-feature-list-wrapper">
-            <div><?php echo esc_html($content_list_title); ?></div>
+            <div class="content-feature-list-title"><?php echo esc_html($content_list_title); ?></div>
             <div class="content-feature-list-items-wrapper">
                 <!-- FOREACH LIST ITEM -->
                 <?php foreach ($content_list as $item):
