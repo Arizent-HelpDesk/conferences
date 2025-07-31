@@ -1,4 +1,25 @@
 /*!**************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/standout-benefit-cards/style.scss ***!
   \**************************************************************************************************************************************************************************************************************************************************************/
+.standout-benefit-cards-wrapper {
+  display: block;
+  margin: 0 auto;
+  padding: 20px;
+  max-width: 1240px;
+  box-sizing: border-box;
+}
 
+.standout-benefit-cards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 42px;
+}
+
+.benefit-card {
+  border: 1px solid #121212;
+  flex: 1;
+}
+
+/*# sourceMappingURL=style-index.css.map*/
