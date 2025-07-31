@@ -1,17 +1,17 @@
 .content-feature-block-wrapper {
     max-width: 1240px;
     padding: 64px 20px;
-    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     gap: 40px;
+    margin: 0 auto;
 }
 
 .content-feature-content-wrapper {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     gap: 32px;
     flex-direction: row;
@@ -97,16 +97,26 @@
 }
 
 .content-feature-list-item-copy {
+    font-size: 18px;
+    line-height: 32px;
 }
 
 .content-feature-cta-wrapper {
     display: block;
     margin: 0 auto;
     max-width: 376px;
+    width: 100%;
     text-align: center;
 }
 
 .content-feature-button {
     width: 100%;
     display: inline-block;
+    padding: 14px 20px;
+    border-radius: 2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
