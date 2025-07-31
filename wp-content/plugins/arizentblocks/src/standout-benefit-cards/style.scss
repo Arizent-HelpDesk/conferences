@@ -113,9 +113,13 @@
 }
 
 .benefit-card-cta-wrapper {
-    /* CTA container */
+    width: 100%;
+    display: inline-block;
 }
 
 .benefit-card-cta-wrapper a {
-    /* CTA link styles */
+    text-decoration: none;
+    width: 100%;
+    text-align: center;
+    padding: 14px 20px;
 }

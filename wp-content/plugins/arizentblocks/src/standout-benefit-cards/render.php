@@ -2,6 +2,27 @@
 // Fetch ACF fields
 $block_title    = get_field('block_title') ?: '';
 $benefit_cards  = get_field('benefit_cards') ?: [];
+
+//BUTTON CSS
+$btn_style = get_field('button_style') ?: 'default';
+$btn_class = '';
+$btn_inline_styles = '';
+if ($btn_style === 'custom') {
+    
+    $custom_bg     = get_field('button_color') ?: '#121212';
+    $custom_border = get_field('button_border_color') ?: '#121212';
+    $custom_text   = get_field('button_text_color') ?: '#FFFFFF';
+
+    $btn_class = 'btn--custom';
+
+    $btn_inline_styles .= 'background-color: ' . esc_attr($custom_bg) . ';';
+    $btn_inline_styles .= 'border: 1px solid ' . esc_attr($custom_border) . ';';
+    $btn_inline_styles .= 'color: ' . esc_attr($custom_text) . ';';
+           
+} elseif ($btn_style) {
+    $btn_class = 'btn--' . $btn_style;
+}
+
 ?>
 
 <?php if (!empty($benefit_cards)) : ?>
@@ -20,7 +41,7 @@ $benefit_cards  = get_field('benefit_cards') ?: [];
             $city_state         = $card['city_st'] ?? ''; // fixed typo
             $benefit_list_title = $card['benefit_list_title'] ?? '';
             $checklist_items    = $card['checklist_items'] ?? [];
-            $cta_text           = $card['cta_text'] ?? '';
+            $cta_text           = $card['cta_copy'] ?? '';
             $cta_link           = $card['cta_link'] ?? '';
         ?>
         <div class="benefit-card">
@@ -77,7 +98,15 @@ $benefit_cards  = get_field('benefit_cards') ?: [];
 
                 <?php if ($cta_text && $cta_link) : ?>
                     <div class="benefit-card-cta-wrapper">
-                        <a href="<?php echo esc_url($cta_link['url']); ?>" target="<?php echo $cta_link['target']; ?>" ><?php echo esc_html($cta_text); ?></a>
+                        <a class="<?php echo esc_attr($btn_class); ?>" 
+                        href="<?php echo esc_url($cta_link['url']); ?>" 
+                        target="<?php echo $cta_link['target']; ?>" 
+                        <?php if (!empty($btn_inline_styles)): ?>
+                            style="<?php echo esc_attr($btn_inline_styles); ?>"
+                        <?php endif; ?>>
+                        >
+                            <?php echo esc_html($cta_text); ?>
+                        </a>
                     </div>
                 <?php endif; ?>
             </div>
