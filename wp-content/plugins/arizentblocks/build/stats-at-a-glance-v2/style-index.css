@@ -109,6 +109,13 @@
   }
 }
 @media only screen and (max-width: 576px) {
+  .stats-module-body-wrapper {
+    display: flex;
+    flex-direction: column;
+    max-width: 320px;
+    align-items: center;
+    justify-content: center;
+  }
   .number {
     font-size: 54px;
   }
