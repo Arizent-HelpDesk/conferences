@@ -104,7 +104,6 @@ if ($btn_style === 'custom') {
                         <?php if (!empty($btn_inline_styles)): ?>
                             style="<?php echo esc_attr($btn_inline_styles); ?>"
                         <?php endif; ?>>
-                        >
                             <?php echo esc_html($cta_text); ?>
                         </a>
                     </div>
