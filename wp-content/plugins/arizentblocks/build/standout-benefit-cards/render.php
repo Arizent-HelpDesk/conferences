@@ -7,7 +7,7 @@ $benefit_cards  = get_field('benefit_cards') ?: [];
 <?php if (!empty($benefit_cards)) : ?>
 <section class="standout-benefit-cards-wrapper">
     <?php if ($block_title) : ?>
-        <h2 class="benefit-cards-title"><?php echo esc_html($block_title); ?></h2>
+        <h1 class="benefit-cards-title"><?php echo esc_html($block_title); ?></h1>
     <?php endif; ?>
 
     <div class="standout-benefit-cards">

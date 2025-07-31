@@ -2,11 +2,19 @@
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/standout-benefit-cards/style.scss ***!
   \**************************************************************************************************************************************************************************************************************************************************************/
 .standout-benefit-cards-wrapper {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
   margin: 0 auto;
   padding: 20px;
   max-width: 1240px;
   box-sizing: border-box;
+  gap: 40px;
+}
+
+.benefit-cards-title {
+  /* H1 block title */
 }
 
 .standout-benefit-cards {
@@ -20,4 +28,68 @@
 .benefit-card {
   border: 1px solid #121212;
   flex: 1;
+}
+
+.benefit-card-logo {
+  padding: 24px 24px 14px;
+}
+
+.benefit-card-logo img {
+  /* Logo image */
+}
+
+.benefit-card-image {
+  /* Main image container inside a card */
+}
+
+.benefit-card-image img {
+  /* Main image */
+}
+
+.benefit-content-wrapper {
+  padding: 16px 24px 32px;
+}
+
+.card-description {
+  line-height: 26px;
+}
+
+.card-location-details {
+  /* Container for date, location, and city/state */
+}
+
+.card-location-details div {
+  /* Each location detail item */
+}
+
+.card-benefit-checklist-wrapper {
+  /* Wrapper for checklist section */
+}
+
+.card-benefit-title {
+  /* Title above the checklist items */
+}
+
+.card-benefits-wrapper {
+  /* Wrapper for all checklist items */
+}
+
+.card-benefit {
+  /* Individual checklist item container */
+}
+
+.card-benefit img {
+  /* Checklist icon */
+}
+
+.card-benefit div {
+  /* Checklist text */
+}
+
+.benefit-card-cta-wrapper {
+  /* CTA container */
+}
+
+.benefit-card-cta-wrapper a {
+  /* CTA link styles */
 }
