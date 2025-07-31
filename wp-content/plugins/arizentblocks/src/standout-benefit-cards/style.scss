@@ -114,12 +114,17 @@
 
 .benefit-card-cta-wrapper {
     width: 100%;
-    display: inline-block;
 }
 
 .benefit-card-cta-wrapper a {
     text-decoration: none;
+    text-transform: uppercase;
     width: 100%;
     text-align: center;
     padding: 14px 20px;
+    display: inline-block;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
