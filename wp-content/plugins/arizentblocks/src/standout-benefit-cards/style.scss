@@ -45,42 +45,64 @@
 
 .benefit-content-wrapper {
     padding: 16px 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
 }
 
-.card-description {
+.card-description p {
    line-height: 26px;
 }
 
-.card-location-details {
-    /* Container for date, location, and city/state */
+.card-event-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 18px;
+    line-height: 26px;;
 }
 
-.card-location-details div {
+.card-event-details .date {
+    font-weight: 700;
+}
+
+.card-event-details .location {
     /* Each location detail item */
 }
 
 .card-benefit-checklist-wrapper {
-    /* Wrapper for checklist section */
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .card-benefit-title {
-    /* Title above the checklist items */
+    font-size: 22px;
+    line-height: 32px;
+    font-weight: 700;
+    font-family: var(--primary-font);
 }
 
 .card-benefits-wrapper {
-    /* Wrapper for all checklist items */
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
 
 .card-benefit {
-    /* Individual checklist item container */
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 16px;
 }
 
-.card-benefit img {
-    /* Checklist icon */
+.card-benefit svg {
+    padding-top: 6px;
 }
 
 .card-benefit div {
-    /* Checklist text */
+   font-size: 18px;
+   line-height: 26px;
 }
 
 .benefit-card-cta-wrapper {
