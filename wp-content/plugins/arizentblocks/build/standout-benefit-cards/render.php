@@ -38,7 +38,7 @@ $benefit_cards  = get_field('benefit_cards') ?: [];
 
             <div class="benefit-content-wrapper">
                 <?php if ($card_description) : ?>
-                    <div class="card-description"><?php echo esc_html($card_description); ?></div>
+                    <div class="card-description"><?php echo wp_kses_post($card_description); ?></div>
                 <?php endif; ?>
 
                 <?php if ($date || $location || $city_state) : ?>
