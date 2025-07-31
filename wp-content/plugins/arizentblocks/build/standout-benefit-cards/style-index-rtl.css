@@ -23,11 +23,14 @@
   justify-content: center;
   flex-direction: row;
   gap: 42px;
+  flex-wrap: wrap;
 }
 
 .benefit-card {
   border: 1px solid #C0C0C0;
-  flex: 1;
+  flex: 1 1 calc(33.333% - 42px);
+  max-width: 400px;
+  min-width: 280px;
   transition: transform 0.3s;
   cursor: pointer;
 }
@@ -39,10 +42,12 @@
 
 .benefit-card-logo {
   padding: 24px 24px 14px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .benefit-card-logo img {
-  /* Logo image */
+  width: 90%;
 }
 
 .benefit-card-image {
