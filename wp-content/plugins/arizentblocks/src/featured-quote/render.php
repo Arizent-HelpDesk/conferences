@@ -64,6 +64,7 @@ if ($population_method === 'manual') {
         <?php endif; ?>
         
         <div class="featured-quote-speaker-background-wrapper" style="background-image: url('<?php echo esc_url($background_image) ?>');">
+            <?php if ($is_full_width): ?><div class="featured-quote-full-width-inner-wrapper"><?php endif; ?>
             <div class="featured-quote-speaker-content-wrapper">
                 <?php if (!empty($quote_copy)): ?>
                 <div class="featured-quote-speaker-quote-wrapper">
@@ -112,6 +113,7 @@ if ($population_method === 'manual') {
                     <img src="<?php echo esc_url($speaker_headshot); ?>" alt="<?php echo esc_attr($speaker_name); ?>">
                 <?php endif; ?>
             </div>
+            <?php if ($is_full_width): ?></div><?php endif; ?>
         </div>
     </div>
 </section>
