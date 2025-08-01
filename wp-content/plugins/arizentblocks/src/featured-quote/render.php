@@ -41,38 +41,38 @@ if ($population_method === 'manual') {
 
 ?>
 
-<section class="speaker-highlight-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color); ?>; --module-text-color:<?php echo esc_attr($text_color); ?>; --module-accent-color:<?php echo esc_attr($accent_color); ?>;">
-    <div class="speaker-highlight-module-content-wrapper">
+<section class="featured-quote-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color); ?>; --module-text-color:<?php echo esc_attr($text_color); ?>; --module-accent-color:<?php echo esc_attr($accent_color); ?>;">
+    <div class="featured-quote-module-content-wrapper">
         <?php if ($block_title): ?>
-            <h1 class="speaker-highlight-module-title"><?php echo esc_html($block_title); ?></h1>
+            <h1 class="featured-quote-module-title"><?php echo esc_html($block_title); ?></h1>
         <?php endif; ?>
         
-        <div class="speaker-highlight-speaker-content-wrapper" style="background-image: url('<?php echo esc_url($background_image) ?>');">
-            <div class="speaker-highlight-content-personal-info-wrapper">
+        <div class="featured-quote-speaker-content-wrapper" style="background-image: url('<?php echo esc_url($background_image) ?>');">
+            <div class="featured-quote-content-personal-info-wrapper">
                 <?php if ($speaker_name): ?>
-                    <div class="speaker-highlight-name"><?php echo esc_html($speaker_name); ?></div>
+                    <div class="featured-quote-name"><?php echo esc_html($speaker_name); ?></div>
                 <?php endif; ?>
 
                 <?php if ($speaker_job_title): ?>
-                    <h3 class="speaker-highlight-job"><?php echo esc_html($speaker_job_title); ?></h3>
+                    <h3 class="featured-quote-job"><?php echo esc_html($speaker_job_title); ?></h3>
                 <?php endif; ?>
 
                 <?php if ($speaker_company_name): ?>
-                    <h3 class="speaker-highlight-company"><?php echo esc_html($speaker_company_name); ?></h3>
+                    <h3 class="featured-quote-company"><?php echo esc_html($speaker_company_name); ?></h3>
                 <?php endif; ?>
 
                 <?php if ($speaker_description): ?>
-                    <p class="speaker-highlight-description"><?php echo esc_html($speaker_description); ?></p>
+                    <p class="featured-quote-description"><?php echo esc_html($speaker_description); ?></p>
                 <?php endif; ?>
 
                 <?php if ($cta_text && $cta_link): ?>
-                    <div class="speaker-highlight-cta-wrapper">
-                        <a class="speaker-highlight-cta" href="<?php echo esc_url($cta_link); ?>"><?php echo esc_html($cta_text); ?></a>
+                    <div class="featured-quote-cta-wrapper">
+                        <a class="featured-quote-cta" href="<?php echo esc_url($cta_link); ?>"><?php echo esc_html($cta_text); ?></a>
                     </div>
                 <?php endif; ?>
             </div>
             
-            <div class="speaker-highlight-image-wrapper">
+            <div class="featured-quote-image-wrapper">
                 <?php if ($speaker_headshot): ?>
                     <img src="<?php echo esc_url($speaker_headshot); ?>" alt="<?php echo esc_attr($speaker_name); ?>">
                 <?php endif; ?>

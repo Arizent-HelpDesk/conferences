@@ -493,7 +493,7 @@ function arizentblocks_register_block_assets() {
         'multicolumn' => 'build/multi-column/',
         'standoutbenefitcards' => 'build/standout-benefit-cards/',
         'contentfeature' => 'build/content-feature/',
-        'featuredquote' => 'build/featured-quote',
+        'featuredquote' => 'build/featured-quote/',
     ];
 
     // Loop through blocks and enqueue assets only if they exist on the page
