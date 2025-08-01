@@ -47,7 +47,7 @@
 }
 
 .no_title {
-  font-size: 28px;
+  font-size: 28px !important;
   font-family: var(--primary-font);
 }
 
@@ -292,6 +292,10 @@
   }
   .hero-block--small {
     min-height: 200px;
+  }
+  .no_title {
+    font-size: var(--hero-details-size);
+    font-family: var(--primary-font);
   }
 }
 @media (max-width: 767px) {
