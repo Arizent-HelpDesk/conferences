@@ -10,6 +10,9 @@ $background_color = get_field('background_color') ?: '#FFFFFF';
 $text_color = get_field('text_color') ?: '#121212';
 $accent_color = get_field('accent_color') ?: '#121212';
 
+// Block Conditional Styling
+$full_width_toggle = get_field('full_width_toggle') ?: true; 
+$is_full_width = $full_width_toggle ? 'full-width' : '';
 // Speaker data handling
 $speaker_name = '';
 $speaker_job_title = '';
@@ -41,7 +44,7 @@ if ($population_method === 'manual') {
 
 ?>
 
-<section class="featured-quote-module-wrapper" style="--module-background-color:<?php echo esc_attr($background_color); ?>; --module-text-color:<?php echo esc_attr($text_color); ?>; --module-accent-color:<?php echo esc_attr($accent_color); ?>;">
+<section class="featured-quote-module-wrapper <?php echo esc_attr($is_full_width); ?>" style="--module-background-color:<?php echo esc_attr($background_color); ?>; --module-text-color:<?php echo esc_attr($text_color); ?>; --module-accent-color:<?php echo esc_attr($accent_color); ?>;">
     <div class="featured-quote-module-content-wrapper">
         <?php if ($block_title): ?>
             <h1 class="featured-quote-module-title"><?php echo esc_html($block_title); ?></h1>

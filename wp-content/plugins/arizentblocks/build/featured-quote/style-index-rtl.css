@@ -22,6 +22,14 @@
   gap: 42px;
 }
 
+.featured-quote-module-wrapper.full-width {
+  padding: 72px 0;
+}
+
+.featured-quote-module-wrapper.full-width .featured-quote-module-content-wrapper {
+  max-width: none;
+}
+
 .featured-quote-module-title {
   color: var(--module-text-color);
   text-align: center;
