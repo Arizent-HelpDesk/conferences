@@ -117,13 +117,13 @@ if (!function_exists('get_youtube_thumbnail')) {
                         <a href="<?php echo esc_url($list_item_link['url']); ?>" target="<?php echo esc_attr($list_item_link['target']); ?>">
                             <div class="content-feature-list-item">
                                 <img class="content-feature-list-item-image" src="<?php echo esc_url($list_item_image); ?>" />
-                                <div class="content-feature-list-item-copy"><?php echo esc_html($list_item_copy); ?></div>
+                                <p class="content-feature-list-item-copy"><?php echo esc_html($list_item_copy); ?></p>
                             </div>
                         </a>
                     <?php else: ?>
                         <div class="content-feature-list-item">
                             <img class="content-feature-list-item-image" src="<?php echo esc_url($list_item_image); ?>" />
-                            <div class="content-feature-list-item-copy"><?php echo esc_html($list_item_copy); ?></div>
+                            <p class="content-feature-list-item-copy"><?php echo esc_html($list_item_copy); ?></p>
                         </div>
                     <?php endif; ?>
                 <?php endforeach; ?>
