@@ -15,6 +15,10 @@ if (!$title) {
     $subtitle_style = "no_title";
 }
 $subtitle = get_field('hero_subtitle') ?: '';
+$details_style = '';
+if (!$title && !$subtitle) {
+    $details_style = "no_title";
+}
 $event_dates = get_field('event_dates') ?: '';
 $event_venue = get_field('event_venue') ?: '';
 $event_location = get_field('event_location') ?: '';
@@ -136,7 +140,7 @@ if ($btn_style === 'custom') {
                 }
 
                 if (!empty($details)): ?>
-                <div class="hero-details-wrapper">
+                <div class="hero-details-wrapper <?php echo esc_attr($details_style) ?>">
                     <?= implode(' <span class="pipe">|</span> ', $details); ?>
                 </div>
                 <?php endif; ?>
