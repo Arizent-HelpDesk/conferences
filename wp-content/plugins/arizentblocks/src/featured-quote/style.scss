@@ -1,3 +1,4 @@
+
 .featured-quote-module-wrapper {
     margin: 0 auto;
     padding: 72px 20px;
@@ -53,6 +54,7 @@
     flex-direction: column;
     gap: 24px;
     color: var(--module-text-color);
+    padding: 20px 0;
 }
 
 .featured-quote-speaker-quote-wrapper {
@@ -68,8 +70,8 @@
 }
 
 .featured-quote-speaker-quote {
-    font-size: 48px;
-    line-height: 62px;
+    font-size: var(--feature-quote-font-size);
+    line-height: var(--feature-quote-line-height);
     font-family: var(--primary-font);
 }
 
