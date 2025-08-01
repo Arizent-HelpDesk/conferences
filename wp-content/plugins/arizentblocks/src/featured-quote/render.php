@@ -89,11 +89,11 @@ if ($population_method === 'manual') {
                     <?php endif; ?>
 
                     <?php if ($speaker_job_title): ?>
-                        <h3 class="featured-quote-job"><?php echo esc_html($speaker_job_title); ?></h3>
+                        <div class="featured-quote-job"><?php echo esc_html($speaker_job_title); ?></div>
                     <?php endif; ?>
 
                     <?php if ($speaker_company_name): ?>
-                        <h3 class="featured-quote-company"><?php echo esc_html($speaker_company_name); ?></h3>
+                        <div class="featured-quote-company"><?php echo esc_html($speaker_company_name); ?></div>
                     <?php endif; ?>
 
                     <?php if ($speaker_description): ?>

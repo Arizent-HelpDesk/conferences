@@ -85,16 +85,18 @@
 
 .featured-quote-name {
     color: var(--module-text-color);
-    font-size: 30px;
+    font-size: 24px;
+    line-height: 32px;
     font-weight: 700;
+    font-family: var(--primary-font);
 }
 
-.featured-quote-job {
-    font-weight: 600;
+.featured-quote-job, .featured-quote-company, .featured-quote-description  {
+    font-size: 18px;
 }
 
-.featured-quote-description {
-    padding-top: 10px;
+.featured-quote-company {
+    font-weight: bold;
 }
 
 .featured-quote-cta-wrapper {
