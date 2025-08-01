@@ -43,7 +43,7 @@
 .featured-quote-full-width-inner-wrapper {
   max-width: 1400px;
   display: flex;
-  align-items: flex-end;
+  align-items: var(--text-v-align);
   justify-content: center;
 }
 
@@ -51,7 +51,7 @@
   flex: 1;
   display: flex;
   align-items: flex-start;
-  justify-content: var(--text-v-align);
+  justify-content: center;
   flex-direction: column;
   gap: 24px;
   color: var(--module-text-color);
@@ -132,10 +132,6 @@
   max-width: none;
 }
 
-.featured-quote-module-wrapper.full-width .featured-quote-speaker-content-wrapper {
-  height: 657px;
-}
-
 .featured-quote-module-wrapper.full-width .featured-quote-image-wrapper {
   max-width: 656px;
 }
@@ -149,10 +145,5 @@
   .featured-quote-full-width-inner-wrapper {
     align-items: center;
     flex-direction: column;
-  }
-}
-@media only screen and (max-width: 687px) {
-  .featured-quote-speaker-content-wrapper {
-    padding: 20px 20px 0;
   }
 }
