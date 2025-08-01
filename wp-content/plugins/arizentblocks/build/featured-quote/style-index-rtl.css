@@ -44,7 +44,7 @@
   flex: 1;
   display: flex;
   align-items: flex-start;
-  justify-content: flex-start;
+  justify-content: var(--text-v-align);
   flex-direction: column;
   gap: 24px;
   color: var(--module-text-color);
@@ -70,11 +70,10 @@
   align-items: flex-start;
   justify-content: flex-start;
   color: var(--module-text-color);
-  padding: 20px;
 }
 
 .featured-quote-name {
-  color: var(--module-accent-color);
+  color: var(--module-text-color);
   font-size: 30px;
   font-weight: 700;
 }
