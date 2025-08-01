@@ -41,7 +41,10 @@
 }
 
 .featured-quote-full-width-inner-wrapper {
-  max-width: 1240px;
+  max-width: 1400px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
 }
 
 .featured-quote-speaker-content-wrapper {
