@@ -57,7 +57,7 @@ if ($population_method === 'manual') {
 
 ?>
 
-<section class="featured-quote-module-wrapper <?php echo esc_attr($is_full_width); ?>" style="--module-background-color:<?php echo esc_attr($background_color); ?>; --module-title-color:<?php echo esc_attr($title_color); ?>; --module-text-color:<?php echo esc_attr($text_color); ?>; --module-accent-color:<?php echo esc_attr($accent_color); ?>; --text-v-align: <?php echo esc_attr($align_text_v_css); ?>; --feature-quote-font-size: clamp(40px, 5vw, 48px); --feature-quote-line-height: clamp(54px, 6vw, 62px);">
+<section class="featured-quote-module-wrapper <?php echo esc_attr($is_full_width); ?>" style="--module-background-color:<?php echo esc_attr($background_color); ?>; --module-title-color:<?php echo esc_attr($title_color); ?>; --module-text-color:<?php echo esc_attr($text_color); ?>; --module-accent-color:<?php echo esc_attr($accent_color); ?>; --text-v-align: <?php echo esc_attr($align_text_v_css); ?>; --feature-quote-font-size: clamp(38px, 5vw, 48px); --feature-quote-line-height: clamp(54px, 6vw, 62px);">
     <div class="featured-quote-module-content-wrapper">
         <?php if ($block_title): ?>
             <h1 class="featured-quote-module-title"><?php echo esc_html($block_title); ?></h1>

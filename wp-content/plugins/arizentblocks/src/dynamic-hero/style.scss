@@ -43,6 +43,11 @@
   line-height: var(--hero-subtitle-line-height);
 }
 
+.no_title {
+  font-size: 28px;
+  font-family: var(--primary-font);
+}
+
 .hero-details-wrapper {
   font-size: var(--hero-details-size);
   line-height: var(--hero-details-line-height);

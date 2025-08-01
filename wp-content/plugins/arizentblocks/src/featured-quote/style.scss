@@ -147,18 +147,13 @@
 
 
 @media only screen and (max-width: 1080px) {
-.featured-quote-name {
-    font-size: 26px;
-}
+    .featured-quote-name {
+        font-size: 26px;
+    }
 }
 
 @media only screen and (max-width: 1020px) {
-    .featured-quote-speaker-content-wrapper {
-        flex-direction: column;
-        align-items: center;
-        max-width: 650px;
-        gap: 12px;
-    }
+
 }
 
 @media only screen and (max-width: 867px) {
