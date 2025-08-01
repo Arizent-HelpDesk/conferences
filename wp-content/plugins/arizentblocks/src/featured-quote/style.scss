@@ -1,0 +1,174 @@
+
+.featured-quote-module-wrapper {
+    margin: 0 auto;
+    padding: 72px 20px;
+    box-sizing: border-box;
+    width: 100%;
+    background-color: var(--module-background-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.featured-quote-module-content-wrapper {
+    max-width: 1240px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 42px;
+}
+
+.featured-quote-module-title {
+    color: var(--module-title-color);
+    text-align: center;
+}
+
+.featured-quote-speaker-background-wrapper {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 24px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 20px 40px 0;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.featured-quote-full-width-inner-wrapper {
+    max-width: 1400px;
+    display: flex;
+    align-items: var(--text-v-align);
+    justify-content: center;
+}
+
+
+.featured-quote-speaker-content-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    gap: 24px;
+    color: var(--module-text-color);
+    padding: 20px 0;
+}
+
+.featured-quote-speaker-quote-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.featured-quote-quote-svg {
+
+}
+
+.featured-quote-speaker-quote {
+    font-size: var(--feature-quote-font-size);
+    line-height: var(--feature-quote-line-height);
+    font-family: var(--primary-font);
+}
+
+.featured-quote-content-personal-info-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    color: var(--module-text-color);
+    gap: 8px;
+}
+
+.featured-quote-name {
+    color: var(--module-text-color);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 700;
+    font-family: var(--primary-font);
+}
+
+.featured-quote-job, .featured-quote-company, .featured-quote-description  {
+    font-size: 18px;
+}
+
+.featured-quote-company {
+    font-weight: bold;
+}
+
+.featured-quote-cta-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 26px;
+}
+
+.featured-quote-cta {
+    border: 1px solid var(--module-text-color);
+    color: var(--module-text-color);;
+    background-color: transparent;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 15px 36px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.featured-quote-image-wrapper {
+    flex: 1;
+    max-width: 450px;
+}
+
+.featured-quote-image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+// Full Width CSS
+.featured-quote-module-wrapper.full-width {
+    padding: 72px 0;
+}
+
+.featured-quote-module-wrapper.full-width .featured-quote-module-content-wrapper {
+    max-width: none;
+}
+
+.featured-quote-module-wrapper.full-width .featured-quote-speaker-content-wrapper{
+   
+}
+
+.featured-quote-module-wrapper.full-width .featured-quote-image-wrapper {
+    max-width: 656px;
+}
+
+@media only screen and (max-width: 1080px) {
+    .featured-quote-name {
+        font-size: 26px;
+    }
+}
+
+@media only screen and (max-width: 1020px) {
+
+}
+
+@media only screen and (max-width: 867px) {
+    .featured-quote-full-width-inner-wrapper {
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .featured-quote-module-wrapper:not(.full-width) .featured-quote-speaker-background-wrapper {
+        align-items: center;
+        flex-direction: column;
+    }
+}
+
+@media only screen and (max-width: 687px) {
+
+}

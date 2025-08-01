@@ -10,7 +10,15 @@ $is_animated_copy = get_field('animated_text');
 $animated_text = get_field('animated_copy_options') ?? []; // repeater
 $animated_text_color = get_field('animated_word_accent_color');
 $title = get_field('hero_title') ?: '';
+$subtitle_style = '';
+if (!$title) {
+    $subtitle_style = "no_title";
+}
 $subtitle = get_field('hero_subtitle') ?: '';
+$details_style = '';
+if (!$title && !$subtitle) {
+    $details_style = "no_title";
+}
 $event_dates = get_field('event_dates') ?: '';
 $event_venue = get_field('event_venue') ?: '';
 $event_location = get_field('event_location') ?: '';
@@ -116,7 +124,7 @@ if ($btn_style === 'custom') {
                 <?php endif; ?>
             </div>
             <?php if ($subtitle) : ?>
-            <div class="hero-subtitle"><?php echo wp_kses_post($subtitle); ?></div>
+            <div class="hero-subtitle <?php echo esc_attr($subtitle_style) ?>"><?php echo wp_kses_post($subtitle); ?></div>
             <?php endif; ?>
             <?php
                 $details = [];
@@ -132,7 +140,7 @@ if ($btn_style === 'custom') {
                 }
 
                 if (!empty($details)): ?>
-                <div class="hero-details-wrapper">
+                <div class="hero-details-wrapper <?php echo esc_attr($details_style) ?>">
                     <?= implode(' <span class="pipe">|</span> ', $details); ?>
                 </div>
                 <?php endif; ?>
