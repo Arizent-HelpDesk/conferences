@@ -162,17 +162,14 @@
 }
 
 @media only screen and (max-width: 867px) {
-    .featured-quote-speaker-content-wrapper {
+    .featured-quote-full-width-inner-wrapper {
         align-items: center;
+        flex-direction: column;
     }
 }
 
 @media only screen and (max-width: 687px) {
     .featured-quote-speaker-content-wrapper {
         padding: 20px 20px 0;
-    }
-
-    .featured-quote-content-personal-info-wrapper {
-        padding: 10px;
     }
 }
