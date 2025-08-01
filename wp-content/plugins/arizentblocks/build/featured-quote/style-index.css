@@ -136,11 +136,6 @@
   max-width: 656px;
 }
 
-.featured-quote-module-wrapper:not(.full-width) .featured-quote-speaker-background-wrapper {
-  align-items: center;
-  flex-direction: column;
-}
-
 @media only screen and (max-width: 1080px) {
   .featured-quote-name {
     font-size: 26px;
@@ -148,6 +143,10 @@
 }
 @media only screen and (max-width: 867px) {
   .featured-quote-full-width-inner-wrapper {
+    align-items: center;
+    flex-direction: column;
+  }
+  .featured-quote-module-wrapper:not(.full-width) .featured-quote-speaker-background-wrapper {
     align-items: center;
     flex-direction: column;
   }
