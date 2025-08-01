@@ -294,7 +294,7 @@
     min-height: 200px;
   }
   .no_title {
-    font-size: var(--hero-details-size);
+    font-size: var(--hero-details-size) !important;
     font-family: var(--primary-font);
   }
 }
