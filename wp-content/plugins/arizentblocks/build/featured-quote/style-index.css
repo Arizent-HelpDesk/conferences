@@ -78,6 +78,7 @@
   align-items: flex-start;
   justify-content: flex-start;
   color: var(--module-text-color);
+  gap: 8px;
 }
 
 .featured-quote-name {
