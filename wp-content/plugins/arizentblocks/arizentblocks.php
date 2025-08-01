@@ -397,7 +397,7 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'cards', 'benefits', 'content' ),
         ) );
 
-        // TEST FILTERABLE SPEAKERS BLOCK
+        // CONTENT FEATURE BLOCK
         acf_register_block_type( array(
             'name'            => 'contentfeature',
             'title'           => __( 'Content Feature Block', 'arizentblocks' ),
@@ -407,6 +407,18 @@ function arizentblocks_register_acf_blocks() {
             'icon'            => 'groups',
             'keywords'        => array( 'content', 'feature', 'table', 'list' ),
         ) );
+
+        // CONTENT FEATURE BLOCK
+        acf_register_block_type( array(
+            'name'            => 'featuredquote',
+            'title'           => __( 'Featured Quote Block', 'arizentblocks' ),
+            'description'     => __( 'Displays quote with headshot.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/featured-quote/render.php',
+            'category'        => 'layout',
+            'icon'            => 'groups',
+            'keywords'        => array( 'quote', 'feature', 'speaker' ),
+        ) );
+        
     }
 }
 add_action( 'acf/init', 'arizentblocks_register_acf_blocks' );
@@ -480,7 +492,8 @@ function arizentblocks_register_block_assets() {
         'testfilterablespeakers' => 'build/test-filterable-speakers/',
         'multicolumn' => 'build/multi-column/',
         'standoutbenefitcards' => 'build/standout-benefit-cards/',
-        'contentfeature' => 'build/content-feature/'
+        'contentfeature' => 'build/content-feature/',
+        'featuredquote' => 'build/featured-quote',
     ];
 
     // Loop through blocks and enqueue assets only if they exist on the page
