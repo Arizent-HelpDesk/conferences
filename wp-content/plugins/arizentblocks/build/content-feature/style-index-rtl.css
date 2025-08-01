@@ -48,6 +48,19 @@
   gap: 24px;
 }
 
+.content-feature-highlight-title-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.content-feature-highlight-title {
+  font-size: 24px;
+  font-weight: 700;
+}
+
 .content-feature-list-wrapper {
   display: flex;
   align-items: flex-start;
