@@ -14,7 +14,7 @@ $text_color = get_field('text_color') ?: '#121212';
 $accent_color = get_field('accent_color') ?: '#121212';
 
 // Block Conditional Styling
-$full_width_toggle = get_field('full_width_toggle') ?: true; 
+$full_width_toggle = get_field('full_width_toggle') ?: false; 
 $is_full_width = $full_width_toggle ? 'full-width' : '';
 $text_v_align = get_field('text_v_align') ?: 'center';
 $align_text_v_css = '';
