@@ -363,6 +363,14 @@ if ($population_method === 'random') {
 // === Flatten groups if group_all is enabled ===
 
 if ($group_all) {
+
+    $display_groups = [
+        0 => [
+            'label' => '',
+            'term_name' => '',
+        ],
+    ];
+
     foreach ($qualified_speakers_by_year as $year_id => $grouped_terms) {
         $merged_speakers = [];
         foreach ($grouped_terms as $speakers) {
@@ -438,7 +446,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
                     <?php $speakers = $groups[$group_id] ?? []; ?>
                     <?php if (empty($speakers)) continue; ?>
                     <div class="group-wrapper<?= (($show_year_dropdown || $tabbed_display) ? ' js-hidden' : ''); ?>" data-group-id="<?= esc_attr($group_id); ?>">
-                        <?php if ($display_group_header): ?>
+                        <?php if ($display_group_header && !$group_all): ?>
                             <h3 class="group-title">
                                 <?= esc_html(
                                     $taxonomy_source === 'award'
