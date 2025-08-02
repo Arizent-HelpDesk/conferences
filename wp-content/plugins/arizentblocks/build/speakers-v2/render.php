@@ -366,6 +366,10 @@ if (!in_array($population_method, ['manual', 'random'])) {
             } else {
                 usort($speakers, fn($a, $b) => strcasecmp($a['last_name'] ?? '', $b['last_name'] ?? ''));
             }
+            
+             if (!empty($max_count) && is_numeric($max_count)) {
+                $speakers = array_slice($speakers, 0, intval($max_count));
+            }
         }
     }
     unset($grouped_terms, $speakers); // avoid lingering references
