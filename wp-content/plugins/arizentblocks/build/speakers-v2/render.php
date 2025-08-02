@@ -19,7 +19,7 @@ $click_behavior = get_field('click_behavior') ?? 'modal';
 $show_search = get_field('show_search') ?? false;
 $tabbed_display = get_field('show_tabs') ?? false;
 $group_all = get_field('group_all') ?? false;
-if ($tabbed_display || $population_method !== 'all') {
+if ($tabbed_display || $population_method !== 'all' || $taxonomy_source === 'award') {
     $group_all = false;
 }
 $display_group_header = get_field('display_group_header') ?? true;
@@ -361,8 +361,6 @@ if ($population_method === 'random') {
 }
 
 // === Flatten groups if group_all is enabled ===
-// Debug check
-var_dump($group_all);
 
 if ($group_all) {
     foreach ($qualified_speakers_by_year as $year_id => $grouped_terms) {
@@ -373,10 +371,6 @@ if ($group_all) {
         $qualified_speakers_by_year[$year_id] = [0 => $merged_speakers];
     }
 }
-
-// Debug check
-echo '<pre>'; print_r($qualified_speakers_by_year); echo '</pre>';
-
 
 // Then sort groups once
 if (!in_array($population_method, ['manual', 'random'])) {
