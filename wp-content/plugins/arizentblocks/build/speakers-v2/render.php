@@ -66,8 +66,12 @@ $year_mode = 'single';
 
 if ($population_method === 'all' && $show_year_dropdown) {
     $year_mode = 'dropdown';
-    $year_terms = get_terms(['taxonomy' => 'event-year', 'hide_empty' => true]);
-    $available_years = array_filter($year_terms, fn($term) => is_numeric($term->name));
+    $selected_years = get_field('target_dropdown_years') ?: [];
+
+    $available_years = array_map(function($year) {
+        return is_object($year) ? $year : get_term($year, 'event-year');
+    }, $selected_years);
+    
     usort($available_years, fn($a, $b) => intval($b->name) - intval($a->name));
     $active_year_ids = array_map(fn($term) => $term->term_id, $available_years);
 } elseif ($target_year) {
