@@ -102,12 +102,12 @@
 }
 
 .speaker-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  display: flex;
   gap: 2rem;
   justify-content: center;
   max-width: 1240px;
   margin: 0 auto;
+  flex-wrap: wrap;
 }
 
 .speaker-card {
@@ -115,6 +115,9 @@
   border-radius: 2px;
   background: #fff;
   width: 100%;
+  flex: 0 1 calc(25% - 2rem);
+  min-width: 280px;
+  box-sizing: border-box;
 }
 
 .speaker-image-wrapper {
