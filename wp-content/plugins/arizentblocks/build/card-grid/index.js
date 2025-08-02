@@ -2,18 +2,18 @@
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
-/***/ "./src/speaker-quote/index.js":
-/*!************************************!*\
-  !*** ./src/speaker-quote/index.js ***!
-  \************************************/
+/***/ "./src/card-grid/index.js":
+/*!********************************!*\
+  !*** ./src/card-grid/index.js ***!
+  \********************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_blocks__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/blocks */ "@wordpress/blocks");
 /* harmony import */ var _wordpress_blocks__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_blocks__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _block_json__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./block.json */ "./src/speaker-quote/block.json");
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style.scss */ "./src/speaker-quote/style.scss");
-/* harmony import */ var _editor_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./editor.scss */ "./src/speaker-quote/editor.scss");
+/* harmony import */ var _block_json__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./block.json */ "./src/card-grid/block.json");
+/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style.scss */ "./src/card-grid/style.scss");
+/* harmony import */ var _editor_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./editor.scss */ "./src/card-grid/editor.scss");
 
 
  // Frontend styles
@@ -26,10 +26,10 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./src/speaker-quote/editor.scss":
-/*!***************************************!*\
-  !*** ./src/speaker-quote/editor.scss ***!
-  \***************************************/
+/***/ "./src/card-grid/editor.scss":
+/*!***********************************!*\
+  !*** ./src/card-grid/editor.scss ***!
+  \***********************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
@@ -38,10 +38,10 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./src/speaker-quote/style.scss":
-/*!**************************************!*\
-  !*** ./src/speaker-quote/style.scss ***!
-  \**************************************/
+/***/ "./src/card-grid/style.scss":
+/*!**********************************!*\
+  !*** ./src/card-grid/style.scss ***!
+  \**********************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
@@ -60,10 +60,10 @@ module.exports = window["wp"]["blocks"];
 
 /***/ }),
 
-/***/ "./src/speaker-quote/block.json":
-/*!**************************************!*\
-  !*** ./src/speaker-quote/block.json ***!
-  \**************************************/
+/***/ "./src/card-grid/block.json":
+/*!**********************************!*\
+  !*** ./src/card-grid/block.json ***!
+  \**********************************/
 /***/ ((module) => {
 
 module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"arizentblocks/main","version":"0.1.0","title":"Arizent Main","category":"widgets","icon":"smiley","description":"Example block scaffolded with Create Block tool.","attributes":{"title":{"type":"string","default":"Default Title"},"subtitle":{"type":"string","default":"Default Subtitle"}},"example":{},"supports":{"html":false},"textdomain":"arizentblocks","editorScript":"file:./index.js","editorStyle":"file:./style-index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
@@ -180,8 +180,8 @@ module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/tru
 /******/ 		// undefined = chunk not loaded, null = chunk preloaded/prefetched
 /******/ 		// [resolve, reject, Promise] = chunk loading, 0 = chunk loaded
 /******/ 		var installedChunks = {
-/******/ 			"speaker-quote/index": 0,
-/******/ 			"speaker-quote/style-index": 0
+/******/ 			"card-grid/index": 0,
+/******/ 			"card-grid/style-index": 0
 /******/ 		};
 /******/ 		
 /******/ 		// no chunk on demand loading
@@ -231,7 +231,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/tru
 /******/ 	// startup
 /******/ 	// Load entry module and return exports
 /******/ 	// This entry module depends on other loaded chunks and execution need to be delayed
-/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["speaker-quote/style-index"], () => (__webpack_require__("./src/speaker-quote/index.js")))
+/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["card-grid/style-index"], () => (__webpack_require__("./src/card-grid/index.js")))
 /******/ 	__webpack_exports__ = __webpack_require__.O(__webpack_exports__);
 /******/ 	
 /******/ })()
