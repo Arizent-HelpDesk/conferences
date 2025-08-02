@@ -152,6 +152,7 @@
 .speaker-image-overlay.rank-box {
   background-color: #121212;
   color: #FFF;
+  font-family: var(--primary-font);
 }
 
 .speaker-image-overlay.company-logo {
