@@ -18,7 +18,7 @@ $max_count = get_field('max_count') ?? null;
 $click_behavior = get_field('click_behavior') ?? 'modal';
 $show_search = get_field('show_search') ?? false;
 $tabbed_display = get_field('show_tabs') ?? false;
-$group_by_filter = get_field('group_by_filter') ?? true;
+$group_all = get_field('group_all') ?? true;
 $display_group_header = get_field('display_group_header') ?? true;
 $allow_duplicates = get_field('allow_duplicate_roles') ?? false;
 
@@ -366,7 +366,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
             } else {
                 usort($speakers, fn($a, $b) => strcasecmp($a['last_name'] ?? '', $b['last_name'] ?? ''));
             }
-            
+
              if (!empty($max_count) && is_numeric($max_count)) {
                 $speakers = array_slice($speakers, 0, intval($max_count));
             }
