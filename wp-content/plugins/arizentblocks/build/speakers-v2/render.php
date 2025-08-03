@@ -350,7 +350,7 @@ if ($population_method === 'random') {
             'term_name' => '',
         ],
     ];
-    
+
     $display_group_header = false;
     $show_year_dropdown = false;
 
@@ -511,7 +511,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
                         <?php endif; ?>
                         <div class="speaker-list">
                             <?php foreach ($speakers as $speaker): ?>
-                                <div class="speaker-card" data-speaker-id="<?= esc_attr($speaker['id']); ?>">
+                                <div class="speaker-card" data-speaker-id="<?= esc_attr($speaker['id']); ?>" data-speaker-info='<?= esc_attr(json_encode($speaker)); ?>'>
                                     <div class="speaker-image-wrapper" style="background-image: url('<?php echo esc_url($background_texture); ?>');">
                                         <?php if (!empty($speaker['speaker_image'])): ?>
                                             <img src="<?php echo esc_url($speaker['speaker_image']); ?>" alt="<?php echo esc_attr($speaker['name']); ?>">
