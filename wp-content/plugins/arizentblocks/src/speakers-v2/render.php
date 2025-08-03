@@ -278,7 +278,9 @@ foreach ($all_speakers as $speaker) {
 }
 
 if ($population_method === 'random') {
+    $qualified_speakers_by_year = [];
 
+    $random_year_id = $target_year ? $target_year->term_id : 0;
     $all = [];
 
     foreach ($all_speakers as $speaker) {
@@ -291,8 +293,9 @@ if ($population_method === 'random') {
             fn($y) => is_object($y) ? $y->term_id : (get_term($y, 'event-year')->term_id ?? null),
             (array) $event_years
         );
-        $valid_years = array_intersect($entry_year_ids, $active_year_ids);
-        if (empty($valid_years)) continue;
+        if (!in_array($random_year_id, $entry_year_ids, true)) {
+            continue;
+        }
 
         $name = get_the_title($speaker_id);
         $slug = get_post_field('post_name', $speaker_id);
@@ -338,9 +341,7 @@ if ($population_method === 'random') {
 
     shuffle($all);
     $slice = array_slice($all, 0, intval($max_count));
-    foreach ($active_year_ids as $year_id) {
-        $qualified_speakers_by_year[$year_id][0] = $slice;
-    }
+    $qualified_speakers_by_year[$random_year_id][0] = $slice;
 
     $display_groups = [
         0 => [
@@ -356,7 +357,7 @@ if ($population_method === 'random') {
     $group = [];
     foreach ($manual_speakers as $speaker_post) {
         $speaker_id = is_object($speaker_post) ? $speaker_post->ID : $speaker_post;
-        
+
         $name = get_the_title($speaker_id);
         $slug = get_post_field('post_name', $speaker_id);
         $permalink = get_permalink($speaker_id);
