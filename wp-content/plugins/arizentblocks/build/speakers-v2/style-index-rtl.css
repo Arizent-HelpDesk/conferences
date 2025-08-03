@@ -197,3 +197,19 @@
   font-size: 16px;
   line-height: 24px;
 }
+
+/* CTA */
+.speaker-block-cta-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.speaker-block-button {
+  display: inline-block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 20px;
+}

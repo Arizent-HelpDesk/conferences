@@ -8,6 +8,36 @@
 $block_title = get_field('title') ?? null;
 $block_subtitle = get_field('subtitle') ?? null;
 
+// === Button Variables ===
+$cta_copy = get_field('cta_copy') ?: '';
+$cta_link = get_acf_link(get_field('cta_link'));
+$btn_style = get_field('button_style') ?: 'default';
+$btn_class = '';
+$btn_inline_styles = '';
+if ($btn_style === 'custom') {
+    
+    $custom_bg     = get_field('button_color') ?: '#121212';
+    $custom_border = get_field('button_border_color') ?: '#121212';
+    $custom_text   = get_field('button_text_color') ?: '#FFFFFF';
+
+    $btn_class = 'btn--custom';
+
+    $btn_inline_styles .= 'background-color: ' . esc_attr($custom_bg) . ';';
+    $btn_inline_styles .= 'border: 1px solid ' . esc_attr($custom_border) . ';';
+    $btn_inline_styles .= 'color: ' . esc_attr($custom_text) . ';';
+           
+} elseif ($btn_style) {
+    $btn_class = 'btn--' . $btn_style;
+}
+
+// Get the block anchor ID (if set)
+$anchor = !empty($block['anchor']) ? esc_attr($block['anchor']) : '';
+
+// Add a default ID if no anchor is provided
+if (!$anchor) {
+    $anchor = 'block-' . $block['id'];
+}
+
 $population_method = get_field('population_method') ?? 'all';
 $taxonomy_source = get_field('taxonomy_source') ?? 'none';
 
@@ -400,7 +430,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
 ?>
 
 
-<section class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>">
+<section id="<?php echo esc_attr($anchor); ?>" class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>">
     <?php if ($block_title || $block_subtitle) : ?>
         <div class="header-wrapper">
         <?php if ($block_title) : ?>
@@ -489,4 +519,16 @@ if (!in_array($population_method, ['manual', 'random'])) {
             </div>
         <?php endforeach; ?>
     </div>
+    <?php if ($cta_link): ?>
+    <div class="speaker-block-cta-wrapper">
+        <a class="speaker-block-button <?php echo esc_attr($btn_class); ?>" 
+            href="<?php echo esc_url($cta_link['url']); ?>" 
+            target="<?php echo $cta_link['target']; ?>" 
+            <?php if (!empty($btn_inline_styles)): ?>
+                style="<?php echo esc_attr($btn_inline_styles); ?>"
+            <?php endif; ?>>
+            <?php echo esc_html($cta_copy ?: 'Learn More'); ?>
+        </a>
+    </div>
+    <?php endif; ?>
 </section>
