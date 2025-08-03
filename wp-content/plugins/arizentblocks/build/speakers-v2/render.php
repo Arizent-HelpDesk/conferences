@@ -350,7 +350,8 @@ if ($population_method === 'random') {
             'term_name' => '',
         ],
     ];
-
+    
+    $display_group_header = false;
     $show_year_dropdown = false;
 
 } elseif ($population_method === 'manual') {
@@ -409,7 +410,7 @@ if ($population_method === 'random') {
             'term_name' => '',
         ],
     ];
-
+    $display_group_header = false;
     $show_year_dropdown = false;
 }
 
