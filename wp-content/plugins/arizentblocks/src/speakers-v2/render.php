@@ -354,7 +354,9 @@ if ($population_method === 'random') {
 } elseif ($population_method === 'manual') {
     $qualified_speakers_by_year = [];
     $group = [];
-    foreach ($manual_speakers as $speaker_id) {
+    foreach ($manual_speakers as $speaker_post) {
+        $speaker_id = is_object($speaker_post) ? $speaker_post->ID : $speaker_post;
+        
         $name = get_the_title($speaker_id);
         $slug = get_post_field('post_name', $speaker_id);
         $permalink = get_permalink($speaker_id);
