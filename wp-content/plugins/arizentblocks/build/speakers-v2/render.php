@@ -341,6 +341,16 @@ if ($population_method === 'random') {
     foreach ($active_year_ids as $year_id) {
         $qualified_speakers_by_year[$year_id][0] = $slice;
     }
+
+    $display_groups = [
+        0 => [
+            'label' => '',
+            'term_name' => '',
+        ],
+    ];
+
+    $show_year_dropdown = false;
+
 } elseif ($population_method === 'manual') {
     $qualified_speakers_by_year = [];
     $group = [];
@@ -388,6 +398,15 @@ if ($population_method === 'random') {
     }
     
     $qualified_speakers_by_year[0][0] = $group;
+
+    $display_groups = [
+        0 => [
+            'label' => '',
+            'term_name' => '',
+        ],
+    ];
+
+    $show_year_dropdown = false;
 }
 
 // === Flatten groups if group_all is enabled ===
