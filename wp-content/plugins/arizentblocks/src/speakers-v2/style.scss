@@ -120,6 +120,12 @@
     flex: 0 1 calc(25% - 2rem);
     min-width: 280px;
     box-sizing: border-box;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .speaker-card:hover {
+    transform: scale(1.03);
   }
 
   .speaker-image-wrapper {
