@@ -15,7 +15,7 @@ $btn_style = get_field('button_style') ?: 'default';
 $btn_class = '';
 $btn_inline_styles = '';
 if ($btn_style === 'custom') {
-    
+
     $custom_bg     = get_field('button_color') ?: '#121212';
     $custom_border = get_field('button_border_color') ?: '#121212';
     $custom_text   = get_field('button_text_color') ?: '#FFFFFF';
@@ -25,7 +25,6 @@ if ($btn_style === 'custom') {
     $btn_inline_styles .= 'background-color: ' . esc_attr($custom_bg) . ';';
     $btn_inline_styles .= 'border: 1px solid ' . esc_attr($custom_border) . ';';
     $btn_inline_styles .= 'color: ' . esc_attr($custom_text) . ';';
-           
 } elseif ($btn_style) {
     $btn_class = 'btn--' . $btn_style;
 }
@@ -101,10 +100,10 @@ if ($population_method === 'all' && $show_year_dropdown) {
     $year_mode = 'dropdown';
     $selected_years = get_field('target_dropdown_years') ?: [];
 
-    $available_years = array_map(function($year) {
+    $available_years = array_map(function ($year) {
         return is_object($year) ? $year : get_term($year, 'event-year');
     }, $selected_years);
-    
+
     usort($available_years, fn($a, $b) => intval($b->name) - intval($a->name));
     $active_year_ids = array_map(fn($term) => $term->term_id, $available_years);
 } elseif ($target_year) {
@@ -353,7 +352,6 @@ if ($population_method === 'random') {
 
     $display_group_header = false;
     $show_year_dropdown = false;
-
 } elseif ($population_method === 'manual') {
     $qualified_speakers_by_year = [];
     $group = [];
@@ -401,7 +399,7 @@ if ($population_method === 'random') {
             'population_method' => $population_method,
         ];
     }
-    
+
     $qualified_speakers_by_year[0][0] = $group;
 
     $display_groups = [
@@ -444,7 +442,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
                 usort($speakers, fn($a, $b) => strcasecmp($a['last_name'] ?? '', $b['last_name'] ?? ''));
             }
 
-             if (!empty($max_count) && is_numeric($max_count)) {
+            if (!empty($max_count) && is_numeric($max_count)) {
                 $speakers = array_slice($speakers, 0, intval($max_count));
             }
         }
@@ -457,12 +455,12 @@ if (!in_array($population_method, ['manual', 'random'])) {
 <section id="<?php echo esc_attr($anchor); ?>" class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>">
     <?php if ($block_title || $block_subtitle) : ?>
         <div class="header-wrapper">
-        <?php if ($block_title) : ?>
-            <h1 class="block-title"><?= esc_html($block_title); ?></h1>
-        <?php endif; ?>
-        <?php if ($block_subtitle) : ?>
-            <div class="block-subtitle"><?= esc_html($block_subtitle); ?></div>
-        <?php endif; ?>
+            <?php if ($block_title) : ?>
+                <h1 class="block-title"><?= esc_html($block_title); ?></h1>
+            <?php endif; ?>
+            <?php if ($block_subtitle) : ?>
+                <div class="block-subtitle"><?= esc_html($block_subtitle); ?></div>
+            <?php endif; ?>
         </div>
     <?php endif; ?>
 
@@ -527,10 +525,10 @@ if (!in_array($population_method, ['manual', 'random'])) {
                                         <?php endif; ?>
                                     </div>
                                     <div class="speaker-info">
-                                        <?php if ( !empty($speaker['first_name']) && !empty($speaker['last_name']) ) : ?>
-                                        <div class="speaker-info-name"><?php echo esc_html($speaker['first_name'] . ' ' . $speaker['last_name']); ?></div>
+                                        <?php if (!empty($speaker['first_name']) && !empty($speaker['last_name'])) : ?>
+                                            <div class="speaker-info-name"><?php echo esc_html($speaker['first_name'] . ' ' . $speaker['last_name']); ?></div>
                                         <?php else : ?>
-                                        <div class="speaker-info-name"><?php echo esc_html($speaker['name']); ?></div>
+                                            <div class="speaker-info-name"><?php echo esc_html($speaker['name']); ?></div>
                                         <?php endif; ?>
                                         <div class="speaker-info-job"><?php echo esc_html($speaker['job_title']); ?></div>
                                         <div class="speaker-info-company"><?php echo esc_html($speaker['company']); ?></div>
@@ -544,15 +542,16 @@ if (!in_array($population_method, ['manual', 'random'])) {
         <?php endforeach; ?>
     </div>
     <?php if ($cta_link): ?>
-    <div class="speaker-block-cta-wrapper">
-        <a class="speaker-block-button <?php echo esc_attr($btn_class); ?>" 
-            href="<?php echo esc_url($cta_link['url']); ?>" 
-            target="<?php echo $cta_link['target']; ?>" 
-            <?php if (!empty($btn_inline_styles)): ?>
+        <div class="speaker-block-cta-wrapper">
+            <a class="speaker-block-button <?php echo esc_attr($btn_class); ?>"
+                href="<?php echo esc_url($cta_link['url']); ?>"
+                target="<?php echo $cta_link['target']; ?>"
+                <?php if (!empty($btn_inline_styles)): ?>
                 style="<?php echo esc_attr($btn_inline_styles); ?>"
-            <?php endif; ?>>
-            <?php echo esc_html($cta_copy ?: 'Learn More'); ?>
-        </a>
-    </div>
+                <?php endif; ?>>
+                <?php echo esc_html($cta_copy ?: 'Learn More'); ?>
+            </a>
+        </div>
     <?php endif; ?>
+    <div id="speaker-modal" class="speaker-modal hidden"></div>
 </section>
