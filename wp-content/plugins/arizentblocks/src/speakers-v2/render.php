@@ -340,6 +340,7 @@ if ($population_method === 'random') {
     }
 
     shuffle($all);
+    $max_count = !empty($max_count) && is_numeric($max_count) ? intval($max_count) : 8;
     $slice = array_slice($all, 0, intval($max_count));
     $qualified_speakers_by_year[$random_year_id][0] = $slice;
 
