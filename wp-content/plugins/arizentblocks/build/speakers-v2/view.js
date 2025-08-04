@@ -3,173 +3,182 @@
   !*** ./src/speakers-v2/view.js ***!
   \*********************************/
 document.addEventListener("DOMContentLoaded", function () {
-  const yearSelect = document.querySelector(".speaker-year-select");
-  const tabButtons = document.querySelectorAll(".tab-navigation .taxonomy-tab");
-  const yearGroups = document.querySelectorAll(".speaker-year-group");
-  function showRelevantGroups(selectedYearId, selectedGroupId = null) {
-    yearGroups.forEach(yearGroup => {
-      const yearId = yearGroup.dataset.yearId;
-      const isYearMatch = yearId === selectedYearId;
-      yearGroup.style.display = isYearMatch ? "" : "none";
-      if (isYearMatch) {
-        const groupWrappers = yearGroup.querySelectorAll(".group-wrapper");
-        groupWrappers.forEach(wrapper => {
-          const groupId = wrapper.dataset.groupId;
-          const show = !selectedGroupId || groupId === selectedGroupId;
-          wrapper.style.display = show ? "" : "none";
-          wrapper.classList.remove("js-hidden");
-        });
-        const tabs = document.querySelectorAll(".taxonomy-tab");
-        let firstVisibleTab = null;
-        tabs.forEach(tab => {
-          const groupId = tab.dataset.groupId;
-          const groupWrapper = yearGroup.querySelector(`.group-wrapper[data-group-id="${groupId}"]`);
-          const hasContent = groupWrapper && groupWrapper.querySelectorAll(".speaker-card").length > 0;
-          if (hasContent) {
-            tab.style.display = "";
-            if (!firstVisibleTab) firstVisibleTab = tab;
-          } else {
-            tab.style.display = "none";
-          }
-        });
+  // Helper to create modal element dynamically
+  function createModal(blockId) {
+    const modal = document.createElement("div");
+    modal.className = "speaker-modal hidden";
+    modal.dataset.blockId = blockId;
+    modal.innerHTML = `
+      <div class="speaker-modal-content">
+        <button class="speaker-modal-close">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M8.53268 25.3332L6.66602 23.4665L14.1327 15.9998L6.66602 8.53317L8.53268 6.6665L15.9993 14.1332L23.466 6.6665L25.3327 8.53317L17.866 15.9998L25.3327 23.4665L23.466 25.3332L15.9993 17.8665L8.53268 25.3332Z" fill="#333333"/>
+          </svg>
+        </button>
+        <div class="speaker-modal-header"></div>
+        <div class="speaker-modal-body"></div>
+        <div class="speaker-scroll-prompt-arrow at-bottom">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M19.9997 26.2778L26.2776 19.9999L19.9997 13.722L18.0551 15.6666L20.9997 18.6112H13.6109V21.3887H20.9997L18.0551 24.3333L19.9997 26.2778ZM19.9997 36.6666C17.7127 36.6666 15.5554 36.2291 13.5276 35.3541C11.4998 34.4791 9.7312 33.287 8.22176 31.7778C6.71259 30.2684 5.52051 28.4998 4.64551 26.472C3.77051 24.4442 3.33301 22.2869 3.33301 19.9999C3.33301 17.6944 3.77051 15.5277 4.64551 13.4999C5.52051 11.4721 6.71259 9.70825 8.22176 8.20825C9.7312 6.70825 11.4998 5.52075 13.5276 4.64575C15.5554 3.77075 17.7127 3.33325 19.9997 3.33325C22.3052 3.33325 24.4719 3.77075 26.4997 4.64575C28.5275 5.52075 30.2913 6.70825 31.7913 8.20825C33.2913 9.70825 34.4788 11.4721 35.3538 13.4999C36.2288 15.5277 36.6663 17.6944 36.6663 19.9999C36.6663 22.2869 36.2288 24.4442 35.3538 26.472C34.4788 28.4998 33.2913 30.2684 31.7913 31.7778C30.2913 33.287 28.5275 34.4791 26.4997 35.3541C24.4719 36.2291 22.3052 36.6666 19.9997 36.6666ZM19.9997 33.8887C23.87 33.8887 27.1523 32.5369 29.8468 29.8333C32.5412 27.1296 33.8884 23.8519 33.8884 19.9999C33.8884 16.1296 32.5412 12.8473 29.8468 10.1528C27.1523 7.45839 23.87 6.11117 19.9997 6.11117C16.1477 6.11117 12.87 7.45839 10.1663 10.1528C7.46273 12.8473 6.11092 16.1296 6.11092 19.9999C6.11092 23.8519 7.46273 27.1296 10.1663 29.8333C12.87 32.5369 16.1477 33.8887 19.9997 33.8887Z" fill="#121212"/>
+          </svg>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+    return modal;
+  }
 
-        // 👇 Automatically switch to first visible tab if current tab was hidden
-        const activeTab = document.querySelector(".taxonomy-tab.active");
-        const activeGroupId = activeTab?.dataset.groupId;
-        const activeGroupWrapper = yearGroup.querySelector(`.group-wrapper[data-group-id="${activeGroupId}"]`);
-        const stillVisible = activeGroupWrapper && activeGroupWrapper.querySelectorAll(".speaker-card").length > 0;
-        if (!stillVisible && firstVisibleTab) {
-          firstVisibleTab.click();
+  // Helper to render modal content
+  function renderModalContent(modal, speakerData, isAward) {
+    const header = modal.querySelector(".speaker-modal-header");
+    const body = modal.querySelector(".speaker-modal-body");
+    const socials = [];
+    if (speakerData.socials?.linkedin) {
+      socials.push(`<a href="${speakerData.socials.linkedin}" target="_blank">LinkedIn</a>`);
+    }
+    if (speakerData.socials?.twitter) {
+      socials.push(`<a href="${speakerData.socials.twitter}" target="_blank">Twitter</a>`);
+    }
+    header.innerHTML = `
+      <div class="speaker-modal-header-content-wrapper">
+        <img class="speaker-modal-image" src="${speakerData.speaker_image}" alt="${speakerData.name}">
+        <div class="speaker-modal-info-wrapper">
+          <div class="speaker-modal-name">${speakerData.first_name || ""} ${speakerData.last_name || speakerData.name}</div>
+          ${speakerData.job_title ? `<div class="speaker-modal-job">${speakerData.job_title}</div>` : ""}
+          ${speakerData.company ? `<div class="speaker-modal-company">${speakerData.company}</div>` : ""}
+          ${socials.length ? `<div class="speaker-socials">${socials.join(" ")}</div>` : ""}
+        </div>
+      </div>
+    `;
+    body.innerHTML = `
+      ${isAward && speakerData.award?.award_rank ? `<div class="speaker-award-rank">Rank: ${speakerData.award.award_rank}</div>` : ""}
+    `;
+  }
+
+  // Main init for each block
+  document.querySelectorAll(".speaker-block").forEach(block => {
+    const blockId = block.id;
+    const modal = createModal(blockId);
+    const yearSelect = block.querySelector(".speaker-year-select");
+    const tabButtons = block.querySelectorAll(".tab-navigation .taxonomy-tab");
+    const yearGroups = block.querySelectorAll(".speaker-year-group");
+    const speakerCards = block.querySelectorAll(".speaker-card");
+    const searchInput = block.querySelector(".speaker-search");
+    const clickBehavior = block.dataset.clickBehavior || "modal";
+
+    // Tagging logic
+    function showRelevantGroups(selectedYearId, selectedGroupId = null) {
+      yearGroups.forEach(yearGroup => {
+        const yearId = yearGroup.dataset.yearId;
+        const isYearMatch = yearId === selectedYearId;
+        yearGroup.style.display = isYearMatch ? "" : "none";
+        if (isYearMatch) {
+          const groupWrappers = yearGroup.querySelectorAll(".group-wrapper");
+          groupWrappers.forEach(wrapper => {
+            const groupId = wrapper.dataset.groupId;
+            const show = !selectedGroupId || groupId === selectedGroupId;
+            wrapper.style.display = show ? "" : "none";
+            wrapper.classList.remove("js-hidden");
+          });
+          const tabs = block.querySelectorAll(".taxonomy-tab");
+          let firstVisibleTab = null;
+          tabs.forEach(tab => {
+            const groupId = tab.dataset.groupId;
+            const groupWrapper = yearGroup.querySelector(`.group-wrapper[data-group-id="${groupId}"]`);
+            const hasContent = groupWrapper && groupWrapper.querySelectorAll(".speaker-card").length > 0;
+            if (hasContent) {
+              tab.style.display = "";
+              if (!firstVisibleTab) firstVisibleTab = tab;
+            } else {
+              tab.style.display = "none";
+            }
+          });
+          const activeTab = block.querySelector(".taxonomy-tab.active");
+          const activeGroupId = activeTab?.dataset.groupId;
+          const activeGroupWrapper = yearGroup.querySelector(`.group-wrapper[data-group-id="${activeGroupId}"]`);
+          const stillVisible = activeGroupWrapper && activeGroupWrapper.querySelectorAll(".speaker-card").length > 0;
+          if (!stillVisible && firstVisibleTab) {
+            firstVisibleTab.click();
+          }
         }
-      }
-    });
-  }
-  if (yearSelect) {
-    yearSelect.addEventListener("change", () => {
-      const selectedYearId = yearSelect.value;
-      const activeTab = document.querySelector(".tab-navigation .taxonomy-tab.active");
-      const selectedGroupId = activeTab ? activeTab.dataset.groupId : null;
-      showRelevantGroups(selectedYearId, selectedGroupId);
-    });
-  }
-  if (tabButtons.length) {
-    tabButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        tabButtons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const selectedYearId = yearSelect ? yearSelect.value : document.querySelector(".speaker-year-group")?.dataset.yearId;
-        const selectedGroupId = btn.dataset.groupId;
+      });
+    }
+    if (yearSelect) {
+      yearSelect.addEventListener("change", () => {
+        const selectedYearId = yearSelect.value;
+        const activeTab = block.querySelector(".tab-navigation .taxonomy-tab.active");
+        const selectedGroupId = activeTab ? activeTab.dataset.groupId : null;
         showRelevantGroups(selectedYearId, selectedGroupId);
       });
-    });
-    tabButtons[0]?.click();
-  } else if (yearSelect) {
-    showRelevantGroups(yearSelect.value);
-  }
+    }
+    if (tabButtons.length) {
+      tabButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          tabButtons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const selectedYearId = yearSelect ? yearSelect.value : block.querySelector(".speaker-year-group")?.dataset.yearId;
+          const selectedGroupId = btn.dataset.groupId;
+          showRelevantGroups(selectedYearId, selectedGroupId);
+        });
+      });
+      tabButtons[0]?.click();
+    } else if (yearSelect) {
+      showRelevantGroups(yearSelect.value);
+    }
 
-  // === MODAL JS ===
-  const modal = document.getElementById("speaker-modal");
-  const modalClose = document.createElement("button");
-  modalClose.className = "speaker-modal-close";
-  modalClose.innerHTML = "&times;";
-
-  // Append close button to modal container (will be moved when content is built)
-  modal.appendChild(modalClose);
-  function formatSessionDate(dateString) {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      timeZone: "UTC"
+    // Modal open/close
+    const modalClose = modal.querySelector(".speaker-modal-close");
+    modalClose.addEventListener("click", () => modal.classList.add("hidden"));
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.classList.add("hidden");
     });
-  }
-  function buildModalContent(speaker) {
-    const isAward = !!speaker.award;
-    const sessions = speaker.sessions || [];
-    const sessionsHTML = sessions.length ? sessions.map(session => `
-        <div class="speaker-modal-session-wrapper">
-          <div class="speaker-modal-session-details-wrapper">
-            <div class="speaker-modal-session-detail-item">
-              <div>${formatSessionDate(session.date)}</div>
-            </div>
-            <div class="speaker-modal-session-detail-item">
-              <div class="speaker-modal-session-detail-time">${session.startTime} - ${session.endTime}</div>
-            </div>
-          </div>
-          <div class="speaker-modal-session-title"><a href="${session.link}" target="_blank">${session.title}</a></div>
-        </div>
-      `).join("") : "";
-    const socialsHTML = (speaker.socials?.linkedin || speaker.socials?.twitter) && `<div class="speaker-socials-wrapper">
-        ${speaker.socials?.linkedin ? `<a href="${speaker.socials.linkedin}" target="_blank"><img src="/path/to/linkedin-icon.png"></a>` : ""}
-        ${speaker.socials?.twitter ? `<a href="${speaker.socials.twitter}" target="_blank"><img src="/path/to/twitter-icon.png"></a>` : ""}
-      </div>`;
-    const headerHTML = `
-      <div class="speaker-modal-header-content-wrapper">
-        <img class="speaker-modal-image" src="${speaker.speaker_image || ""}" alt="${speaker.first_name || ""} ${speaker.last_name || speaker.name}">
-        <div class="speaker-modal-info-wrapper">
-          <div class="speaker-modal-name">${speaker.first_name || ""} ${speaker.last_name || speaker.name}</div>
-          ${speaker.job_title ? `<div class="speaker-modal-job">${speaker.job_title}</div>` : ""}
-          ${speaker.company ? `<div class="speaker-modal-company">${speaker.company}</div>` : ""}
-          ${socialsHTML || ""}
-          ${speaker.email ? `<a href="mailto:${speaker.email}" class="speaker-social-email">${speaker.email}</a>` : ""}
-        </div>
-      </div>
-    `;
-    const bodyHTML = `
-      ${speaker.description ? `<div class="speaker-modal-description">${speaker.description}</div>` : ""}
-      ${sessionsHTML ? `<div class="speaker-modal-sessions">
-              <div class="speaker-modal-session-list-header">Featured Sessions</div>
-              <div class="speaker-modal-sessions-list-wrapper">${sessionsHTML}</div>
-            </div>` : ""}
-    `;
-    return `
-      <div class="speaker-modal-content ${isAward ? "award-modal" : "default-modal"}">
-        ${headerHTML}
-        ${bodyHTML}
-      </div>
-    `;
-  }
-  function openModal(speaker) {
-    modal.innerHTML = buildModalContent(speaker);
-    modal.appendChild(modalClose); // Ensure close button is appended
-    modal.classList.remove("hidden");
-    document.body.classList.add("modal-open");
-    const url = new URL(window.location.href);
-    url.searchParams.set("speaker_id", speaker.id);
-    history.pushState(null, "", url);
-  }
-  function closeModal() {
-    modal.classList.add("hidden");
-    document.body.classList.remove("modal-open");
-    const url = new URL(window.location.href);
-    url.searchParams.delete("speaker_id");
-    history.replaceState(null, "", url);
-  }
-  modal.addEventListener("click", e => {
-    if (e.target === modal) closeModal();
-  });
-  modalClose.addEventListener("click", closeModal);
-  document.querySelectorAll(".speaker-card").forEach(card => {
-    card.addEventListener("click", () => {
-      const speaker = JSON.parse(card.dataset.speakerInfo);
-      const clickBehavior = document.querySelector(".speaker-block")?.dataset.clickBehavior;
-      if (clickBehavior === "page") {
-        window.open(speaker.permalink, "_blank");
-      } else {
-        openModal(speaker);
+    function openModal(speakerCard) {
+      const speakerData = JSON.parse(speakerCard.dataset.speakerInfo || "{}");
+      const isAward = !!speakerData.award;
+      renderModalContent(modal, speakerData, isAward);
+      const url = new URL(window.location.href);
+      url.searchParams.set("speaker_id", speakerData.id);
+      url.searchParams.set("block_id", blockId);
+      history.pushState(null, "", url.toString());
+      modal.classList.remove("hidden");
+    }
+
+    // Card click behavior
+    speakerCards.forEach(card => {
+      card.addEventListener("click", () => {
+        if (clickBehavior === "modal") {
+          openModal(card);
+        } else if (clickBehavior === "page") {
+          const speakerData = JSON.parse(card.dataset.speakerInfo || "{}");
+          if (speakerData.permalink) {
+            window.open(speakerData.permalink, "_blank");
+          }
+        }
+      });
+    });
+
+    // Deep linking
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("block_id") === blockId && params.get("speaker_id")) {
+      const targetCard = block.querySelector(`.speaker-card[data-speaker-id="${params.get("speaker_id")}"]`);
+      if (targetCard && clickBehavior === "modal") {
+        openModal(targetCard);
       }
-    });
-  });
+    }
 
-  // Auto-trigger modal from URL
-  const params = new URLSearchParams(window.location.search);
-  const speakerId = params.get("speaker_id");
-  if (speakerId) {
-    const card = [...document.querySelectorAll(".speaker-card")].find(c => c.dataset.speakerId === speakerId);
-    if (card) openModal(JSON.parse(card.dataset.speakerInfo));
-  }
+    // Search functionality
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        const searchTerm = searchInput.value.toLowerCase();
+        speakerCards.forEach(card => {
+          const name = card.querySelector(".speaker-info-name")?.textContent.toLowerCase() || "";
+          const job = card.querySelector(".speaker-info-job")?.textContent.toLowerCase() || "";
+          const company = card.querySelector(".speaker-info-company")?.textContent.toLowerCase() || "";
+          const match = name.includes(searchTerm) || job.includes(searchTerm) || company.includes(searchTerm);
+          card.style.display = match ? "" : "none";
+        });
+      });
+    }
+  });
 });
 /******/ })()
 ;

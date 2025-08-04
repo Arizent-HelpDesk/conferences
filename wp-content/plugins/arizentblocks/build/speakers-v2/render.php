@@ -45,8 +45,12 @@ $target_year = get_field('target_year');
 $max_count = get_field('max_count') ?? null;
 
 $click_behavior = get_field('click_behavior') ?? 'modal';
-$show_search = get_field('show_search') ?? false;
 $tabbed_display = get_field('show_tabs') ?? false;
+$show_search = get_field('show_search') ?? false;
+if ($tabbed_display) {
+    $show_search = false;
+}
+
 $group_all = get_field('group_all') ?? false;
 if ($tabbed_display || $population_method !== 'all' || $taxonomy_source === 'award') {
     $group_all = false;
@@ -553,5 +557,4 @@ if (!in_array($population_method, ['manual', 'random'])) {
             </a>
         </div>
     <?php endif; ?>
-    <div id="speaker-modal" class="speaker-modal hidden"></div>
 </section>
