@@ -143,6 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
       // Remove the speaker_id parameter from the URL
       const url = new URL(window.location.href);
       url.searchParams.delete('speaker_id');
+      url.searchParams.delete('block_id');
       history.replaceState(null, '', url.toString());
     }
     modalClose.addEventListener("click", closeModal);
