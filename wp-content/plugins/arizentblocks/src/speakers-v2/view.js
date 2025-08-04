@@ -89,6 +89,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		const searchInput = block.querySelector(".speaker-search-bar");
 
 		const clickBehavior = block.dataset.clickBehavior || "modal";
+		const modalClose = modal.querySelector(".speaker-modal-close");
 
 		// Tagging logic
 		function showRelevantGroups(selectedYearId, selectedGroupId = null) {
@@ -172,12 +173,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		}
 
 		// Modal open/close
-		const modalClose = modal.querySelector(".speaker-modal-close");
-		modalClose.addEventListener("click", () => modal.classList.add("hidden"));
-		modal.addEventListener("click", (e) => {
-			if (e.target === modal) modal.classList.add("hidden");
-		});
-
 		function openModal(speakerCard) {
 			const speakerData = JSON.parse(speakerCard.dataset.speakerInfo || "{}");
 			const isAward = !!speakerData.award;
@@ -191,6 +186,22 @@ document.addEventListener("DOMContentLoaded", function () {
 			modal.classList.remove("hidden");
 			dataLayerPush('conferenceVirtualPageView', speakerCard);
 		}
+
+		function closeModal() {
+			modal.classList.add('hidden');
+			// Remove the speaker_id parameter from the URL
+			const url = new URL(window.location.href);
+			url.searchParams.delete('speaker_id');
+			history.replaceState(null, '', url.toString());
+		}
+
+		modalClose.addEventListener("click", closeModal);
+
+		modal.addEventListener("click", (e) => {
+			if (e.target === modal) {
+				closeModal();
+			}
+		});
 
 		// Card click behavior
 		speakerCards.forEach((card) => {
