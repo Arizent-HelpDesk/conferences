@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const tabButtons = block.querySelectorAll(".tab-navigation .taxonomy-tab");
     const yearGroups = block.querySelectorAll(".speaker-year-group");
     const speakerCards = block.querySelectorAll(".speaker-card");
-    const searchInput = block.querySelector(".speaker-search");
+    const searchInput = block.querySelector(".speaker-search-bar");
     const clickBehavior = block.dataset.clickBehavior || "modal";
 
     // Tagging logic
