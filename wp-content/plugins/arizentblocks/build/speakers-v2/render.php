@@ -206,9 +206,8 @@ foreach ($all_speakers as $speaker) {
                 // Check primary role
                 if ($primary instanceof WP_Term && in_array($primary->term_id, $allowed_term_ids)) {
                     // check if primary === 'keynote'
-                    if ($primary->name === 'keynote') {
-                        $background_texture = $highlight_speaker_background_texture;
-                    };
+                     $is_keynote = strtolower($primary->name) === 'keynote';
+                     $background_texture = $is_keynote ? $highlight_speaker_background_texture : $speaker_background_texture;
                     $qualified_speakers_by_year[$year_id][$primary->term_id][] = [
                         'id' => $speaker_id,
                         'name' => $name,
