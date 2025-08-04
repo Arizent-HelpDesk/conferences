@@ -65,6 +65,7 @@ $award_display_groups = ($taxonomy_source === 'award') ? get_field('award_displa
 // STYLING VARIABLES
 $speaker_background_texture = get_field('speaker_background_texture', 'option');
 $highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
+$speaker_silhouette = get_field('speaker_silhouette', 'option');
 
 $display_groups = [];
 $allowed_term_ids = [];
@@ -132,9 +133,8 @@ foreach ($all_speakers as $speaker) {
     $job_title = get_field('job_title', $speaker_id);
     $company = get_field('company', $speaker_id);
     $company_logo = get_field('company_logo', $speaker_id);
-    $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
     $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
-    $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($background_texture);
+    $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($speaker_silhouette);
     $show_email = get_field('display_email_on_website', $speaker_id);
     $email = $show_email ? get_field('email', $speaker_id) : '';
     $show_socials = get_field('show_speaker_socials', $speaker_id);
@@ -308,9 +308,8 @@ if ($population_method === 'random') {
         $job_title = get_field('job_title', $speaker_id);
         $company = get_field('company', $speaker_id);
         $company_logo = get_field('company_logo', $speaker_id) ?: null;
-        $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
         $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
-        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($background_texture);
+        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($speaker_silhouette);
         $show_email = get_field('display_email_on_website', $speaker_id);
         $email = $show_email ? get_field('email', $speaker_id) : '';
         $show_socials = get_field('show_speaker_socials', $speaker_id);
@@ -370,9 +369,8 @@ if ($population_method === 'random') {
         $job_title = get_field('job_title', $speaker_id);
         $company = get_field('company', $speaker_id);
         $company_logo = get_field('company_logo', $speaker_id);
-        $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
         $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
-        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($background_texture);
+        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($speaker_silhouette);
         $show_email = get_field('display_email_on_website', $speaker_id);
         $email = $show_email ? get_field('email', $speaker_id) : '';
         $show_socials = get_field('show_speaker_socials', $speaker_id);
@@ -415,6 +413,18 @@ if ($population_method === 'random') {
     $display_group_header = false;
     $show_year_dropdown = false;
 }
+
+// === Flatten groups if population all and no filtering is selected
+if ($population_method === 'all' && empty($display_groups)) {
+    $display_groups = [
+        0 => [
+            'label' => '',
+            'term_name' => '',
+        ],
+    ];
+    $display_group_header = false;
+}
+
 
 // === Flatten groups if group_all is enabled ===
 
