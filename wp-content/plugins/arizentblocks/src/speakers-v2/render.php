@@ -323,7 +323,7 @@ if ($population_method === 'all') {
                                     ];
                                     $speaker_obj['background_texture'] = get_speaker_background_texture($primary, $highlight_speaker_background_texture, $speaker_background_texture);
                                     $speaker_obj['sessions'] = get_speaker_sessions_for_year($speaker_id, $year_id);
-                                
+                                    $qualified_speakers_by_year[$year_id][$add_term->term_id][] = $speaker_obj;
                                     if (!$allow_duplicates) break 2; // Exit both loops
                                 }
                             }
