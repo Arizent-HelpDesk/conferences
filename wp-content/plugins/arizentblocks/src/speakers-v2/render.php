@@ -473,7 +473,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
             <label class="speaker-search">
                 <input type="text" class="speaker-search-bar" placeholder="Search speakers..." />
             </label>
-        <div>
+        </div>
     <?php endif; ?>
 
     <?php if ($show_year_dropdown && count($available_years) > 1): ?>
