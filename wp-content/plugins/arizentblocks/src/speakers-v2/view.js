@@ -270,7 +270,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     <div class="speaker-group">
                         <div class="speaker-list">
                             <div class="no-results-speaker-item">
-                                <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/generic_avatar_@2x.png" alt="no results">
+								<div class="speaker-image-wrapper">
+                                	<img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/generic_avatar_@2x.png" alt="no results">
+								</div>
                                 <div class="speaker-info">
                                     <div class="speaker-info-name">No speakers match the search criteria</div>
                                 </div>

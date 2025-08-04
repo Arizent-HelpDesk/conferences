@@ -545,6 +545,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
             </div>
         <?php endforeach; ?>
     </div>
+    <div class="speaker-no-results"></div>
     <?php if ($cta_link): ?>
         <div class="speaker-block-cta-wrapper">
             <a class="speaker-block-button <?php echo esc_attr($btn_class); ?>"

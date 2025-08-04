@@ -112,7 +112,7 @@
   }
 
   // SPEAKER CARD
-  .speaker-card {
+  .speaker-card, .no-results-speaker-item {
     border: 1px solid #c0c0c0;
     border-radius: 2px;
     background: #fff;
@@ -122,6 +122,10 @@
     box-sizing: border-box;
     cursor: pointer;
     transition: transform 0.3s;
+  }
+
+  .no-results-speaker-item {
+    cursor: default !important;
   }
 
   .speaker-card:hover {
@@ -472,6 +476,14 @@
 
 .speaker-scroll-prompt-arrow  svg {
     transform: rotate(90deg);
+}
+
+.speaker-no-results {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
 @media only screen and (max-width: 580px) {
