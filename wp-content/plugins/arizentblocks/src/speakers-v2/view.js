@@ -63,24 +63,22 @@ document.addEventListener("DOMContentLoaded", function () {
 			<div class="speaker-modal-header-content-wrapper">
 				<div class="speaker-image-wrapper" style="background-image: url('${speakerData.background_texture}');">
 					<img src="${speakerData.speaker_image}" alt="${speakerData.name}">
-					${isAward && speakerData.award?.award_rank 
-						? (`<div class="speaker-image-overlay rank-box">
-								<span>${speakerData.award.award_rank}</span>
+					${isAward && speakerData.award?.award_rank
+						? `<div class="speaker-image-overlay rank-box">
+							<span>${speakerData.award.award_rank}</span>
 							</div>`
-						)
-					: speakerData.company_logo 
-						? (
-							`<div class="speaker-image-overlay company-logo">
-                            	<img src="${speakerData.company_logo}" alt="${speakerData.company}">
-                        	</div>`
-						)
-					: ''}
+						: (speakerData.company_logo
+							? `<div class="speaker-image-overlay company-logo">
+								<img src="${speakerData.company_logo}" alt="${speakerData.company || ''}">
+							</div>`
+							: "")
+					}
 				</div>
 				<div class="speaker-modal-info-wrapper">
-				<div class="speaker-modal-name">${speakerData.first_name || ""} ${speakerData.last_name || speakerData.name}</div>
-				${speakerData.job_title ? `<div class="speaker-modal-job">${speakerData.job_title}</div>` : ""}
-				${speakerData.company ? `<div class="speaker-modal-company">${speakerData.company}</div>` : ""}
-				${socials.length ? `<div class="speaker-socials">${socials.join(" ")}</div>` : ""}
+					<div class="speaker-modal-name">${speakerData.first_name || ""} ${speakerData.last_name || speakerData.name}</div>
+					${speakerData.job_title ? `<div class="speaker-modal-job">${speakerData.job_title}</div>` : ""}
+					${speakerData.company ? `<div class="speaker-modal-company">${speakerData.company}</div>` : ""}
+					${socials.length ? `<div class="speaker-socials">${socials.join(" ")}</div>` : ""}
 				</div>
 			</div>
 		`;
