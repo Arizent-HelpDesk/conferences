@@ -14,8 +14,8 @@ if (!function_exists('get_speaker_sessions_for_year')) {
                 ),
                 'year_clause' => array(
                     'key'     => 'session_event_year',
-                    'value'   => '"' . $year_id . '"',
-                    'compare' => 'LIKE',
+                    'value'   => $year_id,
+                    'compare' => '=',
                 ),
                 'date_clause'   => array(
                     'key'     => 'session_date',
