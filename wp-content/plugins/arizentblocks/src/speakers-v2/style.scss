@@ -348,14 +348,22 @@
 }
 
 /* Modal Image */
-.speaker-modal-image {
-    width: 220px;
-    height: auto;
-    object-fit: cover;
-    border: 1px solid #E6E6E6;
-    z-index: 202;
+.speaker-modal-image-wrapper {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 240px;
+    overflow: hidden;
+    position: relative;
     background-size: contain;
     background-position: center;
+}
+
+.speaker-modal-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    display: block;
 }
 
 .speaker-modal-info-wrapper {

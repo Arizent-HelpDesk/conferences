@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' };
         return date.toLocaleDateString('en-US', options); // Format as "Monday, June 2, 2025"
     };
-	
+
 	// Helper to render modal content
 	function renderModalContent(modal, speakerData, isAward) {
 		const header = modal.querySelector(".speaker-modal-header");
@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 		header.innerHTML = `
 			<div class="speaker-modal-header-content-wrapper">
-				<div class="speaker-image-wrapper" style="background-image: url('${speakerData.background_texture}');">
+				<div class="speaker-modal-image-wrapper" style="background-image: url('${speakerData.background_texture}');">
 					<img src="${speakerData.speaker_image}" alt="${speakerData.name}">
 					${isAward && speakerData.award?.award_rank
 						? `<div class="speaker-image-overlay rank-box">

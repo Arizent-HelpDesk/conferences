@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
             `).join('') : '';
     header.innerHTML = `
 			<div class="speaker-modal-header-content-wrapper">
-				<div class="speaker-image-wrapper" style="background-image: url('${speakerData.background_texture}');">
+				<div class="speaker-modal-image-wrapper" style="background-image: url('${speakerData.background_texture}');">
 					<img src="${speakerData.speaker_image}" alt="${speakerData.name}">
 					${isAward && speakerData.award?.award_rank ? `<div class="speaker-image-overlay rank-box">
 							<span>${speakerData.award.award_rank}</span>
