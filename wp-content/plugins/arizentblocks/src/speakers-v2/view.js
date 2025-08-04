@@ -1,10 +1,10 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // Helper to create modal element dynamically
-  function createModal(blockId) {
-    const modal = document.createElement("div");
-    modal.className = "speaker-modal hidden";
-    modal.dataset.blockId = blockId;
-    modal.innerHTML = `
+	// Helper to create modal element dynamically
+	function createModal(blockId) {
+		const modal = document.createElement("div");
+		modal.className = "speaker-modal hidden";
+		modal.dataset.blockId = blockId;
+		modal.innerHTML = `
       <div class="speaker-modal-content">
         <button class="speaker-modal-close">
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
@@ -19,182 +19,270 @@ document.addEventListener("DOMContentLoaded", function () {
           </svg>
         </div>
       </div>`;
-    document.body.appendChild(modal);
-    return modal;
-  }
+		document.body.appendChild(modal);
+		return modal;
+	}
 
-  // Helper to render modal content
-  function renderModalContent(modal, speakerData, isAward) {
-    const header = modal.querySelector(".speaker-modal-header");
-    const body = modal.querySelector(".speaker-modal-body");
+	// Helper to render modal content
+	function renderModalContent(modal, speakerData, isAward) {
+		const header = modal.querySelector(".speaker-modal-header");
+		const body = modal.querySelector(".speaker-modal-body");
 
-    const socials = [];
-    if (speakerData.socials?.linkedin) {
-      socials.push(`<a href="${speakerData.socials.linkedin}" target="_blank">LinkedIn</a>`);
-    }
-    if (speakerData.socials?.twitter) {
-      socials.push(`<a href="${speakerData.socials.twitter}" target="_blank">Twitter</a>`);
-    }
+		const socials = [];
+		if (speakerData.socials?.linkedin) {
+			socials.push(
+				`<a href="${speakerData.socials.linkedin}" target="_blank">LinkedIn</a>`,
+			);
+		}
+		if (speakerData.socials?.twitter) {
+			socials.push(
+				`<a href="${speakerData.socials.twitter}" target="_blank">Twitter</a>`,
+			);
+		}
 
-    header.innerHTML = `
+		header.innerHTML = `
       <div class="speaker-modal-header-content-wrapper">
-        <img class="speaker-modal-image" src="${speakerData.speaker_image}" alt="${speakerData.name}">
+        <img class="speaker-modal-image" src="${
+					speakerData.speaker_image
+				}" alt="${speakerData.name}">
         <div class="speaker-modal-info-wrapper">
-          <div class="speaker-modal-name">${speakerData.first_name || ""} ${speakerData.last_name || speakerData.name}</div>
-          ${speakerData.job_title ? `<div class="speaker-modal-job">${speakerData.job_title}</div>` : ""}
-          ${speakerData.company ? `<div class="speaker-modal-company">${speakerData.company}</div>` : ""}
-          ${socials.length ? `<div class="speaker-socials">${socials.join(" ")}</div>` : ""}
+          <div class="speaker-modal-name">${speakerData.first_name || ""} ${
+						speakerData.last_name || speakerData.name
+					}</div>
+          ${
+						speakerData.job_title
+							? `<div class="speaker-modal-job">${speakerData.job_title}</div>`
+							: ""
+					}
+          ${
+						speakerData.company
+							? `<div class="speaker-modal-company">${speakerData.company}</div>`
+							: ""
+					}
+          ${
+						socials.length
+							? `<div class="speaker-socials">${socials.join(" ")}</div>`
+							: ""
+					}
         </div>
       </div>
     `;
 
-    body.innerHTML = `
-      ${isAward && speakerData.award?.award_rank
-        ? `<div class="speaker-award-rank">Rank: ${speakerData.award.award_rank}</div>`
-        : ""}
+		body.innerHTML = `
+      ${
+				isAward && speakerData.award?.award_rank
+					? `<div class="speaker-award-rank">Rank: ${speakerData.award.award_rank}</div>`
+					: ""
+			}
     `;
-  }
+	}
 
-  // Main init for each block
-  document.querySelectorAll(".speaker-block").forEach((block) => {
-    const blockId = block.id;
-    const modal = createModal(blockId);
+	// Main init for each block
+	document.querySelectorAll(".speaker-block").forEach((block) => {
+		const blockId = block.id;
+		const modal = createModal(blockId);
 
-    const yearSelect = block.querySelector(".speaker-year-select");
-    const tabButtons = block.querySelectorAll(".tab-navigation .taxonomy-tab");
-    const yearGroups = block.querySelectorAll(".speaker-year-group");
-    const speakerCards = block.querySelectorAll(".speaker-card");
-    const searchInput = block.querySelector(".speaker-search");
+		const yearSelect = block.querySelector(".speaker-year-select");
+		const tabButtons = block.querySelectorAll(".tab-navigation .taxonomy-tab");
+		const yearGroups = block.querySelectorAll(".speaker-year-group");
+		const speakerCards = block.querySelectorAll(".speaker-card");
+		const searchInput = block.querySelector(".speaker-search");
 
-    const clickBehavior = block.dataset.clickBehavior || "modal";
+		const clickBehavior = block.dataset.clickBehavior || "modal";
 
-    // Tagging logic
-    function showRelevantGroups(selectedYearId, selectedGroupId = null) {
-      yearGroups.forEach((yearGroup) => {
-        const yearId = yearGroup.dataset.yearId;
-        const isYearMatch = yearId === selectedYearId;
-        yearGroup.style.display = isYearMatch ? "" : "none";
+		// Tagging logic
+		function showRelevantGroups(selectedYearId, selectedGroupId = null) {
+			yearGroups.forEach((yearGroup) => {
+				const yearId = yearGroup.dataset.yearId;
+				const isYearMatch = yearId === selectedYearId;
+				yearGroup.style.display = isYearMatch ? "" : "none";
 
-        if (isYearMatch) {
-          const groupWrappers = yearGroup.querySelectorAll(".group-wrapper");
-          groupWrappers.forEach((wrapper) => {
-            const groupId = wrapper.dataset.groupId;
-            const show = !selectedGroupId || groupId === selectedGroupId;
-            wrapper.style.display = show ? "" : "none";
-            wrapper.classList.remove("js-hidden");
-          });
+				if (isYearMatch) {
+					const groupWrappers = yearGroup.querySelectorAll(".group-wrapper");
+					groupWrappers.forEach((wrapper) => {
+						const groupId = wrapper.dataset.groupId;
+						const show = !selectedGroupId || groupId === selectedGroupId;
+						wrapper.style.display = show ? "" : "none";
+						wrapper.classList.remove("js-hidden");
+					});
 
-          const tabs = block.querySelectorAll(".taxonomy-tab");
-          let firstVisibleTab = null;
+					const tabs = block.querySelectorAll(".taxonomy-tab");
+					let firstVisibleTab = null;
 
-          tabs.forEach((tab) => {
-            const groupId = tab.dataset.groupId;
-            const groupWrapper = yearGroup.querySelector(`.group-wrapper[data-group-id="${groupId}"]`);
-            const hasContent = groupWrapper && groupWrapper.querySelectorAll(".speaker-card").length > 0;
+					tabs.forEach((tab) => {
+						const groupId = tab.dataset.groupId;
+						const groupWrapper = yearGroup.querySelector(
+							`.group-wrapper[data-group-id="${groupId}"]`,
+						);
+						const hasContent =
+							groupWrapper &&
+							groupWrapper.querySelectorAll(".speaker-card").length > 0;
 
-            if (hasContent) {
-              tab.style.display = "";
-              if (!firstVisibleTab) firstVisibleTab = tab;
-            } else {
-              tab.style.display = "none";
-            }
-          });
+						if (hasContent) {
+							tab.style.display = "";
+							if (!firstVisibleTab) firstVisibleTab = tab;
+						} else {
+							tab.style.display = "none";
+						}
+					});
 
-          const activeTab = block.querySelector(".taxonomy-tab.active");
-          const activeGroupId = activeTab?.dataset.groupId;
-          const activeGroupWrapper = yearGroup.querySelector(`.group-wrapper[data-group-id="${activeGroupId}"]`);
-          const stillVisible = activeGroupWrapper && activeGroupWrapper.querySelectorAll(".speaker-card").length > 0;
+					const activeTab = block.querySelector(".taxonomy-tab.active");
+					const activeGroupId = activeTab?.dataset.groupId;
+					const activeGroupWrapper = yearGroup.querySelector(
+						`.group-wrapper[data-group-id="${activeGroupId}"]`,
+					);
+					const stillVisible =
+						activeGroupWrapper &&
+						activeGroupWrapper.querySelectorAll(".speaker-card").length > 0;
 
-          if (!stillVisible && firstVisibleTab) {
-            firstVisibleTab.click();
-          }
-        }
-      });
-    }
+					if (!stillVisible && firstVisibleTab) {
+						firstVisibleTab.click();
+					}
+				}
+			});
+		}
 
-    if (yearSelect) {
-      yearSelect.addEventListener("change", () => {
-        const selectedYearId = yearSelect.value;
-        const activeTab = block.querySelector(".tab-navigation .taxonomy-tab.active");
-        const selectedGroupId = activeTab ? activeTab.dataset.groupId : null;
-        showRelevantGroups(selectedYearId, selectedGroupId);
-      });
-    }
+		if (yearSelect) {
+			yearSelect.addEventListener("change", () => {
+				const selectedYearId = yearSelect.value;
+				const activeTab = block.querySelector(
+					".tab-navigation .taxonomy-tab.active",
+				);
+				const selectedGroupId = activeTab ? activeTab.dataset.groupId : null;
+				showRelevantGroups(selectedYearId, selectedGroupId);
+			});
+		}
 
-    if (tabButtons.length) {
-      tabButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          tabButtons.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
+		if (tabButtons.length) {
+			tabButtons.forEach((btn) => {
+				btn.addEventListener("click", () => {
+					tabButtons.forEach((b) => b.classList.remove("active"));
+					btn.classList.add("active");
 
-          const selectedYearId = yearSelect
-            ? yearSelect.value
-            : block.querySelector(".speaker-year-group")?.dataset.yearId;
-          const selectedGroupId = btn.dataset.groupId;
-          showRelevantGroups(selectedYearId, selectedGroupId);
-        });
-      });
-      tabButtons[0]?.click();
-    } else if (yearSelect) {
-      showRelevantGroups(yearSelect.value);
-    }
+					const selectedYearId = yearSelect
+						? yearSelect.value
+						: block.querySelector(".speaker-year-group")?.dataset.yearId;
+					const selectedGroupId = btn.dataset.groupId;
+					showRelevantGroups(selectedYearId, selectedGroupId);
+				});
+			});
+			tabButtons[0]?.click();
+		} else if (yearSelect) {
+			showRelevantGroups(yearSelect.value);
+		}
 
-    // Modal open/close
-    const modalClose = modal.querySelector(".speaker-modal-close");
-    modalClose.addEventListener("click", () => modal.classList.add("hidden"));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.add("hidden");
-    });
+		// Modal open/close
+		const modalClose = modal.querySelector(".speaker-modal-close");
+		modalClose.addEventListener("click", () => modal.classList.add("hidden"));
+		modal.addEventListener("click", (e) => {
+			if (e.target === modal) modal.classList.add("hidden");
+		});
 
-    function openModal(speakerCard) {
-      const speakerData = JSON.parse(speakerCard.dataset.speakerInfo || "{}");
-      const isAward = !!speakerData.award;
-      renderModalContent(modal, speakerData, isAward);
+		function openModal(speakerCard) {
+			const speakerData = JSON.parse(speakerCard.dataset.speakerInfo || "{}");
+			const isAward = !!speakerData.award;
+			renderModalContent(modal, speakerData, isAward);
 
-      const url = new URL(window.location.href);
-      url.searchParams.set("speaker_id", speakerData.id);
-      url.searchParams.set("block_id", blockId);
-      history.pushState(null, "", url.toString());
+			const url = new URL(window.location.href);
+			url.searchParams.set("speaker_id", speakerData.id);
+			url.searchParams.set("block_id", blockId);
+			history.pushState(null, "", url.toString());
 
-      modal.classList.remove("hidden");
-    }
+			modal.classList.remove("hidden");
+		}
 
-    // Card click behavior
-    speakerCards.forEach((card) => {
-      card.addEventListener("click", () => {
-        if (clickBehavior === "modal") {
-          openModal(card);
-        } else if (clickBehavior === "page") {
-          const speakerData = JSON.parse(card.dataset.speakerInfo || "{}");
-          if (speakerData.permalink) {
-            window.open(speakerData.permalink, "_blank");
-          }
-        }
-      });
-    });
+		// Card click behavior
+		speakerCards.forEach((card) => {
+			card.addEventListener("click", () => {
+				if (clickBehavior === "modal") {
+					openModal(card);
+				} else if (clickBehavior === "page") {
+					const speakerData = JSON.parse(card.dataset.speakerInfo || "{}");
+					if (speakerData.permalink) {
+						window.open(speakerData.permalink, "_blank");
+					}
+				}
+			});
+		});
 
-    // Deep linking
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("block_id") === blockId && params.get("speaker_id")) {
-      const targetCard = block.querySelector(`.speaker-card[data-speaker-id="${params.get("speaker_id")}"]`);
-      if (targetCard && clickBehavior === "modal") {
-        openModal(targetCard);
-      }
-    }
+		// Deep linking
+		const params = new URLSearchParams(window.location.search);
+		if (params.get("block_id") === blockId && params.get("speaker_id")) {
+			const targetCard = block.querySelector(
+				`.speaker-card[data-speaker-id="${params.get("speaker_id")}"]`,
+			);
+			if (targetCard && clickBehavior === "modal") {
+				openModal(targetCard);
+			}
+		}
 
-    // Search functionality
-    if (searchInput) {
-      searchInput.addEventListener("input", () => {
-        const searchTerm = searchInput.value.toLowerCase();
-        speakerCards.forEach((card) => {
-          const name = card.querySelector(".speaker-info-name")?.textContent.toLowerCase() || "";
-          const job = card.querySelector(".speaker-info-job")?.textContent.toLowerCase() || "";
-          const company = card.querySelector(".speaker-info-company")?.textContent.toLowerCase() || "";
+		// Search functionality
+		if (searchInput) {
+			searchInput.addEventListener("input", function () {
+				const searchTerm = searchInput.value.toLowerCase();
+				let hasResults = false;
 
-          const match = name.includes(searchTerm) || job.includes(searchTerm) || company.includes(searchTerm);
-          card.style.display = match ? "" : "none";
-        });
-      });
-    }
-  });
+				block.querySelectorAll(".group-wrapper").forEach((groupWrapper) => {
+					const speakerCards = groupWrapper.querySelectorAll(".speaker-card");
+					let groupHasResults = false;
+
+					speakerCards.forEach((card) => {
+						const name =
+							card
+								.querySelector(".speaker-info-name")
+								?.textContent.toLowerCase() || "";
+						const job =
+							card
+								.querySelector(".speaker-info-job")
+								?.textContent.toLowerCase() || "";
+						const company =
+							card
+								.querySelector(".speaker-info-company")
+								?.textContent.toLowerCase() || "";
+
+						if (
+							name.includes(searchTerm) ||
+							job.includes(searchTerm) ||
+							company.includes(searchTerm)
+						) {
+							card.style.display = "";
+							groupHasResults = true;
+						} else {
+							card.style.display = "none";
+						}
+					});
+
+					// Hide group wrapper entirely if no visible cards
+					if (groupHasResults) {
+						groupWrapper.style.display = "";
+						hasResults = true;
+					} else {
+						groupWrapper.style.display = "none";
+					}
+				});
+
+				// Handle no-results message
+				const noResultsMsg = block.querySelector(".speaker-no-results");
+				if (noResultsMsg) {
+					if (!hasResults) {
+						noResultsMsg.innerHTML = `
+                <div class="speaker-module-content-wrapper">    
+                    <div class="speaker-group">
+                        <div class="speaker-list">
+                            <div class="no-results-speaker-item">
+                                <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/generic_avatar_@2x.png" alt="no results">
+                                <div class="speaker-info">
+                                    <div class="speaker-info-name">No speakers match the search criteria</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+					} else {
+						noResultsMsg.innerHTML = "";
+					}
+				}
+			});
+		}
+	});
 });

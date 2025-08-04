@@ -167,15 +167,54 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Search functionality
     if (searchInput) {
-      searchInput.addEventListener("input", () => {
+      searchInput.addEventListener("input", function () {
         const searchTerm = searchInput.value.toLowerCase();
-        speakerCards.forEach(card => {
-          const name = card.querySelector(".speaker-info-name")?.textContent.toLowerCase() || "";
-          const job = card.querySelector(".speaker-info-job")?.textContent.toLowerCase() || "";
-          const company = card.querySelector(".speaker-info-company")?.textContent.toLowerCase() || "";
-          const match = name.includes(searchTerm) || job.includes(searchTerm) || company.includes(searchTerm);
-          card.style.display = match ? "" : "none";
+        let hasResults = false;
+        block.querySelectorAll(".group-wrapper").forEach(groupWrapper => {
+          const speakerCards = groupWrapper.querySelectorAll(".speaker-card");
+          let groupHasResults = false;
+          speakerCards.forEach(card => {
+            const name = card.querySelector(".speaker-info-name")?.textContent.toLowerCase() || "";
+            const job = card.querySelector(".speaker-info-job")?.textContent.toLowerCase() || "";
+            const company = card.querySelector(".speaker-info-company")?.textContent.toLowerCase() || "";
+            if (name.includes(searchTerm) || job.includes(searchTerm) || company.includes(searchTerm)) {
+              card.style.display = "";
+              groupHasResults = true;
+            } else {
+              card.style.display = "none";
+            }
+          });
+
+          // Hide group wrapper entirely if no visible cards
+          if (groupHasResults) {
+            groupWrapper.style.display = "";
+            hasResults = true;
+          } else {
+            groupWrapper.style.display = "none";
+          }
         });
+
+        // Handle no-results message
+        const noResultsMsg = block.querySelector(".speaker-no-results");
+        if (noResultsMsg) {
+          if (!hasResults) {
+            noResultsMsg.innerHTML = `
+                <div class="speaker-module-content-wrapper">    
+                    <div class="speaker-group">
+                        <div class="speaker-list">
+                            <div class="no-results-speaker-item">
+                                <img src="https://digitalbankdev.wpenginepowered.com/wp-content/uploads/2025/02/generic_avatar_@2x.png" alt="no results">
+                                <div class="speaker-info">
+                                    <div class="speaker-info-name">No speakers match the search criteria</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+          } else {
+            noResultsMsg.innerHTML = "";
+          }
+        }
       });
     }
   });
