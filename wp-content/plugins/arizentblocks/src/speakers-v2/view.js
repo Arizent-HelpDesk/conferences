@@ -82,10 +82,6 @@ document.addEventListener("DOMContentLoaded", function () {
 				</div>
 			</div>
 		`;
-
-		body.innerHTML = `${isAward && speakerData.award?.award_rank ? `<div class="speaker-award-rank">Rank: ${speakerData.award.award_rank}</div>` : ""}`;
-
-		body.innerHTML = 
 	}
 
 	// Main init for each block
