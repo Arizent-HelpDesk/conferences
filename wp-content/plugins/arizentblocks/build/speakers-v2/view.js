@@ -140,6 +140,7 @@ document.addEventListener("DOMContentLoaded", function () {
       url.searchParams.set("block_id", blockId);
       history.pushState(null, "", url.toString());
       modal.classList.remove("hidden");
+      dataLayerPush('conferenceVirtualPageView', speakerCard);
     }
 
     // Card click behavior

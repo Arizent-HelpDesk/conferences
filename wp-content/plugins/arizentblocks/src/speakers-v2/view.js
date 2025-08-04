@@ -189,6 +189,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			history.pushState(null, "", url.toString());
 
 			modal.classList.remove("hidden");
+			dataLayerPush('conferenceVirtualPageView', speakerCard);
 		}
 
 		// Card click behavior
