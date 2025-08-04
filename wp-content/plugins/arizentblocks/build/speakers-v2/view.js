@@ -26,6 +26,17 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.appendChild(modal);
     return modal;
   }
+  const formatSessionDate = dateString => {
+    const date = new Date(dateString); // Convert string to a Date object
+    const options = {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      timeZone: 'UTC'
+    };
+    return date.toLocaleDateString('en-US', options); // Format as "Monday, June 2, 2025"
+  };
 
   // Helper to render modal content
   function renderModalContent(modal, speakerData, isAward) {
@@ -71,6 +82,16 @@ document.addEventListener("DOMContentLoaded", function () {
 					${socials.length ? `<div class="speaker-socials">${socials.join(" ")}</div>` : ""}
 				</div>
 			</div>
+		`;
+    body.innerHTML = `
+			${speakerData.description ? `<div class="speaker-modal-description">${speakerData.description}</div>` : ''}
+			${speakerData.sessions.length ? `
+                <div class="speaker-modal-sessions">
+                    <div>
+                        <div class="speaker-modal-session-list-header">Featured Sessions</div>
+                        <div class="speaker-modal-sessions-list-wrapper">${sessionsHTML}</div>
+                    </div>
+                </div>` : ''}
 		`;
   }
 
