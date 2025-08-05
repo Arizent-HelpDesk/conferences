@@ -25,7 +25,7 @@
 
 .sponsor-tout-items-wrapper {
     display: flex;
-    align-items: stretch;
+    align-items: flex-start;
     justify-content: center;
     gap: 32px;
 }
@@ -104,7 +104,7 @@
 .sponsor-tout-item-options-wrapper,
 .sponsor-tout-item-quotes-wrapper {
     display: flex;
-    align-items: row;
+    align-items: center;
     justify-content: center;
     box-sizing: border-box;
     gap: 32px;
@@ -115,7 +115,6 @@
     background-size: cover !important;
     border-radius: 5px;
     height: 415px;
-    margin-top: 73px;
 }
 
 .sponsor-tout-item-title {
@@ -138,8 +137,6 @@
 }
 
 .sponsor-tout-item-cta-wrapper a {
-    background-color: var(--event-primary-color);
-    color: var(--event-secondary-color);
     border-radius: 5px;
     font-size: 16px;
     line-height: 48px;

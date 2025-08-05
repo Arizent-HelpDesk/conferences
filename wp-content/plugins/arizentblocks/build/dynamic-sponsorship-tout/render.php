@@ -38,7 +38,7 @@ $opportunity_flex = $total_items > 0 ? $opportunity_count : 1;
                     <div class="sponsor-tout-quote-svg">
                         <svg xmlns="http://www.w3.org/2000/svg" width="83" height="61" viewBox="0 0 83 61" fill="none">
                             <g clip-path="url(#clip0_2147_745)">
-                                <path d="M0 61V29.5029L15.8181 0H31.2103L22.3957 26.6169H33.8988V61H0ZM49.1012 61V29.5029L64.9193 0H80.1217L71.4969 26.6169H83V61H49.1012Z" fill="<?php the_field('event_primary_color', 'option'); ?>"/>
+                                <path d="M0 61V29.5029L15.8181 0H31.2103L22.3957 26.6169H33.8988V61H0ZM49.1012 61V29.5029L64.9193 0H80.1217L71.4969 26.6169H83V61H49.1012Z" fill="<?php echo esc_attr($accent_color) ?>"/>
                             </g>
                             <defs>
                                 <clipPath id="clip0_2147_745">
@@ -72,18 +72,64 @@ $opportunity_flex = $total_items > 0 ? $opportunity_count : 1;
                 <?php 
                 // loop through repeating sponsor options? 
                 foreach ($opportunities as $index => $opportunity) :
-                    $sponsor_prompt_background_image = $opportunity['background_image'] ?: '';
+                    $sponsor_prompt_background_asset_type = $opportunity['background_asset_type'] ?? 'image';
+
+                    if ($sponsor_prompt_background_asset_type === 'image') {
+                        $image_url = esc_url($opportunity['background_image'] ?? '');
+                        $sponsor_prompt_background_asset = $image_url ? "url('$image_url') center no-repeat" : '#000';
+                    } elseif ($sponsor_prompt_background_asset_type === 'gradient_color') {
+                        $raw_colors = $opportunity['gradient_background_colors'] ?? [];
+
+                        // Extract and sanitize all color values from the repeater
+                        $gradient_colors = array_filter(array_map(
+                            fn($item) => sanitize_hex_color($item['gradient_color_option'] ?? ''),
+                            $raw_colors
+                        ));
+
+                        // Always output a linear gradient, even if only one color exists
+                        $sponsor_prompt_background_asset = 'linear-gradient(135deg, ' . implode(', ', $gradient_colors) . ')';
+                    } else {
+                        $sponsor_prompt_background_asset = sanitize_hex_color($opportunity['static_background_color'] ?? '#000');
+                    }
+
                     $sponsor_prompt_text = $opportunity['title'] ?: '';
                     $sponsor_prompt_subtitle = $opportunity['subtitle'] ?: '';
                     $sponsor_prompt_cta_text = $opportunity['cta_text'] ?: '';
                     $cta_link = get_acf_link($opportunity['cta_link']);
+
+                    //BUTTON CSS
+                    $btn_style = $opportunity['button_style'] ?: 'default';
+                    $btn_class = '';
+                    $btn_inline_styles = '';
+                    if ($btn_style === 'custom') {
+                        
+                        $custom_bg     = $opportunity['button_color'] ?: '#121212';
+                        $custom_border = $opportunity['button_border_color'] ?: '#121212';
+                        $custom_text   = $opportunity['button_text_color'] ?: '#FFFFFF';
+
+                        $btn_class = 'btn--custom';
+
+                        $btn_inline_styles .= 'background-color: ' . esc_attr($custom_bg) . ';';
+                        $btn_inline_styles .= 'border: 1px solid ' . esc_attr($custom_border) . ';';
+                        $btn_inline_styles .= 'color: ' . esc_attr($custom_text) . ';';
+                            
+                    } elseif ($btn_style) {
+                        $btn_class = 'btn--' . $btn_style;
+                    }
                 ?>
-                <div class="sponsor-tout-item option" style="background: url(<?php echo esc_url($sponsor_prompt_background_image) ?>) center no-repeat;">
+                <div class="sponsor-tout-item option" style="background: <?php echo esc_attr($sponsor_prompt_background_asset) ?>;">
                     <div class="sponsor-tout-item-title"><?php echo esc_html($sponsor_prompt_text) ?></div>
                     <div class="sponsor-tout-item-subtitle"><?php echo esc_html($sponsor_prompt_subtitle) ?></div>
                     <?php if ($cta_link): ?>
                     <div class="sponsor-tout-item-cta-wrapper">
-                        <a href="<?php echo $cta_link['url']; ?>" target="<?php echo $cta_link['target']; ?>"><?php echo esc_html($sponsor_prompt_cta_text) ?></a>
+                        <a class="<?php echo esc_attr($btn_class); ?>"  
+                        href="<?php echo $cta_link['url']; ?>" 
+                        target="<?php echo $cta_link['target']; ?>" 
+                        <?php if (!empty($btn_inline_styles)): ?>
+                        style="<?php echo esc_attr($btn_inline_styles); ?>"
+                        <?php endif; ?>>
+                            <?php echo esc_html($sponsor_prompt_cta_text) ?>
+                        </a>
                     </div>
                     <?php endif; ?>
                 </div>
