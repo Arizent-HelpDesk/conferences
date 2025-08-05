@@ -9,7 +9,7 @@ $btn_style = get_field('button_style') ?: 'default';
 $btn_class = '';
 $btn_inline_styles = '';
 if ($btn_style === 'custom') {
-    
+
     $custom_bg     = get_field('button_color') ?: '#121212';
     $custom_border = get_field('button_border_color') ?: '#121212';
     $custom_text   = get_field('button_text_color') ?: '#FFFFFF';
@@ -19,7 +19,6 @@ if ($btn_style === 'custom') {
     $btn_inline_styles .= 'background-color: ' . esc_attr($custom_bg) . ';';
     $btn_inline_styles .= 'border: 1px solid ' . esc_attr($custom_border) . ';';
     $btn_inline_styles .= 'color: ' . esc_attr($custom_text) . ';';
-           
 } elseif ($btn_style) {
     $btn_class = 'btn--' . $btn_style;
 }
@@ -34,7 +33,8 @@ if (!$anchor) {
 
 // Function to get YouTube Thumbnail
 if (!function_exists('get_youtube_thumbnail')) {
-    function get_youtube_thumbnail($youtube_link) {
+    function get_youtube_thumbnail($youtube_link)
+    {
         if (preg_match('/(?:https?:\/\/(?:www\.)?youtube\.com\/(?:embed\/|.*[?&]v=)|https?:\/\/(?:www\.)?youtu\.be\/)([^&#]+)/', $youtube_link, $matches)) {
             $video_id = $matches[1];
             return "https://i.ytimg.com/vi/$video_id/hqdefault.jpg";
@@ -47,15 +47,15 @@ if (!function_exists('get_youtube_thumbnail')) {
 
 <section id="<?php echo esc_attr($anchor); ?>" class="content-cards-wrapper">
     <?php if ($block_title || $block_subtitle): ?>
-    <div class="content-cards-header-wrapper">
-        <?php if ($block_title): ?><h1><?php echo esc_html($block_title); ?></h1><?php endif; ?>
-        <?php if ($block_subtitle): ?><div><?php echo esc_html($block_subtitle); ?></div><?php endif; ?>
-    </div>
+        <div class="content-cards-header-wrapper">
+            <?php if ($block_title): ?><h1><?php echo esc_html($block_title); ?></h1><?php endif; ?>
+            <?php if ($block_subtitle): ?><div><?php echo esc_html($block_subtitle); ?></div><?php endif; ?>
+        </div>
     <?php endif; ?>
     <div class="content-cards-cards-flex-wrapper">
         <!-- loop through cards -->
-         <?php 
-         foreach ($cards as $index => $card):
+        <?php
+        foreach ($cards as $index => $card):
             // Media Asset Variables
             $content_type = $card['content_type'] ?: 'content';
 
@@ -76,17 +76,16 @@ if (!function_exists('get_youtube_thumbnail')) {
             $cta_copy = $card['cta_copy'] ?: '';
             $cta_link = get_acf_link($card['cta_link']);
 
-         ?>
-        <div class="content-card">
-            <!-- if promo -->
-            <?php if ($content_type === 'promo'): ?>
-            <div><?= esc_html($card_title); ?></div>
-            <?php endif; ?>
-            <!-- endif -->
-            <div class="content-card-asset-wrapper">
+        ?>
+            <div class="content-card">
+                <!-- if promo -->
+                <?php if ($content_type === 'promo'): ?>
+                    <div class="content-card-promo-title"><?= esc_html($card_title); ?></div>
+                <?php endif; ?>
+                <!-- endif -->
                 <!-- loop through select asset types and return correct inline html -->
                 <?php if (!empty($asset_type)) : ?>
-                    <div class="dynamic-promo-asset-wrapper">
+                    <div class="content-card-asset-wrapper">
                         <?php if ($image_asset_url) : ?>
                             <img src="<?php echo esc_url($image_asset_url); ?>" alt="<?php echo esc_attr($card_title ?: 'Promo image'); ?>">
                         <?php endif; ?>
@@ -110,44 +109,43 @@ if (!function_exists('get_youtube_thumbnail')) {
                         <?php endif; ?>
                     </div>
                 <?php endif; ?>
-            </div>
-            <div class="content-card-body-wrapper">
-                <?php if ($content_type === 'content' && $subject_tag): ?>
-                <div class="content-card-subject-tag"><?= esc_html($subject_tag); ?></div>
-                <?php endif; ?>
-                <?php if ($content_type !== 'promo'): ?>
-                <div class="content-card-body-title"><?= esc_html($card_title); ?></div>
-                <?php endif; ?>
-                <?php if (!empty($body_copy)): ?>
-                <div class="content-card-body-description"><?= esc_html($body_copy); ?></div>
-                <?php endif; ?>
-                <?php if ($content_type === 'speaker' && ($name || $job || $company)): ?>
-                <div class="content-card-body-subject-details-wrapper">
-                    <?php if ($name): ?>
-                        <div><?= esc_html($name); ?></div>
+                <div class="content-card-body-wrapper">
+                    <?php if ($content_type === 'content' && $subject_tag): ?>
+                        <div class="content-card-subject-tag"><?= esc_html($subject_tag); ?></div>
                     <?php endif; ?>
-                    <?php if ($job): ?>
-                        <div><?= esc_html($job); ?></div>
+                    <?php if ($content_type !== 'promo'): ?>
+                        <div class="content-card-body-title"><?= esc_html($card_title); ?></div>
                     <?php endif; ?>
-                    <?php if ($company): ?>
-                        <div><?= esc_html($company); ?></div>
+                    <?php if (!empty($body_copy)): ?>
+                        <div class="content-card-body-description"><?= esc_html($body_copy); ?></div>
+                    <?php endif; ?>
+                    <?php if ($content_type === 'speaker' && ($name || $job || $company)): ?>
+                        <div class="content-card-body-subject-details-wrapper">
+                            <?php if ($name): ?>
+                                <div class="content-card-body-subject-detail-name"><?= esc_html($name); ?></div>
+                            <?php endif; ?>
+                            <?php if ($job): ?>
+                                <div class="content-card-body-subject-detail-job"><?= esc_html($job); ?></div>
+                            <?php endif; ?>
+                            <?php if ($company): ?>
+                                <div class="content-card-body-subject-detail-company"><?= esc_html($company); ?></div>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
+                    <?php if ($cta_link): ?>
+                        <div class="content-card-button-wrapper <?php echo esc_attr($content_type); ?>">
+                            <a class="content-card-button <?php echo esc_attr($btn_class); ?>"
+                                href="<?php echo esc_url($cta_link['url']); ?>"
+                                target="<?php echo esc_attr($cta_link['target'] ?? '_blank'); ?>"
+                                <?php if (!empty($btn_inline_styles)): ?>
+                                style="<?php echo $btn_inline_styles; ?>"
+                                <?php endif; ?>>
+                                <?php echo esc_html($cta_copy ?: 'Learn More'); ?>
+                            </a>
+                        </div>
                     <?php endif; ?>
                 </div>
-                <?php endif; ?>
-                <?php if ($cta_link): ?>
-                    <div class="content-card-button-wrapper <?php echo esc_attr($content_type); ?>">
-                        <a class="content-card-button <?php echo esc_attr($btn_class); ?>" 
-                            href="<?php echo esc_url($cta_link['url']); ?>" 
-                            target="<?php echo esc_attr($cta_link['target'] ?? '_blank'); ?>" 
-                            <?php if (!empty($btn_inline_styles)): ?>
-                                style="<?php echo $btn_inline_styles; ?>"
-                            <?php endif; ?>>
-                            <?php echo esc_html($cta_copy ?: 'Learn More'); ?>
-                        </a>
-                    </div>
-                <?php endif; ?>
             </div>
-        </div>
         <?php endforeach; ?>
     </div>
 </section>
