@@ -377,6 +377,13 @@
 }
 
 /* Modal Text */
+.speaker-modal-respective-award {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
+  font-family: var(--primary-font);
+}
+
 .speaker-modal-name {
   font-size: 24px;
   line-height: 32px;
@@ -417,14 +424,39 @@
           mask-image: linear-gradient(rgba(0, 0, 0, 0) 5%, #121212 10%, #121212 85%, rgba(0, 0, 0, 0) 98%);
 }
 
-/* Modal Sessions */
-.speaker-modal-session-list-header {
+/* modal body section header */
+.speaker-modal-section-header {
   font-weight: bold;
   padding-top: 18px;
   font-size: 20px;
   line-height: 28px;
 }
 
+/* Modal Other Awards */
+.speaker-modal-previous-awards-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.speaker-modal-awards-list-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.speaker-previous-award {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  font-family: var(--primary-font);
+}
+
+/* Modal Sessions */
 .speaker-modal-sessions-list-wrapper {
   display: flex;
   align-items: flex-start;
@@ -436,6 +468,7 @@
 
 .speaker-modal-session-wrapper {
   padding: 8px 24px;
+  border-left: 1px solid #121212;
   width: calc(100% - 34px);
 }
 

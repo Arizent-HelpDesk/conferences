@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", function () {
 					}
 				</div>
 				<div class="speaker-modal-info-wrapper">
-					${isAward && speakerData.award?.award_rank ? `<div class="speaker-modal-company">${speakerData.award.award_year.name + ' ' + speakerData.award.award_term.name}</div>` : ''}
+					${isAward && speakerData.award?.award_rank ? `<div class="speaker-modal-respective-award">${speakerData.award.award_year.name + ' ' + speakerData.award.award_term.name}</div>` : ''}
 					<div class="speaker-modal-name">${speakerData.first_name || ""} ${speakerData.last_name || speakerData.name}</div>
 					${speakerData.job_title ? `<div class="speaker-modal-job">${speakerData.job_title}</div>` : ""}
 					${speakerData.company ? `<div class="speaker-modal-company">${speakerData.company}</div>` : ""}
@@ -117,15 +117,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
 		body.innerHTML = `
 			${speakerData.description ? `<div class="speaker-modal-description">${speakerData.description}</div>` : ''}
-			${isAward && allAwardsHTML 
+			${allAwardsHTML 
 				? `<div class="speaker-modal-previous-awards-wrapper">
+					<div class="speaker-modal-section-header">Distinguished Recognitions</div>
+					<div class="speaker-modal-awards-list-wrapper">
 					${allAwardsHTML}
+					</div>
 				</div>` 
 				: ''}
 			${speakerData.sessions.length ? `
                 <div class="speaker-modal-sessions">
                     <div>
-                        <div class="speaker-modal-session-list-header">Featured Sessions</div>
+                        <div class="speaker-modal-section-header">Featured Sessions</div>
                         <div class="speaker-modal-sessions-list-wrapper">${sessionsHTML}</div>
                     </div>
                 </div>` : ''}
