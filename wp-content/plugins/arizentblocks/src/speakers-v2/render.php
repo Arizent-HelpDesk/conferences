@@ -548,7 +548,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
 ?>
 
 
-<section id="<?php echo esc_attr($anchor); ?>" class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>">
+<section id="<?php echo esc_attr($anchor); ?>" class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>" data-block-info=<?= esc_attr(json_encode($block_obj)); ?>>
     <?php if ($block_title || $block_subtitle) : ?>
         <div class="header-wrapper">
             <?php if ($block_title) : ?>

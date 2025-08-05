@@ -435,7 +435,6 @@
 }
 
 .speaker-modal-session-wrapper {
-  border-right: 1px solid #484848;
   padding: 8px 24px;
   width: calc(100% - 34px);
 }
