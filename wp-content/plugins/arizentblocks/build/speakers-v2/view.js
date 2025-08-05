@@ -42,8 +42,8 @@ document.addEventListener("DOMContentLoaded", function () {
   function renderModalContent(modal, speakerData, isAward, blockConfig) {
     const header = modal.querySelector(".speaker-modal-header");
     const body = modal.querySelector(".speaker-modal-body");
-    const isRegistrationOpen = blockConfig?.regstration_open;
-    const showFutureAwards = blockConfig?.show_future_awards;
+    const isRegistrationOpen = blockConfig.regstration_open;
+    const showFutureAwards = blockConfig.show_future_awards;
     const socials = [];
     if (speakerData.socials?.linkedin) {
       socials.push(`<a href="${speakerData.socials.linkedin}" target="_blank">LinkedIn</a>`);
@@ -70,6 +70,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const allAwardsHTML = Array.isArray(speakerData.all_awards) && speakerData.all_awards.length ? speakerData.all_awards.filter(award => {
       const isDuplicateOfPrimary = award.award_name.term_id === speakerData.award?.award_term?.term_id && award.year_awarded.term_id === speakerData.award?.award_year?.term_id;
       const isFuture = parseInt(award.year_awarded.name) > new Date().getFullYear();
+      console.log('show_future_awards', showFutureAwards);
+      console.log('isFuture', isFuture);
       return !isDuplicateOfPrimary && (showFutureAwards || !isFuture);
     }).sort((a, b) => {
       const yearA = parseInt(a.year_awarded.name, 10);
