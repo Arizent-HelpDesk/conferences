@@ -1,0 +1,181 @@
+/*!****************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/content-card/style.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************/
+.content-cards-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 40px;
+  text-align: center;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 72px 20px;
+}
+
+.content-cards-header-wrapper {
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.content-cards-cards-flex-wrapper {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-direction: row;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+/* CARD */
+.content-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  border: 1px solid #c0c0c0;
+  border-radius: 2px;
+  min-width: 320px;
+}
+
+.content-card.large-card {
+  flex: 1 1 calc(50% - 32px);
+  max-width: 50%;
+}
+
+.content-card.small-card {
+  flex: 1 1 calc(33% - 32px);
+  max-width: 400px;
+}
+
+/* PROMO TITLE */
+.content-card-promo-title {
+  font-family: var(--primary-font);
+  padding: 24px 16px;
+}
+
+/* ASSETS */
+.content-card-asset-wrapper {
+  width: 100%;
+}
+
+.content-card-asset-wrapper img,
+.content-card-asset-wrapper video,
+.content-card-asset-wrapper iframe,
+.content-card-asset-wrapper .promo-youtube-facade,
+.content-card-asset-wrapper .promo-mp4-facade {
+  width: 100%;
+  height: 100%;
+}
+
+/* YouTube & MP4 Facades */
+.promo-youtube-facade,
+.promo-mp4-facade {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* Play button styles for video facades */
+.promo-youtube-play-button,
+.promo-mp4-play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 48px;
+  background: url("https://www.youtube.com/s/desktop/4cdb6fef/img/icons/play.svg") no-repeat center center;
+  background-size: contain;
+  border: none;
+  cursor: pointer;
+  outline: none;
+}
+
+/* BODY */
+.content-card-body-wrapper {
+  padding: 16px 16px 94px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  position: relative;
+  justify-content: flex-start;
+  height: 100%;
+}
+
+.content-card-subject-tag {
+  color: #121212;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding-bottom: 10px;
+}
+
+.content-card-body-title {
+  font-family: var(--primary-font);
+}
+
+.content-card-body-description {
+  color: #121212;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.content-card-body-subject-details-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding-top: 16px;
+}
+
+.content-card-body-subject-detail-name {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.content-card-body-subject-detail-job,
+.content-card-body-subject-detail-company {
+  color: #121212;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.content-card-body-subject-detail-company {
+  font-weight: 700;
+}
+
+.content-card-button-wrapper {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 24px;
+}
+
+.content-card-button-wrapper .promo {
+  width: calc(100% - 32px);
+}
+
+.content-card-button {
+  width: 100%;
+  display: inline-block;
+  text-align: center;
+  padding: 14px 24px;
+  font-size: 16px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  font-weight: 700;
+}
+
+/*# sourceMappingURL=style-index.css.map*/
