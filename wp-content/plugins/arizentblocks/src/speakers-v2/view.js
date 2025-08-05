@@ -68,9 +68,14 @@ document.addEventListener("DOMContentLoaded", function () {
 		const allAwardsHTML = Array.isArray(speakerData.all_awards) && speakerData.all_awards.length 
 			? speakerData.all_awards
 				.filter(award => 
-					award.award_name.term_id !== speakerData.award?.award_name?.term_id && 
-					award.year_awarded.term_id !== speakerData.award?.year_awarded?.term_id
+					!(award.award_name.term_id === speakerData.award?.award_name?.term_id &&
+          			award.year_awarded.term_id === speakerData.award?.year_awarded?.term_id)
 				)
+				.sort((a, b) => {
+					const yearA = parseInt(a.year_awarded.name, 10);
+					const yearB = parseInt(b.year_awarded.name, 10);
+					return yearB - yearA;
+				})
 				.map(award => 
 					`<div class="speaker-previous-award">${award.year_awarded.name} ${award.award_name.name}</div>`
 				)
@@ -93,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
 					}
 				</div>
 				<div class="speaker-modal-info-wrapper">
-					${isAward && speakerData.award?.award_rank ? `<div class="speaker-modal-company">${speakerData.award.year_awarded + ' ' + speakerData.award.award_name}</div>` : ''}
+					${isAward && speakerData.award?.award_rank ? `<div class="speaker-modal-company">${speakerData.award.year_awarded.name + ' ' + speakerData.award.award_name.name}</div>` : ''}
 					<div class="speaker-modal-name">${speakerData.first_name || ""} ${speakerData.last_name || speakerData.name}</div>
 					${speakerData.job_title ? `<div class="speaker-modal-job">${speakerData.job_title}</div>` : ""}
 					${speakerData.company ? `<div class="speaker-modal-company">${speakerData.company}</div>` : ""}
