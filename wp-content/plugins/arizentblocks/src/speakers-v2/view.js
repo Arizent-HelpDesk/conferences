@@ -30,10 +30,11 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
 	// Helper to render modal content
-	function renderModalContent(modal, speakerData, isAward) {
+	function renderModalContent(modal, speakerData, isAward, blockConfig) {
 		const header = modal.querySelector(".speaker-modal-header");
 		const body = modal.querySelector(".speaker-modal-body");
-
+		const isRegistrationOpen = blockConfig?.regstration_open;
+		const showFutureAwards = blockConfig?.show_future_awards;
 		const socials = [];
 		if (speakerData.socials?.linkedin) {
 			socials.push(
@@ -223,7 +224,17 @@ document.addEventListener("DOMContentLoaded", function () {
 		function openModal(speakerCard) {
 			const speakerData = JSON.parse(speakerCard.dataset.speakerInfo || "{}");
 			const isAward = !!speakerData.award;
-			renderModalContent(modal, speakerData, isAward);
+			const block = speakerCard.closest('.speaker-block');
+			const configAttr = block?.getAttribute('data-block-config');
+			let blockConfig = {};
+
+			try {
+				blockConfig = JSON.parse(configAttr);
+			} catch (e) {
+				console.error('Failed to parse block config:', e);
+			}
+
+			renderModalContent(modal, speakerData, isAward, blockConfig);
 
 			const url = new URL(window.location.href);
 			url.searchParams.set("speaker_id", speakerData.id);

@@ -140,7 +140,7 @@ $manual_speakers = get_field('manual_speaker_selection') ?? [];
 $role_display_groups = ($taxonomy_source === 'role') ? get_field('role_display_groups') : [];
 $award_display_groups = ($taxonomy_source === 'award') ? get_field('award_display_groups') : [];
 
-// STYLING VARIABLES
+// GLOBAL VARIABLES
 $speaker_background_texture = get_field('speaker_background_texture', 'option');
 $highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
 $speaker_silhouette = get_field('speaker_silhouette', 'option');
@@ -152,6 +152,8 @@ $social_icons = [
     'facebook' => $facebook_social_icon,
     'x' => $x_social_icon,
 ];
+$registration_open = get_field('registration_open', 'option');
+$show_future_awards = get_field('show_future_awards', 'option');
 
 $display_groups = [];
 $allowed_term_ids = [];
@@ -214,6 +216,8 @@ $block_obj = [
     'group_all' => $group_all,
     'allow_duplicates' => $allow_duplicates,
     'social_icons' => $social_icons,
+    'regstration_open' => $registration_open,
+    'show_future_awards' => $show_future_awards,
 ];
 
 $qualified_speakers_by_year = [];
@@ -557,7 +561,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
 ?>
 
 
-<section id="<?php echo esc_attr($anchor); ?>" class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>" data-block-info=<?= esc_attr(json_encode($block_obj)); ?>>
+<section id="<?php echo esc_attr($anchor); ?>" class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>" data-block-config=<?= esc_attr(json_encode($block_obj)); ?>>
     <?php if ($block_title || $block_subtitle) : ?>
         <div class="header-wrapper">
             <?php if ($block_title) : ?>
