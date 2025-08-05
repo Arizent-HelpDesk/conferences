@@ -37,6 +37,10 @@
 }
 
 /* PROMO TITLE */
+.content-card-promo-title {
+  font-family: var(--primary-font);
+}
+
 /* ASSETS */
 .content-card-asset-wrapper {
   width: 100%;
@@ -78,7 +82,14 @@
 
 /* BODY */
 .content-card-body-wrapper {
-  padding: 16px 16px 24px;
+  padding: 16px 16px 94px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+  position: relative;
+  justify-content: flex-start;
+  height: 100%;
 }
 
 .content-card-subject-tag {
@@ -87,14 +98,11 @@
   line-height: 16px;
   letter-spacing: 1px;
   text-transform: uppercase;
+  padding-bottom: 10px;
 }
 
 .content-card-body-title {
-  color: #121212;
   font-family: var(--primary-font);
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 26px;
 }
 
 .content-card-body-description {
@@ -132,6 +140,8 @@
 .content-card-button-wrapper {
   display: flex;
   align-items: center;
+  position: absolute;
+  bottom: 24px;
 }
 
 .content-card-button {
@@ -140,6 +150,6 @@
   text-align: center;
   padding: 14px 24px;
   font-size: 16px;
-  letter-spacing: 1px;
   text-transform: uppercase;
+  text-decoration: none;
 }

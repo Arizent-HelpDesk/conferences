@@ -80,7 +80,7 @@ if (!function_exists('get_youtube_thumbnail')) {
             <div class="content-card">
                 <!-- if promo -->
                 <?php if ($content_type === 'promo'): ?>
-                    <div class="content-card-promo-title"><?= esc_html($card_title); ?></div>
+                    <h3 class="content-card-promo-title"><?= esc_html($card_title); ?></h3>
                 <?php endif; ?>
                 <!-- endif -->
                 <!-- loop through select asset types and return correct inline html -->
@@ -114,10 +114,10 @@ if (!function_exists('get_youtube_thumbnail')) {
                         <div class="content-card-subject-tag"><?= esc_html($subject_tag); ?></div>
                     <?php endif; ?>
                     <?php if ($content_type !== 'promo'): ?>
-                        <div class="content-card-body-title"><?= esc_html($card_title); ?></div>
+                        <h3 class="content-card-body-title"><?= esc_html($card_title); ?></h3>
                     <?php endif; ?>
                     <?php if (!empty($body_copy)): ?>
-                        <div class="content-card-body-description"><?= esc_html($body_copy); ?></div>
+                        <p class="content-card-body-description"><?= esc_html($body_copy); ?></p>
                     <?php endif; ?>
                     <?php if ($content_type === 'speaker' && ($name || $job || $company)): ?>
                         <div class="content-card-body-subject-details-wrapper">
