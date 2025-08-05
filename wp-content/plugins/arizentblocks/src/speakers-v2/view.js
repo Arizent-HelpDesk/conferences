@@ -68,10 +68,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 		const allAwardsHTML = Array.isArray(speakerData.all_awards) && speakerData.all_awards.length 
 			? speakerData.all_awards
-				.filter(award => 
-					!(award.award_name.term_id === speakerData.award?.award_term?.term_id &&
-          			award.year_awarded.term_id === speakerData.award?.award_year?.term_id)
-				)
+				.filter(award => {
+					const isDuplicateOfPrimary = (
+					award.award_name.term_id === speakerData.award?.award_term?.term_id &&
+					award.year_awarded.term_id === speakerData.award?.award_year?.term_id
+					);
+					const isFuture = parseInt(award.year_awarded.name) > new Date().getFullYear();
+					return !isDuplicateOfPrimary && (showFutureAwards || !isFuture);
+				})
 				.sort((a, b) => {
 					const yearA = parseInt(a.year_awarded.name, 10);
 					const yearB = parseInt(b.year_awarded.name, 10);
