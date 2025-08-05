@@ -82,7 +82,7 @@ $opportunity_flex = $total_items > 0 ? $opportunity_count : 1;
 
                         // Extract and sanitize all color values from the repeater
                         $gradient_colors = array_filter(array_map(
-                            fn($item) => sanitize_hex_color($item['color'] ?? ''),
+                            fn($item) => sanitize_hex_color($item['gradient_color_option'] ?? ''),
                             $raw_colors
                         ));
 
