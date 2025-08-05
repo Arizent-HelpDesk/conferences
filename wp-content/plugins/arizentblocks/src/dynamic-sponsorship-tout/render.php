@@ -75,7 +75,8 @@ $opportunity_flex = $total_items > 0 ? $opportunity_count : 1;
                     $sponsor_prompt_background_asset_type = $opportunity['background_asset_type'] ?? 'image';
 
                     if ($sponsor_prompt_background_asset_type === 'image') {
-                        $sponsor_prompt_background_asset = "background: url('" . esc_url($opportunity['background_image']) . "');" ?: '';
+                        $image_url = esc_url($opportunity['background_image'] ?? '');
+                        $sponsor_prompt_background_asset = $image_url ? "url('$image_url') center no-repeat" : '#000';
                     } elseif ($sponsor_prompt_background_asset_type === 'gradient_color') {
                         $colors = $opportunity['gradient_background_colors'] ?? [];
 
@@ -116,7 +117,7 @@ $opportunity_flex = $total_items > 0 ? $opportunity_count : 1;
                         $btn_class = 'btn--' . $btn_style;
                     }
                 ?>
-                <div class="sponsor-tout-item option" style="background: url(<?php echo esc_url($sponsor_prompt_background_image) ?>) center no-repeat;">
+                <div class="sponsor-tout-item option" style="background: <?php echo esc_attr($sponsor_prompt_background_asset) ?>;">
                     <div class="sponsor-tout-item-title"><?php echo esc_html($sponsor_prompt_text) ?></div>
                     <div class="sponsor-tout-item-subtitle"><?php echo esc_html($sponsor_prompt_subtitle) ?></div>
                     <?php if ($cta_link): ?>
