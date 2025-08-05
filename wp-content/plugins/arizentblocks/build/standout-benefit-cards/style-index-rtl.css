@@ -30,7 +30,7 @@
   border: 1px solid #C0C0C0;
   flex: 1 1 calc(33.333% - 42px);
   max-width: 400px;
-  min-width: 280px;
+  min-width: 320px;
   transition: transform 0.3s;
   cursor: pointer;
 }
@@ -135,4 +135,11 @@
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 1px;
+}
+
+@media only screen and (max-width: 687px) {
+  .benefit-card:hover {
+    transform: unset;
+    border: 1px solid #c0c0c0;
+  }
 }
