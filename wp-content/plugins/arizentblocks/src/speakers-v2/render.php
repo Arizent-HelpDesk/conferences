@@ -194,8 +194,18 @@ if ($population_method === 'all' && $show_year_dropdown) {
     $active_year_ids = [$target_year->term_id];
 }
 
-$manual_group = [];
-$random_group = [];
+$block_obj = [
+    'click_behavior' => $click_behavior,
+    'max_count' => $max_count,
+    'show_year_dropdown' => $show_year_dropdown,
+    'all_targeted_years' => $active_year_ids,
+    'show_tabs' => $tabbed_display,
+    'show_search' => $show_search,
+    'population_method' => $population_method,
+    'taxonomy_source' => $taxonomy_source,
+    'group_all' => $group_all,
+    'allow_duplicates' => $allow_duplicates,
+];
 
 $qualified_speakers_by_year = [];
 $all_speakers = get_posts([
@@ -355,6 +365,7 @@ if ($population_method === 'random') {
             fn($y) => is_object($y) ? $y->term_id : (get_term($y, 'event-year')->term_id ?? null),
             (array) $event_years
         );
+
         if (!in_array($random_year_id, $entry_year_ids, true)) {
             continue;
         }
@@ -366,10 +377,10 @@ if ($population_method === 'random') {
         $last_name = get_field('last_name', $speaker_id);
         $job_title = get_field('job_title', $speaker_id);
         $company = get_field('company', $speaker_id);
-        $company_logo = get_field('company_logo', $speaker_id) ?: null;
-        $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
+        $company_logo = get_field('company_logo', $speaker_id);
+        $speaker_description = apply_filters('the_content', get_post_field('post_content', $speaker->ID));
         $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
-        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($background_texture);
+        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($speaker_silhouette);
         $show_email = get_field('display_email_on_website', $speaker_id);
         $email = $show_email ? get_field('email', $speaker_id) : '';
         $show_socials = get_field('show_speaker_socials', $speaker_id);
@@ -393,11 +404,15 @@ if ($population_method === 'random') {
             'job_title' => $job_title,
             'company' => $company,
             'company_logo' => $company_logo,
+            'description' => $speaker_description,
             'speaker_image' =>  $speaker_image,
+            'background_texture' => $speaker_background_texture,
             'email' => $email,
             'socials' => $socials,
             'featured' => $featured,
-            'population_method' => $population_method,
+            'all_years' => $event_years,
+            'all_awards' => $awards,
+            'all_roles' => $roles,
         ];
     }
 
@@ -429,9 +444,9 @@ if ($population_method === 'random') {
         $job_title = get_field('job_title', $speaker_id);
         $company = get_field('company', $speaker_id);
         $company_logo = get_field('company_logo', $speaker_id);
-        $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
+        $speaker_description = apply_filters('the_content', get_post_field('post_content', $speaker->ID));
         $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
-        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($background_texture);
+        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($speaker_silhouette);
         $show_email = get_field('display_email_on_website', $speaker_id);
         $email = $show_email ? get_field('email', $speaker_id) : '';
         $show_socials = get_field('show_speaker_socials', $speaker_id);
@@ -442,6 +457,8 @@ if ($population_method === 'random') {
                 'twitter' => get_field('twitter', $speaker_id),
             ];
         }
+        $featured = get_field('featured_speaker', $speaker_id);
+        $event_years = get_field('event_years', $speaker_id);
         $roles = get_field('speaker_roles', $speaker_id) ?: [];
         $awards = get_field('awards_received', $speaker_id) ?: [];
 
@@ -455,11 +472,15 @@ if ($population_method === 'random') {
             'job_title' => $job_title,
             'company' => $company,
             'company_logo' => $company_logo,
+            'description' => $speaker_description,
             'speaker_image' =>  $speaker_image,
+            'background_texture' => $speaker_background_texture,
             'email' => $email,
             'socials' => $socials,
             'featured' => $featured,
-            'population_method' => $population_method,
+            'all_years' => $event_years,
+            'all_awards' => $awards,
+            'all_roles' => $roles,
         ];
     }
 
