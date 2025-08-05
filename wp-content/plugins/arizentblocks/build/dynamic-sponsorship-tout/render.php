@@ -78,16 +78,16 @@ $opportunity_flex = $total_items > 0 ? $opportunity_count : 1;
                         $image_url = esc_url($opportunity['background_image'] ?? '');
                         $sponsor_prompt_background_asset = $image_url ? "url('$image_url') center no-repeat" : '#000';
                     } elseif ($sponsor_prompt_background_asset_type === 'gradient_color') {
-                        $colors = $opportunity['gradient_background_colors'] ?? [];
+                        $raw_colors = $opportunity['gradient_background_colors'] ?? [];
 
-                        // Limit to 3 colors max, and sanitize each
-                        $gradient_colors = array_slice(array_map('sanitize_hex_color', $colors), 0, 3);
+                        // Extract and sanitize all color values from the repeater
+                        $gradient_colors = array_filter(array_map(
+                            fn($item) => sanitize_hex_color($item['color'] ?? ''),
+                            $raw_colors
+                        ));
 
-                        if (!empty($gradient_colors)) {
-                            $sponsor_prompt_background_asset = 'linear-gradient(135deg, ' . implode(', ', $gradient_colors) . ')';
-                        } else {
-                            $sponsor_prompt_background_asset = '#000'; // fallback
-                        }
+                        // Always output a linear gradient, even if only one color exists
+                        $sponsor_prompt_background_asset = 'linear-gradient(135deg, ' . implode(', ', $gradient_colors) . ')';
                     } else {
                         $sponsor_prompt_background_asset = sanitize_hex_color($opportunity['static_background_color'] ?? '#000');
                     }
