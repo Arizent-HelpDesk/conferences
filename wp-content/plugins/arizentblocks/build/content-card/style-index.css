@@ -39,6 +39,7 @@
 /* PROMO TITLE */
 .content-card-promo-title {
   font-family: var(--primary-font);
+  padding: 24px 16px;
 }
 
 /* ASSETS */
@@ -118,6 +119,7 @@
   flex-direction: column;
   gap: 8px;
   width: 100%;
+  padding-top: 16px;
 }
 
 .content-card-body-subject-detail-name {
@@ -142,6 +144,10 @@
   align-items: center;
   position: absolute;
   bottom: 24px;
+}
+
+.content-card-button-wrapper .promo {
+  width: calc(100% - 32px);
 }
 
 .content-card-button {
