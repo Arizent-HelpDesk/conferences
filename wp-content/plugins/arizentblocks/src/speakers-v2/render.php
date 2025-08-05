@@ -144,6 +144,14 @@ $award_display_groups = ($taxonomy_source === 'award') ? get_field('award_displa
 $speaker_background_texture = get_field('speaker_background_texture', 'option');
 $highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
 $speaker_silhouette = get_field('speaker_silhouette', 'option');
+$facebook_social_icon = get_field('facebook_social_icon', 'option');
+$linkedin_social_icon = get_field('linkedin_social_icon', 'option');
+$x_social_icon = get_field('x_social_icon', 'option');
+$social_icons = [
+    'linkedin' => $linkedin_social_icon,
+    'facebook' => $facebook_social_icon,
+    'x' => $x_social_icon,
+];
 
 $display_groups = [];
 $allowed_term_ids = [];
@@ -205,6 +213,7 @@ $block_obj = [
     'taxonomy_source' => $taxonomy_source,
     'group_all' => $group_all,
     'allow_duplicates' => $allow_duplicates,
+    'social_icons' => $social_icons,
 ];
 
 $qualified_speakers_by_year = [];
