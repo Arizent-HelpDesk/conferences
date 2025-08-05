@@ -38,7 +38,17 @@
     border: 1px solid #c0c0c0;
     border-radius: 2px;
     min-width: 320px;
+}
+
+.content-card .large-card {
+    flex: 1 1 calc(50% - 32px);
+    max-width: 50%;
+}
+
+.content-card .small-card {
+    flex: 1 1 calc(33% - 32px);
     max-width: 400px;
+
 }
 
 /* PROMO TITLE */

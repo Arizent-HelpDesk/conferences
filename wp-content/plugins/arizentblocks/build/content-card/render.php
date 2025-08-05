@@ -3,6 +3,7 @@
 $block_title = get_field('block_title') ?: '';
 $block_subtitle = get_field('block_subtitle') ?: '';
 $cards = get_field('cards') ?: [];
+$card_size = get_field('card_size') ?: 'small';
 
 //BUTTON CSS
 $btn_style = get_field('button_style') ?: 'default';
@@ -77,7 +78,7 @@ if (!function_exists('get_youtube_thumbnail')) {
             $cta_link = get_acf_link($card['cta_link']);
 
         ?>
-            <div class="content-card">
+            <div class="content-card <?= esc_attr($card_size); ?>-card">
                 <!-- if promo -->
                 <?php if ($content_type === 'promo'): ?>
                     <h3 class="content-card-promo-title"><?= esc_html($card_title); ?></h3>
