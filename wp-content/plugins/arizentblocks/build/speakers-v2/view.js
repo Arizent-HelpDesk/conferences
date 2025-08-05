@@ -69,9 +69,10 @@ document.addEventListener("DOMContentLoaded", function () {
             `).join('') : '';
     const allAwardsHTML = Array.isArray(speakerData.all_awards) && speakerData.all_awards.length ? speakerData.all_awards.filter(award => {
       const isDuplicateOfPrimary = award.award_name.term_id === speakerData.award?.award_term?.term_id && award.year_awarded.term_id === speakerData.award?.award_year?.term_id;
-      const isFuture = parseInt(award.year_awarded.name) > new Date().getFullYear();
+      const isFuture = parseInt(award.year_awarded.name) === new Date().getFullYear();
       console.log('show_future_awards', showFutureAwards);
       console.log('isFuture', isFuture);
+      console.log(!isDuplicateOfPrimary && (showFutureAwards || !isFuture));
       return !isDuplicateOfPrimary && (showFutureAwards || !isFuture);
     }).sort((a, b) => {
       const yearA = parseInt(a.year_awarded.name, 10);
