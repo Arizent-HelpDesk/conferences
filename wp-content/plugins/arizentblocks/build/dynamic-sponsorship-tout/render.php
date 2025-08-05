@@ -98,14 +98,14 @@ $opportunity_flex = $total_items > 0 ? $opportunity_count : 1;
                     $cta_link = get_acf_link($opportunity['cta_link']);
 
                     //BUTTON CSS
-                    $btn_style = get_field('button_style') ?: 'default';
+                    $btn_style = $opportunity['button_style'] ?: 'default';
                     $btn_class = '';
                     $btn_inline_styles = '';
                     if ($btn_style === 'custom') {
                         
-                        $custom_bg     = get_field('button_color') ?: '#121212';
-                        $custom_border = get_field('button_border_color') ?: '#121212';
-                        $custom_text   = get_field('button_text_color') ?: '#FFFFFF';
+                        $custom_bg     = $opportunity['button_color'] ?: '#121212';
+                        $custom_border = $opportunity['button_border_color'] ?: '#121212';
+                        $custom_text   = $opportunity['button_text_color'] ?: '#FFFFFF';
 
                         $btn_class = 'btn--custom';
 
