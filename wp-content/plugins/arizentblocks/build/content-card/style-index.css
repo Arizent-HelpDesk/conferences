@@ -15,6 +15,11 @@
 
 .content-cards-header-wrapper {
   max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
 }
 
 .content-cards-cards-flex-wrapper {
@@ -23,6 +28,7 @@
   justify-content: center;
   flex-direction: row;
   gap: 32px;
+  flex-wrap: wrap;
 }
 
 /* CARD */
@@ -34,6 +40,8 @@
   align-items: center;
   border: 1px solid #c0c0c0;
   border-radius: 2px;
+  min-width: 320px;
+  max-width: 400px;
 }
 
 /* PROMO TITLE */
@@ -158,6 +166,8 @@
   font-size: 16px;
   text-transform: uppercase;
   text-decoration: none;
+  border-radius: 2px;
+  font-weight: 700;
 }
 
 /*# sourceMappingURL=style-index.css.map*/
