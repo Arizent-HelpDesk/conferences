@@ -135,7 +135,24 @@
 }
 
 @media only screen and (max-width: 1280px) {
-  
+  .standout-benefit-cards {
+    align-items: stretch;
+  }
+
+  .benefit-card {
+    position: relative;
+  }
+
+  .benefit-content-wrapper {
+    padding: 16px 24px 100px;
+  }
+
+  .benefit-card-cta-wrapper {
+    width: calc(100% - 48px);
+    position: absolute;
+    bottom: 24px;
+  }
+
 }
 
 @media only screen and (max-width: 687px) {
