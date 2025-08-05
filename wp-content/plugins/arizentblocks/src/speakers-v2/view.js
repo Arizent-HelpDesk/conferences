@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
 					return yearB - yearA;
 				})
 				.map(award => 
-					`<div class="speaker-previous-award">${award.year_awarded.name} ${award.award_name.name}</div>`
+					`<div class="speaker-previous-award">Rank #${award.award_rank}, ${award.year_awarded.name} ${award.award_name.name}</div>`
 				)
 				.join('')
 			: '';
@@ -119,7 +119,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			${speakerData.description ? `<div class="speaker-modal-description">${speakerData.description}</div>` : ''}
 			${allAwardsHTML 
 				? `<div class="speaker-modal-previous-awards-wrapper">
-					<div class="speaker-modal-section-header">Distinguished Recognitions</div>
+					<div class="speaker-modal-section-header">Additional Distinguished Recognitions</div>
 					<div class="speaker-modal-awards-list-wrapper">
 					${allAwardsHTML}
 					</div>

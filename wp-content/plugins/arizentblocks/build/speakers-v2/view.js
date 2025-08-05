@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const yearA = parseInt(a.year_awarded.name, 10);
       const yearB = parseInt(b.year_awarded.name, 10);
       return yearB - yearA;
-    }).map(award => `<div class="speaker-previous-award">${award.year_awarded.name} ${award.award_name.name}</div>`).join('') : '';
+    }).map(award => `<div class="speaker-previous-award">Rank #${award.award_rank}, ${award.year_awarded.name} ${award.award_name.name}</div>`).join('') : '';
     header.innerHTML = `
 			<div class="speaker-modal-header-content-wrapper">
 				<div class="speaker-modal-image-wrapper" style="background-image: url('${speakerData.background_texture}');">
@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
     body.innerHTML = `
 			${speakerData.description ? `<div class="speaker-modal-description">${speakerData.description}</div>` : ''}
 			${allAwardsHTML ? `<div class="speaker-modal-previous-awards-wrapper">
-					<div class="speaker-modal-section-header">Distinguished Recognitions</div>
+					<div class="speaker-modal-section-header">Additional Distinguished Recognitions</div>
 					<div class="speaker-modal-awards-list-wrapper">
 					${allAwardsHTML}
 					</div>
