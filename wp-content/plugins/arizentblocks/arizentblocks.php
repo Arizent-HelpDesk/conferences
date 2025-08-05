@@ -429,6 +429,17 @@ function arizentblocks_register_acf_blocks() {
             'icon'            => 'groups',
             'keywords'        => array( 'cards', 'grid', 'content' ),
         ) );
+
+        // CARD GRID BLOCK
+        acf_register_block_type( array(
+            'name'            => 'contentcard',
+            'title'           => __( 'Content Card Block', 'arizentblocks' ),
+            'description'     => __( 'Displays a grid of cards.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/content-card/render.php',
+            'category'        => 'layout',
+            'icon'            => 'groups',
+            'keywords'        => array( 'cards', 'grid', 'content', 'promo', 'award', 'insight' ),
+        ) );
         
     }
 }
@@ -506,6 +517,7 @@ function arizentblocks_register_block_assets() {
         'contentfeature' => 'build/content-feature/',
         'featuredquote' => 'build/featured-quote/',
         'cardgrid' => 'build/card-grid/',
+        'contentcard' => 'build/content-card/',
     ];
 
     // Loop through blocks and enqueue assets only if they exist on the page
