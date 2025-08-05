@@ -1,4 +1,82 @@
 <?php
+/* FUNCTIONS */
+if (!function_exists('get_speaker_sessions_for_year')) {
+    function get_speaker_sessions_for_year($speaker_id, $year_id) {
+        $query = new WP_Query([
+            'post_type'      => 'session',
+            'post_status'    => 'publish',
+            'meta_query'     => [
+                'relation' => 'AND',
+                'speaker_clause' => array(
+                    'key' => 'speakers', // ACF field name
+                    'value' => '"' . $speaker_id . '"', // Serialized format
+                    'compare' => 'LIKE',
+                ),
+                'year_clause' => array(
+                    'key'     => 'session_event_year',
+                    'value'   => $year_id,
+                    'compare' => '=',
+                ),
+                'date_clause'   => array(
+                    'key'     => 'session_date',
+                    'compare' => 'EXISTS',
+                    'type'    => 'DATE',
+                ),
+                'time_clause'   => array(
+                    'key'     => 'start_time',
+                    'compare' => 'EXISTS',
+                    'type'    => 'TIME',
+                ),
+                'exclusion_clause' => array(
+                    'relation' => 'OR', // Ensure both conditions are checked
+                    array(
+                        'key'     => 'hide_from_dynamic_results',
+                        'compare' => 'NOT EXISTS', // Include posts where the field is missing
+                    ),
+                    array(
+                        'key'     => 'hide_from_dynamic_results',
+                        'value'   => 0,
+                        'compare' => '=', // Exclude posts where the value is '1'
+                        'type'    => 'NUMERIC',
+                    ),
+                ),
+            ],
+            'orderby' => array(
+                'date_clause' => 'ASC',
+                'time_clause' => 'ASC',
+            ),
+        ]);
+
+        $sessions = [];
+        if ($query->have_posts()) {
+            while ($query->have_posts()) {
+                $query->the_post();
+                $id = get_the_ID();
+                $sessions[] = [
+                    'title'     => get_the_title(),
+                    'id'        => $id,
+                    'date'      => get_field('session_date', $id),
+                    'startTime' => get_field('start_time', $id),
+                    'endTime'   => get_field('end_time', $id),
+                    'location'  => get_field('location', $id),
+                    'link'      => get_permalink($id),
+                ];
+            }
+            wp_reset_postdata();
+        }
+
+        return $sessions;
+    }
+}
+
+if (!function_exists('get_speaker_background_texture')) {
+    function get_speaker_background_texture($primary_term, $highlight_texture, $default_texture) {
+        if ($primary_term instanceof WP_Term && strtolower($primary_term->name) === 'keynote') {
+            return $highlight_texture;
+        }
+        return $default_texture;
+    }
+}
 
 /**
  * Speaker Group Display Block
@@ -8,6 +86,35 @@
 $block_title = get_field('title') ?? null;
 $block_subtitle = get_field('subtitle') ?? null;
 
+// === Button Variables ===
+$cta_copy = get_field('cta_copy') ?: '';
+$cta_link = get_acf_link(get_field('cta_link'));
+$btn_style = get_field('button_style') ?: 'default';
+$btn_class = '';
+$btn_inline_styles = '';
+if ($btn_style === 'custom') {
+
+    $custom_bg     = get_field('button_color') ?: '#121212';
+    $custom_border = get_field('button_border_color') ?: '#121212';
+    $custom_text   = get_field('button_text_color') ?: '#FFFFFF';
+
+    $btn_class = 'btn--custom';
+
+    $btn_inline_styles .= 'background-color: ' . esc_attr($custom_bg) . ';';
+    $btn_inline_styles .= 'border: 1px solid ' . esc_attr($custom_border) . ';';
+    $btn_inline_styles .= 'color: ' . esc_attr($custom_text) . ';';
+} elseif ($btn_style) {
+    $btn_class = 'btn--' . $btn_style;
+}
+
+// Get the block anchor ID (if set)
+$anchor = !empty($block['anchor']) ? esc_attr($block['anchor']) : '';
+
+// Add a default ID if no anchor is provided
+if (!$anchor) {
+    $anchor = 'block-' . $block['id'];
+}
+
 $population_method = get_field('population_method') ?? 'all';
 $taxonomy_source = get_field('taxonomy_source') ?? 'none';
 
@@ -16,9 +123,16 @@ $target_year = get_field('target_year');
 $max_count = get_field('max_count') ?? null;
 
 $click_behavior = get_field('click_behavior') ?? 'modal';
-$show_search = get_field('show_search') ?? false;
 $tabbed_display = get_field('show_tabs') ?? false;
-$group_by_filter = get_field('group_by_filter') ?? true;
+$show_search = get_field('show_search') ?? false;
+if ($tabbed_display) {
+    $show_search = false;
+}
+
+$group_all = get_field('group_all') ?? false;
+if ($tabbed_display || $population_method !== 'all' || $taxonomy_source === 'award') {
+    $group_all = false;
+}
 $display_group_header = get_field('display_group_header') ?? true;
 $allow_duplicates = get_field('allow_duplicate_roles') ?? false;
 
@@ -26,9 +140,20 @@ $manual_speakers = get_field('manual_speaker_selection') ?? [];
 $role_display_groups = ($taxonomy_source === 'role') ? get_field('role_display_groups') : [];
 $award_display_groups = ($taxonomy_source === 'award') ? get_field('award_display_groups') : [];
 
-// STYLING VARIABLES
+// GLOBAL VARIABLES
 $speaker_background_texture = get_field('speaker_background_texture', 'option');
 $highlight_speaker_background_texture = get_field('highlight_speaker_background_texture', 'option');
+$speaker_silhouette = get_field('speaker_silhouette', 'option');
+$facebook_social_icon = get_field('facebook_social_icon', 'option');
+$linkedin_social_icon = get_field('linkedin_social_icon', 'option');
+$x_social_icon = get_field('x_social_icon', 'option');
+$social_icons = [
+    'linkedin' => $linkedin_social_icon,
+    'facebook' => $facebook_social_icon,
+    'x' => $x_social_icon,
+];
+$registration_open = get_field('registration_open', 'option');
+$show_future_awards = get_field('show_future_awards', 'option');
 
 $display_groups = [];
 $allowed_term_ids = [];
@@ -66,14 +191,34 @@ $year_mode = 'single';
 
 if ($population_method === 'all' && $show_year_dropdown) {
     $year_mode = 'dropdown';
-    $year_terms = get_terms(['taxonomy' => 'event-year', 'hide_empty' => true]);
-    $available_years = array_filter($year_terms, fn($term) => is_numeric($term->name));
+    $selected_years = get_field('target_dropdown_years') ?: [];
+
+    $available_years = array_map(function ($year) {
+        return is_object($year) ? $year : get_term($year, 'event-year');
+    }, $selected_years);
+
     usort($available_years, fn($a, $b) => intval($b->name) - intval($a->name));
     $active_year_ids = array_map(fn($term) => $term->term_id, $available_years);
 } elseif ($target_year) {
     $available_years = [$target_year];
     $active_year_ids = [$target_year->term_id];
 }
+
+$block_obj = [
+    'click_behavior' => $click_behavior,
+    'max_count' => $max_count,
+    'show_year_dropdown' => $show_year_dropdown,
+    'all_targeted_years' => $active_year_ids,
+    'show_tabs' => $tabbed_display,
+    'show_search' => $show_search,
+    'population_method' => $population_method,
+    'taxonomy_source' => $taxonomy_source,
+    'group_all' => $group_all,
+    'allow_duplicates' => $allow_duplicates,
+    'social_icons' => $social_icons,
+    'regstration_open' => $registration_open,
+    'show_future_awards' => $show_future_awards,
+];
 
 $qualified_speakers_by_year = [];
 $all_speakers = get_posts([
@@ -82,166 +227,145 @@ $all_speakers = get_posts([
     'post_status' => 'publish',
 ]);
 
-foreach ($all_speakers as $speaker) {
-    $speaker_id = $speaker->ID;
-    $name = get_the_title($speaker_id);
-    $slug = get_post_field('post_name', $speaker_id);
-    $permalink = get_permalink($speaker_id);
-    $first_name = get_field('first_name', $speaker_id);
-    $last_name = get_field('last_name', $speaker_id);
-    $job_title = get_field('job_title', $speaker_id);
-    $company = get_field('company', $speaker_id);
-    $company_logo = get_field('company_logo', $speaker_id);
-    $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
-    $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
-    $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($background_texture);
-    $show_email = get_field('display_email_on_website', $speaker_id);
-    $email = $show_email ? get_field('email', $speaker_id) : '';
-    $show_socials = get_field('show_speaker_socials', $speaker_id);
-    $socials = [];
-    if ($show_socials) {
-        $socials = [
-            'linkedin' => get_field('linkedin', $speaker_id),
-            'twitter' => get_field('twitter', $speaker_id),
+if ($population_method === 'all') {
+    foreach ($all_speakers as $speaker) {
+        $speaker_id = $speaker->ID;
+        $name = get_the_title($speaker_id);
+        $slug = get_post_field('post_name', $speaker_id);
+        $permalink = get_permalink($speaker_id);
+        $first_name = get_field('first_name', $speaker_id);
+        $last_name = get_field('last_name', $speaker_id);
+        $job_title = get_field('job_title', $speaker_id);
+        $company = get_field('company', $speaker_id);
+        $company_logo = get_field('company_logo', $speaker_id);
+        $speaker_description = apply_filters('the_content', get_post_field('post_content', $speaker->ID));
+        $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
+        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($speaker_silhouette);
+        $show_email = get_field('display_email_on_website', $speaker_id);
+        $email = $show_email ? get_field('email', $speaker_id) : '';
+        $show_socials = get_field('show_speaker_socials', $speaker_id);
+        $socials = [];
+        if ($show_socials) {
+            $socials = [
+                'linkedin' => get_field('linkedin', $speaker_id),
+                'twitter' => get_field('twitter', $speaker_id),
+            ];
+        }
+        $featured = get_field('featured_speaker', $speaker_id);
+        $event_years = get_field('event_years', $speaker_id);
+        $roles = get_field('speaker_roles', $speaker_id) ?: [];
+        $awards = get_field('awards_received', $speaker_id) ?: [];
+
+        $base_speaker_obj = [   
+            'id' => $speaker_id,
+            'name' => $name,
+            'slug' => $slug,
+            'permalink' => $permalink,
+            'first_name' => $first_name,
+            'last_name' => $last_name,
+            'job_title' => $job_title,
+            'company' => $company,
+            'company_logo' => $company_logo,
+            'description' => $speaker_description,
+            'speaker_image' =>  $speaker_image,
+            'background_texture' => $speaker_background_texture,
+            'email' => $email,
+            'socials' => $socials,
+            'featured' => $featured,
+            'all_years' => $event_years,
+            'all_awards' => $awards,
+            'all_roles' => $roles,
         ];
-    }
-    $featured = get_field('featured_speaker', $speaker_id);
-    $event_years = get_field('event_years', $speaker_id);
-    $roles = get_field('speaker_roles', $speaker_id) ?: [];
-    $awards = get_field('awards_received', $speaker_id) ?: [];
 
-    if ($population_method === 'manual' && !in_array($speaker_id, $manual_speakers)) continue;
-    if ($population_method === 'featured' && !$featured) continue;
+        if ($population_method === 'manual' && !in_array($speaker_id, $manual_speakers)) continue;
+        if ($population_method === 'featured' && !$featured) continue;
 
-    $entry_year_ids = ($population_method === 'manual' || $population_method === 'random')
-        ? [$target_year->term_id]
-        : array_map(fn($y) => is_object($y) ? $y->term_id : (get_term($y, 'event-year')->term_id ?? null), (array) $event_years);
+        $entry_year_ids = ($population_method === 'manual' || $population_method === 'random')
+            ? [$target_year->term_id]
+            : array_map(fn($y) => is_object($y) ? $y->term_id : (get_term($y, 'event-year')->term_id ?? null), (array) $event_years);
 
-    foreach ($entry_year_ids as $year_id) {
-        if (!in_array($year_id, $active_year_ids)) continue;
+        foreach ($entry_year_ids as $year_id) {
+            if (!in_array($year_id, $active_year_ids)) continue;
+                if ($taxonomy_source === 'award') {
+                    foreach ($awards as $award) {
+                        $award_term = $award['award_name'] ?? null;
+                        $award_year = $award['year_awarded'] ?? null;
+                        $award_rank = $award['award_rank'] ?? null;
+                        if (!$award_term || !in_array($award_term->term_id, $allowed_term_ids)) continue;
+                        if (!is_object($award_year) || $award_year->term_id !== $year_id) continue;
 
-        if ($taxonomy_source === 'award') {
-            foreach ($awards as $award) {
-                $award_term = $award['award_name'] ?? null;
-                $award_year = $award['year_awarded'] ?? null;
-                $award_rank = $award['award_rank'] ?? null;
-                if (!$award_term || !in_array($award_term->term_id, $allowed_term_ids)) continue;
-                if (!is_object($award_year) || $award_year->term_id !== $year_id) continue;
+                        $speaker_obj = $base_speaker_obj;
+                        $speaker_obj['award'] = [
+                            'award_term' => $award_term,
+                            'award_year' => $award_year,
+                            'award_rank' => $award_rank,
+                        ];
+                        $speaker_obj['background_texture'] = $speaker_background_texture;
+                        $speaker_obj['sessions'] = get_speaker_sessions_for_year($speaker_id, $year_id);
 
-                $qualified_speakers_by_year[$year_id][$award_term->term_id][] = [
-                    'id' => $speaker_id,
-                    'name' => $name,
-                    'slug' => $slug,
-                    'permalink' => $permalink,
-                    'first_name' => $first_name,
-                    'last_name' => $last_name,
-                    'job_title' => $job_title,
-                    'company' => $company,
-                    'company_logo' => $company_logo,
-                    'speaker_image' =>  $speaker_image,
-                    'email' => $email,
-                    'socials' => $socials,
-                    'featured' => $featured,
-                    'population_method' => $population_method,
-                    'award' => [
-                        'award_term' => $award_term,
-                        'award_year' => $award_year,
-                        'award_rank' => $award_rank,
-                    ],
-                ];
-            }
-        } elseif ($taxonomy_source === 'role') {
-            foreach ($roles as $role_entry) {
-                $primary = $role_entry['primary_role'] ?? null;
-                $additional = $role_entry['additional_roles'] ?? [];
-                $role_year = $role_entry['active_role_year'] ?? null;
+                        $qualified_speakers_by_year[$year_id][$award_term->term_id][] = $speaker_obj;
+                    }
+                } elseif ($taxonomy_source === 'role') {
+                    foreach ($roles as $role_entry) {
+                        $primary = $role_entry['primary_role'] ?? null;
+                        $additional = $role_entry['additional_roles'] ?? [];
+                        $role_year = $role_entry['active_role_year'] ?? null;
 
-                if (!is_object($role_year) || $role_year->term_id !== $year_id) {
-                    continue; // Year mismatch
-                }
+                        if (!is_object($role_year) || $role_year->term_id !== $year_id) {
+                            continue; // Year mismatch
+                        }
 
-                $assigned = false;
+                        $assigned = false;
 
-                // Check primary role
-                if ($primary instanceof WP_Term && in_array($primary->term_id, $allowed_term_ids)) {
-                    $qualified_speakers_by_year[$year_id][$primary->term_id][] = [
-                        'id' => $speaker_id,
-                        'name' => $name,
-                        'slug' => $slug,
-                        'permalink' => $permalink,
-                        'first_name' => $first_name,
-                        'last_name' => $last_name,
-                        'job_title' => $job_title,
-                        'company' => $company,
-                        'company_logo' => $company_logo,
-                        'speaker_image' =>  $speaker_image,
-                        'email' => $email,
-                        'socials' => $socials,
-                        'featured' => $featured,
-                        'population_method' => $population_method,
-                        'role' => [
-                            'primary' => $primary ?? null,
-                            'additional' => $additional ?? [],
-                            'active_year' => $role_year ?? null,
-                        ],
-                    ];
-                    $assigned = true;
-                    if (!$allow_duplicates) break;
-                }
-
-                // Check additional roles if not assigned yet or allow_duplicates
-                if ($allow_duplicates || !$assigned) {
-                    foreach ($additional as $add_term) {
-                        if ($add_term instanceof WP_Term && in_array($add_term->term_id, $allowed_term_ids)) {
-                            $qualified_speakers_by_year[$year_id][$add_term->term_id][] = [
-                                'id' => $speaker_id,
-                                'name' => $name,
-                                'slug' => $slug,
-                                'permalink' => $permalink,
-                                'first_name' => $first_name,
-                                'last_name' => $last_name,
-                                'job_title' => $job_title,
-                                'company' => $company,
-                                'company_logo' => $company_logo,
-                                'speaker_image' =>  $speaker_image,
-                                'email' => $email,
-                                'socials' => $socials,
-                                'featured' => $featured,
-                                'population_method' => $population_method,
-                                'role' => [
-                                    'primary' => $primary_role_term ?? null,
-                                    'additional' => $additional_roles ?? [],
-                                    'active_year' => $role_year ?? null,
-                                ],
+                        // Check primary role
+                        if ($primary instanceof WP_Term && in_array($primary->term_id, $allowed_term_ids)) {
+                            // check if primary === 'keynote'
+                            $speaker_obj = $base_speaker_obj;
+                            $speaker_obj['role'] = [
+                                'primary' => $primary,
+                                'additional' => $additional,
+                                'active_year' => $role_year,
                             ];
-                            if (!$allow_duplicates) break 2; // Exit both loops
+                            $speaker_obj['background_texture'] = get_speaker_background_texture($primary, $highlight_speaker_background_texture, $speaker_background_texture);
+                            $speaker_obj['sessions'] = get_speaker_sessions_for_year($speaker_id, $year_id);
+
+                            $qualified_speakers_by_year[$year_id][$primary->term_id][] = $speaker_obj;
+                            $assigned = true;
+                            if (!$allow_duplicates) break;
+                        }
+
+                        // Check additional roles if not assigned yet or allow_duplicates
+                        if ($allow_duplicates || !$assigned) {
+                            foreach ($additional as $add_term) {
+                                if ($add_term instanceof WP_Term && in_array($add_term->term_id, $allowed_term_ids)) {
+                                    $speaker_obj = $base_speaker_obj;
+                                    $speaker_obj['role'] = [
+                                        'primary' => $primary ?? null,
+                                        'additional' => $add_term ?? [],
+                                        'active_year' => $role_year ?? null,
+                                    ];
+                                    $speaker_obj['background_texture'] = get_speaker_background_texture($primary, $highlight_speaker_background_texture, $speaker_background_texture);
+                                    $speaker_obj['sessions'] = get_speaker_sessions_for_year($speaker_id, $year_id);
+                                    $qualified_speakers_by_year[$year_id][$add_term->term_id][] = $speaker_obj;
+                                    if (!$allow_duplicates) break 2; // Exit both loops
+                                }
+                            }
                         }
                     }
+                } else {
+                    $speaker_obj = $base_speaker_obj;
+                    $speaker_obj['background_texture'] = get_speaker_background_texture($primary, $highlight_speaker_background_texture, $speaker_background_texture);
+                    $speaker_obj['sessions'] = get_speaker_sessions_for_year($speaker_id, $year_id);
+                    $qualified_speakers_by_year[$year_id][0][] = $speaker_obj;
                 }
-            }
-        } else {
-            $qualified_speakers_by_year[$year_id][0][] = [
-                'id' => $speaker_id,
-                'name' => $name,
-                'slug' => $slug,
-                'permalink' => $permalink,
-                'first_name' => $first_name,
-                'last_name' => $last_name,
-                'job_title' => $job_title,
-                'company' => $company,
-                'company_logo' => $company_logo,
-                'speaker_image' =>  $speaker_image,
-                'email' => $email,
-                'socials' => $socials,
-                'featured' => $featured,
-                'population_method' => $population_method,
-            ];
         }
     }
 }
 
 if ($population_method === 'random') {
+    $qualified_speakers_by_year = [];
 
+    $random_year_id = $target_year ? $target_year->term_id : 0;
     $all = [];
 
     foreach ($all_speakers as $speaker) {
@@ -254,8 +378,10 @@ if ($population_method === 'random') {
             fn($y) => is_object($y) ? $y->term_id : (get_term($y, 'event-year')->term_id ?? null),
             (array) $event_years
         );
-        $valid_years = array_intersect($entry_year_ids, $active_year_ids);
-        if (empty($valid_years)) continue;
+
+        if (!in_array($random_year_id, $entry_year_ids, true)) {
+            continue;
+        }
 
         $name = get_the_title($speaker_id);
         $slug = get_post_field('post_name', $speaker_id);
@@ -264,10 +390,10 @@ if ($population_method === 'random') {
         $last_name = get_field('last_name', $speaker_id);
         $job_title = get_field('job_title', $speaker_id);
         $company = get_field('company', $speaker_id);
-        $company_logo = get_field('company_logo', $speaker_id) ?: null;
-        $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
+        $company_logo = get_field('company_logo', $speaker_id);
+        $speaker_description = apply_filters('the_content', get_post_field('post_content', $speaker->ID));
         $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
-        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($background_texture);
+        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($speaker_silhouette);
         $show_email = get_field('display_email_on_website', $speaker_id);
         $email = $show_email ? get_field('email', $speaker_id) : '';
         $show_socials = get_field('show_speaker_socials', $speaker_id);
@@ -291,23 +417,38 @@ if ($population_method === 'random') {
             'job_title' => $job_title,
             'company' => $company,
             'company_logo' => $company_logo,
+            'description' => $speaker_description,
             'speaker_image' =>  $speaker_image,
+            'background_texture' => $speaker_background_texture,
             'email' => $email,
             'socials' => $socials,
             'featured' => $featured,
-            'population_method' => $population_method,
+            'all_years' => $event_years,
+            'all_awards' => $awards,
+            'all_roles' => $roles,
         ];
     }
 
     shuffle($all);
+    $max_count = !empty($max_count) && is_numeric($max_count) ? intval($max_count) : 8;
     $slice = array_slice($all, 0, intval($max_count));
-    foreach ($active_year_ids as $year_id) {
-        $qualified_speakers_by_year[$year_id][0] = $slice;
-    }
+    $qualified_speakers_by_year[$random_year_id][0] = $slice;
+
+    $display_groups = [
+        0 => [
+            'label' => '',
+            'term_name' => '',
+        ],
+    ];
+
+    $display_group_header = false;
+    $show_year_dropdown = false;
 } elseif ($population_method === 'manual') {
     $qualified_speakers_by_year = [];
     $group = [];
-    foreach ($manual_speakers as $speaker_id) {
+    foreach ($manual_speakers as $speaker_post) {
+        $speaker_id = is_object($speaker_post) ? $speaker_post->ID : $speaker_post;
+
         $name = get_the_title($speaker_id);
         $slug = get_post_field('post_name', $speaker_id);
         $permalink = get_permalink($speaker_id);
@@ -316,9 +457,9 @@ if ($population_method === 'random') {
         $job_title = get_field('job_title', $speaker_id);
         $company = get_field('company', $speaker_id);
         $company_logo = get_field('company_logo', $speaker_id);
-        $background_texture = ($primary_role_name === 'Keynote') ? $highlight_speaker_background_texture : $speaker_background_texture;
+        $speaker_description = apply_filters('the_content', get_post_field('post_content', $speaker->ID));
         $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
-        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($background_texture);
+        $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($speaker_silhouette);
         $show_email = get_field('display_email_on_website', $speaker_id);
         $email = $show_email ? get_field('email', $speaker_id) : '';
         $show_socials = get_field('show_speaker_socials', $speaker_id);
@@ -329,6 +470,8 @@ if ($population_method === 'random') {
                 'twitter' => get_field('twitter', $speaker_id),
             ];
         }
+        $featured = get_field('featured_speaker', $speaker_id);
+        $event_years = get_field('event_years', $speaker_id);
         $roles = get_field('speaker_roles', $speaker_id) ?: [];
         $awards = get_field('awards_received', $speaker_id) ?: [];
 
@@ -342,15 +485,60 @@ if ($population_method === 'random') {
             'job_title' => $job_title,
             'company' => $company,
             'company_logo' => $company_logo,
+            'description' => $speaker_description,
             'speaker_image' =>  $speaker_image,
+            'background_texture' => $speaker_background_texture,
             'email' => $email,
             'socials' => $socials,
             'featured' => $featured,
-            'population_method' => $population_method,
+            'all_years' => $event_years,
+            'all_awards' => $awards,
+            'all_roles' => $roles,
         ];
     }
-    
+
     $qualified_speakers_by_year[0][0] = $group;
+
+    $display_groups = [
+        0 => [
+            'label' => '',
+            'term_name' => '',
+        ],
+    ];
+    $display_group_header = false;
+    $show_year_dropdown = false;
+}
+
+// === Flatten groups if population all and no filtering is selected
+if ($population_method === 'all' && empty($display_groups)) {
+    $display_groups = [
+        0 => [
+            'label' => '',
+            'term_name' => '',
+        ],
+    ];
+    $display_group_header = false;
+}
+
+
+// === Flatten groups if group_all is enabled ===
+
+if ($group_all) {
+
+    $display_groups = [
+        0 => [
+            'label' => '',
+            'term_name' => '',
+        ],
+    ];
+
+    foreach ($qualified_speakers_by_year as $year_id => $grouped_terms) {
+        $merged_speakers = [];
+        foreach ($grouped_terms as $speakers) {
+            $merged_speakers = array_merge($merged_speakers, $speakers);
+        }
+        $qualified_speakers_by_year[$year_id] = [0 => $merged_speakers];
+    }
 }
 
 // Then sort groups once
@@ -362,6 +550,10 @@ if (!in_array($population_method, ['manual', 'random'])) {
             } else {
                 usort($speakers, fn($a, $b) => strcasecmp($a['last_name'] ?? '', $b['last_name'] ?? ''));
             }
+
+            if (!empty($max_count) && is_numeric($max_count)) {
+                $speakers = array_slice($speakers, 0, intval($max_count));
+            }
         }
     }
     unset($grouped_terms, $speakers); // avoid lingering references
@@ -369,20 +561,24 @@ if (!in_array($population_method, ['manual', 'random'])) {
 ?>
 
 
-<section class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>">
+<section id="<?php echo esc_attr($anchor); ?>" class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>" data-block-config=<?= esc_attr(json_encode($block_obj)); ?>>
     <?php if ($block_title || $block_subtitle) : ?>
         <div class="header-wrapper">
-        <?php if ($block_title) : ?>
-            <h1 class="block-title"><?= esc_html($block_title); ?></h1>
-        <?php endif; ?>
-        <?php if ($block_subtitle) : ?>
-            <div class="block-subtitle"><?= esc_html($block_subtitle); ?></div>
-        <?php endif; ?>
+            <?php if ($block_title) : ?>
+                <h1 class="block-title"><?= esc_html($block_title); ?></h1>
+            <?php endif; ?>
+            <?php if ($block_subtitle) : ?>
+                <div class="block-subtitle"><?= esc_html($block_subtitle); ?></div>
+            <?php endif; ?>
         </div>
     <?php endif; ?>
 
     <?php if ($show_search): ?>
-        <input type="text" class="speaker-search" placeholder="Search speakers..." />
+        <div class="speaker-search-wrapper">
+            <label class="speaker-search">
+                <input type="text" class="speaker-search-bar" placeholder="Search speakers..." />
+            </label>
+        </div>
     <?php endif; ?>
 
     <?php if ($show_year_dropdown && count($available_years) > 1): ?>
@@ -415,7 +611,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
                     <?php $speakers = $groups[$group_id] ?? []; ?>
                     <?php if (empty($speakers)) continue; ?>
                     <div class="group-wrapper<?= (($show_year_dropdown || $tabbed_display) ? ' js-hidden' : ''); ?>" data-group-id="<?= esc_attr($group_id); ?>">
-                        <?php if ($display_group_header): ?>
+                        <?php if ($display_group_header && !$group_all): ?>
                             <h3 class="group-title">
                                 <?= esc_html(
                                     $taxonomy_source === 'award'
@@ -426,8 +622,8 @@ if (!in_array($population_method, ['manual', 'random'])) {
                         <?php endif; ?>
                         <div class="speaker-list">
                             <?php foreach ($speakers as $speaker): ?>
-                                <div class="speaker-card" data-speaker-id="<?= esc_attr($speaker['id']); ?>">
-                                    <div class="speaker-image-wrapper" style="background-image: url('<?php echo esc_url($background_texture); ?>');">
+                                <div class="speaker-card" data-speaker-id="<?= esc_attr($speaker['id']); ?>" data-speaker-info='<?= esc_attr(json_encode($speaker)); ?>'>
+                                    <div class="speaker-image-wrapper" style="background-image: url('<?php echo esc_url($speaker['background_texture']); ?>');">
                                         <?php if (!empty($speaker['speaker_image'])): ?>
                                             <img src="<?php echo esc_url($speaker['speaker_image']); ?>" alt="<?php echo esc_attr($speaker['name']); ?>">
                                         <?php endif; ?>
@@ -442,10 +638,10 @@ if (!in_array($population_method, ['manual', 'random'])) {
                                         <?php endif; ?>
                                     </div>
                                     <div class="speaker-info">
-                                        <?php if ( !empty($speaker['first_name']) && !empty($speaker['last_name']) ) : ?>
-                                        <div class="speaker-info-name"><?php echo esc_html($speaker['first_name'] . ' ' . $speaker['last_name']); ?></div>
+                                        <?php if (!empty($speaker['first_name']) && !empty($speaker['last_name'])) : ?>
+                                            <div class="speaker-info-name"><?php echo esc_html($speaker['first_name'] . ' ' . $speaker['last_name']); ?></div>
                                         <?php else : ?>
-                                        <div class="speaker-info-name"><?php echo esc_html($speaker['name']); ?></div>
+                                            <div class="speaker-info-name"><?php echo esc_html($speaker['name']); ?></div>
                                         <?php endif; ?>
                                         <div class="speaker-info-job"><?php echo esc_html($speaker['job_title']); ?></div>
                                         <div class="speaker-info-company"><?php echo esc_html($speaker['company']); ?></div>
@@ -458,4 +654,17 @@ if (!in_array($population_method, ['manual', 'random'])) {
             </div>
         <?php endforeach; ?>
     </div>
+    <div class="speaker-no-results"></div>
+    <?php if ($cta_link): ?>
+        <div class="speaker-block-cta-wrapper">
+            <a class="speaker-block-button <?php echo esc_attr($btn_class); ?>"
+                href="<?php echo esc_url($cta_link['url']); ?>"
+                target="<?php echo $cta_link['target']; ?>"
+                <?php if (!empty($btn_inline_styles)): ?>
+                style="<?php echo esc_attr($btn_inline_styles); ?>"
+                <?php endif; ?>>
+                <?php echo esc_html($cta_copy ?: 'Learn More'); ?>
+            </a>
+        </div>
+    <?php endif; ?>
 </section>

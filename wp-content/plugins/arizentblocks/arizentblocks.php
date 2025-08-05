@@ -408,7 +408,7 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'content', 'feature', 'table', 'list' ),
         ) );
 
-        // CONTENT FEATURE BLOCK
+        // FEATURE QUOTE BLOCK
         acf_register_block_type( array(
             'name'            => 'featuredquote',
             'title'           => __( 'Featured Quote Block', 'arizentblocks' ),
@@ -417,6 +417,17 @@ function arizentblocks_register_acf_blocks() {
             'category'        => 'layout',
             'icon'            => 'groups',
             'keywords'        => array( 'quote', 'feature', 'speaker' ),
+        ) );
+
+        // CARD GRID BLOCK
+        acf_register_block_type( array(
+            'name'            => 'cardgrid',
+            'title'           => __( 'Card Grid Block', 'arizentblocks' ),
+            'description'     => __( 'Displays a grid of cards.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/card-grid/render.php',
+            'category'        => 'layout',
+            'icon'            => 'groups',
+            'keywords'        => array( 'cards', 'grid', 'content' ),
         ) );
         
     }
@@ -494,6 +505,7 @@ function arizentblocks_register_block_assets() {
         'standoutbenefitcards' => 'build/standout-benefit-cards/',
         'contentfeature' => 'build/content-feature/',
         'featuredquote' => 'build/featured-quote/',
+        'cardgrid' => 'build/card-grid/',
     ];
 
     // Loop through blocks and enqueue assets only if they exist on the page
