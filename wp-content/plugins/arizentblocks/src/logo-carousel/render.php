@@ -6,6 +6,9 @@ $population_method = get_field('population_method') ?: 'manual';
 $carousel_items = [];
 $sponsor_query_args = [];
 
+$background_color = get_field('background_color') ?: '#FFFFFF';
+$text_color = get_field('text_color') ?: '#121212';
+
 // Manual Population (Admin Adds Logos and Links)
 if ($population_method === 'manual') {
     if (have_rows('carousel_item')) {
@@ -108,7 +111,7 @@ if (!empty($sponsor_query_args)) {
 
 ?>
 
-<div class="logo-carousel-module-wrapper">
+<section class="logo-carousel-module-wrapper" style="--bg-color: <?= esc_attr($background_color); ?>; --text-color: <?= esc_attr($text_color); ?>;">
     <?php if ($block_title): ?>
         <h1 class="carousel-title"><?php echo esc_html($block_title); ?></h1>
     <?php endif; ?>
@@ -143,4 +146,4 @@ if (!empty($sponsor_query_args)) {
             <?php endforeach; ?>
         </div>
     </div>
-</div>
+</section>
