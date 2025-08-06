@@ -423,7 +423,7 @@
     align-items: flex-start;
     justify-content: flex-start;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
 }
 
 .speaker-previous-award {
@@ -433,17 +433,17 @@
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 12px;
+    gap: 8px;
 }
 
 .modal-rank-box {
     border: 1px solid #C0C0C0;
-    height:48px;
-    width: 48px;
+    height:36px;
+    width: 36px;
     background-color: #121212;
     border-radius: 2px;
     color: #FFFFFF;
-    font-size: 24px;
+    font-size: 28px;
     text-align: center;
     display: flex;
     align-items: center;
@@ -560,7 +560,7 @@
 }
 
 @media only screen and (max-width: 580px) {
-    .speaker-image-overlay, .modal-rank-box {
+    .speaker-image-overlay {
         height: 36px;
         width: 36px;
         font-size: 24px;

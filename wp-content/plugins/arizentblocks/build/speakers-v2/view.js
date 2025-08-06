@@ -26,6 +26,15 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.appendChild(modal);
     return modal;
   }
+  function checkScrollPosition(causalEl, effectedEl) {
+    if (!causalEl || !effectedEl) return;
+    if (causalEl.scrollHeight <= parseInt(getComputedStyle(causalEl).maxHeight) + 80) {
+      effectedEl.style.display = 'none';
+      return;
+    }
+    const isAtBottom = causalEl.scrollTop + causalEl.clientHeight >= causalEl.scrollHeight;
+    effectedEl.classList.toggle('at-bottom', isAtBottom);
+  }
   const formatSessionDate = dateString => {
     const date = new Date(dateString); // Convert string to a Date object
     const options = {
@@ -42,6 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function renderModalContent(modal, speakerData, isAward, blockConfig) {
     const header = modal.querySelector(".speaker-modal-header");
     const body = modal.querySelector(".speaker-modal-body");
+    const speakerScrollPrompt = modal.querySelector('.speaker-scroll-prompt-arrow');
     const isRegistrationOpen = blockConfig.regstration_open;
     const showFutureAwards = blockConfig.show_future_awards;
     const socials = [];
@@ -117,6 +127,18 @@ document.addEventListener("DOMContentLoaded", function () {
                     </div>
                 </div>` : ''}
 		`;
+
+    // Scroll prompt logic
+    if (body && speakerScrollPrompt) {
+      body.scrollTop = 0;
+
+      // Store the scroll handler directly on the modal element
+      modal.onModalScroll = () => checkScrollPosition(body, speakerScrollPrompt);
+      body.addEventListener('scroll', modal.onModalScroll);
+
+      // Initial state check
+      checkScrollPosition(body, speakerScrollPrompt);
+    }
   }
 
   // Main init for each block
@@ -212,6 +234,11 @@ document.addEventListener("DOMContentLoaded", function () {
       dataLayerPush("conferenceVirtualPageView", speakerCard);
     }
     function closeModal() {
+      const body = modal.querySelector('.speaker-modal-body');
+      if (body && modal.onModalScroll) {
+        body.removeEventListener('scroll', modal.onModalScroll);
+        modal.onModalScroll = null;
+      }
       modal.classList.add("hidden");
       // Remove the speaker_id parameter from the URL
       const url = new URL(window.location.href);
