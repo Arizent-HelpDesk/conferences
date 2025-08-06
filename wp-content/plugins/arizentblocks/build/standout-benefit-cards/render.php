@@ -78,7 +78,23 @@ if ($btn_style === 'custom') {
                 <?php if ($benefit_list_title || !empty($checklist_items)) : ?>
                     <div class="card-benefit-checklist-wrapper">
                         <?php if ($benefit_list_title) : ?>
-                            <div class="card-benefit-title"><?php echo esc_html($benefit_list_title); ?></div>
+                            <div class="card-benefit-title-dropdown-wrapper">
+                                <div class="card-benefit-title"><?php echo esc_html($benefit_list_title); ?></div>
+                                <svg class="card-benefit-arrow" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="12px" height="8px" viewBox="0 0 12 8" version="1.1">
+                                    <title>down_arrow copy 7</title>
+                                    <g id="benefit_arrow" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                        <g id="01d_AB_Mobiile-320px_4-up_montly_v8" transform="translate(-147, -550)" fill="#121212" fill-rule="nonzero" stroke="#121212">
+                                            <g id="Premium-options" transform="translate(1, 280)">
+                                                <g id="annual_premium_purchase_box" transform="translate(20, 66)">
+                                                    <g id="Group-8" transform="translate(16, 198)">
+                                                        <path d="M117.268851,10.0879083 L113.374441,5.94415438 C113.168362,5.72488062 113.171987,5.37314256 113.382538,5.15852546 C113.593088,4.94390835 113.930834,4.94768332 114.136913,5.16695708 L118.777778,10.1049585 L114.128727,14.841566 C113.918128,15.0561315 113.580383,15.0522737 113.374354,14.8329494 C113.168324,14.6136252 113.172028,14.261888 113.382627,14.0473225 L117.268851,10.0879083 Z" id="down_arrow-copy-7" transform="translate(116, 10) rotate(90) translate(-116, -10)"/>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
                         <?php endif; ?>
 
                         <?php if (!empty($checklist_items)) : ?>

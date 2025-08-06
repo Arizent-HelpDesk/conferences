@@ -98,11 +98,24 @@
   gap: 16px;
 }
 
+.card-benefit-title-dropdown-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-direction: row;
+  gap: 12px;
+  pointer-events: none;
+}
+
 .card-benefit-title {
   font-size: 22px;
   line-height: 32px;
   font-weight: 700;
   font-family: var(--primary-font);
+}
+
+.card-benefit-title-dropdown-wrapper svg {
+  display: none;
 }
 
 .card-benefits-wrapper {
@@ -158,14 +171,42 @@
   }
 }
 @media only screen and (max-width: 1080px) {
-  .benefit-card-link-overlay {
-    display: block;
+  .benefit-card {
+    cursor: default;
   }
-}
-@media only screen and (max-width: 687px) {
+  .benefit-card-link-overlay {
+    display: none;
+    cursor: default;
+  }
   .benefit-card:hover {
     transform: unset;
     border: 1px solid #c0c0c0;
+  }
+  .card-benefit-title-dropdown-wrapper {
+    pointer-events: all;
+  }
+  .card-benefit-title-dropdown-wrapper svg {
+    display: inline-block;
+    transition: all 0.3s ease-in-out;
+  }
+  .card-benefits-wrapper {
+    width: 100%;
+    overflow: hidden;
+    max-height: 0;
+    transition: all 0.3s ease-in-out;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .slide-in {
+    max-height: 800px !important;
+  }
+  .rotate {
+    transform: rotate(180deg);
+  }
+}
+@media only screen and (max-width: 687px) {
+  .benefit-card {
+    max-width: 450px;
   }
 }
 
