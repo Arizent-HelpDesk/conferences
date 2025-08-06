@@ -17,10 +17,10 @@ if ($population_method === 'manual') {
             $image = get_sub_field('carousel_image');
             $link = get_sub_field('carousel_item_link');
 
-            if ($image && $link) {
+            if ($image) {
                 $carousel_items[] = [
                     'image' => $image,
-                    'link' => $link,
+                    'link' => $link ?: '#',
                 ];
             }
         }
@@ -36,10 +36,10 @@ elseif ($population_method === 'automatic') {
             $image = get_field('sponsor_logo', $sponsor_id);
             $link = get_field('sponsor_website', $sponsor_id);
 
-            if ($image && $link) {
+            if ($image) {
                 $carousel_items[] = [
                     'image' => $image,
-                    'link' => $link,
+                    'link' => $link ?: '#',
                 ];
             }
         }
