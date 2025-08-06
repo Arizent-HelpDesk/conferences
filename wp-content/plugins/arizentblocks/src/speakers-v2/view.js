@@ -20,7 +20,23 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
       </div>`;
 		document.body.appendChild(modal);
+		
 		return modal;
+	}
+
+	function checkScrollPosition(causalEl, effectedEl) {
+		if (!causalEl || !effectedEl) return;
+
+		const fudge = 20; // adjust to your layout
+		const isScrollable = causalEl.scrollHeight > (causalEl.clientHeight + fudge);
+
+		// Toggle prompt visibility
+		effectedEl.style.display = isScrollable ? 'flex' : 'none';
+
+		if (isScrollable) {
+			const isAtBottom = causalEl.scrollTop + causalEl.clientHeight >= causalEl.scrollHeight;
+			effectedEl.classList.toggle('at-bottom', isAtBottom);
+		}
 	}
 
 	const formatSessionDate = (dateString) => {
@@ -33,6 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	function renderModalContent(modal, speakerData, isAward, blockConfig) {
 		const header = modal.querySelector(".speaker-modal-header");
 		const body = modal.querySelector(".speaker-modal-body");
+		const speakerScrollPrompt = modal.querySelector('.speaker-scroll-prompt-arrow');
 		const isRegistrationOpen = blockConfig.regstration_open;
 		const showFutureAwards = blockConfig.show_future_awards;
 		const socials = [];
@@ -47,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			);
 		}
 
-		const sessionsHTML = speakerData.sessions.length
+		const sessionsHTML = Array.isArray(speakerData.sessions) && speakerData.sessions.length
             ? speakerData.sessions.map(session => `
                 <div class="speaker-modal-session-wrapper">
                     <div class="speaker-modal-session-details-wrapper">
@@ -85,7 +102,10 @@ document.addEventListener("DOMContentLoaded", function () {
 					return yearB - yearA;
 				})
 				.map(award => 
-					`<div class="speaker-previous-award">Rank #${award.award_rank} - ${award.year_awarded.name} ${award.award_name.name}</div>`
+					`<div class="speaker-previous-award">
+						<div class="modal-rank-box"><span>${award.award_rank}</span></div>
+						<div class="modal-award-name">${award.year_awarded.name} ${award.award_name.name}</div>
+					</div>`
 				)
 				.join('')
 			: '';
@@ -119,13 +139,13 @@ document.addEventListener("DOMContentLoaded", function () {
 			${speakerData.description ? `<div class="speaker-modal-description">${speakerData.description}</div>` : ''}
 			${allAwardsHTML 
 				? `<div class="speaker-modal-previous-awards-wrapper">
-					<div class="speaker-modal-section-header">Additional Distinguished Recognitions</div>
+					<div class="speaker-modal-section-header">Distinguished Recognitions</div>
 					<div class="speaker-modal-awards-list-wrapper">
 					${allAwardsHTML}
 					</div>
 				</div>` 
 				: ''}
-			${speakerData.sessions.length ? `
+			${sessionsHTML ? `
                 <div class="speaker-modal-sessions">
                     <div>
                         <div class="speaker-modal-section-header">Featured Sessions</div>
@@ -133,13 +153,46 @@ document.addEventListener("DOMContentLoaded", function () {
                     </div>
                 </div>` : ''}
 		`;
+
+		// Scroll prompt logic
+		if (body && speakerScrollPrompt) {
+			body.scrollTop = 0;
+
+			// Store the scroll handler directly on the modal element
+			modal.onModalScroll = () => checkScrollPosition(body, speakerScrollPrompt);
+			body.addEventListener('scroll', modal.onModalScroll);
+
+			// Initial state check
+			checkScrollPosition(body, speakerScrollPrompt);
+
+			// === Auto-scroll behavior ===
+			const scrollSpeed = 2; // pixels per frame
+			const scrollDelay = 10; // interval in ms
+
+			const startAutoScroll = () => {
+				if (modal.scrollInterval) return; // prevent duplicates
+				modal.scrollInterval = setInterval(() => {
+					body.scrollTop += scrollSpeed;
+				}, scrollDelay);
+			};
+
+			const stopAutoScroll = () => {
+				clearInterval(modal.scrollInterval);
+				modal.scrollInterval = null;
+			};
+
+			// Bind pointer events (works for both mouse and touch)
+			speakerScrollPrompt.addEventListener('pointerdown', startAutoScroll);
+			speakerScrollPrompt.addEventListener('pointerup', stopAutoScroll);
+			speakerScrollPrompt.addEventListener('pointerleave', stopAutoScroll);
+		}
 	}
 
 	// Main init for each block
 	document.querySelectorAll(".speaker-block").forEach((block) => {
 		const blockId = block.id;
 		const modal = createModal(blockId);
-
+		modal.scrollInterval = null;
 		const yearSelect = block.querySelector(".speaker-year-select");
 		const tabButtons = block.querySelectorAll(".tab-navigation .taxonomy-tab");
 		const yearGroups = block.querySelectorAll(".speaker-year-group");
@@ -256,6 +309,21 @@ document.addEventListener("DOMContentLoaded", function () {
 		}
 
 		function closeModal() {
+			const body = modal.querySelector('.speaker-modal-body');
+			if (body && modal.onModalScroll) {
+				body.removeEventListener('scroll', modal.onModalScroll);
+				modal.onModalScroll = null;
+			}
+			const prompt = modal.querySelector('.speaker-scroll-prompt-arrow');
+			if (prompt) {
+				prompt.classList.add('at-bottom'); // reset position
+				prompt.style.display = 'flex';     // reset visibility
+			}
+			if (modal.scrollInterval) {
+				clearInterval(modal.scrollInterval);
+				modal.scrollInterval = null;
+			}
+
 			modal.classList.add("hidden");
 			// Remove the speaker_id parameter from the URL
 			const url = new URL(window.location.href);

@@ -123,6 +123,8 @@ $target_year = get_field('target_year');
 $max_count = get_field('max_count') ?? null;
 
 $click_behavior = get_field('click_behavior') ?? 'modal';
+$show_sessions = get_field('show_sessions');
+$show_sessions = is_null($show_sessions) ? true : (bool) $show_sessions;
 $tabbed_display = get_field('show_tabs') ?? false;
 $show_search = get_field('show_search') ?? false;
 if ($tabbed_display) {
@@ -218,6 +220,7 @@ $block_obj = [
     'social_icons' => $social_icons,
     'regstration_open' => $registration_open,
     'show_future_awards' => $show_future_awards,
+    'show_sessions' => $show_sessions,
 ];
 
 $qualified_speakers_by_year = [];
@@ -301,7 +304,9 @@ if ($population_method === 'all') {
                             'award_rank' => $award_rank,
                         ];
                         $speaker_obj['background_texture'] = $speaker_background_texture;
-                        $speaker_obj['sessions'] = get_speaker_sessions_for_year($speaker_id, $year_id);
+                        if ($show_sessions) {
+                            $speaker_obj['sessions'] = get_speaker_sessions_for_year($speaker_id, $year_id);
+                        }
 
                         $qualified_speakers_by_year[$year_id][$award_term->term_id][] = $speaker_obj;
                     }
@@ -327,8 +332,9 @@ if ($population_method === 'all') {
                                 'active_year' => $role_year,
                             ];
                             $speaker_obj['background_texture'] = get_speaker_background_texture($primary, $highlight_speaker_background_texture, $speaker_background_texture);
-                            $speaker_obj['sessions'] = get_speaker_sessions_for_year($speaker_id, $year_id);
-
+                            if ($show_sessions) {
+                                $speaker_obj['sessions'] = get_speaker_sessions_for_year($speaker_id, $year_id);
+                            }
                             $qualified_speakers_by_year[$year_id][$primary->term_id][] = $speaker_obj;
                             $assigned = true;
                             if (!$allow_duplicates) break;
@@ -345,7 +351,9 @@ if ($population_method === 'all') {
                                         'active_year' => $role_year ?? null,
                                     ];
                                     $speaker_obj['background_texture'] = get_speaker_background_texture($primary, $highlight_speaker_background_texture, $speaker_background_texture);
-                                    $speaker_obj['sessions'] = get_speaker_sessions_for_year($speaker_id, $year_id);
+                                    if ($show_sessions) {
+                                        $speaker_obj['sessions'] = get_speaker_sessions_for_year($speaker_id, $year_id);
+                                    }
                                     $qualified_speakers_by_year[$year_id][$add_term->term_id][] = $speaker_obj;
                                     if (!$allow_duplicates) break 2; // Exit both loops
                                 }
@@ -355,7 +363,9 @@ if ($population_method === 'all') {
                 } else {
                     $speaker_obj = $base_speaker_obj;
                     $speaker_obj['background_texture'] = get_speaker_background_texture($primary, $highlight_speaker_background_texture, $speaker_background_texture);
-                    $speaker_obj['sessions'] = get_speaker_sessions_for_year($speaker_id, $year_id);
+                    if ($show_sessions) {
+                        $speaker_obj['sessions'] = get_speaker_sessions_for_year($speaker_id, $year_id);
+                    }
                     $qualified_speakers_by_year[$year_id][0][] = $speaker_obj;
                 }
         }
@@ -391,7 +401,7 @@ if ($population_method === 'random') {
         $job_title = get_field('job_title', $speaker_id);
         $company = get_field('company', $speaker_id);
         $company_logo = get_field('company_logo', $speaker_id);
-        $speaker_description = apply_filters('the_content', get_post_field('post_content', $speaker->ID));
+        $speaker_description = apply_filters('the_content', get_post_field('post_content', $speaker_id));
         $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
         $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($speaker_silhouette);
         $show_email = get_field('display_email_on_website', $speaker_id);
@@ -457,7 +467,7 @@ if ($population_method === 'random') {
         $job_title = get_field('job_title', $speaker_id);
         $company = get_field('company', $speaker_id);
         $company_logo = get_field('company_logo', $speaker_id);
-        $speaker_description = apply_filters('the_content', get_post_field('post_content', $speaker->ID));
+        $speaker_description = apply_filters('the_content', get_post_field('post_content', $speaker_id));
         $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
         $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($speaker_silhouette);
         $show_email = get_field('display_email_on_website', $speaker_id);

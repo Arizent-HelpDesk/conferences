@@ -150,6 +150,10 @@
     box-sizing: border-box;
     cursor: pointer;
     transition: transform 0.3s;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
   }
 
   .no-results-speaker-item {
@@ -167,6 +171,7 @@
     position: relative;
     background-size: contain;
     background-position: center;
+    border-radius: 2px 2px 0 0;
 }
 
 .speaker-image-wrapper img {
@@ -174,6 +179,7 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    border-radius: 2px 2px 0 0;
 }
 
 .speaker-image-overlay {
@@ -258,27 +264,6 @@
 }
 
 // MODAL
-.speaker-modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 199;
-    visibility: hidden;
-    opacity: 0;
-    transition: visibility 0s, opacity 0.2s ease-in-out;
-}
-
-.speaker-modal:not(.hidden) {
-    visibility: visible;
-    opacity: 1;
-}
-
 .speaker-modal {
     position: fixed;
     top: 0;
@@ -444,13 +429,32 @@
     align-items: flex-start;
     justify-content: flex-start;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
 }
 
 .speaker-previous-award {
     font-size: 16px;
     line-height: 24px;
     font-family: var(--primary-font);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+.modal-rank-box {
+    border: 1px solid #C0C0C0;
+    height:32px;
+    width: 32px;
+    background-color: #121212;
+    border-radius: 2px;
+    color: #FFFFFF;
+    font-size: 18px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
 }
 
 /* Modal Sessions */
@@ -532,7 +536,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-bottom: 24px;
+    padding-bottom: 16px;
     transition: opacity 0.4s ease;
     opacity: 0.6;
 }
@@ -553,6 +557,108 @@
     text-align: center;
 }
 
+@media only screen and (max-width: 769px) {
+    .speaker-modal-session-details-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
 @media only screen and (max-width: 580px) {
-  
+    /* Speaker grid */
+    .speaker-card {
+        flex-direction: row;
+        flex: 1;
+        max-width: 450px;
+        align-items: flex-start;
+    }
+
+    .speaker-image-wrapper {
+        flex: 1;
+        border-radius: 2px 0 0 2px;
+    }
+
+    .speaker-image-wrapper img {
+        border-radius: 2px 0 0 2px;
+    }
+
+    .speaker-info {
+        flex: 1.5;
+        padding: 16px 16px 4px;
+    }
+
+    .speaker-info-job {
+        -webkit-line-clamp: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        box-sizing: border-box;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+    }
+
+    .speaker-image-overlay {
+        height: 36px;
+        width: 36px;
+        font-size: 24px;
+    }
+
+       /* Speaker Modal */
+    .speaker-modal-close svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .speaker-modal-header-content-wrapper {
+        padding: 24px 24px 10px;
+        margin-bottom: unset;
+        align-items: flex-end;
+    }
+
+    .speaker-modal-image-wrapper {
+        width: 40%;
+    }
+
+    .speaker-modal-info-wrapper {
+        padding-top: 8px;
+    }
+    
+    .speaker-modal-body {
+        padding: 24px 24px 56px;
+    }
+
+    .speaker-modal-job, .speaker-modal-company, .speaker-modal-description {
+        font-size: 14px;
+        line-height: 22px;
+        text-align: left;
+    }
+
+    .speaker-previous-award {
+        align-items: flex-start;
+    }
+
+    .modal-rank-box {
+        margin-top: 3px;
+
+    }
+}
+
+@media only screen and (max-width: 500px) {
+    /* Modal */
+    .speaker-modal-header-content-wrapper {
+        padding: 34px 24px 18px;
+    }
+
+    .speaker-modal-image-wrapper {
+        min-width: 120px;
+    }
+
+    .speaker-modal-info-wrapper {
+        padding-top: 0px;
+    }
+
+    .speaker-modal-body {
+        padding: 5px 24px 56px;
+        mask-image: linear-gradient(rgba(0, 0, 0, 0) 2%, #121212 5%, #121212 85%, rgba(0, 0, 0, 0) 98%);
+    }
 }
