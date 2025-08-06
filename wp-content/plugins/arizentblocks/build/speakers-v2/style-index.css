@@ -570,13 +570,21 @@
     flex-direction: row;
     flex: 1;
     max-width: 450px;
-    border: unset;
+    align-items: flex-start;
   }
   .speaker-image-wrapper {
     flex: 1;
   }
   .speaker-info {
     flex: 1.5;
+  }
+  .speaker-info-job {
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
   }
   .speaker-image-overlay {
     height: 36px;
