@@ -151,7 +151,7 @@
     cursor: pointer;
     transition: transform 0.3s;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: flex-start;
     flex-direction: column;
   }
