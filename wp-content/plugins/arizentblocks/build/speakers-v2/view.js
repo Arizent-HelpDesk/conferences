@@ -141,6 +141,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // Initial state check
       checkScrollPosition(body, speakerScrollPrompt);
+
+      // === Auto-scroll behavior ===
+      const scrollSpeed = 2; // pixels per frame
+      const scrollDelay = 10; // interval in ms
+
+      const startAutoScroll = () => {
+        if (scrollInterval) return; // prevent duplicates
+        scrollInterval = setInterval(() => {
+          body.scrollTop += scrollSpeed;
+        }, scrollDelay);
+      };
+      const stopAutoScroll = () => {
+        clearInterval(scrollInterval);
+        scrollInterval = null;
+      };
+
+      // Bind pointer events (works for both mouse and touch)
+      speakerScrollPrompt.addEventListener('pointerdown', startAutoScroll);
+      speakerScrollPrompt.addEventListener('pointerup', stopAutoScroll);
+      speakerScrollPrompt.addEventListener('pointerleave', stopAutoScroll);
     }
   }
 
@@ -148,6 +168,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll(".speaker-block").forEach(block => {
     const blockId = block.id;
     const modal = createModal(blockId);
+    let scrollInterval;
     const yearSelect = block.querySelector(".speaker-year-select");
     const tabButtons = block.querySelectorAll(".tab-navigation .taxonomy-tab");
     const yearGroups = block.querySelectorAll(".speaker-year-group");
@@ -246,6 +267,10 @@ document.addEventListener("DOMContentLoaded", function () {
       if (prompt) {
         prompt.classList.add('at-bottom'); // reset position
         prompt.style.display = 'flex'; // reset visibility
+      }
+      if (scrollInterval) {
+        clearInterval(scrollInterval);
+        scrollInterval = null;
       }
       modal.classList.add("hidden");
       // Remove the speaker_id parameter from the URL
