@@ -44,12 +44,11 @@ if ($btn_style === 'custom') {
             $cta_text           = $card['cta_copy'] ?? '';
             $cta_link           = $card['cta_link'] ?? '';
         ?>
-        <?php if ($cta_link) : ?>
-        <a class="benefit-card-link" href="<?php echo esc_url($cta_link['url']); ?>" target="<?php echo $cta_link['target']; ?>">
-            <div>
-        <?php else : ?>
+        
         <div class="benefit-card">
-        <?php endif; ?>
+            <?php if ($cta_link) : ?>
+                <a class="benefit-card-link-overlay" href="<?php echo esc_url($cta_link['url']); ?>" target="<?php echo esc_attr($cta_link['target']); ?>"></a>
+            <?php endif; ?>
             <?php if ($logo) : ?>
                 <div class="benefit-card-logo">
                     <img src="<?php echo esc_url($logo); ?>" alt="" />
@@ -114,12 +113,7 @@ if ($btn_style === 'custom') {
                     </div>
                 <?php endif; ?>
             </div>
-        <?php if ($cta_link) : ?>
         </div>
-        </a>
-        <?php else: ?>
-        </div>
-        <?php endif; ?>
         <?php endforeach; ?>
     </div>
 </section>
