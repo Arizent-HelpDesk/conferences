@@ -401,7 +401,7 @@ if ($population_method === 'random') {
         $job_title = get_field('job_title', $speaker_id);
         $company = get_field('company', $speaker_id);
         $company_logo = get_field('company_logo', $speaker_id);
-        $speaker_description = apply_filters('the_content', get_post_field('post_content', $speaker->ID));
+        $speaker_description = apply_filters('the_content', get_post_field('post_content', $speaker_id));
         $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
         $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($speaker_silhouette);
         $show_email = get_field('display_email_on_website', $speaker_id);
@@ -467,7 +467,7 @@ if ($population_method === 'random') {
         $job_title = get_field('job_title', $speaker_id);
         $company = get_field('company', $speaker_id);
         $company_logo = get_field('company_logo', $speaker_id);
-        $speaker_description = apply_filters('the_content', get_post_field('post_content', $speaker->ID));
+        $speaker_description = apply_filters('the_content', get_post_field('post_content', $speaker_id));
         $speaker_image_raw = get_field('speaker_image', $speaker_id) ?? '';
         $speaker_image = !empty($speaker_image_raw) ? esc_url($speaker_image_raw) : esc_url($speaker_silhouette);
         $show_email = get_field('display_email_on_website', $speaker_id);
