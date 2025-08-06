@@ -41,6 +41,10 @@ $menu = wp_get_nav_menu_object($menu_name);
             --event-tertiary-color: <?php the_field('event_tertiary_color', 'option'); ?>;
             --event-multisite-menu-color: <?php the_field('multisite_menu_color', 'option'); ?>;
             --event-multisite-menu-text-color: <?php the_field('multisite_menu_text_color', 'option'); ?>;
+            --event-multisite-menu-active-tab-color: <?php the_field('multisite_active_tab_color', 'option'); ?>;
+            --event-multisite-menu-active-tab-text-color: <?php the_field('multisite_active_tab_text_color', 'option'); ?>;
+            --event-multisite-menu-inactive-tab-hover-color: <?php the_field('multisite_inactive_tab_hover_color', 'option'); ?>;
+            --event-multisite-menu-inactive-tab-hover-text-color: <?php the_field('multisite_inactive_tab_hover_text_color', 'option'); ?>;
             --event-primary-menu-color: <?php the_field('primary_menu_color', 'option'); ?>;
             --event-primary-menu-text-color: <?php the_field('primary_menu_text_color', 'option'); ?>;
         }

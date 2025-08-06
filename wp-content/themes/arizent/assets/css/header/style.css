@@ -75,19 +75,19 @@
 }
 
 .multisite-menu li:not(.current-menu-item):hover {
-    background-color: #ededed;
+    background-color: var(--event-multisite-menu-inactive-tab-hover-color);
 }
 
 .multisite-menu li:not(.current-menu-item):hover a {
-    color: #121212;
+    color: var(--event-multisite-menu-inactive-tab-hover-text-color);
 }
 
 .multisite-menu .current-menu-item {
-    background-color: #FFFFFF;
+    background-color: var(--event-multisite-menu-active-tab-color);
 }
 
 .multisite-menu .current-menu-item > a{
-    color: #121212;
+    color: var(--event-multisite-menu-active-tab-text-color);
     font-weight: bold;
 }
 
