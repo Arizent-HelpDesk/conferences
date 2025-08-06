@@ -150,6 +150,10 @@
     box-sizing: border-box;
     cursor: pointer;
     transition: transform 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
   }
 
   .no-results-speaker-item {
@@ -560,6 +564,18 @@
 }
 
 @media only screen and (max-width: 580px) {
+    /* Speaker grid */
+    .speaker-card {
+        flex-direction: row;
+        flex: 1;
+        max-width: 450px;
+        border: unset;
+    }
+
+    .speaker-image-wrapper {
+        max-width: 50%;
+    }
+
     .speaker-image-overlay {
         height: 36px;
         width: 36px;
