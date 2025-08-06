@@ -561,6 +561,11 @@
   }
 }
 @media only screen and (max-width: 580px) {
+  .speaker-image-overlay, .modal-rank-box {
+    height: 36px;
+    width: 36px;
+    font-size: 24px;
+  }
   /* Speaker Modal */
   .speaker-modal-close svg {
     width: 24px;
@@ -570,7 +575,7 @@
     padding: 24px 24px 10px;
   }
   .speaker-modal-image-wrapper {
-    width: 180px;
+    min-width: 180px;
   }
   .speaker-modal-info-wrapper {
     padding-top: 8px;
@@ -591,7 +596,7 @@
     margin-bottom: unset;
   }
   .speaker-modal-image-wrapper {
-    width: 120px;
+    min-width: 120px;
   }
   .speaker-modal-info-wrapper {
     padding-top: 0px;
