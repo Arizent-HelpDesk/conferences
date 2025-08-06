@@ -98,10 +98,10 @@ if (!empty($sponsor_query_args)) {
             $image = get_field('sponsor_logo');
             $link = get_field('sponsor_website');
 
-            if ($image && $link) {
+            if ($image) {
                 $carousel_items[] = [
                     'image' => $image,
-                    'link' => $link,
+                    'link' => $link ?: '#',
                 ];
             }
         }
