@@ -170,6 +170,7 @@
   position: relative;
   background-size: contain;
   background-position: center;
+  border-radius: 2px 2px 0 0;
 }
 
 .speaker-image-wrapper img {
@@ -178,6 +179,7 @@
   -o-object-fit: cover;
      object-fit: cover;
   display: block;
+  border-radius: 2px 2px 0 0;
 }
 
 .speaker-image-overlay {
@@ -574,9 +576,14 @@
   }
   .speaker-image-wrapper {
     flex: 1;
+    border-radius: 2px 0 0 2px;
+  }
+  .speaker-image-wrapper img {
+    border-radius: 2px 0 0 2px;
   }
   .speaker-info {
     flex: 1.5;
+    padding: 16px 16px 4px;
   }
   .speaker-info-job {
     -webkit-line-clamp: 1;
