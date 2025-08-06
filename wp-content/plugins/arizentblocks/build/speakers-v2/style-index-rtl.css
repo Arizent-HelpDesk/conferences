@@ -605,9 +605,11 @@
   }
   .speaker-modal-header-content-wrapper {
     padding: 24px 24px 10px;
+    margin-bottom: unset;
+    align-items: flex-end;
   }
   .speaker-modal-image-wrapper {
-    width: 180px;
+    width: 40%;
   }
   .speaker-modal-info-wrapper {
     padding-top: 8px;
@@ -625,7 +627,6 @@
   /* Modal */
   .speaker-modal-header-content-wrapper {
     padding: 34px 24px 18px;
-    margin-bottom: unset;
   }
   .speaker-modal-image-wrapper {
     width: 120px;
