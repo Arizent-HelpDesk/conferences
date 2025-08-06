@@ -46,6 +46,7 @@ if ($btn_style === 'custom') {
         ?>
         <?php if ($cta_link) : ?>
         <a class="benefit-card-link" href="<?php echo esc_url($cta_link['url']); ?>" target="<?php echo $cta_link['target']; ?>">
+            <div>
         <?php else : ?>
         <div class="benefit-card">
         <?php endif; ?>
@@ -114,6 +115,7 @@ if ($btn_style === 'custom') {
                 <?php endif; ?>
             </div>
         <?php if ($cta_link) : ?>
+        </div>
         </a>
         <?php else: ?>
         </div>

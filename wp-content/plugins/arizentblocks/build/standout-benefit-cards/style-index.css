@@ -26,7 +26,7 @@
   flex-wrap: wrap;
 }
 
-.benefit-card {
+.benefit-card, .benefit-card-link {
   border: 1px solid #C0C0C0;
   flex: 1 1 calc(33.333% - 42px);
   max-width: 400px;
@@ -35,23 +35,7 @@
   cursor: pointer;
 }
 
-.benefit-card:hover {
-  transform: scale(1.03);
-  border: 1px solid #121212;
-}
-
-.benefit-card-link {
-  border: 1px solid #C0C0C0;
-  flex: 1 1 calc(33.333% - 42px);
-  max-width: 400px;
-  min-width: 320px;
-  transition: transform 0.3s;
-  cursor: pointer;
-  text-decoration: none;
-  color: inherit;
-}
-
-.benefit-card-link:hover {
+.benefit-card:hover, .benefit-card-link:hover {
   transform: scale(1.03);
   border: 1px solid #121212;
 }
@@ -157,7 +141,7 @@
   .standout-benefit-cards {
     align-items: stretch;
   }
-  .benefit-card {
+  .benefit-card, .benefit-card-link {
     position: relative;
   }
   .benefit-content-wrapper {
