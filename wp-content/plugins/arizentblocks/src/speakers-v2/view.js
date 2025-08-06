@@ -170,15 +170,15 @@ document.addEventListener("DOMContentLoaded", function () {
 			const scrollDelay = 10; // interval in ms
 
 			const startAutoScroll = () => {
-				if (scrollInterval) return; // prevent duplicates
-				scrollInterval = setInterval(() => {
+				if (modal.scrollInterval) return; // prevent duplicates
+				modal.scrollInterval = setInterval(() => {
 					body.scrollTop += scrollSpeed;
 				}, scrollDelay);
 			};
 
 			const stopAutoScroll = () => {
-				clearInterval(scrollInterval);
-				scrollInterval = null;
+				clearInterval(modal.scrollInterval);
+				modal.scrollInterval = null;
 			};
 
 			// Bind pointer events (works for both mouse and touch)
@@ -192,7 +192,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	document.querySelectorAll(".speaker-block").forEach((block) => {
 		const blockId = block.id;
 		const modal = createModal(blockId);
-		let scrollInterval;
+		modal.scrollInterval = null;
 		const yearSelect = block.querySelector(".speaker-year-select");
 		const tabButtons = block.querySelectorAll(".tab-navigation .taxonomy-tab");
 		const yearGroups = block.querySelectorAll(".speaker-year-group");
@@ -319,9 +319,9 @@ document.addEventListener("DOMContentLoaded", function () {
 				prompt.classList.add('at-bottom'); // reset position
 				prompt.style.display = 'flex';     // reset visibility
 			}
-			if (scrollInterval) {
-				clearInterval(scrollInterval);
-				scrollInterval = null;
+			if (modal.scrollInterval) {
+				clearInterval(modal.scrollInterval);
+				modal.scrollInterval = null;
 			}
 
 			modal.classList.add("hidden");
