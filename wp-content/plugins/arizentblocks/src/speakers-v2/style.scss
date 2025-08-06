@@ -430,6 +430,25 @@
     font-size: 16px;
     line-height: 24px;
     font-family: var(--primary-font);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.modal-rank-box {
+    border: 1px solid #C0C0C0;
+    height:48px;
+    width: 48px;
+    background-color: #121212;
+    border-radius: 2px;
+    color: #FFFFFF;
+    font-size: 24px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
 }
 
 /* Modal Sessions */

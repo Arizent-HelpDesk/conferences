@@ -85,7 +85,10 @@ document.addEventListener("DOMContentLoaded", function () {
 					return yearB - yearA;
 				})
 				.map(award => 
-					`<div class="speaker-previous-award">Rank #${award.award_rank} - ${award.year_awarded.name} ${award.award_name.name}</div>`
+					`<div class="speaker-previous-award">
+						<div class="modal-rank-box"><span>${award.award_rank}</span></div>
+						<div class="modal-award-name">${award.year_awarded.name} ${award.award_name.name}</div>
+					</div>`
 				)
 				.join('')
 			: '';
