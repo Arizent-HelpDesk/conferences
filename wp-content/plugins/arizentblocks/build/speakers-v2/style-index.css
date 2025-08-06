@@ -573,7 +573,10 @@
     border: unset;
   }
   .speaker-image-wrapper {
-    max-width: 50%;
+    flex: 1;
+  }
+  .speaker-info {
+    flex: 1.5;
   }
   .speaker-image-overlay {
     height: 36px;
