@@ -27,13 +27,16 @@ document.addEventListener("DOMContentLoaded", function () {
 	function checkScrollPosition(causalEl, effectedEl) {
 		if (!causalEl || !effectedEl) return;
 
-		if (causalEl.scrollHeight <= parseInt(getComputedStyle(causalEl).maxHeight) + 80) {
-			effectedEl.style.display = 'none';
-			return;
-		}
+		const isShort = causalEl.scrollHeight <= parseInt(getComputedStyle(causalEl).maxHeight) + 80;
 
-		const isAtBottom = causalEl.scrollTop + causalEl.clientHeight >= causalEl.scrollHeight;
-		effectedEl.classList.toggle('at-bottom', isAtBottom);
+		// Toggle visibility based on whether scrolling is needed
+		effectedEl.style.display = isShort ? 'none' : 'flex';
+
+		// Only bother toggling scroll class if scroll is needed
+		if (!isShort) {
+			const isAtBottom = causalEl.scrollTop + causalEl.clientHeight >= causalEl.scrollHeight;
+			effectedEl.classList.toggle('at-bottom', isAtBottom);
+		}
 	}
 
 	const formatSessionDate = (dateString) => {
@@ -290,6 +293,12 @@ document.addEventListener("DOMContentLoaded", function () {
 				body.removeEventListener('scroll', modal.onModalScroll);
 				modal.onModalScroll = null;
 			}
+			const prompt = modal.querySelector('.speaker-scroll-prompt-arrow');
+			if (prompt) {
+				prompt.classList.add('at-bottom'); // reset position
+				prompt.style.display = 'flex';     // reset visibility
+			}
+
 			modal.classList.add("hidden");
 			// Remove the speaker_id parameter from the URL
 			const url = new URL(window.location.href);
