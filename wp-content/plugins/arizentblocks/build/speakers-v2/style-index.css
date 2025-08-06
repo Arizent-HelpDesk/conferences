@@ -457,7 +457,6 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  margin-top: 3px;
 }
 
 /* Modal Sessions */
@@ -622,6 +621,12 @@
     font-size: 14px;
     line-height: 22px;
     text-align: left;
+  }
+  .speaker-previous-award {
+    align-items: flex-start;
+  }
+  .modal-rank-box {
+    margin-top: 3px;
   }
 }
 @media only screen and (max-width: 500px) {
