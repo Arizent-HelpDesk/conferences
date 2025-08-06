@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			);
 		}
 
-		const sessionsHTML = speakerData.sessions.length
+		const sessionsHTML = Array.isArray(speakerData.sessions) && speakerData.sessions.length
             ? speakerData.sessions.map(session => `
                 <div class="speaker-modal-session-wrapper">
                     <div class="speaker-modal-session-details-wrapper">
@@ -145,7 +145,7 @@ document.addEventListener("DOMContentLoaded", function () {
 					</div>
 				</div>` 
 				: ''}
-			${speakerData.sessions.length ? `
+			${sessionsHTML ? `
                 <div class="speaker-modal-sessions">
                     <div>
                         <div class="speaker-modal-section-header">Featured Sessions</div>

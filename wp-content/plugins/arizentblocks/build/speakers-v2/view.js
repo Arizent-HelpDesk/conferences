@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (speakerData.socials?.twitter) {
       socials.push(`<a href="${speakerData.socials.twitter}" target="_blank">Twitter</a>`);
     }
-    const sessionsHTML = speakerData.sessions.length ? speakerData.sessions.map(session => `
+    const sessionsHTML = Array.isArray(speakerData.sessions) && speakerData.sessions.length ? speakerData.sessions.map(session => `
                 <div class="speaker-modal-session-wrapper">
                     <div class="speaker-modal-session-details-wrapper">
                         <div class="speaker-modal-session-detail-item">
@@ -122,7 +122,7 @@ document.addEventListener("DOMContentLoaded", function () {
 					${allAwardsHTML}
 					</div>
 				</div>` : ''}
-			${speakerData.sessions.length ? `
+			${sessionsHTML ? `
                 <div class="speaker-modal-sessions">
                     <div>
                         <div class="speaker-modal-section-header">Featured Sessions</div>
