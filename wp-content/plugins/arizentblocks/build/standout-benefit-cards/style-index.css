@@ -171,8 +171,12 @@
   }
 }
 @media only screen and (max-width: 1080px) {
+  .standout-benefit-cards {
+    flex-direction: column;
+  }
   .benefit-card {
     cursor: default;
+    max-width: 500px;
   }
   .benefit-card-link-overlay {
     display: none;
@@ -202,11 +206,6 @@
   }
   .rotate {
     transform: rotate(180deg);
-  }
-}
-@media only screen and (max-width: 687px) {
-  .benefit-card {
-    max-width: 450px;
   }
 }
 

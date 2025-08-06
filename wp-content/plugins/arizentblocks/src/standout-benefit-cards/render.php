@@ -80,7 +80,7 @@ if ($btn_style === 'custom') {
                         <?php if ($benefit_list_title) : ?>
                             <div class="card-benefit-title-dropdown-wrapper">
                                 <div class="card-benefit-title"><?php echo esc_html($benefit_list_title); ?></div>
-                                <svg class="card-benefit-arrow" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="12px" height="8px" viewBox="0 0 12 8" version="1.1">
+                                <svg class="card-benefit-arrow" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="12px" viewBox="0 0 12 8" version="1.1">
                                     <title>down_arrow copy 7</title>
                                     <g id="benefit_arrow" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
                                         <g id="01d_AB_Mobiile-320px_4-up_montly_v8" transform="translate(-147, -550)" fill="#121212" fill-rule="nonzero" stroke="#121212">
