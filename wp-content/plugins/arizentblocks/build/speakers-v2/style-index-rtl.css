@@ -280,27 +280,6 @@
   opacity: 1;
 }
 
-.speaker-modal {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 199;
-  visibility: hidden;
-  opacity: 0;
-  transition: visibility 0s, opacity 0.2s ease-in-out;
-}
-
-.speaker-modal:not(.hidden) {
-  visibility: visible;
-  opacity: 1;
-}
-
 /* Modal Content */
 .speaker-modal-content {
   position: relative;
@@ -553,4 +532,54 @@
   align-items: center;
   justify-content: center;
   text-align: center;
+}
+
+@media only screen and (max-width: 769px) {
+  .speaker-modal-session-details-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+@media only screen and (max-width: 580px) {
+  /* Speaker Modal */
+  .speaker-modal-close svg {
+    width: 24px;
+    height: 24px;
+  }
+  .speaker-modal-header-content-wrapper {
+    padding: 24px 24px 10px;
+  }
+  .speaker-modal-image-wrapper img {
+    width: 180px;
+  }
+  .speaker-modal-info-wrapper {
+    padding-top: 8px;
+  }
+  .speaker-modal-body {
+    padding: 24px 24px 56px;
+  }
+  .speaker-modal-job, .speaker-modal-company, .speaker-modal-description {
+    font-size: 14px;
+    line-height: 22px;
+    text-align: right;
+  }
+}
+@media only screen and (max-width: 500px) {
+  /* Modal */
+  .speaker-modal-header-content-wrapper {
+    padding: 34px 24px 18px;
+    margin-bottom: unset;
+  }
+  .speaker-modal-image-wrapper img {
+    width: 120px;
+  }
+  .speaker-modal-info-wrapper {
+    padding-top: 0px;
+  }
+  .speaker-modal-body {
+    padding: 5px 24px 56px;
+    -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0) 2%, #121212 5%, #121212 85%, rgba(0, 0, 0, 0) 98%);
+            mask-image: linear-gradient(rgba(0, 0, 0, 0) 2%, #121212 5%, #121212 85%, rgba(0, 0, 0, 0) 98%);
+  }
 }
