@@ -123,7 +123,8 @@ $target_year = get_field('target_year');
 $max_count = get_field('max_count') ?? null;
 
 $click_behavior = get_field('click_behavior') ?? 'modal';
-$show_sessions = get_field('show_sessions') ?? false;
+$show_sessions = get_field('show_sessions');
+$show_sessions = is_null($show_sessions) ? true : (bool) $show_sessions;
 $tabbed_display = get_field('show_tabs') ?? false;
 $show_search = get_field('show_search') ?? false;
 if ($tabbed_display) {
