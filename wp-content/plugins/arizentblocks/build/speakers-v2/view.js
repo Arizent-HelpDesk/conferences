@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
     body.innerHTML = `
 			${speakerData.description ? `<div class="speaker-modal-description">${speakerData.description}</div>` : ''}
 			${allAwardsHTML ? `<div class="speaker-modal-previous-awards-wrapper">
-					<div class="speaker-modal-section-header">Additional Distinguished Recognitions</div>
+					<div class="speaker-modal-section-header">Distinguished Recognitions</div>
 					<div class="speaker-modal-awards-list-wrapper">
 					${allAwardsHTML}
 					</div>
