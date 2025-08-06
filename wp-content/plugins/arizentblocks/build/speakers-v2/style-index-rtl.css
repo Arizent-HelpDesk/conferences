@@ -550,7 +550,7 @@
   .speaker-modal-header-content-wrapper {
     padding: 24px 24px 10px;
   }
-  .speaker-modal-image-wrapper img {
+  .speaker-modal-image-wrapper {
     width: 180px;
   }
   .speaker-modal-info-wrapper {
@@ -571,7 +571,7 @@
     padding: 34px 24px 18px;
     margin-bottom: unset;
   }
-  .speaker-modal-image-wrapper img {
+  .speaker-modal-image-wrapper {
     width: 120px;
   }
   .speaker-modal-info-wrapper {
