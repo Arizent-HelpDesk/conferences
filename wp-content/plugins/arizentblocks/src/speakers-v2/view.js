@@ -110,6 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				)
 				.join('')
 			: '';
+			
 		modalClose.style.fill = blockConfig.modal_header_text_color
 		header.style.backgroundImage = `url(${speakerData.background_texture})`; 
 		header.innerHTML = `
