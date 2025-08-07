@@ -23,12 +23,14 @@ $nav_padding_raw = get_field('primary_menu_padding', 'option');
 $nav_breakpoint_raw = get_field('mobile_nav_breakpoint', 'option');
 $footer_nav_top_padding_raw = get_field('footer_nav_top_padding', 'option');
 $footer_nav_bottom_padding_raw = get_field('footer_nav_bottom_padding', 'option');
+$global_border_radius_raw = get_field('global_border_radius', 'option');
 
 $logo_height = ($logo_height_raw !== '') ? intval($logo_height_raw) . 'px' : '55px';
 $nav_padding = ($nav_padding_raw !== '') ? intval($nav_padding_raw) . 'px' : '32px';
 $nav_breakpoint = ($nav_breakpoint_raw !== '') ? intval($nav_breakpoint_raw) . 'px' : '1200px';
 $footer_nav_top_padding = ($footer_nav_top_padding_raw !== '') ? intval($footer_nav_top_padding_raw) . 'px' : '82px';
 $footer_nav_bottom_padding = ($footer_nav_bottom_padding_raw !== '') ? intval($footer_nav_bottom_padding_raw) . 'px' : '30px';
+$global_border_radius = ($global_border_radius_raw !== '') ? intval($global_border_radius_raw) . 'px' : '5px';
 ?>
 
 <!DOCTYPE html>
@@ -77,6 +79,7 @@ $footer_nav_bottom_padding = ($footer_nav_bottom_padding_raw !== '') ? intval($f
             --event-primary-menu-mobile-breakpoint: <?= esc_attr($nav_breakpoint); ?>;
             --event-footer-menu-top-padding: <?= esc_attr($footer_nav_top_padding); ?>;
             --event-footer-menu-bottom-padding: <?= esc_attr($footer_nav_bottom_padding); ?>;
+            --global-border-radius: <?= esc_attr($global_border_radius); ?>;
         }
 
         /* Mobile Menu Styles */
