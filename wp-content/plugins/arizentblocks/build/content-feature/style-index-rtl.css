@@ -92,9 +92,18 @@
   gap: 15px;
 }
 
+.align-start {
+  align-items: flex-start !important;
+}
+
 .content-feature-list-item-image {
   height: 94px;
   width: 94px;
+}
+
+.content-feature-list-item-checkmark {
+  height: 32px;
+  width: 32px;
 }
 
 .content-feature-list-item-copy {
