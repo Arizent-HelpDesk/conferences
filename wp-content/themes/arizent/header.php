@@ -16,6 +16,15 @@ if ($maybe_dynamic_menu && wp_get_nav_menu_items($maybe_dynamic_menu->term_id)) 
 
 global $menu;
 $menu = wp_get_nav_menu_object($menu_name);
+
+/* Nav Style Variables */
+$logo_height_raw = get_field('primary_menu_logo_height', 'option');
+$nav_padding_raw = get_field('primary_menu_padding', 'option');
+$nav_breakpoint_raw = get_field('mobile_nav_breakpoint', 'option');
+
+$logo_height = ($logo_height_raw !== '') ? intval($logo_height_raw) . 'px' : '55px';
+$nav_padding = ($nav_padding_raw !== '') ? intval($nav_padding_raw) . 'px': '32px';
+$nav_breakpoint = ($nav_breakpoint_raw !== '') ? intval($nav_breakpoint_raw) . 'px' : '1200px';
 ?>
 
 <!DOCTYPE html>
@@ -47,6 +56,9 @@ $menu = wp_get_nav_menu_object($menu_name);
             --event-multisite-menu-inactive-tab-hover-text-color: <?php the_field('multisite_inactive_tab_hover_text_color', 'option'); ?>;
             --event-primary-menu-color: <?php the_field('primary_menu_color', 'option'); ?>;
             --event-primary-menu-text-color: <?php the_field('primary_menu_text_color', 'option'); ?>;
+            --event-primary-menu-logo-height: <?= esc_attr($logo_height); ?>;
+            --event-primary-menu-padding: <?= esc_attr($nav_padding); ?>;
+            --event-primary-menu-mobile-breakpoint: <?= esc_attr($nav_breakpoint); ?>;
         }
     </style>
 </head>

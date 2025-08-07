@@ -11,20 +11,17 @@
     align-items: center;
     background-color: var(--event-primary-menu-color);
     color: var(--event-primary-menu-text-color);
-    padding: 27px 32px 28px;
+    padding: var(--event-primary-menu-padding) 32px;
 }
 
 /* Branding */
 .site-branding a {
-    color: white;
     text-decoration: none;
-    font-size: 1.5rem;
-    font-weight: bold;
 }
 
 /* Restrict logo height */
 .custom-logo {
-    max-height: 55px;
+    max-height: var(--event-primary-menu-logo-height);
     height: auto; /* Maintain aspect ratio */
     width: auto;  /* Ensure width scales proportionally */
 }
@@ -32,8 +29,6 @@
 /* Center-align the logo if necessary */
 .custom-logo-link {
     display: inline-block;
-    max-height: 64px;
-    vertical-align: middle;
 }
 
 /* Multisite Navigation Menu */
@@ -72,6 +67,7 @@
     padding: 0 16px;
     text-decoration: none;
     text-transform: uppercase;
+    display: inline-block;
 }
 
 .multisite-menu li:not(.current-menu-item):hover {
@@ -295,7 +291,7 @@
 }
 
 /* Mobile Menu Styles */
-@media (max-width: 1200px) {
+@media (max-width: var(--event-primary-menu-mobile-breakpoint)) {
     .menu-toggle {
         display: inline-block;
     }
