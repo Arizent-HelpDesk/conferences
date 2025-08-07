@@ -601,6 +601,9 @@
   .mobile-header {
     display: flex;
   }
+  .desktop-header {
+    display: none;
+  }
   .speaker-modal-header-content-wrapper {
     flex-direction: row;
     justify-content: flex-start;
