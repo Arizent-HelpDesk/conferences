@@ -120,7 +120,7 @@
 
 /* REG BTN */
 .primary-menu li.nav-button a {
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     background: var(--event-primary-color);
     color: #FFFFFF;
     padding: 14px 38px;
@@ -204,7 +204,7 @@
     background-color: #121212;
     color: #FFFFFF;
     border: 1px solid #121212;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     width: 200px;
     height: 48px;
     text-align: center;
