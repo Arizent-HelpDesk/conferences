@@ -46,21 +46,27 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
 	// Helper to render modal content
-	function renderModalContent(modal, speakerData, isAward, blockConfig) {
+	function renderModalContent(modal, speakerData, isAward, blockConfig, modalClose) {
 		const header = modal.querySelector(".speaker-modal-header");
 		const body = modal.querySelector(".speaker-modal-body");
 		const speakerScrollPrompt = modal.querySelector('.speaker-scroll-prompt-arrow');
 		const isRegistrationOpen = blockConfig.regstration_open;
 		const showFutureAwards = blockConfig.show_future_awards;
+		const linkedinIcon = blockConfig.social_icons?.linkedin;
+		const xIcon = blockConfig.social_icons?.x;
 		const socials = [];
-		if (speakerData.socials?.linkedin) {
+		if (speakerData.socials?.linkedin && blockConfig.social_icons?.linkedin) {
 			socials.push(
-				`<a href="${speakerData.socials.linkedin}" target="_blank">LinkedIn</a>`,
+				`<a href="${speakerData.socials.linkedin}" target="_blank">
+					<img src="${blockConfig.social_icons?.linkedin}" />
+				</a>`,
 			);
 		}
-		if (speakerData.socials?.twitter) {
+		if (speakerData.socials?.twitter && blockConfig.social_icons?.x) {
 			socials.push(
-				`<a href="${speakerData.socials.twitter}" target="_blank">Twitter</a>`,
+				`<a href="${speakerData.socials.twitter}" target="_blank">
+					<img src="${blockConfig.social_icons?.x}" />
+				</a>`,
 			);
 		}
 
@@ -91,9 +97,6 @@ document.addEventListener("DOMContentLoaded", function () {
 					award.year_awarded.term_id === speakerData.award?.award_year?.term_id
 					);
 					const isFuture = parseInt(award.year_awarded.name) === new Date().getFullYear();
-					console.log('show_future_awards', showFutureAwards);
-					console.log('isFuture', isFuture);
-					console.log(!isDuplicateOfPrimary && (showFutureAwards || !isFuture));
 					return !isDuplicateOfPrimary && (showFutureAwards || !isFuture);
 				})
 				.sort((a, b) => {
@@ -109,10 +112,11 @@ document.addEventListener("DOMContentLoaded", function () {
 				)
 				.join('')
 			: '';
-
+		modalClose.style.fill = `#${blockConfig.modal_header_text_color}`
+		header.style.backgroundImage = `url(${speakerData.background_texture})`; 
 		header.innerHTML = `
 			<div class="speaker-modal-header-content-wrapper">
-				<div class="speaker-modal-image-wrapper" style="background-image: url('${speakerData.background_texture}');">
+				<div class="speaker-modal-image-wrapper">
 					<img src="${speakerData.speaker_image}" alt="${speakerData.name}">
 					${isAward && speakerData.award?.award_rank
 						? `<div class="speaker-image-overlay rank-box">
@@ -137,6 +141,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 		body.innerHTML = `
 			${speakerData.description ? `<div class="speaker-modal-description">${speakerData.description}</div>` : ''}
+			${isAward && speakerData.award?.award_editorial_link 
+				? `<div class="speaker-modal-award-editorial-link">
+						<a href="${speakerData.award.award_editorial_link}" target="_blank">
+							<span>Read full bio</span>
+							<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#121212"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z"></path></svg>
+						</a>
+					</div>` 
+				: ''}
 			${allAwardsHTML 
 				? `<div class="speaker-modal-previous-awards-wrapper">
 					<div class="speaker-modal-section-header">Distinguished Recognitions</div>
@@ -297,7 +309,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				console.error('Failed to parse block config:', e);
 			}
 
-			renderModalContent(modal, speakerData, isAward, blockConfig);
+			renderModalContent(modal, speakerData, isAward, blockConfig, modalClose);
 
 			const url = new URL(window.location.href);
 			url.searchParams.set("speaker_id", speakerData.id);
