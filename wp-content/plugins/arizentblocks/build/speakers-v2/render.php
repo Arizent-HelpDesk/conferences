@@ -124,6 +124,7 @@ $max_count = get_field('max_count') ?? null;
 
 $click_behavior = get_field('click_behavior') ?? 'modal';
 $show_sessions = get_field('show_sessions');
+$modal_header_text_color = get_field('modal_header_text_color') ?: '#FFFFF';
 $show_sessions = is_null($show_sessions) ? true : (bool) $show_sessions;
 $tabbed_display = get_field('show_tabs') ?? false;
 $show_search = get_field('show_search') ?? false;
@@ -221,6 +222,7 @@ $block_obj = [
     'regstration_open' => $registration_open,
     'show_future_awards' => $show_future_awards,
     'show_sessions' => $show_sessions,
+    'modal_header_text_color' => $modal_header_text_color,
 ];
 
 $qualified_speakers_by_year = [];
@@ -294,6 +296,7 @@ if ($population_method === 'all') {
                         $award_term = $award['award_name'] ?? null;
                         $award_year = $award['year_awarded'] ?? null;
                         $award_rank = $award['award_rank'] ?? null;
+                        $award_editorial_link = $award['editorial_brand_award_highlight_link'] ?? null;
                         if (!$award_term || !in_array($award_term->term_id, $allowed_term_ids)) continue;
                         if (!is_object($award_year) || $award_year->term_id !== $year_id) continue;
 
@@ -302,6 +305,7 @@ if ($population_method === 'all') {
                             'award_term' => $award_term,
                             'award_year' => $award_year,
                             'award_rank' => $award_rank,
+                            'award_editorial_link' => $award_editorial_link,
                         ];
                         $speaker_obj['background_texture'] = $speaker_background_texture;
                         if ($show_sessions) {
@@ -571,7 +575,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
 ?>
 
 
-<section id="<?php echo esc_attr($anchor); ?>" class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>" data-block-config=<?= esc_attr(json_encode($block_obj)); ?>>
+<section id="<?php echo esc_attr($anchor); ?>" class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>" data-block-config=<?= esc_attr(json_encode($block_obj)); ?> style="--modal-header-text-color: <?= esc_attr($modal_header_text_color); ?>;">
     <?php if ($block_title || $block_subtitle) : ?>
         <div class="header-wrapper">
             <?php if ($block_title) : ?>

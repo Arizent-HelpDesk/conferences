@@ -319,6 +319,9 @@
   background-color: #F5F5F5;
   width: 100%;
   border-radius: var(--global-border-radius) var(--global-border-radius) 0 0;
+  /* TEST FULL TAKE-OVER BG IMAGE */
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .speaker-modal-header-content-wrapper {
@@ -328,9 +331,9 @@
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
-  margin-bottom: -43px;
   gap: 24px;
   z-index: 201;
+  color: var(--modal-header-text-color);
 }
 
 /* Modal Image */
@@ -340,8 +343,6 @@
   max-width: 240px;
   overflow: hidden;
   position: relative;
-  background-size: contain;
-  background-position: center;
 }
 
 .speaker-modal-image-wrapper img {
@@ -415,6 +416,28 @@
   padding-top: 18px;
   font-size: 20px;
   line-height: 28px;
+}
+
+/* Award Editorial Link in Description */
+.speaker-modal-award-editorial-link {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin: 20px 0 10px;
+}
+
+.speaker-modal-award-editorial-link a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #121212;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #121212;
+  padding: 12px 20px;
+  font-size: 14px;
+  gap: 8px;
+  border-radius: var(--global-border-radius);
 }
 
 /* Modal Other Awards */
