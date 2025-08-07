@@ -124,7 +124,7 @@ $max_count = get_field('max_count') ?? null;
 
 $click_behavior = get_field('click_behavior') ?? 'modal';
 $show_sessions = get_field('show_sessions');
-$modal_header_text_color = get_field('modal_header_text_color') ?? '#FFFFF';
+$modal_header_text_color = get_field('modal_header_text_color') ?? '#FFFFFF';
 $show_sessions = is_null($show_sessions) ? true : (bool) $show_sessions;
 $tabbed_display = get_field('show_tabs') ?? false;
 $show_search = get_field('show_search') ?? false;
