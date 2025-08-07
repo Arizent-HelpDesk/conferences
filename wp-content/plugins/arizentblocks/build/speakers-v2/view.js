@@ -52,6 +52,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Helper to render modal content
   function renderModalContent(modal, speakerData, isAward, blockConfig, modalClose) {
+    const textColor = blockConfig.modal_header_text_color;
+    if (modal && textColor) {
+      modal.style.setProperty('--modal-header-text-color', textColor);
+    }
     const header = modal.querySelector(".speaker-modal-header");
     const body = modal.querySelector(".speaker-modal-body");
     const speakerScrollPrompt = modal.querySelector('.speaker-scroll-prompt-arrow');
@@ -96,8 +100,6 @@ document.addEventListener("DOMContentLoaded", function () {
 						<div class="modal-rank-box"><span>${award.award_rank}</span></div>
 						<div class="modal-award-name">${award.year_awarded.name} ${award.award_name.name}</div>
 					</div>`).join('') : '';
-    modal.style.color = blockConfig.modal_header_text_color;
-    modalClose.querySelector('svg path').fill = blockConfig.modal_header_text_color;
     header.style.backgroundImage = `url(${speakerData.background_texture})`;
     header.innerHTML = `
 			<div class="speaker-modal-header-content-wrapper mobile-header">

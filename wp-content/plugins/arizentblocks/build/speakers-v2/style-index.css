@@ -333,7 +333,7 @@
   justify-content: flex-start;
   gap: 24px;
   z-index: 201;
-  color: var(--modal-header-text-color);
+  color: var(--modal-header-text-color, #FFF);
 }
 
 /* MOBILE HEADER */
@@ -663,10 +663,12 @@
     width: 24px;
     height: 24px;
   }
+  .speaker-modal-close svg path {
+    fill: var(--modal-header-text-color, #FFF);
+  }
   .speaker-modal-header-content-wrapper {
     padding: 24px 24px 0;
     margin-bottom: unset;
-    align-items: flex-end;
   }
   .speaker-modal-image-wrapper {
     width: 40%;
