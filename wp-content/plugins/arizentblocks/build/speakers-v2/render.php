@@ -87,7 +87,7 @@ $block_title = get_field('title') ?? null;
 $block_subtitle = get_field('subtitle') ?? null;
 
 // === Button Variables ===
-$cta_copy = get_field('cta_copy') ?: '';
+$cta_copy = get_field('cta_text') ?: '';
 $cta_link = get_acf_link(get_field('cta_link'));
 $btn_style = get_field('button_style') ?: 'default';
 $btn_class = '';
