@@ -273,10 +273,6 @@
 
 
 @media (max-width: 1400px) {
-    .custom-logo {
-        max-height: 40px;
-    }
-
     .primary-menu {
         gap: 1rem;
     }
@@ -293,6 +289,10 @@
 
 
 @media (max-width: 687px) {
+    .custom-logo {
+        max-height: 50px;
+    }
+
     .secondary-navigation {
         justify-content: flex-start;
     }
