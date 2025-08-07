@@ -3,7 +3,7 @@
     background-color: #121212;
     color: #FFFFFF;
     text-align: center;
-    padding: 82px 48px 30px;
+    padding: var(--event-footer-menu-top-padding) 48px var(--event-footer-menu-bottom-padding);
     display: flex;
     align-items: center;
     justify-content: center;

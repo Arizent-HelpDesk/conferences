@@ -98,9 +98,18 @@
     gap: 15px;
 }
 
+.align-start {
+    align-items: flex-start !important;
+}
+
 .content-feature-list-item-image {
     height: 94px;
     width: 94px;
+}
+
+.content-feature-list-item-checkmark {
+    height: 32px;
+    width: 32px;
 }
 
 .content-feature-list-item-copy {
@@ -120,7 +129,7 @@
     box-sizing: border-box;
     display: inline-block;
     padding: 14px 20px;
-    border-radius: 2px;
+    border-radius: var(--global-border-radius);
     text-decoration: none;
     text-transform: uppercase;
     font-size: 16px;

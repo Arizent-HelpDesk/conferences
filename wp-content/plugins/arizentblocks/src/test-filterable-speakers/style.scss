@@ -19,7 +19,7 @@
     justify-content: flex-start;
     text-align: center;
     border: 1px solid #ddd; /* Optional: Border for clarity */
-    border-radius: 5px; /* Optional: Rounded corners */
+    border-radius: var(--global-border-radius); /* Optional: Rounded corners */
 }
 
 .speaker-image {
@@ -29,7 +29,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-	border-radius: 5px 5px 0 0;
+	border-radius: var(--global-border-radius) var(--global-border-radius) 0 0;
 }
 
 .speaker-image img {

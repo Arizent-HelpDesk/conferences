@@ -168,7 +168,7 @@
     font-weight: 700;
     color: #fff;
     background-color: var(--module-accent-color);
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     text-decoration: none;
     text-transform: uppercase;
 }

@@ -86,7 +86,7 @@
 .sponsor-tout-item.option {
     padding: 0 20px;
     background-size: cover !important;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
 }
 
 .sponsor-tout-item-title {
@@ -111,7 +111,7 @@
 .sponsor-tout-item-cta-wrapper a {
     background-color: var(--event-primary-color);
     color: var(--event-secondary-color);
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     font-size: 16px;
     line-height: 48px;
     font-weight: 700;

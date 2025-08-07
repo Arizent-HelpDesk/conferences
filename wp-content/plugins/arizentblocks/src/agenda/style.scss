@@ -16,7 +16,7 @@
     color: #121212;
     max-width: 1240px;
     margin: 0 auto;
-    border-radius: 8px;
+    border-radius: var(--global-border-radius);
     width: 100%;
     box-sizing: border-box;
 }
@@ -49,7 +49,7 @@
 .agenda-date-button {
     padding: 12px 33px;
     border: 1px solid #121212;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     background-color: #FFFFFF;
     color: #121212;
     font-size: 1rem;
@@ -94,7 +94,7 @@
     font-weight: bold;
     text-align: left;
     border: 1px solid #e6e6e6;
-    border-radius: 4px 0 0 4px;
+    border-radius: var(--global-border-radius) 0 0 var(--global-border-radius);
     background: white;
     cursor: pointer;
     position: relative;
@@ -145,7 +145,7 @@
     flex: 1;
     padding: 16px 10px 17px 40px;
     border: 1px solid #E6E6E6;
-    border-radius: 0 4px 4px 0;
+    border-radius: 0 var(--global-border-radius) var(--global-border-radius) 0;
     font-size: 1rem;
     width: calc(100% - 52px);
     max-height: 48px;
@@ -159,7 +159,7 @@
     padding: 32px;
     background: #f6f6f6;
     border: 1px solid #f6f6f6;
-    border-radius: 0px 0px 4px 4px;
+    border-radius: 0px 0px var(--global-border-radius) var(--global-border-radius);
     width: 100%;
     box-sizing: border-box;
     transition: max-height 1s ease-in-out, opacity 1s ease-in-out;
@@ -193,7 +193,7 @@
 .filter-buttons button {
     padding: 12px 16px;
     border: 1px solid #121212;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     background-color: #FFFFFF;
     color: #121212;
     font-size: 1rem;
@@ -223,7 +223,7 @@
     background: #f6f6f6;
     border: 1px solid #e6e6e6;
     padding: 8px 12px;
-    border-radius: 4px;
+    border-radius: var(--global-border-radius);
     cursor: pointer;
 }
 
@@ -247,7 +247,7 @@
     background: #FFF;
     border: 1px solid #C0C0C0;
     padding: 9px 16px;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     cursor: pointer;
     font-size: 14px;
 }
@@ -260,7 +260,7 @@
 
 .active-filter-button {
     padding: 8px 16px;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     border: 1px solid #F3F3F3;
     background-color: #F3F3F3;
     color: #121212;
@@ -359,7 +359,7 @@
 /* SESSION ITEMS */
 .agenda-session-item {
     padding: 24px;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     border: 1px solid var(--track-color,#E6E6E6);
     background-color: #ffffff;
 }
@@ -391,7 +391,7 @@
     padding: 7px 12px;
     font-size: 14px;
     line-height: 17px;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
 }
 
 /* Session Eyebrow */
@@ -525,7 +525,7 @@
     width: 63px;
     height: 63px;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: var(--global-border-radius);
     border: 1px solid #E6E6E6;
     background-size: contain;
     background-position: center;
@@ -572,7 +572,7 @@
     padding: 12px 16px;
     border: 1px solid #121212;
     color: #121212;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     background-color: #FFFFFF;
     font-size: 14px;
     font-weight: 700;
@@ -584,7 +584,7 @@
     text-decoration: none;
     padding: 12px 16px;
     border: 1px solid #121212;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     color: #FFFFFF;
     background-color: #121212;
     font-size: 14px;
@@ -674,7 +674,7 @@
 /* Modal Wrapper */
 .agenda-modal-content {
     background: #fff;
-    border-radius: 8px;
+    border-radius: var(--global-border-radius);
     width: 100%;
     max-width: 792px;
     max-height: 80vh;
@@ -699,7 +699,7 @@
     padding: 33px 54px 24px;
     border: 1px solid #C0C0C0;
     background: #F5F5F5;
-    border-radius:  5px 5px 0px 0px;
+    border-radius:  var(--global-border-radius) var(--global-border-radius) 0px 0px;
 }
 
 .agenda-modal-body {
@@ -773,7 +773,7 @@
     color: #FFFFFF;
     font-weight: 700;
     border: 1px solid #121212;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     padding: 10px 16px 10px 12px;
     cursor: pointer;
     font-size: 14px;
@@ -787,7 +787,7 @@
     gap: 8px;
     background-color: #FFF;
     border: 1px solid #121212;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     padding: 10px 16px 10px 12px;
     cursor: pointer;
     font-size: 14px;
@@ -840,7 +840,7 @@
     width: 63px;
     height: 63px;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: var(--global-border-radius);
     border: 1px solid #E6E6E6;
     background-size: contain;
     background-position: center;
@@ -900,7 +900,7 @@
     font-weight: 700;
     padding: 12px 16px;
     border: 1px solid #121212;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
 }
 
 .agenda-modal-reg-btn-wrapper {
@@ -915,7 +915,7 @@
     background-color: #121212;
     color: #FFFFFF;
     border: 1px solid #121212;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     padding: 15px 38px;
     text-align: center;
     font-weight: bold;
@@ -968,13 +968,13 @@
 
     .filter-bar-toggle {
         width: 100%;
-        border-radius: 4px;
+        border-radius: var(--global-border-radius);
         padding: 7px 12px 7px 10px;
     }
 
     .agenda-search input {
         padding: 11.5px 10px 11.5px 46px;
-        border-radius: 4px;
+        border-radius: var(--global-border-radius);
         width: calc(100% - 56px);
     }
 

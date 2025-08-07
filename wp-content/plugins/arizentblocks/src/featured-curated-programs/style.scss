@@ -33,7 +33,7 @@
 
 .featured-program-item {
     border: 1px solid #C0C0C0;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     background-color: #FFFFFF;
     display: flex;
     flex-direction: column;
@@ -104,7 +104,7 @@
     text-decoration: none;
     text-transform: uppercase;
     border: 1px solid var(--event-primary-color);
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     color: #121212;
     font-size: 16px;
     font-weight: 700;

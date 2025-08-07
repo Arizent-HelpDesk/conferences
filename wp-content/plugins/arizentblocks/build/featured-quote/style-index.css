@@ -113,7 +113,7 @@
   text-transform: uppercase;
   padding: 15px 36px;
   text-decoration: none;
-  border-radius: 5px;
+  border-radius: var(--global-border-radius);
 }
 
 .featured-quote-image-wrapper {
