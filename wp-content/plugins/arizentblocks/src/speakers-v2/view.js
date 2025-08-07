@@ -52,20 +52,18 @@ document.addEventListener("DOMContentLoaded", function () {
 		const speakerScrollPrompt = modal.querySelector('.speaker-scroll-prompt-arrow');
 		const isRegistrationOpen = blockConfig.regstration_open;
 		const showFutureAwards = blockConfig.show_future_awards;
-		const linkedinIcon = blockConfig.social_icons?.linkedin;
-		const xIcon = blockConfig.social_icons?.x;
 		const socials = [];
 		if (speakerData.socials?.linkedin && blockConfig.social_icons?.linkedin) {
 			socials.push(
 				`<a href="${speakerData.socials.linkedin}" target="_blank">
-					<img src="${blockConfig.social_icons?.linkedin}" />
+					<img src="${blockConfig.social_icons.linkedin}" />
 				</a>`,
 			);
 		}
 		if (speakerData.socials?.twitter && blockConfig.social_icons?.x) {
 			socials.push(
 				`<a href="${speakerData.socials.twitter}" target="_blank">
-					<img src="${blockConfig.social_icons?.x}" />
+					<img src="${blockConfig.social_icons.x}" />
 				</a>`,
 			);
 		}
@@ -112,7 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				)
 				.join('')
 			: '';
-		modalClose.style.fill = `#${blockConfig.modal_header_text_color}`
+		modalClose.style.fill = blockConfig.modal_header_text_color
 		header.style.backgroundImage = `url(${speakerData.background_texture})`; 
 		header.innerHTML = `
 			<div class="speaker-modal-header-content-wrapper">
