@@ -21,10 +21,14 @@ $menu = wp_get_nav_menu_object($menu_name);
 $logo_height_raw = get_field('primary_menu_logo_height', 'option');
 $nav_padding_raw = get_field('primary_menu_padding', 'option');
 $nav_breakpoint_raw = get_field('mobile_nav_breakpoint', 'option');
+$footer_nav_top_padding_raw = get_field('footer_nav_top_padding', 'option');
+$footer_nav_bottom_padding_raw = get_field('footer_nav_bottom_padding', 'option');
 
 $logo_height = ($logo_height_raw !== '') ? intval($logo_height_raw) . 'px' : '55px';
 $nav_padding = ($nav_padding_raw !== '') ? intval($nav_padding_raw) . 'px': '32px';
 $nav_breakpoint = ($nav_breakpoint_raw !== '') ? intval($nav_breakpoint_raw) . 'px' : '1200px';
+$footer_nav_top_padding = ($footer_nav_top_padding_raw !== '') ? intval($footer_nav_top_padding_raw) . 'px' : '82px';
+$footer_nav_bottom_padding = ($footer_nav_bottom_padding_raw !== '') ? intval($footer_nav_bottom_padding_raw) . 'px' : '30px';
 ?>
 
 <!DOCTYPE html>
@@ -59,6 +63,8 @@ $nav_breakpoint = ($nav_breakpoint_raw !== '') ? intval($nav_breakpoint_raw) . '
             --event-primary-menu-logo-height: <?= esc_attr($logo_height); ?>;
             --event-primary-menu-padding: <?= esc_attr($nav_padding); ?>;
             --event-primary-menu-mobile-breakpoint: <?= esc_attr($nav_breakpoint); ?>;
+            --event-footer-menu-top-padding: <?= esc_attr($footer_nav_top_padding); ?>;
+            --event-footer-menu-bottom-padding: <?= esc_attr($footer_nav_bottom_padding); ?>;
         }
     </style>
 </head>
