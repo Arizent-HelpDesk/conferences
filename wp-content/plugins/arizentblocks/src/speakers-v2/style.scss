@@ -605,18 +605,19 @@
     }
 
     .speaker-modal-header-content-wrapper {
-        flex-direction: row;
-        justify-content: flex-start;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: flex-start;
     }
 
     .speaker-modal-header-inner-content-wrapper {
         width: 100%;
         box-sizing: border-box;
-        padding: 24px 54px 0;
+        padding: 0;
         display: flex;
         flex-direction: row-reverse;
         align-items: flex-end;
-        justify-content: flex-start;
+        justify-content: flex-end;
         gap: 24px;
         z-index: 201;
     }
