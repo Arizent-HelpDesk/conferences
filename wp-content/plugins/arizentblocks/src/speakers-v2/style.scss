@@ -318,6 +318,9 @@
     background-color: #F5F5F5;
     width: 100%;
     border-radius: var(--global-border-radius) var(--global-border-radius) 0 0;
+    /* TEST FULL TAKE-OVER BG IMAGE */
+    background-repeat: no-repeat;
+    background-size: cover;
 }
 
 .speaker-modal-header-content-wrapper {
@@ -325,11 +328,16 @@
     box-sizing: border-box;
     padding: 24px 54px 0;
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
     justify-content: flex-start;
-    margin-bottom: -43px;
     gap: 24px;
     z-index: 201;
+    color: var(--modal-header-text-color, #FFF);
+}
+
+/* MOBILE HEADER */
+.mobile-header {
+    display: none; 
 }
 
 /* Modal Image */
@@ -339,8 +347,6 @@
     max-width: 240px;
     overflow: hidden;
     position: relative;
-    background-size: contain;
-    background-position: center;
 }
 
 .speaker-modal-image-wrapper img {
@@ -352,7 +358,7 @@
 }
 
 .speaker-modal-info-wrapper {
-    padding-top: 24px;
+    padding-bottom: 24px;
     display: flex;
     align-items: flex-start;
     justify-content: flex-start;
@@ -369,8 +375,8 @@
 }
 
 .speaker-modal-name {
-    font-size: 24px;
-    line-height: 32px;
+    font-size: clamp(18px, 24px, 24px);
+    line-height: clamp(26px, 32px, 32px);
     font-weight: bold;
 }
 
@@ -393,8 +399,17 @@
     display: flex;
     align-items: flex-start;
     justify-content: flex-start;
-    padding: 12px 0 8px;
-    gap: 8px;
+    padding: 4px 0 0;
+    gap: 12px;
+}
+
+.speaker-socials-wrapper a {
+    display: inline-block;
+}
+
+.speaker-socials-wrapper a img {
+    width: 32px;
+    height: 32px;
 }
 
 /* Modal Body */
@@ -413,6 +428,28 @@
     padding-top: 18px;
     font-size: 20px;
     line-height: 28px;
+}
+
+/* Award Editorial Link in Description */
+.speaker-modal-award-editorial-link {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 20px 0 10px;
+}
+
+.speaker-modal-award-editorial-link a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #121212;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #121212;
+    padding: 12px 20px;
+    font-size: 14px;
+    gap: 8px;
+    border-radius: var(--global-border-radius);
 }
 
 /* Modal Other Awards */
@@ -558,12 +595,41 @@
 }
 
 @media only screen and (max-width: 769px) {
+    /* MOBILE HEADER */
+    .mobile-header {
+        display: flex;
+    }
+
+    .desktop-header {
+        display: none;
+    }
+
+    .speaker-modal-header-content-wrapper {
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: flex-start;
+    }
+
+    .speaker-modal-header-inner-content-wrapper {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0;
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: stretch;
+        justify-content: flex-end;
+        gap: 24px;
+        z-index: 201;
+    }
+
     .speaker-modal-session-details-wrapper {
         flex-direction: column;
         align-items: flex-start;
         gap: 8px;
     }
 }
+
+
 
 @media only screen and (max-width: 580px) {
     /* Speaker grid */
@@ -609,10 +675,13 @@
         height: 24px;
     }
 
+    .speaker-modal-close svg path{
+        fill: var(--modal-header-text-color, #FFF)
+    }
+
     .speaker-modal-header-content-wrapper {
-        padding: 24px 24px 10px;
+        padding: 24px 24px 0;
         margin-bottom: unset;
-        align-items: flex-end;
     }
 
     .speaker-modal-image-wrapper {
@@ -646,7 +715,7 @@
 @media only screen and (max-width: 500px) {
     /* Modal */
     .speaker-modal-header-content-wrapper {
-        padding: 34px 24px 18px;
+        padding: 34px 24px 0;
     }
 
     .speaker-modal-image-wrapper {

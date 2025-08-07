@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="speaker-modal-content">
         <button class="speaker-modal-close">
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
-            <path d="M8.53268 25.3332L6.66602 23.4665L14.1327 15.9998L6.66602 8.53317L8.53268 6.6665L15.9993 14.1332L23.466 6.6665L25.3327 8.53317L17.866 15.9998L25.3327 23.4665L23.466 25.3332L15.9993 17.8665L8.53268 25.3332Z" fill="#333333"/>
+            <path d="M8.53268 25.3332L6.66602 23.4665L14.1327 15.9998L6.66602 8.53317L8.53268 6.6665L15.9993 14.1332L23.466 6.6665L25.3327 8.53317L17.866 15.9998L25.3327 23.4665L23.466 25.3332L15.9993 17.8665L8.53268 25.3332Z" fill="var(--modal-header-text-color, #FFFFFF);"/>
           </svg>
         </button>
         <div class="speaker-modal-header"></div>
@@ -51,18 +51,26 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   // Helper to render modal content
-  function renderModalContent(modal, speakerData, isAward, blockConfig) {
+  function renderModalContent(modal, speakerData, isAward, blockConfig, modalClose) {
+    const textColor = blockConfig.modal_header_text_color;
+    if (modal && textColor) {
+      modal.style.setProperty('--modal-header-text-color', textColor);
+    }
     const header = modal.querySelector(".speaker-modal-header");
     const body = modal.querySelector(".speaker-modal-body");
     const speakerScrollPrompt = modal.querySelector('.speaker-scroll-prompt-arrow');
     const isRegistrationOpen = blockConfig.regstration_open;
     const showFutureAwards = blockConfig.show_future_awards;
     const socials = [];
-    if (speakerData.socials?.linkedin) {
-      socials.push(`<a href="${speakerData.socials.linkedin}" target="_blank">LinkedIn</a>`);
+    if (speakerData.socials?.linkedin && blockConfig.social_icons?.linkedin) {
+      socials.push(`<a href="${speakerData.socials.linkedin}" target="_blank">
+					<img src="${blockConfig.social_icons.linkedin}" />
+				</a>`);
     }
-    if (speakerData.socials?.twitter) {
-      socials.push(`<a href="${speakerData.socials.twitter}" target="_blank">Twitter</a>`);
+    if (speakerData.socials?.twitter && blockConfig.social_icons?.x) {
+      socials.push(`<a href="${speakerData.socials.twitter}" target="_blank">
+					<img src="${blockConfig.social_icons.x}" />
+				</a>`);
     }
     const sessionsHTML = Array.isArray(speakerData.sessions) && speakerData.sessions.length ? speakerData.sessions.map(session => `
                 <div class="speaker-modal-session-wrapper">
@@ -83,9 +91,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const allAwardsHTML = Array.isArray(speakerData.all_awards) && speakerData.all_awards.length ? speakerData.all_awards.filter(award => {
       const isDuplicateOfPrimary = award.award_name.term_id === speakerData.award?.award_term?.term_id && award.year_awarded.term_id === speakerData.award?.award_year?.term_id;
       const isFuture = parseInt(award.year_awarded.name) === new Date().getFullYear();
-      console.log('show_future_awards', showFutureAwards);
-      console.log('isFuture', isFuture);
-      console.log(!isDuplicateOfPrimary && (showFutureAwards || !isFuture));
       return !isDuplicateOfPrimary && (showFutureAwards || !isFuture);
     }).sort((a, b) => {
       const yearA = parseInt(a.year_awarded.name, 10);
@@ -95,9 +100,29 @@ document.addEventListener("DOMContentLoaded", function () {
 						<div class="modal-rank-box"><span>${award.award_rank}</span></div>
 						<div class="modal-award-name">${award.year_awarded.name} ${award.award_name.name}</div>
 					</div>`).join('') : '';
+    header.style.backgroundImage = `url(${speakerData.background_texture})`;
     header.innerHTML = `
-			<div class="speaker-modal-header-content-wrapper">
-				<div class="speaker-modal-image-wrapper" style="background-image: url('${speakerData.background_texture}');">
+			<div class="speaker-modal-header-content-wrapper mobile-header">
+				${isAward && speakerData.award?.award_rank ? `<div class="speaker-modal-respective-award-top">${speakerData.award.award_year.name + ' ' + speakerData.award.award_term.name}</div>` : ''}
+				<div class="speaker-modal-header-inner-content-wrapper">
+					<div class="speaker-modal-image-wrapper">
+						<img src="${speakerData.speaker_image}" alt="${speakerData.name}">
+						${isAward && speakerData.award?.award_rank ? `<div class="speaker-image-overlay rank-box">
+								<span>${speakerData.award.award_rank}</span>
+								</div>` : speakerData.company_logo ? `<div class="speaker-image-overlay company-logo">
+									<img src="${speakerData.company_logo}" alt="${speakerData.company || ''}">
+								</div>` : ""}
+					</div>
+					<div class="speaker-modal-info-wrapper">
+						<div class="speaker-modal-name">${speakerData.first_name || ""} ${speakerData.last_name || speakerData.name}</div>
+						${speakerData.job_title ? `<div class="speaker-modal-job">${speakerData.job_title}</div>` : ""}
+						${speakerData.company ? `<div class="speaker-modal-company">${speakerData.company}</div>` : ""}
+						${socials.length ? `<div class="speaker-socials-wrapper">${socials.join(" ")}</div>` : ""}
+					</div>
+				</div>
+			</div>
+			<div class="speaker-modal-header-content-wrapper desktop-header">
+				<div class="speaker-modal-image-wrapper">
 					<img src="${speakerData.speaker_image}" alt="${speakerData.name}">
 					${isAward && speakerData.award?.award_rank ? `<div class="speaker-image-overlay rank-box">
 							<span>${speakerData.award.award_rank}</span>
@@ -110,12 +135,18 @@ document.addEventListener("DOMContentLoaded", function () {
 					<div class="speaker-modal-name">${speakerData.first_name || ""} ${speakerData.last_name || speakerData.name}</div>
 					${speakerData.job_title ? `<div class="speaker-modal-job">${speakerData.job_title}</div>` : ""}
 					${speakerData.company ? `<div class="speaker-modal-company">${speakerData.company}</div>` : ""}
-					${socials.length ? `<div class="speaker-socials">${socials.join(" ")}</div>` : ""}
+					${socials.length ? `<div class="speaker-socials-wrapper">${socials.join(" ")}</div>` : ""}
 				</div>
 			</div>
 		`;
     body.innerHTML = `
 			${speakerData.description ? `<div class="speaker-modal-description">${speakerData.description}</div>` : ''}
+			${isAward && speakerData.award?.award_editorial_link ? `<div class="speaker-modal-award-editorial-link">
+						<a href="${speakerData.award.award_editorial_link}" target="_blank">
+							<span>Read full bio</span>
+							<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#121212"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z"></path></svg>
+						</a>
+					</div>` : ''}
 			${allAwardsHTML ? `<div class="speaker-modal-previous-awards-wrapper">
 					<div class="speaker-modal-section-header">Distinguished Recognitions</div>
 					<div class="speaker-modal-awards-list-wrapper">
@@ -249,7 +280,7 @@ document.addEventListener("DOMContentLoaded", function () {
       } catch (e) {
         console.error('Failed to parse block config:', e);
       }
-      renderModalContent(modal, speakerData, isAward, blockConfig);
+      renderModalContent(modal, speakerData, isAward, blockConfig, modalClose);
       const url = new URL(window.location.href);
       url.searchParams.set("speaker_id", speakerData.id);
       url.searchParams.set("block_id", blockId);
