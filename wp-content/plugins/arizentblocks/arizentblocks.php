@@ -364,6 +364,17 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'sponsor', 'sponsors', 'company', 'clients' ),
         ) );
 
+        // SPONSORS V2
+        acf_register_block_type( array(
+            'name'            => 'sponsorsv2',
+            'title'           => __( 'Sponsors V2 Block', 'arizentblocks' ),
+            'description'     => __( 'Display a grid of sponsors.', 'arizentblocks' ),
+            'render_template' => plugin_dir_path( __FILE__ ) . '/build/sponsors-v2/render.php',
+            'category'        => 'layout',
+            'icon'            => 'groups',
+            'keywords'        => array( 'sponsor', 'sponsors', 'company', 'clients', 'v2' ),
+        ) );
+
         // FEATURED SPEAKER
         acf_register_block_type( array(
             'name'            => 'featuredspeakers',
@@ -518,6 +529,7 @@ function arizentblocks_register_block_assets() {
         'featuredquote' => 'build/featured-quote/',
         'cardgrid' => 'build/card-grid/',
         'contentcard' => 'build/content-card/',
+        'sponsorsv2' => 'build/sponsors-v2/',
     ];
 
     // Loop through blocks and enqueue assets only if they exist on the page
