@@ -99,7 +99,7 @@
     color: var(--module-text-color);
     text-decoration: none;
     padding: 15px 32px;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     font-weight: 700;
     text-transform: uppercase;
     cursor: pointer;

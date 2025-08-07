@@ -46,7 +46,7 @@
   font-weight: 700;
   color: var(--module-text-color);
   border: 1px solid var(--module-text-color);
-  border-radius: 5px;
+  border-radius: var(--global-border-radius);
   padding: 15px 42px;
   text-transform: uppercase;
   text-decoration: none;

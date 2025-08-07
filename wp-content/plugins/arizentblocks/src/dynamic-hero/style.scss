@@ -219,7 +219,7 @@
 .hero-button-wrapper { display: flex; }
 
 .hero-button-wrapper a {
-  border-radius: 5px;
+  border-radius: var(--global-border-radius);
   text-transform: uppercase;
   margin-top: 32px;
   padding: 15px 65px;

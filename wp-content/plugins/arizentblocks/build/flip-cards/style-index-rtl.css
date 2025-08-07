@@ -76,7 +76,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: var(--global-border-radius);
   overflow: hidden;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   padding: 24px 16px;
@@ -92,7 +92,7 @@
   display: flex;
   align-items: center; /* Align the title to the bottom */
   justify-content: center;
-  border-radius: 8px;
+  border-radius: var(--global-border-radius);
   overflow: hidden;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   box-sizing: border-box;

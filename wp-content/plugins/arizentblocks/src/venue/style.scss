@@ -53,7 +53,7 @@
     text-transform: uppercase;
     background-color: var(--event-primary-color);
     padding: 16px 38px;
-    border-radius: 5px;
+    border-radius: var(--global-border-radius);
     box-sizing: border-box;
     font-weight: bold;
 }

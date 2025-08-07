@@ -125,7 +125,7 @@
 .session-chip {
   background-color: var(--track-secondary-color);
   border: 1px solid var(--track-color);
-  border-radius: 5px;
+  border-radius: var(--global-border-radius);
   color: var(--track-color);
   font-size: 14px;
   padding: 4px 16px;
@@ -160,7 +160,7 @@
   text-transform: uppercase;
   color: var(--event-secondary-color);
   background-color: var(--event-primary-color);
-  border-radius: 5px;
+  border-radius: var(--global-border-radius);
   padding: 15px 28px;
   text-decoration: none;
   font-weight: 700;

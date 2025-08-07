@@ -218,7 +218,7 @@ $global_border_radius = ($global_border_radius_raw !== '') ? intval($global_bord
             .mobile-menu li.nav-button a {
                 color: #FFF;
                 background: var(--event-primary-color);
-                border-radius: 5px;
+                border-radius: var(--global-border-radius);
                 padding: 8px 38px;
                 margin-top: 10px;
             }
