@@ -203,6 +203,11 @@
     font-family: var(--primary-font);
 }
 
+/* REMOVE RANK BOX FROM NEXT SPEAKERS PRE 2025 */
+.speaker-year-group[data-year-id="9"] .group-wrapper[data-group-id="14"] .rank-box {
+    display: none;
+}
+
 .speaker-image-overlay.company-logo {
     backdrop-filter: blur(10px);
     background: rgba(255, 255, 255, 0.30);
