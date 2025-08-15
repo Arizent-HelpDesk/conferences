@@ -105,6 +105,8 @@
     position: relative;
     justify-content: flex-start;
     height: 100%;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .content-card-subject-tag {
