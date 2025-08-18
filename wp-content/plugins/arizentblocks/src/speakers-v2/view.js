@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="speaker-modal-content">
         <button class="speaker-modal-close">
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
-            <path d="M8.53268 25.3332L6.66602 23.4665L14.1327 15.9998L6.66602 8.53317L8.53268 6.6665L15.9993 14.1332L23.466 6.6665L25.3327 8.53317L17.866 15.9998L25.3327 23.4665L23.466 25.3332L15.9993 17.8665L8.53268 25.3332Z" fill="var(--modal-header-text-color, #FFFFFF);"/>
+            <path d="M8.53268 25.3332L6.66602 23.4665L14.1327 15.9998L6.66602 8.53317L8.53268 6.6665L15.9993 14.1332L23.466 6.6665L25.3327 8.53317L17.866 15.9998L25.3327 23.4665L23.466 25.3332L15.9993 17.8665L8.53268 25.3332Z" fill="#FFFFFF"/>
           </svg>
         </button>
         <div class="speaker-modal-header"></div>
@@ -56,6 +56,10 @@ document.addEventListener("DOMContentLoaded", function () {
 		const speakerScrollPrompt = modal.querySelector('.speaker-scroll-prompt-arrow');
 		const isRegistrationOpen = blockConfig.regstration_open;
 		const showFutureAwards = blockConfig.show_future_awards;
+		const shouldHideRankBox = (
+			speakerData.award?.award_year?.term_id === 9 &&
+			speakerData.award?.award_term?.term_id === 14
+		);
 		const socials = [];
 		if (speakerData.socials?.linkedin && blockConfig.social_icons?.linkedin) {
 			socials.push(
@@ -95,8 +99,8 @@ document.addEventListener("DOMContentLoaded", function () {
 			? speakerData.all_awards
 				.filter(award => {
 					const isDuplicateOfPrimary = (
-					award.award_name.term_id === speakerData.award?.award_term?.term_id &&
-					award.year_awarded.term_id === speakerData.award?.award_year?.term_id
+						award.award_name.term_id === speakerData.award?.award_term?.term_id &&
+						award.year_awarded.term_id === speakerData.award?.award_year?.term_id
 					);
 					const isFuture = parseInt(award.year_awarded.name) === new Date().getFullYear();
 					return !isDuplicateOfPrimary && (showFutureAwards || !isFuture);
@@ -106,14 +110,25 @@ document.addEventListener("DOMContentLoaded", function () {
 					const yearB = parseInt(b.year_awarded.name, 10);
 					return yearB - yearA;
 				})
-				.map(award => 
-					`<div class="speaker-previous-award">
-						<div class="modal-rank-box"><span>${award.award_rank}</span></div>
-						<div class="modal-award-name">${award.year_awarded.name} ${award.award_name.name}</div>
-					</div>`
-				)
+				.map(award => {
+					const isSameAsHiddenPrimary = (
+						shouldHideRankBox &&
+						award.award_name.term_id === speakerData.award?.award_term?.term_id &&
+						award.year_awarded.term_id === speakerData.award?.award_year?.term_id
+					);
+
+					return `
+						<div class="speaker-previous-award">
+							${!isSameAsHiddenPrimary && award.award_rank
+								? `<div class="modal-rank-box"><span>${award.award_rank}</span></div>`
+								: ''
+							}
+							<div class="modal-award-name">${award.year_awarded.name} ${award.award_name.name}</div>
+						</div>`;
+				})
 				.join('')
 			: '';
+
 
 		header.style.backgroundImage = `url(${speakerData.background_texture})`; 
 		header.innerHTML = `
@@ -122,7 +137,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				<div class="speaker-modal-header-inner-content-wrapper">
 					<div class="speaker-modal-image-wrapper">
 						<img src="${speakerData.speaker_image}" alt="${speakerData.name}">
-						${isAward && speakerData.award?.award_rank
+						${isAward && speakerData.award?.award_rank && !shouldHideRankBox
 							? `<div class="speaker-image-overlay rank-box">
 								<span>${speakerData.award.award_rank}</span>
 								</div>`
@@ -144,7 +159,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			<div class="speaker-modal-header-content-wrapper desktop-header">
 				<div class="speaker-modal-image-wrapper">
 					<img src="${speakerData.speaker_image}" alt="${speakerData.name}">
-					${isAward && speakerData.award?.award_rank
+					${isAward && speakerData.award?.award_rank && !shouldHideRankBox
 						? `<div class="speaker-image-overlay rank-box">
 							<span>${speakerData.award.award_rank}</span>
 							</div>`
