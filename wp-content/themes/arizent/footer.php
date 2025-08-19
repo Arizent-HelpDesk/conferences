@@ -47,7 +47,9 @@
         </div>
         <div class="middle-container">
             <div class="footer-description-wrapper">
-                <p><?php the_field('event_tagline', 'option'); ?></p>
+                <?php if ($event_tagline = get_field('event_tagline', 'option')): ?>
+                <p><?php echo esc_html($event_tagline); ?></p>
+                <?php endif; ?>
                 <p><span style="text-transform: uppercase;"><?php the_field('event_name', 'option'); ?></span> has not authorized the use or sale of its list by any outside organization. Anyone claiming to have our list is not legitimate.</p>
             </div>
             <div class="footer-navigation-wrapper">
