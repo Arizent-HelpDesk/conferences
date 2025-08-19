@@ -38,10 +38,10 @@
   font-size: var(--hero-title-size);
   line-height: var(--hero-title-line-height);
   font-weight: 700;
-  padding-bottom: 24px;
 }
 
 .hero-subtitle {
+  padding-top: 24px;
   font-size: var(--hero-subtitle-size);
   line-height: var(--hero-subtitle-line-height);
 }
@@ -132,6 +132,10 @@
   width: 100%;
   position: relative;
   z-index: 2;
+}
+
+.hero-block--small .hero-block-inner {
+  max-width: 1240px;
 }
 
 .hero-content-wrapper {
