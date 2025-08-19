@@ -84,6 +84,29 @@ if ($btn_style === 'custom') {
 } elseif ($btn_style) {
     $btn_class = 'btn--' . $btn_style;
 }
+
+// MAX WIDTH CSS
+$hero_text_max_width_raw = get_field('hero_copy_max_width');
+
+// Default
+$hero_text_max_width_css = '900px';
+
+// If the field isn’t empty, check for px or %
+if (!empty($hero_text_max_width_raw)) {
+    $val = trim($hero_text_max_width_raw);
+
+    if (str_ends_with($val, 'px') || str_ends_with($val, '%')) {
+        $hero_text_max_width_css = $val;
+    } elseif (is_numeric($val)) {
+        // If editor just types a number, assume px
+        $hero_text_max_width_css = $val . 'px';
+    }
+}
+
+// Append the variable to your inline styles
+$style_attr = trim(
+    ($inline_styles ?? '') . ' --hero-text-max-width:' . $hero_text_max_width_css . ';'
+);
 ?>
 
 <section class="hero-block hero-block--<?= esc_attr($hero_size ?: 'default'); ?> hero-block--<?= esc_attr($hero_text_h_align ?: 'halignleft'); ?> hero-block--<?= esc_attr($hero_text_v_align ?: 'valignbottom'); ?> hero-block--bg-h-<?= esc_attr($background_image_h_alignment ?: 'center'); ?> hero-block--bg-v-<?= esc_attr($background_image_v_alignment ?: 'center'); ?>" style="<?php if (!empty($inline_styles)) echo esc_attr($inline_styles); ?>" data-animated-options='<?= json_encode($animated_text_options); ?>'>
