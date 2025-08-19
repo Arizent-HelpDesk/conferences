@@ -23,6 +23,7 @@
 
 .content-cards-header-wrapper div {
   max-width: 980px;
+  font-size: var(--p-size);
 }
 
 .content-cards-cards-flex-wrapper {
