@@ -35,10 +35,10 @@
   font-size: var(--hero-title-size);
   line-height: var(--hero-title-line-height);
   font-weight: 700;
-  padding-bottom: 24px;
 }
 
 .hero-subtitle {
+  padding-top: 24px;
   font-size: var(--hero-subtitle-size);
   line-height: var(--hero-subtitle-line-height);
 }
@@ -106,6 +106,10 @@
   z-index: 2;
 }
 
+.hero-block--small .hero-block-inner {
+  max-width: 1240px;
+}
+
 .hero-content-wrapper {
   width: 100%;
   display: flex;
@@ -117,7 +121,7 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 900px;
+  max-width: var(--hero-text-max-width, 900px);
   display: flex;
   flex-direction: column;
 }

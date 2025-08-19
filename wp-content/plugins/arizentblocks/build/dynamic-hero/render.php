@@ -41,7 +41,7 @@ foreach ($animated_text as $option) {
 
 // Get alignment from block attributes (supports: align)
 $text_alignment = isset($block['align_text']) ? $block['align_text'] : 'center'; // Default alignment is 'center'
-
+$inline_styles = '';
 // Inline styles for the block
 if ($background_asset_type) {
     switch ($background_asset_type) {
@@ -84,9 +84,27 @@ if ($btn_style === 'custom') {
 } elseif ($btn_style) {
     $btn_class = 'btn--' . $btn_style;
 }
+
+// MAX WIDTH CSS
+$hero_text_max_width_raw = get_field('hero_copy_max_width');
+
+// Default
+$hero_text_max_width_css = '900px';
+
+// If the field isn’t empty, check for px or %
+if (!empty($hero_text_max_width_raw)) {
+    $val = trim($hero_text_max_width_raw);
+
+    if (str_ends_with($val, 'px') || str_ends_with($val, '%')) {
+        $hero_text_max_width_css = $val;
+    } elseif (is_numeric($val)) {
+        // If editor just types a number, assume px
+        $hero_text_max_width_css = $val . 'px';
+    }
+}
 ?>
 
-<section class="hero-block hero-block--<?= esc_attr($hero_size ?: 'default'); ?> hero-block--<?= esc_attr($hero_text_h_align ?: 'halignleft'); ?> hero-block--<?= esc_attr($hero_text_v_align ?: 'valignbottom'); ?> hero-block--bg-h-<?= esc_attr($background_image_h_alignment ?: 'center'); ?> hero-block--bg-v-<?= esc_attr($background_image_v_alignment ?: 'center'); ?>" style="<?php if (!empty($inline_styles)) echo esc_attr($inline_styles); ?>" data-animated-options='<?= json_encode($animated_text_options); ?>'>
+<section class="hero-block hero-block--<?= esc_attr($hero_size ?: 'default'); ?> hero-block--<?= esc_attr($hero_text_h_align ?: 'halignleft'); ?> hero-block--<?= esc_attr($hero_text_v_align ?: 'valignbottom'); ?> hero-block--bg-h-<?= esc_attr($background_image_h_alignment ?: 'center'); ?> hero-block--bg-v-<?= esc_attr($background_image_v_alignment ?: 'center'); ?>" style="<?php if (!empty($inline_styles)) echo esc_attr($inline_styles); ?>--hero-text-max-width:<?php echo esc_attr($hero_text_max_width_css); ?>;" data-animated-options='<?= json_encode($animated_text_options); ?>'>
     <?php if ($background_asset_type === 'video_file' && $background_video) : ?>
         <video title="Hero Video" id="hero-block-video" class="hero-background-video" autoplay muted loop playsinline <?php echo !empty($video_poster) ? 'poster="' . esc_url($video_poster) . '"' : '';  ?>>
             <source src="<?php echo esc_url($background_video); ?>" type="video/mp4">
