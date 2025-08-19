@@ -262,7 +262,7 @@ function arizentblocks_register_acf_blocks() {
             'keywords'        => array( 'promo', 'side-by-side', 'dynamic', 'arizent' ),
             'supports'        => array(
                 'anchor' => true,
-                'spacing'   => array( 'padding' => ['top', 'bottom']),
+                'spacing'   => array( 'padding' => true),
             ),
         ) );
 
