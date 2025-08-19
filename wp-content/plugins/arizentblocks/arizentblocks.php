@@ -351,6 +351,10 @@ function arizentblocks_register_acf_blocks() {
             'category'        => 'layout',
             'icon'            => 'groups',
             'keywords'        => array( 'speakers', 'keynote', 'speaker', 'v2' ),
+            'supports'        => array(
+                'anchor' => true,
+                'spacing'   => array( 'padding' => ['top', 'bottom']),
+            ),
         ) );
 
         // SPONSORS
