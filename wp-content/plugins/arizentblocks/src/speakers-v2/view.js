@@ -345,7 +345,36 @@ document.addEventListener("DOMContentLoaded", function () {
 					showRelevantGroups(selectedYearId, selectedGroupId);
 				});
 			});
-			tabButtons[0]?.click();
+
+			// Initialize selection preferring the first tab with speakers
+			const initialYearId = yearSelect
+				? yearSelect.value
+				: block.querySelector(".speaker-year-group")?.dataset.yearId;
+			showRelevantGroups(initialYearId);
+
+			const yearGroup = Array.from(yearGroups).find(
+				(yg) => yg.dataset.yearId === initialYearId,
+			);
+			let firstVisibleTab = null;
+			let firstTabWithSpeakers = null;
+			tabButtons.forEach((btn) => {
+				const groupId = btn.dataset.groupId;
+				const groupWrapper = yearGroup?.querySelector(
+					`.group-wrapper[data-group-id="${groupId}"]`,
+				);
+				const hasSpeakers = groupWrapper && groupWrapper.querySelectorAll(".speaker-card").length > 0;
+				const hasEmbargoNotice = groupWrapper && !!groupWrapper.querySelector(".speaker-embargo-notice");
+				const hasContent = hasSpeakers || hasEmbargoNotice;
+				if (hasContent && !firstVisibleTab) firstVisibleTab = btn;
+				if (hasSpeakers && !firstTabWithSpeakers) firstTabWithSpeakers = btn;
+			});
+
+			const chosen = firstTabWithSpeakers || firstVisibleTab || tabButtons[0];
+			if (chosen) {
+				tabButtons.forEach((b) => b.classList.remove("active"));
+				chosen.classList.add("active");
+				showRelevantGroups(initialYearId, chosen.dataset.groupId);
+			}
 		} else if (yearSelect) {
 			showRelevantGroups(yearSelect.value);
 		}
