@@ -761,7 +761,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
                         <?php if ($embargo_notice && empty($speakers)): ?>
                             <?php 
                                 $lift_ts = $embargo_notice['lift_ts'] ?? null;
-                                $date_str = $lift_ts ? date_i18n('F j, Y g:i a', $lift_ts) : '';
+                                $date_str = $lift_ts ? date_i18n('F j, Y', $lift_ts) : '';
                             ?>
                             <div class="speaker-embargo-notice" role="status">
                                 <?php if ($date_str): ?>
