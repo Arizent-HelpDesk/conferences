@@ -28,14 +28,18 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function checkScrollPosition(causalEl, effectedEl) {
     if (!causalEl || !effectedEl) return;
-    const fudge = 20; // adjust to your layout
-    const isScrollable = causalEl.scrollHeight > causalEl.clientHeight + fudge;
+    const EPS = 1; // tolerate sub-pixel rounding
+    const isScrollable = causalEl.scrollHeight - causalEl.clientHeight > EPS;
 
-    // Toggle prompt visibility
+    // show/hide prompt if the content actually scrolls
     effectedEl.style.display = isScrollable ? 'flex' : 'none';
+
+    // toggle at-bottom when near the end
     if (isScrollable) {
-      const isAtBottom = causalEl.scrollTop + causalEl.clientHeight >= causalEl.scrollHeight;
+      const isAtBottom = causalEl.scrollTop >= causalEl.scrollHeight - causalEl.clientHeight - EPS;
       effectedEl.classList.toggle('at-bottom', isAtBottom);
+    } else {
+      effectedEl.classList.add('at-bottom'); // if no scrolling, keep it “hidden” state
     }
   }
   const formatSessionDate = dateString => {
