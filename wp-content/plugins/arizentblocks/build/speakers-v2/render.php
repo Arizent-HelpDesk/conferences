@@ -298,6 +298,23 @@ $all_speakers = get_posts([
     'post_status' => 'publish',
 ]);
 
+// Pre-populate embargo notices for configured award groups with no speakers yet
+if ($taxonomy_source === 'award' && !empty($display_groups) && !empty($active_year_ids)) {
+    foreach ($active_year_ids as $yid) {
+        foreach ($display_groups as $award_term_id => $group_info) {
+            $embargo = arizentblocks_get_embargo_status($award_term_id, $yid, $embargoed_award_year_pairs);
+            if ($embargo['embargoed']) {
+                if (!isset($embargo_notices[$yid][$award_term_id])) {
+                    $embargo_notices[$yid][$award_term_id] = [
+                        'lift_ts' => $embargo['lift_ts'],
+                        'award_term_name' => $group_info['term_name'] ?? $group_info['label'] ?? '',
+                    ];
+                }
+            }
+        }
+    }
+}
+
 if ($population_method === 'all') {
     foreach ($all_speakers as $speaker) {
         $speaker_id = $speaker->ID;
@@ -688,16 +705,13 @@ if (!in_array($population_method, ['manual', 'random'])) {
         <div class="tab-navigation">
             <?php foreach ($display_groups as $group_id => $group_info): ?>
                 <?php
-                    $has_speakers_any_year = false;
-                    $has_embargo_notice_any_year = false;
-                    foreach ($qualified_speakers_by_year as $y_id => $groups_for_year) {
-                        $has_speakers_any_year = $has_speakers_any_year || !empty($groups_for_year[$group_id]);
-                        if (!$has_speakers_any_year && isset($embargo_notices[$y_id][$group_id])) {
-                            $has_embargo_notice_any_year = true;
-                        }
-                        if ($has_speakers_any_year || $has_embargo_notice_any_year) break;
+                    $has_content = false;
+                    foreach ($active_year_ids as $y_id) {
+                        $has_speakers = !empty($qualified_speakers_by_year[$y_id][$group_id]);
+                        $has_embargo_notice = isset($embargo_notices[$y_id][$group_id]);
+                        if ($has_speakers || $has_embargo_notice) { $has_content = true; break; }
                     }
-                    if (!$has_speakers_any_year && !$has_embargo_notice_any_year) continue;
+                    if (!$has_content) continue;
                 ?>
                 <button class="taxonomy-tab" data-group-id="<?= esc_attr($group_id); ?>">
                     <?= esc_html($group_info['label']); ?>
