@@ -115,6 +115,19 @@ if (!$anchor) {
     $anchor = 'block-' . $block['id'];
 }
 
+// Get padding values from the block editor
+$padding_top = isset($block['style']['spacing']['padding']['top']) ? esc_attr($block['style']['spacing']['padding']['top']) : '';
+$padding_bottom = isset($block['style']['spacing']['padding']['bottom']) ? esc_attr($block['style']['spacing']['padding']['bottom']) : '';
+$inline_styles = '';
+// Only add padding if it exists
+if (!empty($padding_top)) {
+    $inline_styles .= ' padding-top: ' . esc_attr($padding_top) . ';';
+}
+if (!empty($padding_bottom)) {
+    $inline_styles .= ' padding-bottom: ' . esc_attr($padding_bottom) . ';';
+}
+
+
 $population_method = get_field('population_method') ?? 'all';
 $taxonomy_source = get_field('taxonomy_source') ?? 'none';
 
@@ -575,7 +588,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
 ?>
 
 
-<section id="<?php echo esc_attr($anchor); ?>" class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>" data-block-config=<?= esc_attr(json_encode($block_obj)); ?> style="--modal-header-text-color: <?= esc_attr($modal_header_text_color); ?>;">
+<section id="<?php echo esc_attr($anchor); ?>" class="speaker-block<?= $tabbed_display ? ' tabbed' : ' list'; ?>" data-click-behavior="<?= esc_attr($click_behavior); ?>" data-block-config=<?= esc_attr(json_encode($block_obj)); ?> style="--modal-header-text-color: <?= esc_attr($modal_header_text_color); ?>;<?php echo esc_attr($inline_styles); ?>">
     <?php if ($block_title || $block_subtitle) : ?>
         <div class="header-wrapper">
             <?php if ($block_title) : ?>

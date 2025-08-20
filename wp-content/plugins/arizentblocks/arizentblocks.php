@@ -260,9 +260,11 @@ function arizentblocks_register_acf_blocks() {
             'category'        => 'layout',
             'icon'            => 'format-image',
             'keywords'        => array( 'promo', 'side-by-side', 'dynamic', 'arizent' ),
-            'supports'        => array(
-                'anchor' => true,
-                'spacing'   => array( 'padding' => ['top', 'bottom']),
+            'supports' => array(
+                'anchor'  => true,
+                'spacing' => array(
+                    'padding' => array( 'top', 'bottom' ),
+                ),
             ),
         ) );
 
@@ -351,6 +353,10 @@ function arizentblocks_register_acf_blocks() {
             'category'        => 'layout',
             'icon'            => 'groups',
             'keywords'        => array( 'speakers', 'keynote', 'speaker', 'v2' ),
+            'supports'        => array(
+                'anchor' => true,
+                'spacing'   => array( 'padding' => ['top', 'bottom']),
+            ),
         ) );
 
         // SPONSORS
