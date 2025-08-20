@@ -1,6 +1,283 @@
 <?php
 // Fetch ACF fields
+$block_title = get_field('block_title') ?: '';
+$population_method = get_field('population_method') ?: 'tier';
+$targeted_year = get_field('targeted_year'); // WP_Term expected
+$targeted_sponsor_tiers = get_field('targeted_sponsor_tiers') ?: [];
+$targeted_sponsor_types = get_field('targeted_sponsor_types') ?: [];
+$multisite_selector = get_field('multisite_selector') ?: [];
+$manual_sponsors = get_field('manual_sponsors') ?: [];
+$number_of_sponsors = get_field('number_of_sponsors');
+
+// Resolve active year id
+$active_year_id = ($targeted_year && is_object($targeted_year)) ? intval($targeted_year->term_id) : 0;
+
+// Determine targeted multisites from block setting (preferred),
+// falling back to page context only if none selected
+$current_multisite_ids = [];
+if (!empty($multisite_selector)) {
+    $values = is_array($multisite_selector) ? $multisite_selector : [$multisite_selector];
+    foreach ($values as $v) {
+        if ($v instanceof WP_Term) {
+            $current_multisite_ids[] = intval($v->term_id);
+        } elseif (is_object($v) && isset($v->term_id)) {
+            $current_multisite_ids[] = intval($v->term_id);
+        } elseif (is_numeric($v)) {
+            $current_multisite_ids[] = intval($v);
+        }
+    }
+    $current_multisite_ids = array_values(array_unique(array_filter($current_multisite_ids)));
+}
+
+// If none selected, do not filter by multisite (qualify all sites)
+
+// Build display groups and allowed ids based on population method
+$display_groups = [];
+$allowed_term_ids = [];
+
+if ($population_method === 'tier') {
+    foreach ($targeted_sponsor_tiers as $row) {
+        $term = $row['sponsor_tier'] ?? null; // WP_Term
+        if ($term instanceof WP_Term) {
+            $display_groups[$term->term_id] = [
+                'label' => $row['sponsor_tier_title'] ?: $term->name,
+                'term_name' => $term->name,
+                'render_treatment' => $row['render_treatment'] ?: 'default',
+            ];
+            $allowed_term_ids[] = intval($term->term_id);
+        }
+    }
+} elseif ($population_method === 'type') {
+    foreach ($targeted_sponsor_types as $row) {
+        // sampleacf shows taxonomy "category"; assume actual is sponsor-type with ID return
+        $term_id = isset($row['sponsor_type']) ? intval($row['sponsor_type']) : 0;
+        if ($term_id) {
+            $term = get_term($term_id, 'sponsor-type');
+            if ($term && !is_wp_error($term)) {
+                $display_groups[$term_id] = [
+                    'label' => $row['sponsor_type_title'] ?: $term->name,
+                    'term_name' => $term->name,
+                    'render_treatment' => $row['render_treatment'] ?: 'default',
+                ];
+                $allowed_term_ids[] = $term_id;
+            }
+        }
+    }
+}
+
+// Prepare container for grouped sponsors: [group_term_id|0 => [sponsor objects]]
+$grouped_sponsors = [];
+
+// Helper to qualify a sponsor row against year and multisite
+$row_qualifies = function(array $row) use ($active_year_id, $current_multisite_ids) {
+    $year_ok = true;
+    $site_ok = true;
+
+    $row_year = $row['sponsor_event_year'] ?? null; // WP_Term
+    if ($active_year_id) {
+        $row_year_id = ($row_year instanceof WP_Term) ? intval($row_year->term_id) : 0;
+        $year_ok = ($row_year_id === $active_year_id);
+    }
+
+    $row_sites = $row['multisite_association'] ?? [];
+    $row_site_ids = array_values(array_filter(array_map(function($v){
+        if ($v instanceof WP_Term) return intval($v->term_id);
+        if (is_object($v) && isset($v->term_id)) return intval($v->term_id);
+        if (is_numeric($v)) return intval($v);
+        return 0;
+    }, (array) $row_sites)));
+
+    if (!empty($current_multisite_ids)) {
+        $site_ok = !empty(array_intersect($current_multisite_ids, $row_site_ids));
+    }
+
+    return $year_ok && $site_ok;
+};
+
+// Manual population keeps explicit order; otherwise, query all sponsors
+if ($population_method === 'manual' && !empty($manual_sponsors)) {
+    $candidate_posts = array_map(fn($p) => is_object($p) ? $p : get_post(intval($p)), $manual_sponsors);
+} else {
+    $candidate_posts = get_posts([
+        'post_type' => 'sponsor',
+        'post_status' => 'publish',
+        'posts_per_page' => -1,
+        'orderby' => 'title',
+        'order' => 'ASC',
+    ]);
+}
+
+foreach ($candidate_posts as $sp) {
+    if (!$sp) continue;
+    $sponsor_id = $sp->ID;
+    $acf = get_fields($sponsor_id) ?: [];
+    $info_rows = isset($acf['sponsor_information']) && is_array($acf['sponsor_information']) ? $acf['sponsor_information'] : [];
+
+    // Find all qualified rows for this sponsor under the current filters
+    $qualified_rows = array_values(array_filter($info_rows, $row_qualifies));
+    if (empty($qualified_rows) && $population_method !== 'manual') continue;
+
+    // Build base object once
+    $post_content = get_post_field('post_content', $sponsor_id);
+    $formatted_content = wp_kses_post(apply_filters('the_content', $post_content));
+    $tier_id_top = $acf['sponsor_tier'] ?? null; // may be unused in v2
+    $type_id_top = $acf['sponsor_type'] ?? null; // may be unused in v2
+
+    $resources_data = is_array($acf['sponsor_resources'] ?? null) ? $acf['sponsor_resources'] : [];
+    $demo_data = is_array($acf['demo_details'] ?? null) ? $acf['demo_details'] : [];
+
+    $sponsor_obj = [
+        'id' => $sponsor_id,
+        'title' => get_the_title($sponsor_id),
+        'logo' => $acf['logo'] ?? '',
+        'company_url' => $acf['company_url'] ?? '',
+        'content' => $formatted_content,
+        'flip_card_bug' => $acf['flip_card_bug'] ?? '',
+        'sponsor_product' => $acf['sponsor_product'] ?? '',
+        'sponsor_video' => $acf['sponsor_video'] ?? '',
+        'resources' => array_map(function($resource){
+            return [
+                'sponsor_resource_title' => esc_html($resource['sponsor_resource_title'] ?? ''),
+                'sponsor_resource_description' => wp_kses_post($resource['sponsor_resource_description'] ?? ''),
+                'sponsor_resource_promo_image' => esc_url($resource['sponsor_resource_promo_image'] ?? ''),
+                'sponsor_resource_cta_text' => esc_html($resource['sponsor_resource_cta_text'] ?? ''),
+                'sponsor_resource_downloadable_link' => esc_url($resource['sponsor_resource_downloadable_link'] ?? ''),
+            ];
+        }, $resources_data),
+        'demos' => array_map(function($demo){
+            return [
+                'demo_product' => esc_html($demo['demo_product'] ?? ''),
+                'demo_description' => wp_kses_post($demo['demo_description'] ?? ''),
+            ];
+        }, $demo_data),
+    ];
+
+    // Determine grouping for each qualified row
+    if ($population_method === 'tier') {
+        foreach ($qualified_rows as $row) {
+            $tier_term = $row['sponsor_tier'] ?? null; // WP_Term
+            if (!($tier_term instanceof WP_Term)) continue;
+            $gid = intval($tier_term->term_id);
+            if (!empty($allowed_term_ids) && !in_array($gid, $allowed_term_ids, true)) continue;
+            $grouped_sponsors[$gid][] = $sponsor_obj;
+        }
+    } elseif ($population_method === 'type') {
+        foreach ($qualified_rows as $row) {
+            $type_term = $row['sponsor_type'] ?? null; // WP_Term
+            if (!($type_term instanceof WP_Term)) continue;
+            $gid = intval($type_term->term_id);
+            if (!empty($allowed_term_ids) && !in_array($gid, $allowed_term_ids, true)) continue;
+            $grouped_sponsors[$gid][] = $sponsor_obj;
+        }
+    } elseif ($population_method === 'all') {
+        $grouped_sponsors[0][] = $sponsor_obj;
+    } elseif ($population_method === 'manual') {
+        $grouped_sponsors[0][] = $sponsor_obj;
+    }
+}
+
+// Build a default display group for 'all' or 'manual'
+if (in_array($population_method, ['all', 'manual'], true)) {
+    $display_groups = [
+        0 => [
+            'label' => $block_title ?: 'Sponsors',
+            'term_name' => $block_title ?: 'Sponsors',
+            'render_treatment' => 'default',
+        ],
+    ];
+}
+
+// Sort sponsors alphabetically within each group and apply cap
+foreach ($grouped_sponsors as $gid => &$items) {
+    usort($items, fn($a,$b) => strcasecmp($a['title'], $b['title']));
+    if (!empty($number_of_sponsors) && is_numeric($number_of_sponsors)) {
+        $items = array_slice($items, 0, intval($number_of_sponsors));
+    }
+}
+unset($items);
 
 ?>
 
-<div class="main-wrapper">SPONSORS V2</div>
+<section class="sponsor-module-wrapper">
+    <?php if (!empty($block_title) && !in_array($population_method, ['all','manual'], true)) : ?>
+        <h2 class="sponsor-module-title"><?php echo esc_html($block_title); ?></h2>
+    <?php endif; ?>
+
+    <div class="sponsor-module-content-wrapper">
+        <?php foreach ($display_groups as $group_term_id => $group_info):
+            $sponsors = $grouped_sponsors[$group_term_id] ?? [];
+            if (empty($sponsors)) continue;
+            $display_name = $group_info['label'] ?: $group_info['term_name'];
+        ?>
+            <div class="sponsor-group">
+                <div class="sponsor-group-title"><?php echo esc_html($display_name); ?></div>
+                <div class="sponsor-list">
+                    <?php foreach ($sponsors as $sponsor): ?>
+                        <div class="sponsor-item"
+                             data-sponsor-id="<?php echo esc_attr($sponsor['id']); ?>"
+                             data-sponsor-name="<?php echo esc_attr($sponsor['title']); ?>"
+                             data-sponsor-description="<?php echo esc_attr($sponsor['content']); ?>"
+                             data-sponsor-logo="<?php echo esc_url($sponsor['logo']); ?>"
+                             data-sponsor-url="<?php echo esc_url($sponsor['company_url']); ?>"
+                             data-sponsor-label-bug="<?php echo esc_attr($sponsor['flip_card_bug']); ?>"
+                             data-sponsor-product="<?php echo esc_attr($sponsor['sponsor_product']); ?>"
+                             data-sponsor-video="<?php echo esc_url($sponsor['sponsor_video']); ?>"
+                             data-sponsor-resources='<?php echo json_encode($sponsor['resources'], JSON_HEX_QUOT | JSON_HEX_TAG); ?>'
+                             data-sponsor-demos='<?php echo json_encode($sponsor['demos'], JSON_HEX_QUOT | JSON_HEX_TAG); ?>'>
+                            <div class="sponsor-item-inner">
+                                <div class="sponsor-item-front">
+                                    <?php if (!empty($sponsor['logo'])): ?>
+                                        <img src="<?php echo esc_url($sponsor['logo']); ?>" alt="<?php echo esc_attr($sponsor['title']); ?>">
+                                    <?php endif; ?>
+                                    <?php if (!empty($sponsor['flip_card_bug'])) : ?>
+                                        <div class="flip-card-bug"><?php echo esc_html($sponsor['flip_card_bug']); ?></div>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="sponsor-item-back">
+                                    <div class="sponsor-item-back-content-wrapper">
+                                        <div class="sponsor-item-back-title"><?php echo esc_html($sponsor['title']); ?></div>
+                                        <div class="sponsor-item-back-subtitle-wrapper"><?php echo $sponsor['content']; ?></div>
+                                        <button class="sponsor-learn-more">Learn More</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+
+    <!-- Block-scoped modal to avoid ID collisions across multiple blocks on a page -->
+    <?php $modal_id = 'sponsor-modal-' . esc_attr($block['id']); ?>
+    <div class="sponsor-modal hidden" id="<?php echo $modal_id; ?>">
+        <div class="sponsor-modal-content">
+            <button class="sponsor-modal-close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M8.53268 25.3332L6.66602 23.4665L14.1327 15.9998L6.66602 8.53317L8.53268 6.6665L15.9993 14.1332L23.466 6.6665L25.3327 8.53317L17.866 15.9998L25.3327 23.4665L23.466 25.3332L15.9993 17.8665L8.53268 25.3332Z" fill="#333333"/>
+                </svg>
+            </button>
+            <div class="sponsor-modal-header">
+                <div class="sponsor-modal-header-content-wrapper">
+                    <div class="modal-sponsor-logo-wrapper">
+                        <img class="modal-sponsor-logo" src="" alt="Sponsor Logo">
+                    </div>
+                    <div class="modal-sponsor-info-wrapper">
+                        <div class="modal-sponsor-flip-card-bug"></div>
+                        <div class="modal-sponsor-name"></div>
+                        <div class="modal-sponsor-product" ></div>
+                        <a class="modal-sponsor-link" href="" target="_blank"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="sponsor-modal-body">
+                <div class="modal-sponsor-description"></div>
+                <div class="modal-sponsor-video-wrapper">
+                    <video class="modal-sponsor-video" controls></video>
+                </div>
+                <div class="modal-sponsor-demo-wrapper"></div>
+                <div class="modal-sponsor-resource-wrapper"></div>
+            </div>
+        </div>
+    </div>
+</section>
