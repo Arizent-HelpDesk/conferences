@@ -25,12 +25,13 @@
   box-sizing: border-box;
 }
 
+/*
 .multi-column-title {
-  font-size: 32px;
-  line-height: 40px;
-  font-weight: 700;
+    font-size: 32px;
+    line-height: 40px;
+    font-weight:700; 
 }
-
+*/
 .multi-column-cols-wrapper {
   display: grid;
   -moz-column-gap: 48px;
