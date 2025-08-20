@@ -38,7 +38,7 @@ if (!empty($padding_bottom)) {
     <div class="multi-column-content-wrapper">
         
         <?php if (!empty($block_title)): ?>
-            <div class="multi-column-title"><?php echo esc_html($block_title); ?></div>
+            <h1 class="multi-column-title"><?php echo esc_html($block_title); ?></h1>
         <?php endif; ?>
 
         <?php if (!empty($block_subtitle)): ?>

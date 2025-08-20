@@ -17,16 +17,18 @@
     gap: 40px;
     padding: 48px 20px;
     width: 100%;
-    border-radius: 24px;
+    border-radius: var(--global-border-radius);
     background-color: #FFF;
     box-sizing: border-box;
 }
 
+/*
 .multi-column-title {
     font-size: 32px;
     line-height: 40px;
-    font-weight:700;
+    font-weight:700; 
 }
+*/
 
 .multi-column-subtitle {
 

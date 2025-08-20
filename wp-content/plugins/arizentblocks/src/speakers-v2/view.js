@@ -58,7 +58,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		const body = modal.querySelector(".speaker-modal-body");
 		const speakerScrollPrompt = modal.querySelector('.speaker-scroll-prompt-arrow');
 		const isRegistrationOpen = blockConfig.regstration_open;
-		const showFutureAwards = blockConfig.show_future_awards;
 		const shouldHideRankBox = (
 			speakerData.award?.award_year?.term_id === 9 &&
 			speakerData.award?.award_term?.term_id === 14
@@ -98,6 +97,9 @@ document.addEventListener("DOMContentLoaded", function () {
             `).join('')
             : '';
 
+		const embargoPairs = Array.isArray(blockConfig.embargo_pairs) ? blockConfig.embargo_pairs : [];
+		const isEmbargoedPair = (awardTermId, yearTermId) => embargoPairs.some(p => p.award === awardTermId && p.year === yearTermId);
+
 		const allAwardsHTML = Array.isArray(speakerData.all_awards) && speakerData.all_awards.length 
 			? speakerData.all_awards
 				.filter(award => {
@@ -105,8 +107,8 @@ document.addEventListener("DOMContentLoaded", function () {
 						award.award_name.term_id === speakerData.award?.award_term?.term_id &&
 						award.year_awarded.term_id === speakerData.award?.award_year?.term_id
 					);
-					const isFuture = parseInt(award.year_awarded.name) === new Date().getFullYear();
-					return !isDuplicateOfPrimary && (showFutureAwards || !isFuture);
+					const embargoed = isEmbargoedPair(award.award_name.term_id, award.year_awarded.term_id);
+					return !isDuplicateOfPrimary && !embargoed;
 				})
 				.sort((a, b) => {
 					const yearA = parseInt(a.year_awarded.name, 10);
@@ -259,7 +261,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		const modalClose = modal.querySelector(".speaker-modal-close");
 
 		// Tagging logic
-		function showRelevantGroups(selectedYearId, selectedGroupId = null) {
+        function showRelevantGroups(selectedYearId, selectedGroupId = null) {
 			yearGroups.forEach((yearGroup) => {
 				const yearId = yearGroup.dataset.yearId;
 				const isYearMatch = yearId === selectedYearId;
@@ -274,21 +276,23 @@ document.addEventListener("DOMContentLoaded", function () {
 						wrapper.classList.remove("js-hidden");
 					});
 
-					const tabs = block.querySelectorAll(".taxonomy-tab");
-					let firstVisibleTab = null;
+                    const tabs = block.querySelectorAll(".taxonomy-tab");
+                    let firstVisibleTab = null; // any content (speakers or embargo notice)
+                    let firstTabWithSpeakers = null; // strictly at least one speaker
 
 					tabs.forEach((tab) => {
 						const groupId = tab.dataset.groupId;
 						const groupWrapper = yearGroup.querySelector(
 							`.group-wrapper[data-group-id="${groupId}"]`,
 						);
-						const hasContent =
-							groupWrapper &&
-							groupWrapper.querySelectorAll(".speaker-card").length > 0;
+                        const hasSpeakers = groupWrapper && groupWrapper.querySelectorAll(".speaker-card").length > 0;
+                        const hasEmbargoNotice = groupWrapper && !!groupWrapper.querySelector(".speaker-embargo-notice");
+                        const hasContent = hasSpeakers || hasEmbargoNotice;
 
 						if (hasContent) {
 							tab.style.display = "";
-							if (!firstVisibleTab) firstVisibleTab = tab;
+                            if (!firstVisibleTab) firstVisibleTab = tab;
+                            if (!firstTabWithSpeakers && hasSpeakers) firstTabWithSpeakers = tab;
 						} else {
 							tab.style.display = "none";
 						}
@@ -299,12 +303,19 @@ document.addEventListener("DOMContentLoaded", function () {
 					const activeGroupWrapper = yearGroup.querySelector(
 						`.group-wrapper[data-group-id="${activeGroupId}"]`,
 					);
-					const stillVisible =
-						activeGroupWrapper &&
-						activeGroupWrapper.querySelectorAll(".speaker-card").length > 0;
+                    const stillVisible =
+                        activeGroupWrapper && (
+                            activeGroupWrapper.querySelectorAll(".speaker-card").length > 0 ||
+                            !!activeGroupWrapper.querySelector(".speaker-embargo-notice")
+                        );
 
-					if (!stillVisible && firstVisibleTab) {
-						firstVisibleTab.click();
+                    // Prefer the first tab with speakers; if none, fall back to first visible tab
+                    if (!stillVisible) {
+                        if (firstTabWithSpeakers) {
+                            firstTabWithSpeakers.click();
+                        } else if (firstVisibleTab) {
+                            firstVisibleTab.click();
+                        }
 					}
 				}
 			});
@@ -334,7 +345,36 @@ document.addEventListener("DOMContentLoaded", function () {
 					showRelevantGroups(selectedYearId, selectedGroupId);
 				});
 			});
-			tabButtons[0]?.click();
+
+			// Initialize selection preferring the first tab with speakers
+			const initialYearId = yearSelect
+				? yearSelect.value
+				: block.querySelector(".speaker-year-group")?.dataset.yearId;
+			showRelevantGroups(initialYearId);
+
+			const yearGroup = Array.from(yearGroups).find(
+				(yg) => yg.dataset.yearId === initialYearId,
+			);
+			let firstVisibleTab = null;
+			let firstTabWithSpeakers = null;
+			tabButtons.forEach((btn) => {
+				const groupId = btn.dataset.groupId;
+				const groupWrapper = yearGroup?.querySelector(
+					`.group-wrapper[data-group-id="${groupId}"]`,
+				);
+				const hasSpeakers = groupWrapper && groupWrapper.querySelectorAll(".speaker-card").length > 0;
+				const hasEmbargoNotice = groupWrapper && !!groupWrapper.querySelector(".speaker-embargo-notice");
+				const hasContent = hasSpeakers || hasEmbargoNotice;
+				if (hasContent && !firstVisibleTab) firstVisibleTab = btn;
+				if (hasSpeakers && !firstTabWithSpeakers) firstTabWithSpeakers = btn;
+			});
+
+			const chosen = firstTabWithSpeakers || firstVisibleTab || tabButtons[0];
+			if (chosen) {
+				tabButtons.forEach((b) => b.classList.remove("active"));
+				chosen.classList.add("active");
+				showRelevantGroups(initialYearId, chosen.dataset.groupId);
+			}
 		} else if (yearSelect) {
 			showRelevantGroups(yearSelect.value);
 		}

@@ -169,7 +169,59 @@ $social_icons = [
     'x' => $x_social_icon,
 ];
 $registration_open = get_field('registration_open', 'option');
-$show_future_awards = get_field('show_future_awards', 'option');
+
+// Optional global control: denylist of award/year groups (embargo)
+// Marketing configures rows with 'embargo_award' (award taxonomy)
+// and 'embargo_year' (event-year taxonomy).
+$embargoed_award_year_pairs = get_field('embargoed_award_year_groups', 'option') ?: [];
+
+// Prepare a lightweight list of embargoed award/year pairs for front-end filtering (modal)
+$embargo_pairs = [];
+if (!empty($embargoed_award_year_pairs)) {
+    $extract_term_id = function ($value, $taxonomy) {
+        if ($value instanceof WP_Term) return intval($value->term_id);
+        if (is_object($value) && isset($value->term_id)) return intval($value->term_id);
+        if (is_numeric($value)) return intval($value);
+        $term = get_term($value, $taxonomy);
+        return ($term && !is_wp_error($term)) ? intval($term->term_id) : null;
+    };
+
+    foreach ((array) $embargoed_award_year_pairs as $row) {
+        $aid = $extract_term_id($row['embargo_award'] ?? null, 'award');
+        $yid = $extract_term_id($row['embargo_year'] ?? null, 'event-year');
+        if ($aid && $yid) {
+            $embargo_pairs[] = ['award' => $aid, 'year' => $yid];
+        }
+    }
+}
+
+/**
+ * Returns embargo status for an award/year pair using a denylist.
+ */
+if (!function_exists('arizentblocks_get_embargo_status')) {
+function arizentblocks_get_embargo_status($award_term_id, $year_term_id, $embargoed_pairs = []) {
+    $extract_term_id = function ($value, $taxonomy) {
+        if ($value instanceof WP_Term) return intval($value->term_id);
+        if (is_object($value) && isset($value->term_id)) return intval($value->term_id);
+        if (is_numeric($value)) return intval($value);
+        $term = get_term($value, $taxonomy);
+        return ($term && !is_wp_error($term)) ? intval($term->term_id) : null;
+    };
+
+    foreach ((array) $embargoed_pairs as $row) {
+        $row_award_id = $extract_term_id($row['embargo_award'] ?? null, 'award');
+        $row_year_id  = $extract_term_id($row['embargo_year'] ?? null, 'event-year');
+        if (!$row_award_id || !$row_year_id) continue;
+        if (intval($row_award_id) === intval($award_term_id) && intval($row_year_id) === intval($year_term_id)) {
+            $lift_raw = isset($row['embargo_lift_date']) ? trim((string) $row['embargo_lift_date']) : '';
+            $lift_ts = $lift_raw !== '' ? strtotime($lift_raw) : null; // display only
+            return ['embargoed' => true, 'lift_ts' => $lift_ts ?: null];
+        }
+    }
+
+    return ['embargoed' => false, 'lift_ts' => null];
+}
+}
 
 $display_groups = [];
 $allowed_term_ids = [];
@@ -233,17 +285,44 @@ $block_obj = [
     'allow_duplicates' => $allow_duplicates,
     'social_icons' => $social_icons,
     'regstration_open' => $registration_open,
-    'show_future_awards' => $show_future_awards,
     'show_sessions' => $show_sessions,
     'modal_header_text_color' => $modal_header_text_color,
+    'embargo_pairs' => $embargo_pairs,
 ];
 
 $qualified_speakers_by_year = [];
+$embargo_notices = [];
 $all_speakers = get_posts([
     'post_type' => 'speaker',
     'posts_per_page' => -1,
     'post_status' => 'publish',
 ]);
+
+// Ensure year panels render even if all groups are embargoed (no speakers yet)
+if (!empty($active_year_ids)) {
+    foreach ($active_year_ids as $yid) {
+        if (!isset($qualified_speakers_by_year[$yid])) {
+            $qualified_speakers_by_year[$yid] = [];
+        }
+    }
+}
+
+// Pre-populate embargo notices for configured award groups with no speakers yet
+if ($taxonomy_source === 'award' && !empty($display_groups) && !empty($active_year_ids)) {
+    foreach ($active_year_ids as $yid) {
+        foreach ($display_groups as $award_term_id => $group_info) {
+            $embargo = arizentblocks_get_embargo_status($award_term_id, $yid, $embargoed_award_year_pairs);
+            if ($embargo['embargoed']) {
+                if (!isset($embargo_notices[$yid][$award_term_id])) {
+                    $embargo_notices[$yid][$award_term_id] = [
+                        'lift_ts' => $embargo['lift_ts'],
+                        'award_term_name' => $group_info['term_name'] ?? $group_info['label'] ?? '',
+                    ];
+                }
+            }
+        }
+    }
+}
 
 if ($population_method === 'all') {
     foreach ($all_speakers as $speaker) {
@@ -312,6 +391,16 @@ if ($population_method === 'all') {
                         $award_editorial_link = $award['editorial_brand_award_highlight_link'] ?? null;
                         if (!$award_term || !in_array($award_term->term_id, $allowed_term_ids)) continue;
                         if (!is_object($award_year) || $award_year->term_id !== $year_id) continue;
+
+                        // Global embargo check (with optional scheduled lift)
+                        $embargo = arizentblocks_get_embargo_status($award_term->term_id, $year_id, $embargoed_award_year_pairs);
+                        if ($embargo['embargoed']) {
+                            $embargo_notices[$year_id][$award_term->term_id] = [
+                                'lift_ts' => $embargo['lift_ts'],
+                                'award_term_name' => $award_term->name,
+                            ];
+                            continue;
+                        }
 
                         $speaker_obj = $base_speaker_obj;
                         $speaker_obj['award'] = [
@@ -624,6 +713,25 @@ if (!in_array($population_method, ['manual', 'random'])) {
     <?php if ($tabbed_display && !empty($display_groups)): ?>
         <div class="tab-navigation">
             <?php foreach ($display_groups as $group_id => $group_info): ?>
+                <?php
+                    // For award taxonomy, show tab if this group has speakers OR is embargoed for current view
+                    if ($taxonomy_source === 'award') {
+                        $has_content = false;
+                        foreach ($active_year_ids as $y_id) {
+                            $has_speakers = !empty($qualified_speakers_by_year[$y_id][$group_id]);
+                            $is_embargoed = isset($embargo_notices[$y_id][$group_id]);
+                            if ($has_speakers || $is_embargoed) { $has_content = true; break; }
+                        }
+                        if (!$has_content) continue;
+                    } else {
+                        // Default behavior for non-award taxonomy
+                        $has_any = false;
+                        foreach ($active_year_ids as $y_id) {
+                            if (!empty($qualified_speakers_by_year[$y_id][$group_id])) { $has_any = true; break; }
+                        }
+                        if (!$has_any) continue;
+                    }
+                ?>
                 <button class="taxonomy-tab" data-group-id="<?= esc_attr($group_id); ?>">
                     <?= esc_html($group_info['label']); ?>
                 </button>
@@ -635,8 +743,11 @@ if (!in_array($population_method, ['manual', 'random'])) {
         <?php foreach ($qualified_speakers_by_year as $year_id => $groups): ?>
             <div class="speaker-year-group" data-year-id="<?= esc_attr($year_id); ?>">
                 <?php foreach ($display_groups as $group_id => $group_info): ?>
-                    <?php $speakers = $groups[$group_id] ?? []; ?>
-                    <?php if (empty($speakers)) continue; ?>
+                    <?php 
+                        $speakers = $groups[$group_id] ?? [];
+                        $embargo_notice = $embargo_notices[$year_id][$group_id] ?? null;
+                        if (empty($speakers) && !$embargo_notice) continue; 
+                    ?>
                     <div class="group-wrapper<?= (($show_year_dropdown || $tabbed_display) ? ' js-hidden' : ''); ?>" data-group-id="<?= esc_attr($group_id); ?>">
                         <?php if ($display_group_header && !$group_all): ?>
                             <h3 class="group-title">
@@ -647,35 +758,49 @@ if (!in_array($population_method, ['manual', 'random'])) {
                                 ); ?>
                             </h3>
                         <?php endif; ?>
-                        <div class="speaker-list">
-                            <?php foreach ($speakers as $speaker): ?>
-                                <div class="speaker-card" data-speaker-id="<?= esc_attr($speaker['id']); ?>" data-speaker-info='<?= esc_attr(json_encode($speaker)); ?>'>
-                                    <div class="speaker-image-wrapper" style="background-image: url('<?php echo esc_url($speaker['background_texture']); ?>');">
-                                        <?php if (!empty($speaker['speaker_image'])): ?>
-                                            <img src="<?php echo esc_url($speaker['speaker_image']); ?>" alt="<?php echo esc_attr($speaker['name']); ?>">
-                                        <?php endif; ?>
-                                        <?php if ($taxonomy_source === 'award' && $speaker['award']['award_rank']): ?>
-                                            <div class="speaker-image-overlay rank-box">
-                                                <span><?php echo esc_html($speaker['award']['award_rank']); ?></span>
-                                            </div>
-                                        <?php elseif ($speaker['company_logo']): ?>
-                                            <div class="speaker-image-overlay company-logo">
-                                                <img src="<?php echo esc_url($speaker['company_logo']); ?>" alt="<?php echo esc_html($speaker['company']); ?>">
-                                            </div>
-                                        <?php endif; ?>
+                        <?php if ($embargo_notice && empty($speakers)): ?>
+                            <?php 
+                                $lift_ts = $embargo_notice['lift_ts'] ?? null;
+                                $date_str = $lift_ts ? date_i18n('F j, Y', $lift_ts) : '';
+                            ?>
+                            <div class="speaker-embargo-notice" role="status">
+                                <?php if ($date_str): ?>
+                                    <span><?= esc_html(sprintf('Honorees will be announced on %s.', $date_str)); ?></span>
+                                <?php else: ?>
+                                    <span><?= esc_html('Honorees will be announced soon.'); ?></span>
+                                <?php endif; ?>
+                            </div>
+                        <?php else: ?>
+                            <div class="speaker-list">
+                                <?php foreach ($speakers as $speaker): ?>
+                                    <div class="speaker-card" data-speaker-id="<?= esc_attr($speaker['id']); ?>" data-speaker-info='<?= esc_attr(json_encode($speaker)); ?>'>
+                                        <div class="speaker-image-wrapper" style="background-image: url('<?php echo esc_url($speaker['background_texture']); ?>');">
+                                            <?php if (!empty($speaker['speaker_image'])): ?>
+                                                <img src="<?php echo esc_url($speaker['speaker_image']); ?>" alt="<?php echo esc_attr($speaker['name']); ?>">
+                                            <?php endif; ?>
+                                            <?php if ($taxonomy_source === 'award' && $speaker['award']['award_rank']): ?>
+                                                <div class="speaker-image-overlay rank-box">
+                                                    <span><?php echo esc_html($speaker['award']['award_rank']); ?></span>
+                                                </div>
+                                            <?php elseif ($speaker['company_logo']): ?>
+                                                <div class="speaker-image-overlay company-logo">
+                                                    <img src="<?php echo esc_url($speaker['company_logo']); ?>" alt="<?php echo esc_html($speaker['company']); ?>">
+                                                </div>
+                                            <?php endif; ?>
+                                        </div>
+                                        <div class="speaker-info">
+                                            <?php if (!empty($speaker['first_name']) && !empty($speaker['last_name'])) : ?>
+                                                <div class="speaker-info-name"><?php echo esc_html($speaker['first_name'] . ' ' . $speaker['last_name']); ?></div>
+                                            <?php else : ?>
+                                                <div class="speaker-info-name"><?php echo esc_html($speaker['name']); ?></div>
+                                            <?php endif; ?>
+                                            <div class="speaker-info-job"><?php echo esc_html($speaker['job_title']); ?></div>
+                                            <div class="speaker-info-company"><?php echo esc_html($speaker['company']); ?></div>
+                                        </div>
                                     </div>
-                                    <div class="speaker-info">
-                                        <?php if (!empty($speaker['first_name']) && !empty($speaker['last_name'])) : ?>
-                                            <div class="speaker-info-name"><?php echo esc_html($speaker['first_name'] . ' ' . $speaker['last_name']); ?></div>
-                                        <?php else : ?>
-                                            <div class="speaker-info-name"><?php echo esc_html($speaker['name']); ?></div>
-                                        <?php endif; ?>
-                                        <div class="speaker-info-job"><?php echo esc_html($speaker['job_title']); ?></div>
-                                        <div class="speaker-info-company"><?php echo esc_html($speaker['company']); ?></div>
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
             </div>
