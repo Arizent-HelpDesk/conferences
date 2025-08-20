@@ -233,14 +233,19 @@ document.addEventListener("DOMContentLoaded", function () {
             wrapper.classList.remove("js-hidden");
           });
           const tabs = block.querySelectorAll(".taxonomy-tab");
-          let firstVisibleTab = null;
+          let firstVisibleTab = null; // any content (speakers or embargo notice)
+          let firstTabWithSpeakers = null; // strictly at least one speaker
+
           tabs.forEach(tab => {
             const groupId = tab.dataset.groupId;
             const groupWrapper = yearGroup.querySelector(`.group-wrapper[data-group-id="${groupId}"]`);
-            const hasContent = groupWrapper && (groupWrapper.querySelectorAll(".speaker-card").length > 0 || !!groupWrapper.querySelector(".speaker-embargo-notice"));
+            const hasSpeakers = groupWrapper && groupWrapper.querySelectorAll(".speaker-card").length > 0;
+            const hasEmbargoNotice = groupWrapper && !!groupWrapper.querySelector(".speaker-embargo-notice");
+            const hasContent = hasSpeakers || hasEmbargoNotice;
             if (hasContent) {
               tab.style.display = "";
               if (!firstVisibleTab) firstVisibleTab = tab;
+              if (!firstTabWithSpeakers && hasSpeakers) firstTabWithSpeakers = tab;
             } else {
               tab.style.display = "none";
             }
@@ -249,8 +254,14 @@ document.addEventListener("DOMContentLoaded", function () {
           const activeGroupId = activeTab?.dataset.groupId;
           const activeGroupWrapper = yearGroup.querySelector(`.group-wrapper[data-group-id="${activeGroupId}"]`);
           const stillVisible = activeGroupWrapper && (activeGroupWrapper.querySelectorAll(".speaker-card").length > 0 || !!activeGroupWrapper.querySelector(".speaker-embargo-notice"));
-          if (!stillVisible && firstVisibleTab) {
-            firstVisibleTab.click();
+
+          // Prefer the first tab with speakers; if none, fall back to first visible tab
+          if (!stillVisible) {
+            if (firstTabWithSpeakers) {
+              firstTabWithSpeakers.click();
+            } else if (firstVisibleTab) {
+              firstVisibleTab.click();
+            }
           }
         }
       });
