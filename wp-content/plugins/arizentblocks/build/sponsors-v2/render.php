@@ -208,8 +208,10 @@ unset($items);
             $sponsors = $grouped_sponsors[$group_term_id] ?? [];
             if (empty($sponsors)) continue;
             $display_name = $group_info['label'] ?: $group_info['term_name'];
+            $treatment = isset($group_info['render_treatment']) && $group_info['render_treatment'] ? $group_info['render_treatment'] : 'default';
+            $group_class = 'sponsor-group sponsor-group--' . sanitize_html_class($treatment);
         ?>
-            <div class="sponsor-group">
+            <div class="<?php echo esc_attr($group_class); ?>">
                 <div class="sponsor-group-title"><?php echo esc_html($display_name); ?></div>
                 <div class="sponsor-list">
                     <?php foreach ($sponsors as $sponsor): ?>
