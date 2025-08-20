@@ -20,7 +20,7 @@
   gap: 40px;
   padding: 48px 20px;
   width: 100%;
-  border-radius: 24px;
+  border-radius: var(--global-border-radius);
   background-color: #FFF;
   box-sizing: border-box;
 }
