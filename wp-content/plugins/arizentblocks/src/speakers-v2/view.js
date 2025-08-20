@@ -276,7 +276,7 @@ document.addEventListener("DOMContentLoaded", function () {
 						wrapper.classList.remove("js-hidden");
 					});
 
-					const tabs = block.querySelectorAll(".taxonomy-tab");
+                    const tabs = block.querySelectorAll(".taxonomy-tab");
 					let firstVisibleTab = null;
 
 					tabs.forEach((tab) => {
@@ -284,9 +284,11 @@ document.addEventListener("DOMContentLoaded", function () {
 						const groupWrapper = yearGroup.querySelector(
 							`.group-wrapper[data-group-id="${groupId}"]`,
 						);
-						const hasContent =
-							groupWrapper &&
-							groupWrapper.querySelectorAll(".speaker-card").length > 0;
+                        const hasContent =
+                            groupWrapper && (
+                                groupWrapper.querySelectorAll(".speaker-card").length > 0 ||
+                                !!groupWrapper.querySelector(".speaker-embargo-notice")
+                            );
 
 						if (hasContent) {
 							tab.style.display = "";
@@ -301,9 +303,11 @@ document.addEventListener("DOMContentLoaded", function () {
 					const activeGroupWrapper = yearGroup.querySelector(
 						`.group-wrapper[data-group-id="${activeGroupId}"]`,
 					);
-					const stillVisible =
-						activeGroupWrapper &&
-						activeGroupWrapper.querySelectorAll(".speaker-card").length > 0;
+                    const stillVisible =
+                        activeGroupWrapper && (
+                            activeGroupWrapper.querySelectorAll(".speaker-card").length > 0 ||
+                            !!activeGroupWrapper.querySelector(".speaker-embargo-notice")
+                        );
 
 					if (!stillVisible && firstVisibleTab) {
 						firstVisibleTab.click();

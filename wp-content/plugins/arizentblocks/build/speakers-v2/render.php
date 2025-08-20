@@ -298,6 +298,15 @@ $all_speakers = get_posts([
     'post_status' => 'publish',
 ]);
 
+// Ensure year panels render even if all groups are embargoed (no speakers yet)
+if (!empty($active_year_ids)) {
+    foreach ($active_year_ids as $yid) {
+        if (!isset($qualified_speakers_by_year[$yid])) {
+            $qualified_speakers_by_year[$yid] = [];
+        }
+    }
+}
+
 // Pre-populate embargo notices for configured award groups with no speakers yet
 if ($taxonomy_source === 'award' && !empty($display_groups) && !empty($active_year_ids)) {
     foreach ($active_year_ids as $yid) {
@@ -705,13 +714,23 @@ if (!in_array($population_method, ['manual', 'random'])) {
         <div class="tab-navigation">
             <?php foreach ($display_groups as $group_id => $group_info): ?>
                 <?php
-                    $has_content = false;
-                    foreach ($active_year_ids as $y_id) {
-                        $has_speakers = !empty($qualified_speakers_by_year[$y_id][$group_id]);
-                        $has_embargo_notice = isset($embargo_notices[$y_id][$group_id]);
-                        if ($has_speakers || $has_embargo_notice) { $has_content = true; break; }
+                    // For award taxonomy, show tab if this group has speakers OR is embargoed for current view
+                    if ($taxonomy_source === 'award') {
+                        $has_content = false;
+                        foreach ($active_year_ids as $y_id) {
+                            $has_speakers = !empty($qualified_speakers_by_year[$y_id][$group_id]);
+                            $is_embargoed = isset($embargo_notices[$y_id][$group_id]);
+                            if ($has_speakers || $is_embargoed) { $has_content = true; break; }
+                        }
+                        if (!$has_content) continue;
+                    } else {
+                        // Default behavior for non-award taxonomy
+                        $has_any = false;
+                        foreach ($active_year_ids as $y_id) {
+                            if (!empty($qualified_speakers_by_year[$y_id][$group_id])) { $has_any = true; break; }
+                        }
+                        if (!$has_any) continue;
                     }
-                    if (!$has_content) continue;
                 ?>
                 <button class="taxonomy-tab" data-group-id="<?= esc_attr($group_id); ?>">
                     <?= esc_html($group_info['label']); ?>

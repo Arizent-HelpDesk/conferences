@@ -237,7 +237,7 @@ document.addEventListener("DOMContentLoaded", function () {
           tabs.forEach(tab => {
             const groupId = tab.dataset.groupId;
             const groupWrapper = yearGroup.querySelector(`.group-wrapper[data-group-id="${groupId}"]`);
-            const hasContent = groupWrapper && groupWrapper.querySelectorAll(".speaker-card").length > 0;
+            const hasContent = groupWrapper && (groupWrapper.querySelectorAll(".speaker-card").length > 0 || !!groupWrapper.querySelector(".speaker-embargo-notice"));
             if (hasContent) {
               tab.style.display = "";
               if (!firstVisibleTab) firstVisibleTab = tab;
@@ -248,7 +248,7 @@ document.addEventListener("DOMContentLoaded", function () {
           const activeTab = block.querySelector(".taxonomy-tab.active");
           const activeGroupId = activeTab?.dataset.groupId;
           const activeGroupWrapper = yearGroup.querySelector(`.group-wrapper[data-group-id="${activeGroupId}"]`);
-          const stillVisible = activeGroupWrapper && activeGroupWrapper.querySelectorAll(".speaker-card").length > 0;
+          const stillVisible = activeGroupWrapper && (activeGroupWrapper.querySelectorAll(".speaker-card").length > 0 || !!activeGroupWrapper.querySelector(".speaker-embargo-notice"));
           if (!stillVisible && firstVisibleTab) {
             firstVisibleTab.click();
           }
