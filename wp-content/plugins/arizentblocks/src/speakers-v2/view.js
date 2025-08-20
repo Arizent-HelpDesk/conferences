@@ -58,7 +58,6 @@ document.addEventListener("DOMContentLoaded", function () {
 		const body = modal.querySelector(".speaker-modal-body");
 		const speakerScrollPrompt = modal.querySelector('.speaker-scroll-prompt-arrow');
 		const isRegistrationOpen = blockConfig.regstration_open;
-		const showFutureAwards = blockConfig.show_future_awards;
 		const shouldHideRankBox = (
 			speakerData.award?.award_year?.term_id === 9 &&
 			speakerData.award?.award_term?.term_id === 14
@@ -98,6 +97,9 @@ document.addEventListener("DOMContentLoaded", function () {
             `).join('')
             : '';
 
+		const embargoPairs = Array.isArray(blockConfig.embargo_pairs) ? blockConfig.embargo_pairs : [];
+		const isEmbargoedPair = (awardTermId, yearTermId) => embargoPairs.some(p => p.award === awardTermId && p.year === yearTermId);
+
 		const allAwardsHTML = Array.isArray(speakerData.all_awards) && speakerData.all_awards.length 
 			? speakerData.all_awards
 				.filter(award => {
@@ -105,8 +107,8 @@ document.addEventListener("DOMContentLoaded", function () {
 						award.award_name.term_id === speakerData.award?.award_term?.term_id &&
 						award.year_awarded.term_id === speakerData.award?.award_year?.term_id
 					);
-					const isFuture = parseInt(award.year_awarded.name) === new Date().getFullYear();
-					return !isDuplicateOfPrimary && (showFutureAwards || !isFuture);
+					const embargoed = isEmbargoedPair(award.award_name.term_id, award.year_awarded.term_id);
+					return !isDuplicateOfPrimary && !embargoed;
 				})
 				.sort((a, b) => {
 					const yearA = parseInt(a.year_awarded.name, 10);
