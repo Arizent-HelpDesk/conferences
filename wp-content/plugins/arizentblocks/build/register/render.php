@@ -8,14 +8,15 @@ $tickets = get_field('tickets') ?: [];
 $anchor_link_copy = get_field('anchor_link_copy') ?: '';
 $anchor_link = get_acf_link(get_field('anchor_link'));
 
-$background_color = get_field('background_color') ?: '#FFFFFF';
+$background_color_1 = get_field('linear_background_color_1') ?: '#FFFFFF';
+$background_color_2 = get_field('linear_background_color_2') ?: '#FFFFFF';
 $text_color = get_field('text_color') ?: '#121212';
 $accent_color = get_field('accent_color') ?: '#121212';
 $bug_color = get_field('bug_color') ?: '#D9D9D9';
 $bug_text_color = get_field('bug_text_color') ?: '#121212';
 ?>
 
-<section class="register-module-wrapper" style="--module-background-color: <?php echo esc_attr($background_color) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>; --module-bug-color: <?php echo esc_attr($bug_color) ?>; --module-bug-text-color: <?php echo esc_attr($bug_text_color); ?>">
+<section class="register-module-wrapper" style="--module-background-color-1: <?php echo esc_attr($background_color_1) ?>; --module-background-color-2: <?php echo esc_attr($background_color_2) ?>; --module-text-color: <?php echo esc_attr($text_color) ?>; --module-accent-color: <?php echo esc_attr($accent_color) ?>; --module-bug-color: <?php echo esc_attr($bug_color) ?>; --module-bug-text-color: <?php echo esc_attr($bug_text_color); ?>">
     <div class="register-content-wrapper">
         <div class="register-header-content-wrapper">
             <h1 class="register-header-content-title"><?php echo esc_html($block_title) ?></h1>
