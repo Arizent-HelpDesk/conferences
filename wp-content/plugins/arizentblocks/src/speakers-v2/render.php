@@ -688,7 +688,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
                 <p class="block-subtitle"><?= esc_html($block_subtitle); ?></p>
             <?php endif; ?>
             <?php if ($block_subtitle_wysiwyg) : ?>
-                <p class="block-subtitle"><?= wp_kses_post($block_subtitle_wysiwyg); ?></p>
+                <div class="block-subtitle"><?= wp_kses_post($block_subtitle_wysiwyg); ?></div>
             <?php endif; ?>
         </div>
     <?php endif; ?>
