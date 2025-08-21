@@ -96,6 +96,11 @@
   width: -moz-fit-content;
   width: fit-content;
   text-decoration: none;
+  transition: transform 0.3s;
+}
+
+.dynamic-promo-button:hover {
+  transform: scale(1.03);
 }
 
 /* Asset container */
