@@ -85,6 +85,7 @@ if (!function_exists('get_speaker_background_texture')) {
 // === Define block field variables ===
 $block_title = get_field('title') ?? null;
 $block_subtitle = get_field('subtitle') ?? null;
+$block_subtitle_wysiwyg = get_field('subtitle_wysiwyg') ?? null;
 
 // === Button Variables ===
 $cta_copy = get_field('cta_text') ?: '';
@@ -685,6 +686,9 @@ if (!in_array($population_method, ['manual', 'random'])) {
             <?php endif; ?>
             <?php if ($block_subtitle) : ?>
                 <p class="block-subtitle"><?= esc_html($block_subtitle); ?></p>
+            <?php endif; ?>
+            <?php if ($block_subtitle_wysiwyg) : ?>
+                <div class="block-subtitle"><?= wp_kses_post($block_subtitle_wysiwyg); ?></div>
             <?php endif; ?>
         </div>
     <?php endif; ?>
