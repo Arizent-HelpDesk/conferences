@@ -684,7 +684,7 @@ if (!in_array($population_method, ['manual', 'random'])) {
                 <h1 class="block-title"><?= esc_html($block_title); ?></h1>
             <?php endif; ?>
             <?php if ($block_subtitle) : ?>
-                <div class="block-subtitle"><?= esc_html($block_subtitle); ?></div>
+                <p class="block-subtitle"><?= esc_html($block_subtitle); ?></p>
             <?php endif; ?>
         </div>
     <?php endif; ?>
