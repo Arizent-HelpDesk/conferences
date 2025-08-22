@@ -58,6 +58,11 @@ p {
     padding: 0 20px;
 }
 
+/* == PSD REG BUTTON HIDE == */
+.PageDefault-navigation .Navigation-buttons {
+      display: none;
+}
+
 /* === Containers === */
 .container > h1 {
   padding-top: 72px;
