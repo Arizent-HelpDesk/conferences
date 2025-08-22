@@ -59,7 +59,7 @@ p {
 }
 
 /* == PSD REG BUTTON HIDE == */
-.PageDefault-navigation .Navigation-buttons {
+.cta-button-mobile {
       display: none;
 }
 
