@@ -59,8 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		const speakerScrollPrompt = modal.querySelector('.speaker-scroll-prompt-arrow');
 		const isRegistrationOpen = blockConfig.regstration_open;
 		const shouldHideRankBox = (
-			speakerData.award?.award_year?.term_id === 9 &&
-			speakerData.award?.award_term?.term_id === 14
+			(speakerData.award?.award_year?.term_id === 9 && speakerData.award?.award_term?.term_id === 14) || (speakerData.award?.award_year?.term_id === 10 && speakerData.award?.award_term?.term_id === 14)
 		);
 		const socials = [];
 		if (speakerData.socials?.linkedin && blockConfig.social_icons?.linkedin) {
