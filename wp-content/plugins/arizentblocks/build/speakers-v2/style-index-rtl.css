@@ -225,7 +225,8 @@
 }
 
 /* REMOVE RANK BOX FROM NEXT SPEAKERS PRE 2025 */
-.speaker-year-group[data-year-id="9"] .group-wrapper[data-group-id="14"] .rank-box {
+.speaker-year-group[data-year-id="9"] .group-wrapper[data-group-id="14"] .rank-box,
+.speaker-year-group[data-year-id="10"] .group-wrapper[data-group-id="14"] .rank-box {
   display: none;
 }
 
