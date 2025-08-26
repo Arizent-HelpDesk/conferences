@@ -121,9 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
             window.history.pushState({}, "", url);
 
             modal.classList.remove("hidden");
-            if (typeof dataLayerPush === 'function') {
-                dataLayerPush('conferenceVirtualPageView', data);
-            }
+            dataLayerPush('conferenceVirtualPageView', data);
         };
 
         const closeModal = () => {

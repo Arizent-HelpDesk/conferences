@@ -128,9 +128,7 @@ document.addEventListener("DOMContentLoaded", function () {
       url.searchParams.set("sponsor_id", data.id);
       window.history.pushState({}, "", url);
       modal.classList.remove("hidden");
-      if (typeof dataLayerPush === 'function') {
-        dataLayerPush('conferenceVirtualPageView', data);
-      }
+      dataLayerPush('conferenceVirtualPageView', data);
     };
     const closeModal = () => {
       modal.classList.add("hidden");
