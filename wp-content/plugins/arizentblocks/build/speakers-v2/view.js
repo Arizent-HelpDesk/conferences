@@ -328,7 +328,7 @@ document.addEventListener("DOMContentLoaded", function () {
       url.searchParams.set("block_id", blockId);
       history.pushState(null, "", url.toString());
       modal.classList.remove("hidden");
-      dataLayerPush("conferenceVirtualPageView", speakerCard);
+      dataLayerPush("conferenceVirtualPageView", speakerData);
     }
     function closeModal() {
       const body = modal.querySelector('.speaker-modal-body');
