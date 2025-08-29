@@ -233,9 +233,15 @@ if ($taxonomy_source === 'award') {
         $term_id = is_object($item['taxonomy_value']) ? $item['taxonomy_value']->term_id : $item['taxonomy_value'];
         $term_obj = get_term($term_id, 'award');
         if ($term_obj && !is_wp_error($term_obj)) {
+            // Capture dedicated CTA fields for this award display group
+            $group_cta_link = isset($item['dedicated_tab_page_link']) ? get_acf_link($item['dedicated_tab_page_link']) : null;
+            $group_cta_text = $item['dedicated_tab_page_cta_copy'] ?? '';
             $display_groups[$term_id] = [
                 'label' => $item['custom_display_title'] ?: $term_obj->name,
                 'term_name' => $term_obj->name,
+                // Optional per-tab CTA override
+                'cta_link' => $group_cta_link,
+                'cta_text' => $group_cta_text,
             ];
             $allowed_term_ids[] = $term_id;
         }
@@ -251,6 +257,14 @@ if ($taxonomy_source === 'award') {
             ];
             $allowed_term_ids[] = $term_id;
         }
+    }
+}
+
+// Determine if any award group provides a dedicated CTA link
+$any_group_cta = false;
+if ($taxonomy_source === 'award' && !empty($display_groups)) {
+    foreach ($display_groups as $dg) {
+        if (!empty($dg['cta_link']['url'])) { $any_group_cta = true; break; }
     }
 }
 
@@ -736,7 +750,21 @@ if (!in_array($population_method, ['manual', 'random'])) {
                         if (!$has_any) continue;
                     }
                 ?>
-                <button class="taxonomy-tab" data-group-id="<?= esc_attr($group_id); ?>">
+                <?php
+                    $data_attrs = '';
+                    if ($taxonomy_source === 'award') {
+                        $cta = $group_info['cta_link'] ?? null;
+                        $cta_text = $group_info['cta_text'] ?? '';
+                        if (!empty($cta['url'])) {
+                            $data_attrs .= ' data-cta-url="' . esc_attr($cta['url']) . '"';
+                            $data_attrs .= ' data-cta-target="' . esc_attr($cta['target'] ?? '_top') . '"';
+                            if (!empty($cta_text)) {
+                                $data_attrs .= ' data-cta-text="' . esc_attr($cta_text) . '"';
+                            }
+                        }
+                    }
+                ?>
+                <button class="taxonomy-tab" data-group-id="<?= esc_attr($group_id); ?>"<?= $data_attrs; ?>>
                     <?= esc_html($group_info['label']); ?>
                 </button>
             <?php endforeach; ?>
@@ -811,16 +839,36 @@ if (!in_array($population_method, ['manual', 'random'])) {
         <?php endforeach; ?>
     </div>
     <div class="speaker-no-results"></div>
-    <?php if ($cta_link): ?>
-        <div class="speaker-block-cta-wrapper">
+    <?php
+        // We render the CTA wrapper if either a global CTA is configured OR any award group provides a dedicated link.
+        $should_render_cta_wrapper = !empty($cta_link) || (!empty($any_group_cta) && $taxonomy_source === 'award');
+    ?>
+    <?php if ($should_render_cta_wrapper): ?>
+        <div class="speaker-block-cta-wrapper"<?php echo empty($cta_link) ? ' style="display:none;"' : ''; ?>>
+            <?php if ($cta_link): ?>
             <a class="speaker-block-button <?php echo esc_attr($btn_class); ?>"
                 href="<?php echo esc_url($cta_link['url']); ?>"
-                target="<?php echo $cta_link['target']; ?>"
+                target="<?php echo esc_attr($cta_link['target']); ?>"
+                data-global-cta-url="<?php echo esc_attr($cta_link['url']); ?>"
+                data-global-cta-target="<?php echo esc_attr($cta_link['target']); ?>"
+                data-global-cta-text="<?php echo esc_attr($cta_copy ?: 'Learn More'); ?>"
                 <?php if (!empty($btn_inline_styles)): ?>
                 style="<?php echo esc_attr($btn_inline_styles); ?>"
                 <?php endif; ?>>
                 <?php echo esc_html($cta_copy ?: 'Learn More'); ?>
             </a>
+            <?php else: ?>
+            <a class="speaker-block-button <?php echo esc_attr($btn_class); ?>"
+                href="#"
+                data-global-cta-url=""
+                data-global-cta-target="_top"
+                data-global-cta-text=""
+                <?php if (!empty($btn_inline_styles)): ?>
+                style="<?php echo esc_attr($btn_inline_styles); ?>"
+                <?php endif; ?>>
+                <!-- Text will be set by JS when a tab with a dedicated CTA is selected -->
+            </a>
+            <?php endif; ?>
         </div>
     <?php endif; ?>
 </section>
