@@ -320,6 +320,35 @@ document.addEventListener("DOMContentLoaded", function () {
 			});
 		}
 
+
+		function updateCTA(blockEl) {
+			const wrapper = blockEl.querySelector('.speaker-block-cta-wrapper');
+			if (!wrapper) return;
+			const button = wrapper.querySelector('.speaker-block-button');
+			if (!button) return;
+			const activeTab = blockEl.querySelector('.tab-navigation .taxonomy-tab.active');
+			const groupUrl = activeTab?.dataset.ctaUrl || '';
+			const groupTarget = activeTab?.dataset.ctaTarget || '_top';
+			const groupText = activeTab?.dataset.ctaText || '';
+			const globalUrl = button.dataset.globalCtaUrl || '';
+			const globalTarget = button.dataset.globalCtaTarget || '_top';
+			const globalText = button.dataset.globalCtaText || '';
+
+			if (groupUrl) {
+				button.setAttribute('href', groupUrl);
+				button.setAttribute('target', groupTarget);
+				button.textContent = groupText || globalText || 'Learn More';
+				wrapper.style.display = '';
+			} else if (globalUrl) {
+				button.setAttribute('href', globalUrl);
+				button.setAttribute('target', globalTarget);
+				button.textContent = globalText || 'Learn More';
+				wrapper.style.display = '';
+			} else {
+				wrapper.style.display = 'none';
+			}
+		}
+
 		if (yearSelect) {
 			yearSelect.addEventListener("change", () => {
 				const selectedYearId = yearSelect.value;
@@ -328,12 +357,13 @@ document.addEventListener("DOMContentLoaded", function () {
 				);
 				const selectedGroupId = activeTab ? activeTab.dataset.groupId : null;
 				showRelevantGroups(selectedYearId, selectedGroupId);
+				updateCTA(block);
 			});
 		}
 
 		if (tabButtons.length) {
 			tabButtons.forEach((btn) => {
-				btn.addEventListener("click", () => {
+			btn.addEventListener("click", () => {
 					tabButtons.forEach((b) => b.classList.remove("active"));
 					btn.classList.add("active");
 
@@ -342,6 +372,7 @@ document.addEventListener("DOMContentLoaded", function () {
 						: block.querySelector(".speaker-year-group")?.dataset.yearId;
 					const selectedGroupId = btn.dataset.groupId;
 					showRelevantGroups(selectedYearId, selectedGroupId);
+				updateCTA(block);
 				});
 			});
 
@@ -373,6 +404,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				tabButtons.forEach((b) => b.classList.remove("active"));
 				chosen.classList.add("active");
 				showRelevantGroups(initialYearId, chosen.dataset.groupId);
+				updateCTA(block);
 			}
 		} else if (yearSelect) {
 			showRelevantGroups(yearSelect.value);
