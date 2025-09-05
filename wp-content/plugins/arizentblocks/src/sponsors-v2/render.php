@@ -17,6 +17,25 @@ $get_term_id = function($value) {
     return 0;
 };
 
+// Helper to resolve image value (URL|ID|array) to a URL
+$resolve_image_url = function($value) {
+    if (empty($value)) return '';
+    if (is_array($value)) {
+        if (!empty($value['url']) && is_string($value['url'])) return esc_url($value['url']);
+        if (!empty($value['ID']) && is_numeric($value['ID'])) {
+            $url = wp_get_attachment_image_url(intval($value['ID']), 'full');
+            return $url ? esc_url($url) : '';
+        }
+        return '';
+    }
+    if (is_numeric($value)) {
+        $url = wp_get_attachment_image_url(intval($value), 'full');
+        return $url ? esc_url($url) : '';
+    }
+    if (is_string($value)) return esc_url($value);
+    return '';
+};
+
 // Resolve active year ID (accept ID or term object)
 $active_year_id = $targeted_year ? $get_term_id($targeted_year) : 0;
 
@@ -186,60 +205,173 @@ foreach ($candidate_posts as $sp) {
         }
     }
 
-    // Build base object once
+    // Prepare commonly used data
     $post_content = get_post_field('post_content', $sponsor_id);
     $formatted_content = wp_kses_post(apply_filters('the_content', $post_content));
-    $tier_id_top = $acf['sponsor_tier'] ?? null; // may be unused in v2
-    $type_id_top = $acf['sponsor_type'] ?? null; // may be unused in v2
+    $tier_id_top = $acf['sponsor_tier'] ?? null; // may be unused when rows present
+    $type_id_top = $acf['sponsor_type'] ?? null; // may be unused when rows present
+    $resources_data_top = is_array($acf['sponsor_resources'] ?? null) ? $acf['sponsor_resources'] : [];
+    $demo_data_top = is_array($acf['demo_details'] ?? null) ? $acf['demo_details'] : [];
+    $landing_page_url = get_permalink($sponsor_id);
 
-    $resources_data = is_array($acf['sponsor_resources'] ?? null) ? $acf['sponsor_resources'] : [];
-    $demo_data = is_array($acf['demo_details'] ?? null) ? $acf['demo_details'] : [];
+    // Determine grouping for each qualified row
+    if ($population_method === 'tier' || $population_method === 'type') {
+        foreach ($qualified_rows as $row) {
+            $gid = ($population_method === 'tier')
+                ? $get_term_id($row['sponsor_tier'] ?? null)
+                : $get_term_id($row['sponsor_type'] ?? null);
+            if (!$gid) continue;
+            if (!empty($allowed_term_ids) && !in_array($gid, $allowed_term_ids, true)) continue;
 
-    $sponsor_obj = [
-        'id' => $sponsor_id,
-        'title' => get_the_title($sponsor_id),
-        'logo' => $acf['logo'] ?? '',
-        'company_url' => $acf['company_url'] ?? '',
-        'content' => $formatted_content,
-        'flip_card_bug' => $acf['flip_card_bug'] ?? '',
-        'sponsor_product' => $acf['sponsor_product'] ?? '',
-        'sponsor_video' => $acf['sponsor_video'] ?? '',
-        'resources' => array_map(function($resource){
+            // Field sourcing rules:
+            // - logo and company_url: top-level only
+            // - flip_card_bug, sponsor_product, sponsor_video, resources, demos: row-only (no fallback)
+            $top_logo_url = $resolve_image_url($acf['logo'] ?? '');
+            $top_company_url = esc_url($acf['company_url'] ?? '');
+            $row_flip_bug = isset($row['flip_card_bug']) && $row['flip_card_bug'] !== '' ? $row['flip_card_bug'] : '';
+            $row_product = isset($row['sponsor_product']) && $row['sponsor_product'] !== '' ? $row['sponsor_product'] : '';
+            $row_video = !empty($row['sponsor_video']) ? esc_url($row['sponsor_video']) : '';
+
+            $row_resources = is_array($row['sponsor_resources'] ?? null) ? $row['sponsor_resources'] : [];
+            $row_resources_norm = array_map(function($resource) use ($resolve_image_url) {
+                return [
+                    'sponsor_resource_title' => esc_html($resource['sponsor_resource_title'] ?? ''),
+                    'sponsor_resource_description' => wp_kses_post($resource['sponsor_resource_description'] ?? ''),
+                    'sponsor_resource_promo_image' => $resolve_image_url($resource['sponsor_resource_promo_image'] ?? ''),
+                    'sponsor_resource_cta_text' => esc_html($resource['sponsor_resource_cta_text'] ?? ''),
+                    'sponsor_resource_downloadable_link' => esc_url($resource['sponsor_resource_downloadable_link'] ?? ''),
+                ];
+            }, $row_resources);
+
+            $row_demos = is_array($row['demo_details'] ?? null) ? $row['demo_details'] : [];
+            $row_demos_norm = array_map(function($demo) {
+                return [
+                    'demo_product' => esc_html($demo['demo_product'] ?? ''),
+                    'demo_description' => wp_kses_post($demo['demo_description'] ?? ''),
+                ];
+            }, $row_demos);
+
+            $row_description_html = !empty($row['sponsor_dedicated_description'])
+                ? wp_kses_post(apply_filters('the_content', $row['sponsor_dedicated_description']))
+                : $formatted_content;
+
+            $row_tier_id = $get_term_id($row['sponsor_tier'] ?? $tier_id_top);
+            $row_type_id = $get_term_id($row['sponsor_type'] ?? $type_id_top);
+            $row_tier_term = $row_tier_id ? get_term($row_tier_id, 'sponsor-tier') : null;
+            $row_type_term = $row_type_id ? get_term($row_type_id, 'sponsor-type') : null;
+            $row_tier_name = ($row_tier_term && !is_wp_error($row_tier_term)) ? $row_tier_term->name : '';
+            $row_type_name = ($row_type_term && !is_wp_error($row_type_term)) ? $row_type_term->name : '';
+
+            $row_year_id = $get_term_id($row['sponsor_event_year'] ?? null);
+            $row_matches_year = ($active_year_id && $row_year_id === $active_year_id);
+
+            $row_sponsor_obj = [
+                'id' => $sponsor_id,
+                'title' => get_the_title($sponsor_id),
+                'logo' => $top_logo_url,
+                'company_url' => $top_company_url,
+                'content' => $row_description_html,
+                'flip_card_bug' => $row_flip_bug,
+                'sponsor_product' => $row_product,
+                'sponsor_video' => $row_video,
+                'resources' => $row_resources_norm,
+                'demos' => $row_demos_norm,
+                'landing_page_url' => esc_url($landing_page_url),
+                'tier_name' => $row_tier_name,
+                'type_name' => $row_type_name,
+                '_priority_match_year' => $row_matches_year ? 1 : 0,
+            ];
+
+            // De-dupe per group by sponsor id; prefer row matching targeted year
+            $existing_index = null;
+            if (!empty($grouped_sponsors[$gid])) {
+                foreach ($grouped_sponsors[$gid] as $idx => $existing) {
+                    if (isset($existing['id']) && intval($existing['id']) === $sponsor_id) {
+                        $existing_index = $idx;
+                        break;
+                    }
+                }
+            }
+            if ($existing_index === null) {
+                $grouped_sponsors[$gid][] = $row_sponsor_obj;
+            } else {
+                $existing = $grouped_sponsors[$gid][$existing_index];
+                $existing_priority = intval($existing['_priority_match_year'] ?? 0);
+                if ($row_sponsor_obj['_priority_match_year'] > $existing_priority) {
+                    $grouped_sponsors[$gid][$existing_index] = $row_sponsor_obj;
+                }
+            }
+        }
+    } elseif ($population_method === 'all' || $population_method === 'manual') {
+        // Choose preferred row: one matching targeted year first
+        $preferred_row = null;
+        if (!empty($qualified_rows)) {
+            foreach ($qualified_rows as $row) {
+                $row_year_id = $get_term_id($row['sponsor_event_year'] ?? null);
+                if ($active_year_id && $row_year_id === $active_year_id) { $preferred_row = $row; break; }
+            }
+            if (!$preferred_row) { $preferred_row = $qualified_rows[0]; }
+        } else {
+            // No qualified rows (e.g., manual without row constraints) – use first available row or top-level only
+            $preferred_row = !empty($info_rows) ? $info_rows[0] : [];
+        }
+
+        $row = is_array($preferred_row) ? $preferred_row : [];
+
+        // Field sourcing rules for all/manual display object
+        $top_logo_url = $resolve_image_url($acf['logo'] ?? '');
+        $top_company_url = esc_url($acf['company_url'] ?? '');
+        $row_flip_bug = isset($row['flip_card_bug']) && $row['flip_card_bug'] !== '' ? $row['flip_card_bug'] : '';
+        $row_product = isset($row['sponsor_product']) && $row['sponsor_product'] !== '' ? $row['sponsor_product'] : '';
+        $row_video = !empty($row['sponsor_video']) ? esc_url($row['sponsor_video']) : '';
+
+        $row_resources = is_array($row['sponsor_resources'] ?? null) ? $row['sponsor_resources'] : [];
+        $row_resources_norm = array_map(function($resource) use ($resolve_image_url) {
             return [
                 'sponsor_resource_title' => esc_html($resource['sponsor_resource_title'] ?? ''),
                 'sponsor_resource_description' => wp_kses_post($resource['sponsor_resource_description'] ?? ''),
-                'sponsor_resource_promo_image' => esc_url($resource['sponsor_resource_promo_image'] ?? ''),
+                'sponsor_resource_promo_image' => $resolve_image_url($resource['sponsor_resource_promo_image'] ?? ''),
                 'sponsor_resource_cta_text' => esc_html($resource['sponsor_resource_cta_text'] ?? ''),
                 'sponsor_resource_downloadable_link' => esc_url($resource['sponsor_resource_downloadable_link'] ?? ''),
             ];
-        }, $resources_data),
-        'demos' => array_map(function($demo){
+        }, $row_resources);
+
+        $row_demos = is_array($row['demo_details'] ?? null) ? $row['demo_details'] : [];
+        $row_demos_norm = array_map(function($demo) {
             return [
                 'demo_product' => esc_html($demo['demo_product'] ?? ''),
                 'demo_description' => wp_kses_post($demo['demo_description'] ?? ''),
             ];
-        }, $demo_data),
-    ];
+        }, $row_demos);
 
-    // Determine grouping for each qualified row
-    if ($population_method === 'tier') {
-        foreach ($qualified_rows as $row) {
-            $gid = $get_term_id($row['sponsor_tier'] ?? null);
-            if (!$gid) continue;
-            if (!empty($allowed_term_ids) && !in_array($gid, $allowed_term_ids, true)) continue;
-            $grouped_sponsors[$gid][] = $sponsor_obj;
-        }
-    } elseif ($population_method === 'type') {
-        foreach ($qualified_rows as $row) {
-            $gid = $get_term_id($row['sponsor_type'] ?? null);
-            if (!$gid) continue;
-            if (!empty($allowed_term_ids) && !in_array($gid, $allowed_term_ids, true)) continue;
-            $grouped_sponsors[$gid][] = $sponsor_obj;
-        }
-    } elseif ($population_method === 'all') {
-        $grouped_sponsors[0][] = $sponsor_obj;
-    } elseif ($population_method === 'manual') {
-        $grouped_sponsors[0][] = $sponsor_obj;
+        $row_description_html = !empty($row['sponsor_dedicated_description'])
+            ? wp_kses_post(apply_filters('the_content', $row['sponsor_dedicated_description']))
+            : $formatted_content;
+
+        $row_tier_id = $get_term_id($row['sponsor_tier'] ?? $tier_id_top);
+        $row_type_id = $get_term_id($row['sponsor_type'] ?? $type_id_top);
+        $row_tier_term = $row_tier_id ? get_term($row_tier_id, 'sponsor-tier') : null;
+        $row_type_term = $row_type_id ? get_term($row_type_id, 'sponsor-type') : null;
+        $row_tier_name = ($row_tier_term && !is_wp_error($row_tier_term)) ? $row_tier_term->name : '';
+        $row_type_name = ($row_type_term && !is_wp_error($row_type_term)) ? $row_type_term->name : '';
+
+        $row_sponsor_obj = [
+            'id' => $sponsor_id,
+            'title' => get_the_title($sponsor_id),
+            'logo' => $top_logo_url,
+            'company_url' => $top_company_url,
+            'content' => $row_description_html,
+            'flip_card_bug' => $row_flip_bug,
+            'sponsor_product' => $row_product,
+            'sponsor_video' => $row_video,
+            'resources' => $row_resources_norm,
+            'demos' => $row_demos_norm,
+            'landing_page_url' => esc_url($landing_page_url),
+            'tier_name' => $row_tier_name,
+            'type_name' => $row_type_name,
+        ];
+
+        $grouped_sponsors[0][] = $row_sponsor_obj;
     }
 }
 
@@ -303,35 +435,101 @@ unset($items);
                 <div class="sponsor-group-title"><?php echo esc_html($display_name); ?></div>
                 <div class="sponsor-list">
                     <?php foreach ($sponsors as $sponsor): ?>
-                        <div class="sponsor-item"
-                             data-sponsor-id="<?php echo esc_attr($sponsor['id']); ?>"
-                             data-sponsor-name="<?php echo esc_attr($sponsor['title']); ?>"
-                             data-sponsor-description="<?php echo esc_attr($sponsor['content']); ?>"
-                             data-sponsor-logo="<?php echo esc_url($sponsor['logo']); ?>"
-                             data-sponsor-url="<?php echo esc_url($sponsor['company_url']); ?>"
-                             data-sponsor-label-bug="<?php echo esc_attr($sponsor['flip_card_bug']); ?>"
-                             data-sponsor-product="<?php echo esc_attr($sponsor['sponsor_product']); ?>"
-                             data-sponsor-video="<?php echo esc_url($sponsor['sponsor_video']); ?>"
-                             data-sponsor-resources='<?php echo json_encode($sponsor['resources'], JSON_HEX_QUOT | JSON_HEX_TAG); ?>'
-                             data-sponsor-demos='<?php echo json_encode($sponsor['demos'], JSON_HEX_QUOT | JSON_HEX_TAG); ?>'>
-                            <div class="sponsor-item-inner">
-                                <div class="sponsor-item-front">
-                                    <?php if (!empty($sponsor['logo'])): ?>
-                                        <img src="<?php echo esc_url($sponsor['logo']); ?>" alt="<?php echo esc_attr($sponsor['title']); ?>">
-                                    <?php endif; ?>
-                                    <?php if (!empty($sponsor['flip_card_bug'])) : ?>
-                                        <div class="flip-card-bug"><?php echo esc_html($sponsor['flip_card_bug']); ?></div>
-                                    <?php endif; ?>
-                                </div>
-                                <div class="sponsor-item-back">
-                                    <div class="sponsor-item-back-content-wrapper">
-                                        <div class="sponsor-item-back-title"><?php echo esc_html($sponsor['title']); ?></div>
-                                        <div class="sponsor-item-back-subtitle-wrapper"><?php echo $sponsor['content']; ?></div>
-                                        <button class="sponsor-learn-more">Learn More</button>
+                        <?php if ($treatment === 'default') : ?>
+                            <div class="sponsor-item"
+                                 data-sponsor-id="<?php echo esc_attr($sponsor['id']); ?>"
+                                 data-sponsor-name="<?php echo esc_attr($sponsor['title']); ?>"
+                                 data-sponsor-description="<?php echo esc_attr($sponsor['content']); ?>"
+                                 data-sponsor-logo="<?php echo esc_url($sponsor['logo']); ?>"
+                                 data-sponsor-url="<?php echo esc_url($sponsor['company_url']); ?>"
+                                 data-sponsor-label-bug="<?php echo esc_attr($sponsor['flip_card_bug']); ?>"
+                                 data-sponsor-product="<?php echo esc_attr($sponsor['sponsor_product']); ?>"
+                                 data-sponsor-video="<?php echo esc_url($sponsor['sponsor_video']); ?>"
+                                 data-sponsor-resources='<?php echo json_encode($sponsor['resources'], JSON_HEX_QUOT | JSON_HEX_TAG); ?>'
+                                 data-sponsor-demos='<?php echo json_encode($sponsor['demos'], JSON_HEX_QUOT | JSON_HEX_TAG); ?>'>
+                                <div class="sponsor-item-inner">
+                                    <div class="sponsor-item-front">
+                                        <?php if (!empty($sponsor['logo'])): ?>
+                                            <img src="<?php echo esc_url($sponsor['logo']); ?>" alt="<?php echo esc_attr($sponsor['title']); ?>">
+                                        <?php endif; ?>
+                                        <?php if (!empty($sponsor['flip_card_bug'])) : ?>
+                                            <div class="flip-card-bug"><?php echo esc_html($sponsor['flip_card_bug']); ?></div>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="sponsor-item-back">
+                                        <div class="sponsor-item-back-content-wrapper">
+                                            <div class="sponsor-item-back-title"><?php echo esc_html($sponsor['title']); ?></div>
+                                            <div class="sponsor-item-back-subtitle-wrapper"><?php echo $sponsor['content']; ?></div>
+                                            <button class="sponsor-learn-more">Learn More</button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        <?php else: ?>
+                            <?php
+                                $is_demo_type = isset($sponsor['type_name']) && strtolower($sponsor['type_name']) === 'demo';
+                                $bug_text = '';
+                                if (!empty($sponsor['flip_card_bug'])) {
+                                    $bug_text = $sponsor['flip_card_bug'];
+                                } elseif ($is_demo_type) {
+                                    $bug_text = 'DEMO PRESENTER';
+                                }
+                                $first_resource = null;
+                                if (!empty($sponsor['resources']) && is_array($sponsor['resources'])) {
+                                    $first_resource = $sponsor['resources'][0];
+                                }
+                            ?>
+                            <div class="sponsor-item sponsor-item--<?php echo esc_attr($treatment); ?>">
+                                <div class="sponsor-item-body">
+                                    <div class="sponsor-item-header">
+                                        <?php if (!empty($sponsor['logo'])): ?>
+                                            <img class="sponsor-item-logo" src="<?php echo esc_url($sponsor['logo']); ?>" alt="<?php echo esc_attr($sponsor['title']); ?>">
+                                        <?php endif; ?>
+                                        <?php if (!empty($bug_text)) : ?>
+                                            <div class="sponsor-item-bug"><?php echo esc_html($bug_text); ?></div>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="sponsor-item-content">
+                                        <div class="sponsor-item-title"><?php echo esc_html($sponsor['title']); ?></div>
+                                        <div class="sponsor-item-description"><?php echo $sponsor['content']; ?></div>
+
+                                        <?php if ($is_demo_type && !empty($sponsor['demos'])): ?>
+                                            <div class="sponsor-item-demos">
+                                                <?php foreach ($sponsor['demos'] as $demo): ?>
+                                                    <div class="sponsor-item-demo">
+                                                        <?php if (!empty($demo['demo_product'])): ?>
+                                                            <div class="sponsor-item-demo-title"><?php echo esc_html($demo['demo_product']); ?></div>
+                                                        <?php endif; ?>
+                                                        <?php if (!empty($demo['demo_description'])): ?>
+                                                            <div class="sponsor-item-demo-description"><?php echo wp_kses_post($demo['demo_description']); ?></div>
+                                                        <?php endif; ?>
+                                                    </div>
+                                                <?php endforeach; ?>
+                                            </div>
+                                        <?php elseif (!$is_demo_type && !empty($first_resource)) : ?>
+                                            <div class="sponsor-item-resource">
+                                                <?php if (!empty($first_resource['sponsor_resource_title'])): ?>
+                                                    <div class="sponsor-item-resource-title"><?php echo esc_html($first_resource['sponsor_resource_title']); ?></div>
+                                                <?php endif; ?>
+                                                <?php if (!empty($first_resource['sponsor_resource_description'])): ?>
+                                                    <div class="sponsor-item-resource-description"><?php echo wp_kses_post($first_resource['sponsor_resource_description']); ?></div>
+                                                <?php endif; ?>
+                                            </div>
+                                        <?php endif; ?>
+
+                                        <?php if ($treatment === 'toptier' && !empty($sponsor['sponsor_video'])): ?>
+                                            <div class="sponsor-item-video-wrapper">
+                                                <video class="sponsor-item-video" controls src="<?php echo esc_url($sponsor['sponsor_video']); ?>"></video>
+                                            </div>
+                                        <?php endif; ?>
+
+                                        <div class="sponsor-item-cta">
+                                            <a href="<?php echo esc_url($sponsor['landing_page_url'] ?? ''); ?>" target="_blank" rel="noopener noreferrer">VIEW DETAILS</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endif; ?>
                     <?php endforeach; ?>
                 </div>
             </div>
