@@ -276,6 +276,8 @@ foreach ($candidate_posts as $sp) {
                 'sponsor_video' => $row_video,
                 'resources' => $row_resources_norm,
                 'demos' => $row_demos_norm,
+                'demo_brief' => !empty($row['demo_brief']) ? wp_kses_post(apply_filters('the_content', $row['demo_brief'])) : '',
+                'first_demo_product' => !empty($row_demos_norm) ? ($row_demos_norm[0]['demo_product'] ?? '') : '',
                 'landing_page_url' => esc_url($landing_page_url),
                 'tier_name' => $row_tier_name,
                 'type_name' => $row_type_name,
@@ -366,6 +368,8 @@ foreach ($candidate_posts as $sp) {
             'sponsor_video' => $row_video,
             'resources' => $row_resources_norm,
             'demos' => $row_demos_norm,
+            'demo_brief' => !empty($row['demo_brief']) ? wp_kses_post(apply_filters('the_content', $row['demo_brief'])) : '',
+            'first_demo_product' => !empty($row_demos_norm) ? ($row_demos_norm[0]['demo_product'] ?? '') : '',
             'landing_page_url' => esc_url($landing_page_url),
             'tier_name' => $row_tier_name,
             'type_name' => $row_type_name,
@@ -491,7 +495,17 @@ unset($items);
                                     </div>
                                     <div class="sponsor-item-content">
                                         <div class="sponsor-item-title"><?php echo esc_html($sponsor['title']); ?></div>
-                                        <div class="sponsor-item-description"><?php echo $sponsor['content']; ?></div>
+                                        <?php
+                                            $is_demo = $is_demo_type;
+                                            $has_demo_brief = !empty($sponsor['demo_brief']);
+                                        ?>
+                                        <div class="sponsor-item-description">
+                                            <?php if ($is_demo && $has_demo_brief): ?>
+                                                <div class="sponsor-item-demo-brief"><?php echo $sponsor['demo_brief']; ?></div>
+                                            <?php else: ?>
+                                                <?php echo $sponsor['content']; ?>
+                                            <?php endif; ?>
+                                        </div>
 
                                         <?php if ($is_demo_type && !empty($sponsor['demos'])): ?>
                                             <div class="sponsor-item-demos">

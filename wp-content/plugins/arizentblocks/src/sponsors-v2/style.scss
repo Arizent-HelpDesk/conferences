@@ -1,3 +1,78 @@
+.sponsor-group--midtier .sponsor-item,
+.sponsor-group--toptier .sponsor-item {
+  width: 100%;
+}
+
+.sponsor-item.sponsor-item--midtier,
+.sponsor-item.sponsor-item--toptier {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.sponsor-item--midtier .sponsor-item-header,
+.sponsor-item--toptier .sponsor-item-header {
+  flex: 0 0 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sponsor-item--midtier .sponsor-item-logo,
+.sponsor-item--toptier .sponsor-item-logo {
+  max-width: 220px;
+  height: auto;
+}
+
+.sponsor-item--midtier .sponsor-item-bug,
+.sponsor-item--toptier .sponsor-item-bug {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: #555;
+}
+
+.sponsor-item--midtier .sponsor-item-content,
+.sponsor-item--toptier .sponsor-item-content {
+  flex: 1 1 auto;
+}
+
+.sponsor-item--midtier .sponsor-item-title,
+.sponsor-item--toptier .sponsor-item-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.sponsor-item--midtier .sponsor-item-description,
+.sponsor-item--toptier .sponsor-item-description {
+  margin: 0 0 16px 0;
+}
+
+.sponsor-item--midtier .sponsor-item-demos,
+.sponsor-item--toptier .sponsor-item-demos {
+  margin: 8px 0 12px;
+}
+
+.sponsor-item--midtier .sponsor-item-resource,
+.sponsor-item--toptier .sponsor-item-resource {
+  margin: 8px 0 12px;
+}
+
+.sponsor-item--toptier .sponsor-item-video-wrapper {
+  margin: 12px 0 0;
+}
+
+.sponsor-item-cta a {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+}
 .sponsor-module-wrapper {
     display: flex;
     justify-content: center;
