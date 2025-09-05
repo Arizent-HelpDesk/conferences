@@ -304,6 +304,29 @@ $global_border_radius = ($global_border_radius_raw !== '') ? intval($global_bord
                     }
                     ?>
                 </nav>
+            <?php else: ?>
+                <!-- Mobile Toggle -->
+                <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation">
+                    <span class="menu-icon"></span>
+                    <span class="screen-reader-text"><?php _e('Toggle Navigation', 'arizent'); ?></span>
+                </button>
+
+                <!-- Tier 2: Primary Navigation -->
+                <nav class="primary-navigation">
+                    <?php
+                    if ($menu) {
+                        wp_nav_menu([
+                            'menu'        => $menu,
+                            'menu_class'  => 'registration',
+                            'container'   => false,
+                            'fallback_cb' => false,
+                            'walker'      => new TopLevelWalker(),
+                        ]);
+                    } else {
+                        echo '<p>No navigation menu found.</p>';
+                    }
+                    ?>
+                </nav>
             <?php endif; ?>
         </div>
     </header>
