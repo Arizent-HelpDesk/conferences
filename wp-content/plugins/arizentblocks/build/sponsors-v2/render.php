@@ -496,14 +496,11 @@ unset($items);
                                     <div class="sponsor-item-content">
                                         <div class="sponsor-item-title"><?php echo esc_html($sponsor['title']); ?></div>
                                         <?php
-                                            $is_demo = $is_demo_type;
                                             $has_demo_brief = !empty($sponsor['demo_brief']);
                                         ?>
                                         <div class="sponsor-item-description">
-                                            <?php if ($is_demo): ?>
-                                                <?php if ($has_demo_brief): ?>
-                                                    <div class="sponsor-item-demo-brief"><?php echo $sponsor['demo_brief']; ?></div>
-                                                <?php endif; ?>
+                                            <?php if ($is_demo_type && $has_demo_brief): ?>
+                                                <div class="sponsor-item-demo-brief"><?php echo $sponsor['demo_brief']; ?></div>
                                             <?php else: ?>
                                                 <?php echo $sponsor['content']; ?>
                                             <?php endif; ?>
