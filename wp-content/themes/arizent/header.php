@@ -349,6 +349,23 @@ $global_border_radius = ($global_border_radius_raw !== '') ? intval($global_bord
                 ?>
             </nav>
         </div>
+    <?php else: ?>
+        <div id="mobile-navigation" class="mobile-nav-wrapper">
+            <nav class="mobile-navigation">
+                <?php
+                echo '<!-- Mobile Menu Debug: Menu name is ' . esc_html($menu_name) . ' -->';
+                if ($menu) {
+                    wp_nav_menu([
+                        'menu'        => 'Registration Menu',
+                        'menu_class'  => 'mobile-menu',
+                        'container'   => false,
+                        'fallback_cb' => false,
+                        'walker'      => new TopLevelWalker(),
+                    ]);
+                }
+                ?>
+            </nav>
+        </div>
     <?php endif; ?>
 
     <!-- Tier 3: Secondary Navigation -->
