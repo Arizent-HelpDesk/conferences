@@ -316,8 +316,8 @@ $global_border_radius = ($global_border_radius_raw !== '') ? intval($global_bord
                     <?php
                     if ($menu) {
                         wp_nav_menu([
-                            'menu'        => $menu,
-                            'menu_class'  => 'registration',
+                            'menu'        => 'Registration Menu',
+                            'menu_class'  => 'primary-menu',
                             'container'   => false,
                             'fallback_cb' => false,
                             'walker'      => new TopLevelWalker(),
