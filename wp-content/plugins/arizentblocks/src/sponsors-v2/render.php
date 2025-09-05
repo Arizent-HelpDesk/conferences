@@ -2,15 +2,23 @@
 // Fetch ACF fields
 $block_title = get_field('block_title') ?: '';
 $population_method = get_field('population_method') ?: 'tier';
-$targeted_year = get_field('targeted_year'); // WP_Term expected
+$targeted_year = get_field('targeted_year'); // ID or WP_Term supported
 $targeted_sponsor_tiers = get_field('targeted_sponsor_tiers') ?: [];
 $targeted_sponsor_types = get_field('targeted_sponsor_types') ?: [];
 $multisite_selector = get_field('multisite_selector') ?: [];
 $manual_sponsors = get_field('manual_sponsors') ?: [];
 $number_of_sponsors = get_field('number_of_sponsors');
 
-// Resolve active year id
-$active_year_id = ($targeted_year && is_object($targeted_year)) ? intval($targeted_year->term_id) : 0;
+// Helper to normalize term-like values to an integer term_id
+$get_term_id = function($value) {
+    if ($value instanceof WP_Term) return intval($value->term_id);
+    if (is_object($value) && isset($value->term_id)) return intval($value->term_id);
+    if (is_numeric($value)) return intval($value);
+    return 0;
+};
+
+// Resolve active year ID (accept ID or term object)
+$active_year_id = $targeted_year ? $get_term_id($targeted_year) : 0;
 
 // Determine targeted multisites from block setting (preferred),
 // falling back to page context only if none selected
@@ -37,20 +45,22 @@ $allowed_term_ids = [];
 
 if ($population_method === 'tier') {
     foreach ($targeted_sponsor_tiers as $row) {
-        $term = $row['sponsor_tier'] ?? null; // WP_Term
-        if ($term instanceof WP_Term) {
-            $display_groups[$term->term_id] = [
-                'label' => $row['sponsor_tier_title'] ?: $term->name,
-                'term_name' => $term->name,
-                'render_treatment' => $row['render_treatment'] ?: 'default',
-            ];
-            $allowed_term_ids[] = intval($term->term_id);
+        $term_id = $get_term_id($row['sponsor_tier'] ?? null);
+        if ($term_id) {
+            $term = get_term($term_id, 'sponsor-tier');
+            if ($term && !is_wp_error($term)) {
+                $display_groups[$term_id] = [
+                    'label' => $row['sponsor_tier_title'] ?: $term->name,
+                    'term_name' => $term->name,
+                    'render_treatment' => $row['render_treatment'] ?: 'default',
+                ];
+                $allowed_term_ids[] = $term_id;
+            }
         }
     }
 } elseif ($population_method === 'type') {
     foreach ($targeted_sponsor_types as $row) {
-        // sampleacf shows taxonomy "category"; assume actual is sponsor-type with ID return
-        $term_id = isset($row['sponsor_type']) ? intval($row['sponsor_type']) : 0;
+        $term_id = $get_term_id($row['sponsor_type'] ?? null);
         if ($term_id) {
             $term = get_term($term_id, 'sponsor-type');
             if ($term && !is_wp_error($term)) {
@@ -69,13 +79,13 @@ if ($population_method === 'tier') {
 $grouped_sponsors = [];
 
 // Helper to qualify a sponsor row against year and multisite
-$row_qualifies = function(array $row) use ($active_year_id, $current_multisite_ids) {
+$row_qualifies = function(array $row) use ($active_year_id, $current_multisite_ids, $get_term_id) {
     $year_ok = true;
     $site_ok = true;
 
-    $row_year = $row['sponsor_event_year'] ?? null; // WP_Term
+    $row_year = $row['sponsor_event_year'] ?? null; // ID or WP_Term
     if ($active_year_id) {
-        $row_year_id = ($row_year instanceof WP_Term) ? intval($row_year->term_id) : 0;
+        $row_year_id = $get_term_id($row_year);
         $year_ok = ($row_year_id === $active_year_id);
     }
 
@@ -199,17 +209,15 @@ foreach ($candidate_posts as $sp) {
     // Determine grouping for each qualified row
     if ($population_method === 'tier') {
         foreach ($qualified_rows as $row) {
-            $tier_term = $row['sponsor_tier'] ?? null; // WP_Term
-            if (!($tier_term instanceof WP_Term)) continue;
-            $gid = intval($tier_term->term_id);
+            $gid = $get_term_id($row['sponsor_tier'] ?? null);
+            if (!$gid) continue;
             if (!empty($allowed_term_ids) && !in_array($gid, $allowed_term_ids, true)) continue;
             $grouped_sponsors[$gid][] = $sponsor_obj;
         }
     } elseif ($population_method === 'type') {
         foreach ($qualified_rows as $row) {
-            $type_term = $row['sponsor_type'] ?? null; // WP_Term
-            if (!($type_term instanceof WP_Term)) continue;
-            $gid = intval($type_term->term_id);
+            $gid = $get_term_id($row['sponsor_type'] ?? null);
+            if (!$gid) continue;
             if (!empty($allowed_term_ids) && !in_array($gid, $allowed_term_ids, true)) continue;
             $grouped_sponsors[$gid][] = $sponsor_obj;
         }
