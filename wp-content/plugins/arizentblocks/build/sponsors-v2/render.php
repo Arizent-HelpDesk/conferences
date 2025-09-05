@@ -115,7 +115,51 @@ foreach ($candidate_posts as $sp) {
 
     // Find all qualified rows for this sponsor under the current filters
     $qualified_rows = array_values(array_filter($info_rows, $row_qualifies));
-    if (empty($qualified_rows) && $population_method !== 'manual') continue;
+
+    // Fallback for non-multisite or legacy data: if tier/type and no qualified rows,
+    // attempt to use top-level taxonomy/fields so v2 works without multisite repeater.
+    if (in_array($population_method, ['tier','type'], true) && empty($qualified_rows)) {
+        $fallback_ok = true;
+        if ($active_year_id) {
+            // If a specific year is targeted, ensure sponsor has that term
+            $fallback_ok = has_term($active_year_id, 'event-year', $sponsor_id);
+        }
+
+        if ($fallback_ok) {
+            if ($population_method === 'tier') {
+                $fallback_tier_id = intval($acf['sponsor_tier'] ?? 0);
+                if (!$fallback_tier_id) {
+                    $tier_terms = wp_get_post_terms($sponsor_id, 'sponsor-tier', ['fields' => 'ids']);
+                    if (!is_wp_error($tier_terms) && !empty($tier_terms)) {
+                        $fallback_tier_id = intval($tier_terms[0]);
+                    }
+                }
+                if ($fallback_tier_id) {
+                    $fallback_tier_term = get_term($fallback_tier_id, 'sponsor-tier');
+                    if ($fallback_tier_term && !is_wp_error($fallback_tier_term)) {
+                        $qualified_rows = [ [ 'sponsor_tier' => $fallback_tier_term ] ];
+                    }
+                }
+            } else { // type
+                $fallback_type_id = intval($acf['sponsor_type'] ?? 0);
+                if (!$fallback_type_id) {
+                    $type_terms = wp_get_post_terms($sponsor_id, 'sponsor-type', ['fields' => 'ids']);
+                    if (!is_wp_error($type_terms) && !empty($type_terms)) {
+                        $fallback_type_id = intval($type_terms[0]);
+                    }
+                }
+                if ($fallback_type_id) {
+                    $fallback_type_term = get_term($fallback_type_id, 'sponsor-type');
+                    if ($fallback_type_term && !is_wp_error($fallback_type_term)) {
+                        $qualified_rows = [ [ 'sponsor_type' => $fallback_type_term ] ];
+                    }
+                }
+            }
+        }
+    }
+
+    // In tier/type modes, if still no qualified rows, skip this sponsor; allow 'all'/'manual'.
+    if (in_array($population_method, ['tier','type'], true) && empty($qualified_rows)) continue;
 
     // Build base object once
     $post_content = get_post_field('post_content', $sponsor_id);
@@ -185,6 +229,27 @@ if (in_array($population_method, ['all', 'manual'], true)) {
             'render_treatment' => 'default',
         ],
     ];
+}
+
+// If no display groups targeted but we have grouped sponsors (tier/type),
+// build groups dynamically so non-multisite sites still render.
+if (empty($display_groups) && !empty($grouped_sponsors) && in_array($population_method, ['tier','type'], true)) {
+    foreach (array_keys($grouped_sponsors) as $gid) {
+        if ($gid === 0) {
+            $label = $block_title ?: 'Sponsors';
+            $term_name = $label;
+        } else {
+            $tax = ($population_method === 'tier') ? 'sponsor-tier' : 'sponsor-type';
+            $term = get_term($gid, $tax);
+            $term_name = ($term && !is_wp_error($term)) ? $term->name : 'Sponsors';
+            $label = $term_name;
+        }
+        $display_groups[$gid] = [
+            'label' => $label,
+            'term_name' => $term_name,
+            'render_treatment' => 'default',
+        ];
+    }
 }
 
 // Sort sponsors alphabetically within each group and apply cap
