@@ -126,9 +126,10 @@ foreach ($candidate_posts as $sp) {
     // Find all qualified rows for this sponsor under the current filters
     $qualified_rows = array_values(array_filter($info_rows, $row_qualifies));
 
-    // Fallback for non-multisite or legacy data: if tier/type and no qualified rows,
-    // attempt to use top-level taxonomy/fields so v2 works without multisite repeater.
-    if (in_array($population_method, ['tier','type'], true) && empty($qualified_rows)) {
+    // Fallback for legacy data ONLY when no multisite is selected.
+    // If a multisite is selected, we must NOT fallback, otherwise sponsors
+    // without matching multisite rows would incorrectly appear.
+    if (empty($current_multisite_ids) && in_array($population_method, ['tier','type'], true) && empty($qualified_rows)) {
         $fallback_ok = true;
         if ($active_year_id) {
             // If a specific year is targeted, ensure sponsor has that term
@@ -170,6 +171,20 @@ foreach ($candidate_posts as $sp) {
 
     // In tier/type modes, if still no qualified rows, skip this sponsor; allow 'all'/'manual'.
     if (in_array($population_method, ['tier','type'], true) && empty($qualified_rows)) continue;
+
+    // Manual mode: do not enforce multisite, but enforce targeted year if set.
+    // A manually selected sponsor qualifies if there is a repeater row for the
+    // targeted year; otherwise, the sponsor must have the top-level event-year term.
+    if ($population_method === 'manual' && $active_year_id) {
+        $has_row_for_year = false;
+        foreach ((array) $info_rows as $row) {
+            $row_year_id = $get_term_id($row['sponsor_event_year'] ?? null);
+            if ($row_year_id === $active_year_id) { $has_row_for_year = true; break; }
+        }
+        if (!$has_row_for_year && !has_term($active_year_id, 'event-year', $sponsor_id)) {
+            continue; // exclude manually selected sponsor that doesn't match targeted year
+        }
+    }
 
     // Build base object once
     $post_content = get_post_field('post_content', $sponsor_id);
