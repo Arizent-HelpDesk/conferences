@@ -248,6 +248,7 @@ foreach ($candidate_posts as $sp) {
                 return [
                     'demo_product' => esc_html($demo['demo_product'] ?? ''),
                     'demo_description' => wp_kses_post($demo['demo_description'] ?? ''),
+                    'demo_brief' => esc_html(isset($demo['demo_brief']) ? $demo['demo_brief'] : ''),
                 ];
             }, $row_demos);
 
@@ -265,6 +266,12 @@ foreach ($candidate_posts as $sp) {
             $row_year_id = $get_term_id($row['sponsor_event_year'] ?? null);
             $row_matches_year = ($active_year_id && $row_year_id === $active_year_id);
 
+            // Pick first non-empty demo_brief from demos
+            $row_demo_brief_text = '';
+            foreach ($row_demos_norm as $demoItem) {
+                if (!empty($demoItem['demo_brief'])) { $row_demo_brief_text = $demoItem['demo_brief']; break; }
+            }
+
             $row_sponsor_obj = [
                 'id' => $sponsor_id,
                 'title' => get_the_title($sponsor_id),
@@ -276,7 +283,7 @@ foreach ($candidate_posts as $sp) {
                 'sponsor_video' => $row_video,
                 'resources' => $row_resources_norm,
                 'demos' => $row_demos_norm,
-                'demo_brief' => (isset($row['demo_brief']) && trim((string)$row['demo_brief']) !== '') ? esc_html($row['demo_brief']) : '',
+                'demo_brief' => $row_demo_brief_text,
                 'first_demo_product' => !empty($row_demos_norm) ? ($row_demos_norm[0]['demo_product'] ?? '') : '',
                 'landing_page_url' => esc_url($landing_page_url),
                 'tier_name' => $row_tier_name,
@@ -343,6 +350,7 @@ foreach ($candidate_posts as $sp) {
             return [
                 'demo_product' => esc_html($demo['demo_product'] ?? ''),
                 'demo_description' => wp_kses_post($demo['demo_description'] ?? ''),
+                'demo_brief' => esc_html(isset($demo['demo_brief']) ? $demo['demo_brief'] : ''),
             ];
         }, $row_demos);
 
@@ -357,6 +365,12 @@ foreach ($candidate_posts as $sp) {
         $row_tier_name = ($row_tier_term && !is_wp_error($row_tier_term)) ? $row_tier_term->name : '';
         $row_type_name = ($row_type_term && !is_wp_error($row_type_term)) ? $row_type_term->name : '';
 
+        // Pick first non-empty demo_brief from demos
+        $row_demo_brief_text = '';
+        foreach ($row_demos_norm as $demoItem) {
+            if (!empty($demoItem['demo_brief'])) { $row_demo_brief_text = $demoItem['demo_brief']; break; }
+        }
+
         $row_sponsor_obj = [
             'id' => $sponsor_id,
             'title' => get_the_title($sponsor_id),
@@ -368,7 +382,7 @@ foreach ($candidate_posts as $sp) {
             'sponsor_video' => $row_video,
             'resources' => $row_resources_norm,
             'demos' => $row_demos_norm,
-            'demo_brief' => (isset($row['demo_brief']) && trim((string)$row['demo_brief']) !== '') ? esc_html($row['demo_brief']) : '',
+            'demo_brief' => $row_demo_brief_text,
             'first_demo_product' => !empty($row_demos_norm) ? ($row_demos_norm[0]['demo_product'] ?? '') : '',
             'landing_page_url' => esc_url($landing_page_url),
             'tier_name' => $row_tier_name,
@@ -495,16 +509,7 @@ unset($items);
                                     </div>
                                     <div class="sponsor-item-content">
                                         <div class="sponsor-item-title"><?php echo esc_html($sponsor['title']); ?></div>
-                                        <?php
-                                            $has_demo_brief = !empty($sponsor['demo_brief']);
-                                        ?>
-                                        <div class="sponsor-item-description">
-                                            <?php if ($is_demo_type && $has_demo_brief): ?>
-                                                <div class="sponsor-item-demo-brief"><?php echo $sponsor['demo_brief']; ?></div>
-                                            <?php else: ?>
-                                                <?php echo $sponsor['content']; ?>
-                                            <?php endif; ?>
-                                        </div>
+                                        <div class="sponsor-item-description"><?php echo $sponsor['content']; ?></div>
 
                                         <?php if ($is_demo_type && !empty($sponsor['demos'])): ?>
                                             <div class="sponsor-item-demos">
@@ -513,8 +518,8 @@ unset($items);
                                                         <?php if (!empty($demo['demo_product'])): ?>
                                                             <div class="sponsor-item-demo-title"><?php echo esc_html($demo['demo_product']); ?></div>
                                                         <?php endif; ?>
-                                                        <?php if (!empty($demo['demo_description'])): ?>
-                                                            <div class="sponsor-item-demo-description"><?php echo wp_kses_post($demo['demo_description']); ?></div>
+                                                        <?php if (!empty($demo['demo_brief'])): ?>
+                                                            <div class="sponsor-item-demo-brief"><?php echo esc_html($demo['demo_brief']); ?></div>
                                                         <?php endif; ?>
                                                     </div>
                                                 <?php endforeach; ?>
