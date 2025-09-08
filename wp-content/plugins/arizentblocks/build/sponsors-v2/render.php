@@ -513,24 +513,20 @@ unset($items);
 
                                         <?php if ($is_demo_type && !empty($sponsor['demos'])): ?>
                                             <div class="sponsor-item-demos">
+                                                <div>Demo Information</div>
                                                 <?php foreach ($sponsor['demos'] as $demo): ?>
                                                     <div class="sponsor-item-demo">
-                                                        <?php if (!empty($demo['demo_product'])): ?>
-                                                            <div class="sponsor-item-demo-title"><?php echo esc_html($demo['demo_product']); ?></div>
-                                                        <?php endif; ?>
-                                                        <?php if (!empty($demo['demo_brief'])): ?>
-                                                            <div class="sponsor-item-demo-brief"><?php echo esc_html($demo['demo_brief']); ?></div>
+                                                        <?php if (!empty($demo['demo_product']) && !empty($demo['demo_brief'])): ?>
+                                                            <div class="sponsor-item-demo-copy"><b><?php echo esc_html($demo['demo_product']); ?></b>:&nbsp;<?php echo esc_html($demo['demo_brief']); ?></div>
                                                         <?php endif; ?>
                                                     </div>
                                                 <?php endforeach; ?>
                                             </div>
                                         <?php elseif (!$is_demo_type && !empty($first_resource)) : ?>
                                             <div class="sponsor-item-resource">
-                                                <?php if (!empty($first_resource['sponsor_resource_title'])): ?>
-                                                    <div class="sponsor-item-resource-title"><?php echo esc_html($first_resource['sponsor_resource_title']); ?></div>
-                                                <?php endif; ?>
-                                                <?php if (!empty($first_resource['sponsor_resource_description'])): ?>
-                                                    <div class="sponsor-item-resource-description"><?php echo wp_kses_post($first_resource['sponsor_resource_description']); ?></div>
+                                                <div>Products/Solutions</div>
+                                                <?php if (!empty($first_resource['sponsor_resource_title']) && !empty($first_resource['sponsor_resource_description'])): ?>
+                                                    <div class="sponsor-item-resource-title"><b><?php echo esc_html($first_resource['sponsor_resource_title']); ?></b>:&nbsp;<?php echo wp_kses_post($first_resource['sponsor_resource_description']); ?></div>
                                                 <?php endif; ?>
                                             </div>
                                         <?php endif; ?>
