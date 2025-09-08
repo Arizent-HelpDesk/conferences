@@ -65,6 +65,14 @@
   line-height: 26px;
 }
 
+.sponsor-item--midtier .sponsor-item-description p,
+.sponsor-item--toptier .sponsor-item-description p {
+  font-size: 18px;
+  line-height: 26px;
+  margin: unset;
+}
+
+
 .sponsor-item--midtier .sponsor-item-demos,
 .sponsor-item--toptier .sponsor-item-demos {
   margin: 12px 0 24px;
@@ -75,6 +83,7 @@
   font-size: 18px;
   line-height: 26px;
   font-weight: 700;
+  padding-bottom: 8px;
 }
 
 .sponsor-item-demo-copy, .sponsor-item-resource-copy {
