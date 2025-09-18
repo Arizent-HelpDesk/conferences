@@ -17,6 +17,38 @@ if ($maybe_dynamic_menu && wp_get_nav_menu_items($maybe_dynamic_menu->term_id)) 
 global $menu;
 $menu = wp_get_nav_menu_object($menu_name);
 
+// Determine the active menu for this request and whether it has top-level items
+$is_register_page = is_page('register');
+
+// Prefer the 'registration' location on the Register page, with a name fallback
+$active_menu = $menu;
+$active_menu_name = $menu instanceof WP_Term ? $menu->name : '';
+
+if ($is_register_page) {
+    $locations = get_nav_menu_locations();
+    $registration_menu_obj = null;
+
+    if (!empty($locations['registration'])) {
+        $registration_menu_obj = wp_get_nav_menu_object((int) $locations['registration']);
+    }
+
+    if ($registration_menu_obj instanceof WP_Term) {
+        $active_menu = $registration_menu_obj;
+        $active_menu_name = $registration_menu_obj->name;
+    } else {
+        // Force no menu if 'registration' location is not assigned
+        $active_menu = null;
+        $active_menu_name = '';
+    }
+}
+
+// Compute emptiness against top-level items only (matches TopLevelWalker output)
+$active_menu_items = ($active_menu instanceof WP_Term) ? wp_get_nav_menu_items($active_menu->term_id) : [];
+$top_level_items = array_filter($active_menu_items ?: [], function($item) {
+    return (int) $item->menu_item_parent === 0;
+});
+$is_menu_empty = empty($top_level_items);
+
 /* Nav Style Variables */
 $logo_height_raw = get_field('primary_menu_logo_height', 'option');
 $nav_padding_raw = get_field('primary_menu_padding', 'option');
@@ -281,42 +313,40 @@ $global_border_radius = ($global_border_radius_raw !== '') ? intval($global_bord
                 <?php endif; ?>
             </div>
 
-            <?php if (!is_page('register')) : ?>
+            <?php if (!$is_menu_empty): ?>
                 <!-- Mobile Toggle -->
                 <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-navigation">
                     <span class="menu-icon"></span>
                     <span class="screen-reader-text"><?php _e('Toggle Navigation', 'arizent'); ?></span>
                 </button>
-
-                <!-- Tier 2: Primary Navigation -->
-                <nav class="primary-navigation">
-                    <?php
-                    if ($menu) {
-                        wp_nav_menu([
-                            'menu'        => $menu,
-                            'menu_class'  => 'primary-menu',
-                            'container'   => false,
-                            'fallback_cb' => false,
-                            'walker'      => new TopLevelWalker(),
-                        ]);
-                    } else {
-                        echo '<p>No navigation menu found.</p>';
-                    }
-                    ?>
-                </nav>
             <?php endif; ?>
+
+            <!-- Tier 2: Primary Navigation -->
+            <nav class="primary-navigation">
+                <?php
+                if (!$is_menu_empty && ($active_menu instanceof WP_Term)) {
+                    wp_nav_menu([
+                        'menu'        => $active_menu,
+                        'menu_class'  => 'primary-menu',
+                        'container'   => false,
+                        'fallback_cb' => false,
+                        'walker'      => new TopLevelWalker(),
+                    ]);
+                }
+                ?>
+            </nav>
         </div>
     </header>
 
     <!-- Mobile Navigation (Tier 2) -->
-    <?php if (!is_page('register')) : ?>
+    <?php if (!$is_menu_empty): ?>
         <div id="mobile-navigation" class="mobile-nav-wrapper">
             <nav class="mobile-navigation">
                 <?php
-                echo '<!-- Mobile Menu Debug: Menu name is ' . esc_html($menu_name) . ' -->';
-                if ($menu) {
+                echo '<!-- Mobile Menu Debug: Menu name is ' . esc_html($active_menu_name) . ' -->';
+                if ($active_menu instanceof WP_Term) {
                     wp_nav_menu([
-                        'menu'        => $menu,
+                        'menu'        => $active_menu,
                         'menu_class'  => 'mobile-menu',
                         'container'   => false,
                         'fallback_cb' => false,
@@ -330,8 +360,8 @@ $global_border_radius = ($global_border_radius_raw !== '') ? intval($global_bord
 
     <!-- Tier 3: Secondary Navigation -->
     <?php
-    if ($menu instanceof WP_Term) {
-        $menu_items = wp_get_nav_menu_items($menu->term_id);
+    if ($active_menu instanceof WP_Term) {
+        $menu_items = wp_get_nav_menu_items($active_menu->term_id);
         $current_object_id = get_queried_object_id();
 
         $top_level_parent_id = 0;
