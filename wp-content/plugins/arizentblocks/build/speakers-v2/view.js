@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const body = modal.querySelector(".speaker-modal-body");
     const speakerScrollPrompt = modal.querySelector('.speaker-scroll-prompt-arrow');
     const isRegistrationOpen = blockConfig.regstration_open;
-    const shouldHideRankBox = speakerData.award?.award_year?.term_id === 9 && speakerData.award?.award_term?.term_id === 14 || speakerData.award?.award_year?.term_id === 10 && speakerData.award?.award_term?.term_id === 14;
+    const shouldHideRankBox = speakerData.award?.award_year?.term_id === 9 && speakerData.award?.award_term?.term_id === 14 || speakerData.award?.award_year?.term_id === 10 && speakerData.award?.award_term?.term_id === 14 || speakerData.award?.award_year?.term_id === 19 && speakerData.award?.award_term?.term_id === 41;
     const socials = [];
     if (speakerData.socials?.linkedin && blockConfig.social_icons?.linkedin) {
       socials.push(`<a href="${speakerData.socials.linkedin}" target="_blank">
