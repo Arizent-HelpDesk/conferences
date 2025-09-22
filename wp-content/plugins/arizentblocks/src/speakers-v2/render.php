@@ -404,6 +404,8 @@ if ($population_method === 'all') {
                         $award_year = $award['year_awarded'] ?? null;
                         $award_rank = $award['award_rank'] ?? null;
                         $award_editorial_link = $award['editorial_brand_award_highlight_link'] ?? null;
+                        $award_profile = $award['award_profile'] ?? null;
+                        $award_headshot = $award['award_headshot'] ?? null;
                         if (!$award_term || !in_array($award_term->term_id, $allowed_term_ids)) continue;
                         if (!is_object($award_year) || $award_year->term_id !== $year_id) continue;
 
@@ -424,6 +426,17 @@ if ($population_method === 'all') {
                             'award_rank' => $award_rank,
                             'award_editorial_link' => $award_editorial_link,
                         ];
+                        if (!empty($award_profile)) {
+                            $speaker_obj['description'] = apply_filters('the_content', $award_profile);
+                        }
+                        if (!empty($award_headshot)) {
+                            $override_url = is_array($award_headshot) ? ($award_headshot['url'] ?? '') : $award_headshot;
+                            $override_url = esc_url($override_url);
+                            if (!empty($override_url)) {
+                                $speaker_obj['speaker_image'] = $override_url;
+                            }
+                        }
+
                         $speaker_obj['background_texture'] = $speaker_background_texture;
                         if ($show_sessions) {
                             $speaker_obj['sessions'] = get_speaker_sessions_for_year($speaker_id, $year_id);
